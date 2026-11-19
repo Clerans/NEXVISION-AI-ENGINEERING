@@ -1,0 +1,259 @@
+                                     MCP SETUP FREEBIE GUIDE
+
+
+
+                       Context7 MCP
+       Complete Setup Guide
+ Every install path — MCP server, CLI + Skills, auth, and client-specific setup — in one
+                     guide, straight from the current official docs.
+         7 SETUP PATHS   •   15 MIN SETUP     •   COPY-PASTE COMMANDS        •   ALL MAJOR CLIENTS
+
+
+
+
+    01            02              03                 04              05              06              07
+                                                                                                  Clients &
+MCP vs CLI +   Automatic        Remote vs         CLI + Skills     Global vs      OAuth & API
+                                                                                                troubleshooti
+   Skills      MCP setup       local server          mode        project scope     key auth
+                                                                                                      ng
+
+
+
+
+                   Official docs checked September 8, 2026 — context7.com/docs
+    THE PROBLEM
+
+
+
+
+Your AI agent is coding against docs from
+last year.
+Coding agents are trained on a snapshot of the internet, so their knowledge of fast-moving
+libraries goes stale fast. Context7 fixes this by giving your agent a live tool call — resolve-
+library-id and query-docs — that pulls current, version-relevant documentation on demand
+instead of guessing from memory.
+
+
+  TWO WAYS IN
+  An MCP server mode for agents that speak MCP natively, and a CLI + Skills mode that
+  installs a docs skill and needs no MCP server at all.
+
+
+
+
+  REQUIREMENT
+  Node.js 18+ is required for the ctx7 CLI. Check with node -v before you start.
+    STEP 01 OF 07
+
+
+
+
+Pick Your Mode: MCP Server or CLI + Skills
+With MCP Server mode, your agent calls Context7 tools natively — this is the preferred route
+when your IDE supports MCP. With CLI + Skills mode, no MCP server runs at all; instead a
+docs skill guides the agent to call the ctx7 CLI directly.
+
+
+  WHY IT MATTERS
+  Pick MCP if your client supports it — it's the more integrated, preferred experience. Pick CLI +
+  Skills for clients without MCP support, or terminal-only workflows.
+
+
+
+
+  COPY-PASTE COMMANDS
+
+  npx ctx7 setup --mcp
+  npx ctx7 setup --cli
+    STEP 02 OF 07
+
+
+
+
+Automatic Setup (MCP Mode)
+The simplest general installation is a single npx command. Add flags to skip prompts, reuse an
+existing API key, or hand authentication off to your IDE via OAuth.
+
+
+  COPY-PASTE COMMANDS
+
+  npx ctx7 setup --mcp
+  npx ctx7 setup --mcp --yes
+  npx ctx7 setup --mcp --api-key YOUR_API_KEY
+  npx ctx7 setup --mcp --oauth
+
+
+
+
+  GOOD TO KNOW
+  --yes skips every interactive prompt, which is handy for scripted or CI setups.
+      STEP 03 OF 07
+
+
+
+
+Remote vs Local MCP (Google Antigravity Example)
+Context7's official client docs configure both a hosted remote server (URL + bearer token) and
+a local stdio server launched with npx. Antigravity's version shows the general pattern every
+client follows.
+
+
+  REMOTE (HOSTED) CONFIG
+
+  {
+      "mcpServers": {
+          "context7": {
+              "serverUrl": "https://mcp.context7.com/mcp",
+              "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+          }
+      }
+  }
+
+
+
+
+  LOCAL (STDIO) CONFIG
+
+  {
+      "mcpServers": {
+          "context7": {
+              "command": "npx",
+              "args": ["-y", "@upstash/context7-mcp", "--api-key", "YOUR_API_KEY"]
+          }
+      }
+  }
+
+
+
+
+  GOOD TO KNOW
+  Use remote for the simplest setup. Use local/stdio only when you specifically want the MCP
+  server process launched on your own machine.
+    STEP 04 OF 07
+
+
+
+
+CLI + Skills Mode
+Prefer a docs skill over an MCP server? This installs the Context7 skill for your agent instead,
+including a dedicated flag for Google Antigravity.
+
+
+  COPY-PASTE COMMANDS
+
+  npx ctx7 setup --cli
+  ctx7 setup --cli --antigravity
+
+
+
+
+  WHY IT MATTERS
+  Context7 also supports universal skills installation, with both global and project-scoped options
+  for skill-driven agent behavior.
+    STEP 05 OF 07
+
+
+
+
+Global vs Project Scope
+By default, Context7 setup is global. Add --project whenever you intentionally want a
+configuration scoped to just the current repository.
+
+
+  COPY-PASTE COMMANDS
+
+  # Global MCP
+  npx ctx7 setup --mcp
+
+
+  # Current project only
+  npx ctx7 setup --mcp --project
+
+
+  # Global Antigravity CLI + Skills
+  ctx7 setup --cli --antigravity
+
+
+
+
+  GOOD TO KNOW
+  Working across many projects in one client, like Antigravity? Global MCP is normally the most
+  convenient choice.
+    STEP 06 OF 07
+
+
+
+
+Authentication: OAuth & API Keys
+Remote HTTP MCP clients can use OAuth 2.0, including a device flow with a verification URL
+and short code for headless or SSH machines. Local stdio integrations use API-key
+authentication instead — create a key from the Context7 dashboard in the ctx7sk- format.
+
+
+  COPY-PASTE COMMANDS
+
+  npx ctx7 setup --mcp --oauth
+  npx ctx7 setup --api-key YOUR_API_KEY
+
+
+  # Env var (bash)
+  CONTEXT7_API_KEY=YOUR_API_KEY
+
+
+  # PowerShell
+  $env:CONTEXT7_API_KEY="YOUR_API_KEY"
+
+
+
+
+  WARNING
+  Never commit a key to Git or paste a real key into screenshots, prompts, or public documents.
+  If one is exposed, revoke it immediately — revocation is permanent — and create a
+  replacement.
+    STEP 07 OF 07
+
+
+
+
+Client-Specific Setup & Troubleshooting
+Most major clients have a one-line installer, and Context7 documents many more — VS Code,
+Copilot CLI, Amazon Q Developer CLI, Warp, Zed, JetBrains AI Assistant, Qwen Code, Smithery,
+and others.
+
+
+  COPY-PASTE COMMANDS
+
+  npx ctx7 setup --claude         # Claude Code
+  npx ctx7 setup --cursor         # Cursor
+  npx ctx7 setup --opencode       # OpenCode
+  codex mcp add context7 -- npx -y @upstash/context7-mcp --api-key YOUR_API_KEY
+
+
+
+
+  COMMON FIXES
+  Auth failed: re-run with --api-key or --oauth and confirm the key is active. npx not found:
+  install Node.js 18+ and reopen your terminal or IDE. MCP installed but unused: restart the
+  agent and test with an explicit “use context7” prompt.
+
+
+
+
+  TEST IT
+  Verify the server and inspect its tools with: npx -y @modelcontextprotocol/inspector npx
+  @upstash/context7-mcp
+                         MCP SETUP FREEBIE GUIDE
+
+
+
+Seven paths, one goal:
+  docs your agent can
+            actually trust.
+Pick a mode, run one command, and go build with current documentation.
+
+
+
+
+          Official docs checked September 8, 2026 — context7.com/docs
+

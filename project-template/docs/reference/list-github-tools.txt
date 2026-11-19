@@ -1,0 +1,39 @@
+1. yt-dlp Downloads videos from YouTube, X, TikTok, Instagram, and 1,000+ other sites. Skip platform
+restrictions and save content directly to your device. Free, open-source, and trusted by millions.
+
+GitHub: yt-dlp Repository
+
+2. Ollama Run powerful AI models locally on your laptop—no API bills, no cloud dependency, complete
+privacy. Deploy GPT-4-class open models in minutes and keep full control of your data.
+
+GitHub: ollama/ollama
+
+3. Fooocus Create stunning, Midjourney-quality images on your own hardware. Unlimited generations,
+full customization, and zero subscription fees—your GPU, your rules.
+
+GitHub: Fooocus Repository
+
+4. Whisper Fast, accurate speech-to-text in 99+ languages. Transcribe meetings, videos, podcasts, and
+voice notes locally with no usage limits and no monthly costs.
+
+GitHub: OpenAI Whisper
+
+5. Plausible Analytics Simple, privacy-first web analytics without cookies or invasive tracking. Own your
+data, host it yourself, and get clean insights without enterprise-level pricing.
+GitHub: plausible/analytics
+
+6. AppFlowy An open-source workspace for notes, docs, projects, and collaboration. Keep your
+knowledge base under your control with unlimited users on your own infrastructure.
+
+GitHub: AppFlowy Repository
+
+7. Penpot Professional UI/UX design and prototyping without vendor lock-in. Collaborate in real time,
+self-host if needed, and build design systems completely free.
+
+GitHub: penpot/penpot
+
+8. n8n Automate workflows across hundreds of apps with full flexibility and ownership. Self-hosted n8n
+gives you unlimited executions and custom logic without per-task pricing.
+
+GitHub: n8n Repository
+

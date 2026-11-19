@@ -1,0 +1,1017 @@
+        100 Detailed Slash Command Prompts
+                                                    For UI/UX Designers
+
+
+                                               FROM AARASOFT ACADEMY
+
+
+
+
+ How to use this library
+
+
+ A slash command is a shortcut name for a reusable, detailed prompt. Choose a command, add your screenshot
+ or requirement, then copy the detailed prompt into the AI tool that fits your workflow. Refine the prompt with
+ your own constraints when needed.
+
+
+
+          1. Choose                 Pick the slash command that matches your task.
+
+          2. Add input              Upload your screenshot, requirement, brief, or project context.
+
+          3. Copy prompt            Copy the detailed prompt provided for that command.
+
+          4. Paste into AI          Paste it into the AI/design/coding tool you are using.
+
+          5. Refine                 Add constraints and iterate until the output matches your goal.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                               Page 1
+ UI Design
+ 01. /ui
+ What it does           Create a polished interface for a given product requirement.
+
+ How to use             Give your requirement or screenshot, then use this prompt when you want a complete UI direction.
+
+ Detailed prompt        Analyze the requirement and create a modern UI solution. Define layout, hierarchy, typography,
+                        spacing, colors, components, accessibility, interactions, and important UI states.
+
+
+ 02. /uidesign
+ What it does           Create a complete user interface specification.
+
+ How to use             Use it when you need a screen designed from a product idea or feature brief.
+
+ Detailed prompt        Design a complete UI for the provided requirement. Specify layout, components, typography, colors,
+                        spacing, states, interactions, accessibility, and responsive behavior.
+
+
+ 03. /modernui
+ What it does           Modernize an existing interface.
+
+ How to use             Upload the current UI or screenshot and use this command to refresh its visual language.
+
+ Detailed prompt        Redesign the provided interface using a modern, clean, professional visual language while
+                        preserving the core functionality. Improve hierarchy, spacing, typography, components, and
+                        usability.
+
+
+ 04. /minimalui
+ What it does           Simplify a visually busy interface.
+
+ How to use             Upload a screen and use it when you want a cleaner, more focused UI.
+
+ Detailed prompt        Simplify the provided UI into a minimal interface. Remove unnecessary visual elements, reduce
+                        cognitive load, and maintain clear hierarchy, usability, accessibility, and functionality.
+
+
+ 05. /premiumui
+ What it does           Give a UI a premium visual direction.
+
+ How to use             Use with a screenshot or product brief when the product needs a high-end feel.
+
+ Detailed prompt        Transform the provided UI into a premium digital product experience. Refine typography, spacing,
+                        hierarchy, surfaces, components, visual rhythm, and interaction details without sacrificing usability.
+
+
+ 06. /mobileui
+ What it does           Convert a product or screen into mobile-first UI.
+
+ How to use             Upload a desktop screen or provide a requirement and specify the target mobile device if needed.
+
+ Detailed prompt        Create a mobile-first UI optimized for touch interaction. Define navigation, content hierarchy, touch
+                        targets, responsive behavior, and all important states.
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                               Page 2
+ 07. /desktopui
+ What it does           Design a professional desktop interface.
+
+ How to use             Use it for dashboards, SaaS products, admin panels, or complex desktop workflows.
+
+ Detailed prompt        Design a professional desktop interface for the provided requirement. Optimize information density,
+                        navigation, hierarchy, keyboard efficiency, responsive behavior, and primary actions.
+
+
+ 08. /dashboard
+ What it does           Create a modern dashboard.
+
+ How to use             Provide the dashboard's target users, goals, and key data or upload an existing dashboard.
+
+ Detailed prompt        Design a modern dashboard that prioritizes quick understanding, important KPIs, navigation,
+                        primary actions, data hierarchy, filters, and responsive behavior.
+
+
+ 09. /landing
+ What it does           Design a high-converting landing page.
+
+ How to use             Give the product, audience, value proposition, and conversion goal.
+
+ Detailed prompt        Create a high-converting landing page UI with a strong hero, value proposition, features, proof,
+                        benefits, FAQ if useful, and clear CTAs. Optimize hierarchy and conversion.
+
+
+ 10. /form
+ What it does           Design an efficient form experience.
+
+ How to use             Describe the form's purpose and users, or upload an existing form.
+
+ Detailed prompt        Design an easy-to-complete form. Optimize field grouping, labels, helper text, validation, error
+                        handling, progressive disclosure, accessibility, and completion speed.
+
+
+ 11. /login
+ What it does           Design login and authentication screens.
+
+ How to use             Use it for login, signup, password reset, OTP, or authentication flows.
+
+ Detailed prompt        Design a complete authentication experience including login, signup, password recovery,
+                        verification, loading, error, success, and alternative authentication states.
+
+
+ 12. /profile
+ What it does           Design a complete profile experience.
+
+ How to use             Provide the type of product and the information users need to manage.
+
+ Detailed prompt        Design a complete user profile experience including personal information, activity, preferences,
+                        account actions, privacy, and relevant empty/loading/error states.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                               Page 3
+ 13. /settings
+ What it does           Organize product settings.
+
+ How to use             List the settings your product needs or upload the existing settings screen.
+
+ Detailed prompt        Create a clear settings interface. Group related options logically, prioritize frequently used controls,
+                        explain risky actions, and define confirmation and error states.
+
+
+ 14. /checkout
+ What it does           Design a frictionless checkout.
+
+ How to use             Provide the product type, payment methods, and checkout requirements.
+
+ Detailed prompt        Design a frictionless checkout experience. Optimize product summary, address, delivery, payment,
+                        validation, trust indicators, errors, loading, and confirmation.
+
+
+ 15. /onboarding
+ What it does           Create a smooth onboarding flow.
+
+ How to use             Describe the product, new-user goal, and information that must be collected.
+
+ Detailed prompt        Create a progressive onboarding flow that helps users reach value quickly. Minimize unnecessary
+                        steps and define welcome, setup, permissions, skip, loading, and success states.
+
+
+
+ UX Design
+ 16. /ux
+ What it does           Review a product from a UX perspective.
+
+ How to use             Upload a screen, flow, or requirement and use it for a broad UX evaluation.
+
+ Detailed prompt        Analyze the provided product or requirement from a UX perspective. Identify usability, navigation,
+                        hierarchy, interaction, accessibility, and task-completion issues, then prioritize improvements.
+
+
+ 17. /uxflow
+ What it does           Create an end-to-end user flow.
+
+ How to use             Give the user's goal and the product context.
+
+ Detailed prompt        Create a complete user flow from entry point to successful completion. Include screens, user
+                        actions, system responses, decisions, errors, and recovery paths.
+
+
+ 18. /userflow
+ What it does           Map a user's step-by-step product journey.
+
+ How to use             Provide one specific user goal rather than the entire product.
+
+ Detailed prompt        Map the user's journey for the given goal. Identify stages, decisions, actions, system responses,
+                        friction points, and opportunities to reduce unnecessary steps.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                                Page 4
+ 19. /journey
+ What it does           Create a user journey map.
+
+ How to use             Provide the persona and task, or upload research notes.
+
+ Detailed prompt        Create a user journey map showing stages, user goals, actions, emotions, pain points, questions,
+                        touchpoints, and design opportunities.
+
+
+ 20. /taskflow
+ What it does           Optimize a task flow.
+
+ How to use             Give the exact task the user needs to complete.
+
+ Detailed prompt        Create a detailed task flow for the provided goal. Identify each action, decision, system response,
+                        unnecessary step, potential failure, and opportunity to simplify.
+
+
+ 21. /informationarchitecture
+ What it does           Create information architecture.
+
+ How to use             List the product's content/features or provide the current navigation.
+
+ Detailed prompt        Create an information architecture for the product. Organize pages, features, categories, navigation
+                        levels, labels, and relationships for easy discovery.
+
+
+ 22. /navigation
+ What it does           Improve navigation structure.
+
+ How to use             Upload the current navigation or list the product's major sections.
+
+ Detailed prompt        Analyze the navigation and recommend a clearer structure. Prioritize findability, predictable labels,
+                        hierarchy, active states, mobile behavior, and frequently used destinations.
+
+
+ 23. /interaction
+ What it does           Define interaction behavior and states.
+
+ How to use             Upload a UI or describe the component/feature.
+
+ Detailed prompt        Define interactions for the provided UI, including hover, focus, pressed, selected, disabled, loading,
+                        success, error, empty, keyboard, and touch behavior.
+
+
+ 24. /microinteraction
+ What it does           Add useful micro-interactions.
+
+ How to use             Upload the screen and identify the moments where users need feedback.
+
+ Detailed prompt        Suggest meaningful micro-interactions that improve feedback, clarity, confidence, and engagement
+                        without creating distraction or slowing task completion.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                              Page 5
+ 25. /errorstate
+ What it does           Design error experiences.
+
+ How to use             List the likely errors or upload the relevant screen/flow.
+
+ Detailed prompt        Design appropriate error states. For each error, explain the cause in plain language, provide
+                        recovery action, preserve user input when possible, and suggest prevention.
+
+
+ 26. /emptystate
+ What it does           Design useful empty states.
+
+ How to use             Upload the empty screen or describe why the screen can be empty.
+
+ Detailed prompt        Create useful empty states with concise explanation, appropriate visual direction, primary action,
+                        secondary action if needed, and guidance that helps the user reach value.
+
+
+ 27. /loadingstate
+ What it does           Design loading experiences.
+
+ How to use             Upload the screen or describe the operation and expected wait time.
+
+ Detailed prompt        Design loading experiences using the appropriate skeleton, spinner, progress indicator, or staged
+                        feedback. Explain when each pattern should be used.
+
+
+ 28. /successstate
+ What it does           Design confirmation and success states.
+
+ How to use             Describe the action users just completed.
+
+ Detailed prompt        Design a clear success state that confirms completion, communicates the outcome, and provides
+                        an appropriate next step without unnecessary interruption.
+
+
+ 29. /accessibility
+ What it does           Audit accessibility.
+
+ How to use             Upload the UI or provide the screen details.
+
+ Detailed prompt        Audit the UI for accessibility including contrast, typography, touch targets, focus order, keyboard
+                        navigation, labels, semantic structure, screen-reader support, and error communication.
+
+
+ 30. /uxwriting
+ What it does           Improve interface copy.
+
+ How to use             Paste the UI text or upload a screenshot.
+
+ Detailed prompt        Rewrite the UX copy to be concise, clear, human, consistent, and action-oriented. Improve labels,
+                        buttons, helper text, errors, empty states, confirmations, and instructions.
+
+
+
+ UX Research
+
+100 Slash Command Prompts • Aarasoft Academy                                                                              Page 6
+ 31. /research
+ What it does           Create a UX research plan.
+
+ How to use             Provide the product problem, target users, and decision you need to make.
+
+ Detailed prompt        Create a UX research plan with objectives, research questions, hypotheses, methods, participant
+                        criteria, sample guidance, procedure, outputs, and success criteria.
+
+
+ 32. /interview
+ What it does           Create a user interview guide.
+
+ How to use             Describe the research goal and participant type.
+
+ Detailed prompt        Create an unbiased user interview guide. Organize questions by topic, avoid leading language,
+                        include follow-ups, and connect questions to the research objectives.
+
+
+ 33. /survey
+ What it does           Create a UX survey.
+
+ How to use             Provide the research goal and audience.
+
+ Detailed prompt        Create a concise UX survey with unbiased questions, appropriate response types, logical ordering,
+                        screening questions if needed, and analysis-ready outputs.
+
+
+ 34. /persona
+ What it does           Create a user persona.
+
+ How to use             Provide research notes, target audience information, or interview findings.
+
+ Detailed prompt        Create a research-grounded persona including goals, behaviors, needs, frustrations, motivations,
+                        context, and representative scenarios. Clearly separate evidence from assumptions.
+
+
+ 35. /painpoints
+ What it does           Identify and prioritize pain points.
+
+ How to use             Upload research, reviews, interviews, or a product flow.
+
+ Detailed prompt        Analyze the provided evidence and identify user pain points. Group them by theme, explain causes
+                        and impact, assign severity, and recommend opportunities.
+
+
+ 36. /needs
+ What it does           Identify user needs.
+
+ How to use             Provide research findings or describe the target users and product.
+
+ Detailed prompt        Identify functional, emotional, and contextual user needs. Distinguish confirmed needs from
+                        assumptions and connect each need to a potential design implication.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                            Page 7
+ 37. /assumptions
+ What it does           Expose risky product assumptions.
+
+ How to use             Give the product idea or feature.
+
+ Detailed prompt        List the key assumptions behind the product or feature. Rank them by uncertainty and impact, then
+                        suggest the fastest research method to validate the riskiest assumptions.
+
+
+ 38. /hypothesis
+ What it does           Generate testable UX hypotheses.
+
+ How to use             Provide the problem, target user, and proposed solution.
+
+ Detailed prompt        Generate UX hypotheses using a clear structure: user, problem, behavior/change, expected
+                        outcome, and measurable signal. Suggest how each hypothesis could be tested.
+
+
+ 39. /competitor
+ What it does           Compare competitor experiences.
+
+ How to use             Name the product category and competitors, or provide screenshots.
+
+ Detailed prompt        Analyze the provided product against relevant competitors. Compare flows, features, UX patterns,
+                        strengths, weaknesses, differentiation opportunities, and notable design conventions.
+
+
+ 40. /benchmark
+ What it does           Create a UX benchmark.
+
+ How to use             Provide the product category and key competitors or references.
+
+ Detailed prompt        Create a UX benchmark for the category. Compare common patterns, task efficiency, navigation,
+                        onboarding, accessibility, visual conventions, and opportunities to outperform the baseline.
+
+
+
+ Flows & Screens
+ 41. /screenlist
+ What it does           Generate all required screens.
+
+ How to use             Provide the product feature or complete user journey.
+
+ Detailed prompt        Generate a comprehensive screen list including primary screens, secondary screens, edge cases,
+                        system states, onboarding, permissions, loading, empty, error, and success states.
+
+
+ 42. /flowchart
+ What it does           Turn requirements into a flowchart.
+
+ How to use             Paste the requirement or user story.
+
+ Detailed prompt        Convert the requirement into a clear UX flowchart using screens, decisions, user actions, system
+                        responses, alternate paths, and completion outcomes.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                          Page 8
+ 43. /sitemap
+ What it does           Create a website or app sitemap.
+
+ How to use             List the major pages, content areas, and business goals.
+
+ Detailed prompt        Create a logical sitemap with primary navigation, secondary pages, hierarchy levels, URL/page
+                        naming guidance, and relationships between sections.
+
+
+ 44. /wireframe
+ What it does           Create low-fidelity wireframes.
+
+ How to use             Provide the requirement, user goal, and target device.
+
+ Detailed prompt        Create low-fidelity wireframe structures focused on layout, hierarchy, content placement, navigation,
+                        functionality, and key states. Avoid unnecessary visual styling.
+
+
+ 45. /highfidelity
+ What it does           Turn a wireframe into high-fidelity UI.
+
+ How to use             Upload the wireframe or provide the screen requirements.
+
+ Detailed prompt        Transform the wireframe into a high-fidelity UI specification. Define typography, color, spacing,
+                        components, interactions, responsive behavior, and states.
+
+
+ 46. /responsive
+ What it does           Create responsive behavior.
+
+ How to use             Upload a desktop/mobile UI or provide the screen design.
+
+ Detailed prompt        Adapt the interface for desktop, tablet, and mobile. Define breakpoints, layout changes, component
+                        resizing, navigation behavior, content priority, and touch interactions.
+
+
+ 47. /mobileflow
+ What it does           Optimize a flow for mobile.
+
+ How to use             Provide the existing flow and target task.
+
+ Detailed prompt        Create an optimized mobile user flow. Minimize steps, cognitive load, typing, and navigation friction
+                        while preserving required functionality.
+
+
+ 48. /webflow
+ What it does           Create a website conversion flow.
+
+ How to use             Provide business type, audience, conversion goal, and offer.
+
+ Detailed prompt        Create a website flow from entry to conversion. Include discovery, trust-building, information,
+                        objections, CTA moments, form/checkout, confirmation, and recovery paths.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                                Page 9
+ 49. /appflow
+ What it does           Create a complete app flow.
+
+ How to use             Describe the app and its primary user goal.
+
+ Detailed prompt        Create the core application flow including onboarding, primary usage, navigation, secondary
+                        actions, account management, notifications, permissions, and important edge cases.
+
+
+ 50. /edgecases
+ What it does           Identify product edge cases.
+
+ How to use             Provide a feature, user flow, or screen.
+
+ Detailed prompt        Identify edge cases including empty data, invalid input, network failure, permissions, duplicate
+                        actions, interruptions, session expiry, unusual user behavior, and recovery requirements.
+
+
+
+ Image → UI
+ 51. /imageui
+ What it does           Turn an uploaded image into UI analysis.
+
+ How to use             Upload the screenshot/image and use this command before recreating or improving it.
+
+ Detailed prompt        Analyze the uploaded image and identify layout, sections, components, typography, spacing, colors,
+                        content hierarchy, interactions, and responsive considerations.
+
+
+ 52. /screenshot
+ What it does           Break down a UI screenshot.
+
+ How to use             Upload a clear screenshot of the interface.
+
+ Detailed prompt        Analyze the screenshot and explain its structure, hierarchy, components, navigation, spacing,
+                        typography, colors, and likely interactions.
+
+
+ 53. /extractui
+ What it does           Extract a design system from a screenshot.
+
+ How to use             Upload one or more screens from the same product.
+
+ Detailed prompt        Extract reusable design patterns including color tokens, typography, spacing, radii, shadows,
+                        buttons, inputs, cards, navigation, and component patterns.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                               Page 10
+ 54. /recreate
+ What it does           Recreate an existing UI accurately.
+
+ How to use             Upload the reference screenshot and specify what must remain unchanged.
+
+ Detailed prompt        Recreate the uploaded UI as accurately as possible. Preserve information architecture and visual
+                        relationships while improving consistency, responsiveness, accessibility, and reusable component
+                        structure.
+
+
+ 55. /improve
+ What it does           Find the most valuable improvements.
+
+ How to use             Upload the UI screenshot.
+
+ Detailed prompt        Analyze the interface and identify the top 10 improvements across UX, hierarchy, spacing,
+                        typography, accessibility, visual consistency, and conversion. Prioritize by impact.
+
+
+ 56. /redesign
+ What it does           Redesign an existing interface.
+
+ How to use             Upload the current UI and explain any business constraints.
+
+ Detailed prompt        Redesign the uploaded interface while preserving its core functionality. Improve hierarchy, spacing,
+                        typography, components, accessibility, usability, and overall visual quality.
+
+
+ 57. /restyle
+ What it does           Apply a new visual style.
+
+ How to use             Upload the current UI and describe the desired visual direction.
+
+ Detailed prompt        Keep the structure and functionality of the uploaded UI but apply the requested visual style.
+                        Maintain usability and hierarchy while changing typography, color, surfaces, components, and
+                        visual language.
+
+
+ 58. /modernize
+ What it does           Modernize a legacy UI.
+
+ How to use             Upload the legacy interface.
+
+ Detailed prompt        Modernize the interface without changing its core functionality. Improve visual hierarchy, component
+                        consistency, responsive behavior, accessibility, and interaction feedback.
+
+
+ 59. /cleanui
+ What it does           Reduce visual clutter.
+
+ How to use             Upload the interface that feels crowded or confusing.
+
+ Detailed prompt        Clean up the UI by removing unnecessary elements, reducing visual noise, improving spacing and
+                        hierarchy, simplifying copy, and strengthening the primary action.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                            Page 11
+ 60. /visualaudit
+ What it does           Perform a visual design audit.
+
+ How to use             Upload the UI screenshot or screen set.
+
+ Detailed prompt        Audit hierarchy, alignment, spacing, typography, color, contrast, components, consistency, and
+                        visual rhythm. Provide prioritized fixes with clear reasoning.
+
+
+
+ UI Improvement
+ 61. /hierarchy
+ What it does           Improve visual hierarchy.
+
+ How to use             Upload the UI or provide the screen content.
+
+ Detailed prompt        Analyze visual hierarchy and recommend changes so users can immediately identify the most
+                        important information, next step, and primary action.
+
+
+ 62. /spacing
+ What it does           Audit spacing and alignment.
+
+ How to use             Upload the interface.
+
+ Detailed prompt        Audit spacing and alignment. Recommend a consistent spacing scale, component padding, section
+                        spacing, grid alignment, and fixes for visual inconsistencies.
+
+
+ 63. /typography
+ What it does           Improve typography system.
+
+ How to use             Upload the screen or provide the brand context.
+
+ Detailed prompt        Analyze typography and recommend font roles, sizes, weights, line heights, letter spacing, text
+                        hierarchy, truncation rules, and accessibility considerations.
+
+
+ 64. /color
+ What it does           Improve the color system.
+
+ How to use             Upload the UI and describe the brand if known.
+
+ Detailed prompt        Analyze the color system and recommend improvements for brand consistency, hierarchy, semantic
+                        colors, surfaces, contrast, accessibility, and state colors.
+
+
+ 65. /contrast
+ What it does           Check contrast and readability.
+
+ How to use             Upload the UI screenshot.
+
+ Detailed prompt        Identify likely contrast and readability issues and recommend accessible alternatives while
+                        preserving the intended hierarchy and brand feel.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                              Page 12
+ 66. /cta
+ What it does           Improve calls to action.
+
+ How to use             Upload the relevant screen or flow.
+
+ Detailed prompt        Analyze CTA labels, hierarchy, placement, size, visual emphasis, and surrounding content.
+                        Recommend changes that make the next action obvious and reduce hesitation.
+
+
+ 67. /cards
+ What it does           Improve card components.
+
+ How to use             Upload a screen containing cards.
+
+ Detailed prompt        Redesign the card system for better scanning, information hierarchy, consistency, interaction clarity,
+                        responsive behavior, and accessibility.
+
+
+ 68. /table
+ What it does           Improve a data table.
+
+ How to use             Upload the table or describe its data and user tasks.
+
+ Detailed prompt        Improve the table for readability, scanning, sorting, filtering, pagination, column priority, row actions,
+                        responsive behavior, loading, empty, and error states.
+
+
+ 69. /search
+ What it does           Design or improve search.
+
+ How to use             Describe what users search for and upload the current search UI if available.
+
+ Detailed prompt        Design an effective search experience including input behavior, suggestions, recent searches,
+                        filters, results, highlighting, no-results, loading, errors, and keyboard/touch behavior.
+
+
+ 70. /filter
+ What it does           Design an effective filtering experience.
+
+ How to use             Provide the data type and important filter criteria.
+
+ Detailed prompt        Design a filtering experience that prioritizes common filters, communicates active filters clearly,
+                        supports removal/reset, and works well across desktop and mobile.
+
+
+
+ Design System
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                                Page 13
+ 71. /designsystem
+ What it does           Create a complete design system.
+
+ How to use             Provide the product or upload representative screens.
+
+ Detailed prompt        Create a design system specification covering foundations, tokens, typography, color, spacing,
+                        components, states, accessibility, responsive rules, and usage guidance.
+
+
+ 72. /tokens
+ What it does           Extract design tokens.
+
+ How to use             Upload representative UI screens.
+
+ Detailed prompt        Extract design tokens for color, typography, spacing, radius, shadows, borders, sizing, breakpoints,
+                        and semantic states. Recommend consistent naming conventions.
+
+
+ 73. /components
+ What it does           Identify reusable components.
+
+ How to use             Upload several screens from the same product.
+
+ Detailed prompt        Identify reusable components and define their purpose, anatomy, variants, states, content rules,
+                        responsive behavior, and reuse opportunities.
+
+
+ 74. /button
+ What it does           Create a complete button system.
+
+ How to use             Provide the brand/UI or upload existing buttons.
+
+ Detailed prompt        Create a button system with primary, secondary, tertiary, destructive, disabled, loading, hover,
+                        focus, pressed, icon, and responsive states. Define usage rules.
+
+
+ 75. /input
+ What it does           Create a complete input system.
+
+ How to use             Upload existing form fields or describe the product.
+
+ Detailed prompt        Create input components for default, focus, filled, error, success, disabled, read-only, helper text,
+                        validation, required, optional, and loading states.
+
+
+ 76. /grid
+ What it does           Define a responsive grid system.
+
+ How to use             Provide target platforms and typical screen sizes.
+
+ Detailed prompt        Define a responsive grid system with columns, gutters, margins, max widths, breakpoints, container
+                        behavior, and rules for different content densities.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                               Page 14
+ 77. /icons
+ What it does           Create an icon strategy.
+
+ How to use             Upload the current UI or describe the brand style.
+
+ Detailed prompt        Recommend an icon strategy covering icon style, size, stroke/weight, optical alignment, button
+                        usage, accessibility labels, and consistency rules.
+
+
+ 78. /darkmode
+ What it does           Create a dark-mode version.
+
+ How to use             Upload the light-mode UI.
+
+ Detailed prompt        Convert the interface to professional dark mode. Preserve hierarchy and brand identity while
+                        defining surfaces, text, borders, semantic colors, contrast, and component states.
+
+
+
+ UX Audit
+ 79. /audit
+ What it does           Perform a complete UX audit.
+
+ How to use             Upload the UI, flow, or product screenshots.
+
+ Detailed prompt        Perform a complete UX audit. Identify usability problems, severity, user impact, evidence,
+                        recommended solution, and priority.
+
+
+ 80. /heuristic
+ What it does           Evaluate using Nielsen's heuristics.
+
+ How to use             Upload the interface or flow.
+
+ Detailed prompt        Evaluate the provided interface against Nielsen's usability heuristics. For each finding, explain the
+                        issue, user impact, severity, and recommended fix.
+
+
+ 81. /usability
+ What it does           Find usability blockers.
+
+ How to use             Provide the target task and upload the relevant interface.
+
+ Detailed prompt        Identify usability problems that could prevent users from completing the task. Explain the cause,
+                        impact, and specific design change required.
+
+
+ 82. /cognitive
+ What it does           Reduce cognitive load.
+
+ How to use             Upload the screen or flow.
+
+ Detailed prompt        Analyze cognitive load. Identify excessive choices, ambiguity, memory requirements, complexity,
+                        visual noise, and unnecessary decisions. Recommend simplifications.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                             Page 15
+ 83. /conversion
+ What it does           Improve conversion.
+
+ How to use             Upload the landing page or conversion flow and state the conversion goal.
+
+ Detailed prompt        Analyze the experience for conversion problems. Identify friction, trust gaps, unclear value, weak
+                        CTAs, unnecessary fields, and recommend prioritized improvements.
+
+
+ 84. /dropoff
+ What it does           Identify likely drop-off points.
+
+ How to use             Provide the flow, analytics if available, or screenshots.
+
+ Detailed prompt        Identify likely user drop-off points and explain why users may abandon the experience. Suggest UX
+                        changes and metrics to monitor.
+
+
+ 85. /test
+ What it does           Create a usability testing plan.
+
+ How to use             Provide the design, task, target users, and research goal.
+
+ Detailed prompt        Create a usability testing plan with scenarios, participant criteria, tasks, success criteria, observation
+                        points, questions, metrics, and post-test analysis.
+
+
+
+ Product & Case Study
+ 86. /product
+ What it does           Analyze a product idea.
+
+ How to use             Provide the product concept, target users, and problem.
+
+ Detailed prompt        Analyze the product idea and define target users, problem, value proposition, core features, UX
+                        priorities, risks, and opportunities.
+
+
+ 87. /feature
+ What it does           Turn a feature idea into a UX specification.
+
+ How to use             Describe the feature and user problem.
+
+ Detailed prompt        Create a complete UX feature specification including user goal, use cases, flow, screens, states,
+                        interactions, accessibility, edge cases, and success criteria.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                                Page 16
+ 88. /mvp
+ What it does           Define an MVP.
+
+ How to use             Provide the product idea and target users.
+
+ Detailed prompt        Identify MVP features. Separate must-have, should-have, and later features. Explain each decision
+                        based on user value, business value, risk, and effort.
+
+
+ 89. /case-study
+ What it does           Structure a UX case study.
+
+ How to use             Provide your project details, process, research, design, testing, and outcomes.
+
+ Detailed prompt        Turn the project into a professional UX case study covering problem, context, role, research,
+                        insights, process, iterations, solution, testing, outcome, and learnings.
+
+
+ 90. /portfolio
+ What it does           Create a portfolio presentation.
+
+ How to use             Provide the project and the work you want to showcase.
+
+ Detailed prompt        Convert the project into a polished UI/UX portfolio story. Highlight the problem, design decisions,
+                        process, iterations, final solution, and measurable impact.
+
+
+
+ AI Design & Vibe Coding
+ 91. /stitch
+ What it does           Create a detailed prompt for Google Stitch.
+
+ How to use             Paste your requirement or upload a reference screenshot, then copy the generated detailed prompt
+                        into Stitch.
+
+ Detailed prompt        Convert the provided UI requirement or screenshot into a detailed prompt optimized for Google
+                        Stitch. Specify screens, layout, components, content, interactions, responsive behavior, visual style,
+                        and important states.
+
+
+ 92. /figma
+ What it does           Create a Figma-ready design specification.
+
+ How to use             Use after you have a clear UI direction or screenshot and want structured design-system guidance
+                        for Figma.
+
+ Detailed prompt        Create a Figma-ready specification including frames, grid, Auto Layout, components, variants,
+                        typography, color tokens, spacing, responsive rules, interaction states, and reusable patterns.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                              Page 17
+ 93. /claude
+ What it does           Prepare a structured prompt for Claude.
+
+ How to use             Paste your product requirement, screenshot analysis, or design problem.
+
+ Detailed prompt        Convert the provided requirement into a structured Claude prompt. Clearly define context, role, task,
+                        constraints, inputs, expected output, edge cases, and quality criteria.
+
+
+ 94. /vibecode
+ What it does           Turn a design into a working app.
+
+ How to use             Upload the approved design or describe the UI and tell the coding tool the preferred stack.
+
+ Detailed prompt        Analyze the provided design and build a responsive application. Use reusable components,
+                        accurate layout, functional interactions, accessibility, responsive behavior, and complete loading,
+                        empty, error, and success states.
+
+
+ 95. /frontend
+ What it does           Create a frontend implementation specification.
+
+ How to use             Provide the design, screenshots, or Figma details.
+
+ Detailed prompt        Convert the UI into a frontend implementation specification. Define component structure, layout
+                        behavior, responsive rules, states, accessibility, interactions, data needs, and implementation
+                        considerations.
+
+
+
+ Productivity & Portfolio
+ 96. /presentation
+ What it does           Create a UX project presentation.
+
+ How to use             Provide your project details, audience, and desired presentation length.
+
+ Detailed prompt        Turn the UX project into a clear presentation structure for clients, stakeholders, interviews, or
+                        portfolio reviews. Organize the story around problem, evidence, decisions, solution, and impact.
+
+
+ 97. /pitch
+ What it does           Create a concise design pitch.
+
+ How to use             Provide the problem, proposed solution, audience, and expected impact.
+
+ Detailed prompt        Create a concise design pitch explaining the problem, why it matters, proposed solution, key design
+                        decisions, differentiation, and expected user/business impact.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                            Page 18
+ 98. /handoff
+ What it does           Create a developer handoff.
+
+ How to use             Upload the final UI or provide the design specification.
+
+ Detailed prompt        Create a developer handoff specification covering measurements, components, variants, states,
+                        interactions, responsive behavior, accessibility, assets, content rules, and implementation notes.
+
+
+ 99. /critique
+ What it does           Get a senior-style design critique.
+
+ How to use             Upload the UI and explain the target user/task if possible.
+
+ Detailed prompt        Critique the provided UI like a senior product designer. Be direct and constructive. Identify what
+                        works, what does not, why, and exactly how to improve it. Prioritize high-impact issues.
+
+
+ 100. /seniorreview
+ What it does           Get a comprehensive senior design review.
+
+ How to use             Upload the design, flow, or project and provide the product context.
+
+ Detailed prompt        Review the design as a senior UI/UX designer. Evaluate product thinking, UX, UI quality,
+                        accessibility, consistency, scalability, responsive behavior, and implementation readiness. Provide
+                        prioritized recommendations.
+
+
+
+
+100 Slash Command Prompts • Aarasoft Academy                                                                             Page 19
+

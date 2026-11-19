@@ -1,0 +1,304 @@
+                                 WEBSITE LAUNCH PLAYBOOK
+
+
+
+             After Deployment:
+     SEO + Indexing + GEO
+ A practical, official-doc-based launch checklist for developers: Search Console, XML
+sitemap, indexing, structured data, Open Graph, and generative-AI search readiness.
+      10 STEPS   •   OFFICIAL-DOC BASED    •   GSC + SITEMAP + GEO   •   DEVELOPER CHECKLIST
+
+
+
+     01                    02                    03                      04              05
+Search Console         XML sitemap        Indexing + tech SEO   Structured data      GEO readiness
+
+
+
+
+                                     Version 1.0 • September 2026
+     THE MENTAL
+       MODEL
+
+
+
+
+Publish → Crawl → Index → Understand →
+Appear → Measure → Improve.
+GEO is not a magic tag or a separate Google ranking switch. Google's current guidance is that
+foundational SEO remains the basis for visibility in AI Overviews and AI Mode — so every
+step below still matters.
+
+
+  WHAT EACH PIECE ACTUALLY DOES
+  A sitemap helps discovery; Search Console helps you monitor; structured data helps Google
+  understand eligible content; Open Graph mainly controls social previews.
+
+
+
+
+  IMPORTANT
+  Some items must be implemented in code before or during launch; the Google-side
+  connection and verification only happen after deployment.
+    STEP 01 OF 10
+
+
+
+
+Preflight: Domain + Technical SEO
+Before touching Search Console, confirm HTTPS, the final canonical domain, redirects and
+public accessibility. Title, description, canonical, robots.txt, sitemap, indexability, performance
+and mobile rendering should already be in place.
+
+
+  DO THIS FIRST
+  HTTPS works. Canonical domain chosen (www vs non-www). Redirects work. Homepage is
+  publicly accessible without login.
+
+
+
+
+  GOOD TO KNOW
+  Order matters: code-level SEO ships with the launch; Search Console setup and verification
+  happen once the domain is live.
+    STEP 02 OF 10
+
+
+
+
+Connect Google Search Console
+Establish ownership of the production site and get first-party visibility into crawling, indexing
+and performance. Prefer a Domain property when you control DNS.
+
+
+  VERIFY VIA DNS TXT RECORD
+
+  1. Search Console -> Add property
+  2. Enter the root domain (example.com) - no https:// or path
+  3. Copy the TXT value Search Console gives you
+  4. Add that TXT record at your DNS provider, save
+  5. Return to Search Console and click Verify
+
+
+
+
+  DON'T DELETE THE RECORD
+  Google requires the TXT record to stay in DNS to remain verified. URL-prefix properties can
+  instead use HTML meta-tag or HTML-file verification.
+    STEP 03 OF 10
+
+
+
+
+Publish + Submit the XML Sitemap
+Give Google a clean list of canonical, indexable URLs it can use as crawl starting points. Prefer
+a framework-generated sitemap so it stays in sync with the app.
+
+
+  WHAT BELONGS IN IT
+  Canonical, public URLs only — home, services, products, categories, articles. Never login-only,
+  noindex or duplicate URLs.
+
+
+
+
+  SUBMIT IN SEARCH CONSOLE
+
+  Open the verified property -> Sitemaps -> enter sitemap.xml -> Submit -> check the
+  status for errors.
+
+
+
+
+  IMPORTANT DISTINCTION
+  Submitting a sitemap doesn't mean instant indexing. URLs are fetched, then may be
+  crawled depending on many factors — not every URL is guaranteed.
+    STEP 04 OF 10
+
+
+
+
+Indexing + Technical SEO Checks
+Make sure Google can crawl the right pages, understands the preferred URL, and can
+legitimately include the page in its index.
+
+
+  ROBOTS.TXT — SIMPLE PUBLIC-SITE EXAMPLE
+
+  User-agent: *
+  Allow: /
+  Sitemap: https://example.com/sitemap.xml
+
+
+
+
+  CANONICAL TAG
+  <link rel="canonical" href="https://example.com/services/web-development" />
+
+
+
+
+  INDEXING ≠ RANKING
+  A page can be indexed and still not rank. Meeting technical requirements doesn't
+  guarantee crawling, indexing or serving.
+    STEP 05 OF 10
+
+
+
+
+On-Page SEO Checklist
+Technical connection alone doesn't create visibility — this is what actually makes a page
+understandable and useful.
+
+
+  COVER THESE BASICS
+  Unique page titles, useful meta descriptions, a clear H1 + heading hierarchy, crawlable visible
+  text, descriptive internal links, good alt text, stable URLs, and solid mobile performance.
+
+
+
+
+  DON'T TREAT IT AS KEYWORD INJECTION
+  Google's Search Essentials emphasize helpful, reliable, people-first content — there's no single
+  "SEO score" that guarantees a position.
+      STEP 06 OF 10
+
+
+
+
+Structured Data / JSON-LD
+Give search engines standardized information about the page so eligible content can qualify
+for rich-result features. Choose the schema type based on what the page actually is:
+Organization, Product, Article, BreadcrumbList, LocalBusiness.
+
+
+  EXAMPLE: ORGANIZATION JSON-LD
+
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Example Company",
+      "url": "https://example.com",
+      "logo": "https://example.com/logo.png"
+  }
+  </script>
+
+
+
+
+  VALIDATE BEFORE RELEASE
+  Run it through Rich Results Test, fix critical errors, confirm it matches visible page content,
+  deploy, then inspect the live URL.
+
+
+
+
+  CRITICAL RULE
+  Structured data doesn't guarantee a rich result or improve ranking — it only makes a
+  page eligible when requirements are met.
+    STEP 07 OF 10
+
+
+
+
+Open Graph Previews
+Control the metadata social and link-preview consumers use when people share your pages.
+Four properties are required: og:title, og:type, og:image and og:url.
+
+
+  CORE OG TAGS
+
+  <meta property="og:title" content="Example Company — Web Development" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/og/home.jpg" />
+
+
+
+
+  IMAGE RULES
+  Relevant, high-resolution, publicly accessible over HTTPS, absolute image URL — a dedicated
+  image per important page, not one generic image everywhere.
+
+
+
+
+  SEO VS OPEN GRAPH
+  OG is social metadata, not a ranking mechanism — though Google's image SEO docs note
+  og:image can factor into image preview selection.
+    STEP 08 OF 10
+
+
+
+
+GEO / Generative AI Search Readiness
+Treat GEO as a content + technical discipline, not a secret tag. Google's 2026 guidance says
+SEO remains the basis for visibility in AI Overviews and AI Mode — there are no extra special
+technical requirements.
+
+
+  GEO CHECKLIST
+  Crawlable, indexable, original and valuable content, clear headings, first-hand expertise,
+  consistent business info, strong internal linking.
+
+
+
+
+  WHAT NOT TO DO
+  Don't assume llms.txt is required for Google visibility. Don't create tiny "AI chunks." Don't buy
+  guaranteed-citation services. Don't mass-produce thin AI pages.
+    STEP 09 OF 10
+
+
+
+
+Analytics + Final Launch Verification
+Analytics isn't an indexing tool — it measures what happens after people reach the site. Run
+the full checklist against the live production domain, not local code.
+
+
+  ANALYTICS SETUP
+  Create the GA4 property + web data stream, install the tag, publish the site, then confirm
+  collection via real-time reports.
+
+
+
+
+  VERIFY ON PRODUCTION
+  Don't mark HTTPS, sitemap, canonical, robots.txt or structured data complete because the
+  code exists locally — check the live URL for each.
+    STEP 10 OF 10
+
+
+
+
+Troubleshooting Guide
+The most common post-launch issues, and the fastest way to diagnose them.
+
+
+  QUICK FIXES
+  Sitemap "couldn't fetch": check HTTPS, status, XML validity. URL not indexed: check
+  noindex/canonical via URL Inspection. Rich result missing: confirm schema is supported and
+  accurate. Old OG preview: use the platform's refresh/debug tool.
+
+
+
+
+  GOOD TO KNOW
+  Browser success isn't proof. Check robots.txt, noindex, canonical and rendered content via
+  URL Inspection — Googlebot doesn't always see what you see.
+                WEBSITE LAUNCH PLAYBOOK
+
+
+
+Publish, verify, and let
+                 Google
+actually find your site.
+   A repeatable launch SOP — not a promise of rankings.
+
+
+
+
+                 Version 1.0 • September 2026
+

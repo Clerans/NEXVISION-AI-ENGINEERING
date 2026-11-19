@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Antigravity Setup Toolkit Pinned Dependencies",
+  "version": "2.1.1",
+  "lastAudited": "2026-11-19",
+  "upgradePolicy": "Controlled manual upgrade with mandatory regression and live protocol testing. Never upgrade production dependencies automatically in ordinary setup.",
+  "dependencies": {
+    "playwrightMcp": {
+      "packageName": "@playwright/mcp",
+      "pinnedVersion": "0.0.82",
+      "supportedRange": ">=0.0.80 <0.1.0",
+      "ecosystem": "npm",
+      "verificationMethod": "Live stdio JSON-RPC protocol handshake (protocolVersion 2024-11-05)",
+      "notes": "Microsoft Playwright MCP server for headless browser testing and visual review."
+    },
+    "context7Mcp": {
+      "packageName": "@upstash/context7-mcp",
+      "pinnedVersion": "4.7.3",
+      "supportedRange": ">=4.0.0 <5.0.0",
+      "ecosystem": "npm",
+      "verificationMethod": "Live stdio JSON-RPC tool enumeration (resolve-library-id, query-docs)",
+      "notes": "Context7 live documentation grounding server."
+    },
+    "scraplingAi": {
+      "packageName": "scrapling[ai]",
+      "pinnedVersion": "0.5.1",
+      "supportedRange": ">=0.5.0 <0.6.0",
+      "ecosystem": "pip",
+      "verificationMethod": "Virtual environment executable verification (~/scrapling-mcp/.venv/Scripts/scrapling-mcp.exe)",
+      "notes": "Scrapling MCP server and Python scraping engine."
+    },
+    "agentSkills": {
+      "packageName": "addyosmani/agent-skills",
+      "pinnedCommit": "a988d44",
+      "pinnedVersion": "1.0.0",
+      "ecosystem": "skills-cli",
+      "verificationMethod": "Skill presence check in ~/.gemini/config/skills/",
+      "notes": "Addy Osmani 25 production agent engineering skills."
+    },
+    "archify": {
+      "packageName": "tt-a1i/archify",
+      "pinnedVersion": "3.0.1",
+      "ecosystem": "skills-cli",
+      "verificationMethod": "Skill presence check in ~/.gemini/config/skills/archify",
+      "notes": "Archify interactive visual architecture diagramming skill."
+    },
+    "securityAuditSkill": {
+      "packageName": "cloudflare/security-audit-skill",
+      "pinnedVersion": "1.0.0",
+      "ecosystem": "skills-cli",
+      "verificationMethod": "Skill presence check in ~/.gemini/config/skills/security-audit",
+      "notes": "Cloudflare 6-phase source security review skill."
+    },
+    "scraplingSkill": {
+      "packageName": "D4Vinci/Scrapling",
+      "pinnedVersion": "0.5.1",
+      "ecosystem": "skills-cli",
+      "verificationMethod": "Skill presence check in ~/.gemini/config/skills/scrapling-official",
+      "notes": "Official Scrapling web scraping skill."
+    }
+  }
+}
+

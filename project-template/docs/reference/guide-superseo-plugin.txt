@@ -1,0 +1,32 @@
+Installing the SuperSEO Plugin
+Setup guide for Claude Chat/Claude Cowork
+
+
+Step 1: Install the SuperSEO plugin
+   1.​ Open Claude Desktop and go to Settings.
+   2.​ Click Plugins in the left sidebar.
+   3.​ Click the Add dropdown in the top right.
+   4.​ Select Upload plugin.
+   5.​ In the Upload local plugin window, click Browse files (or drag and drop).
+   6.​ Select the SuperSEO zip file provided to you (or, if installing from the marketplace
+       source, run /plugin marketplace add bizwitai/superseo-skills followed
+       by /plugin install superseo@superseo-skills).
+   7.​ Click Upload.
+   8.​ Confirm SuperSEO now appears in the Plugins list with its 11 skills loaded:
+       page-audit, content-brief, write-content, improve-content,
+      keyword-deep-dive, semantic-gap-analysis, eeat-audit,
+      topic-cluster-planning, featured-snippet-optimizer, linkbuilding,
+      expert-interview.
+
+
+Step 2: Verify
+   1.​ Start a new chat and type a SuperSEO related request, e.g.: – "Run a page-audit on
+       https://yourdomain.com/your-page" – "Do a content-brief for the keyword '[your target
+       keyword]'"
+   2.​ Confirm Claude loads the matching skill and works through it end-to-end on its own —
+       fetching the page, running a Google search, and reading the top 3–10 competitors —
+       without asking you to paste in any data or exports.
+   3.​ If it fails to trigger, check that the plugin shows as installed (not just uploaded) in the
+       Plugins list, and that you referenced the skill by name or clearly matching intent (e.g.
+       "audit this page for SEO") in your prompt.
+

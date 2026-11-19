@@ -1,0 +1,568 @@
+00 ARCHIFY
+
+
+
+ARCHIFY — Install Across Coding Agents
+Prerequisites • Installation • Agent Compatibility • Verification • Usage
+
+
+
+Archify is an Agent Skill that turns a description or codebase into a validated, interactive visual artifact. The
+repository documents architecture, workflow, sequence, data-flow and lifecycle diagrams, plus Architecture
+Delta comparisons.
+
+Current stable version checked: v3.0.1. The official quick start is npx skills add tt-a1i/archify -g. Archify explicitly
+highlights Cursor, Claude Code, Codex CLI and OpenCode.
+
+IMPORTANT DISTINCTION
+This guide separates Archify-specific integrations from the broader generic npx skills agent registry. The
+registry supports many agents, but that does not mean Archify has a native plugin for every one. For those
+agents, the documented route is the shared Agent Skills format.
+
+
+
+
+Archify — InstaPDF Guide                                                                                               1
+01 WHAT YOU ARE INSTALLING
+
+
+
+Skill, not MCP
+Archify is primarily an agent-facing Skill. The agent uses the Skill instructions and packaged tooling to
+create typed JSON source, validate it, optionally preview it, and deliver a standalone HTML artifact.
+
+Core capabilities
+• Architecture — components, services, storage, boundaries.
+• Workflow — ordered work, approvals, branches, runbooks.
+• Sequence — API calls, auth, cache fallback, async traces.
+• Data Flow — pipelines, lineage, PII and consumers.
+• Lifecycle — states, retries, waits and terminal outcomes.
+• Architecture Delta — Before / Delta / After snapshots for design or PR review.
+• Portable output — self-contained HTML; viewers do not need Archify installed.
+
+Pipeline
+      Step                 What happens
+
+      01 Generate          Agent creates typed JSON IR.
+
+      02 Validate          Schema/layout checks identify repair targets.
+
+      03 Preview           Optional loopback preview keeps the last-good artifact.
+
+      04 Deliver           Passing candidate atomically replaces the target.
+
+      05 Iterate           Agent refines source while preserving unrelated structure.
+
+
+
+
+Archify — InstaPDF Guide                                                                                    2
+02 PREREQUISITES
+
+
+
+What you need
+Runtime
+Archify's Authoring Cookbook states Node.js 18 or later. Run the doctor command when working with the
+repository directly.
+node --version
+node bin/archify.mjs doctor
+
+
+Skills installer
+The normal installation uses the npx skills CLI. Verify Node, npm and npx before installing.
+node --version
+npm --version
+npx --version
+
+
+Windows
+PowerShell or Command Prompt is sufficient. Global installation makes the Skill available across projects for
+the selected agent(s).
+Optional repository-development path: clone Archify only if you want to develop, validate, preview or
+troubleshoot Archify artifacts manually. Ordinary users should use the Skill installer.
+
+Update-check networking
+Archify may GET a fixed stable manifest for an optional update reminder. It does not auto-install updates.
+The repository documents ARCHIFY_UPDATE_CHECK_DISABLED=1 to disable that networking/reminder
+state.
+
+
+
+
+Archify — InstaPDF Guide                                                                                     3
+03 INSTALL
+
+
+
+Recommended installation
+Step 1 — Install globally
+npx skills add tt-a1i/archify -g
+
+
+Step 2 — Verify
+npx skills list
+npx skills ls -g
+
+
+Step 3 — Install to all supported agents
+npx skills add tt-a1i/archify --agent '*' --global --copy --yes
+
+Use the all-agent command intentionally. The exact installed set depends on the current skills CLI registry and
+which agents are supported/available on your machine.
+
+Project vs global
+Global: available across projects. Project: stored under the project's agent Skill directory and suitable for
+sharing with a repository. The skills CLI documents symlink installation as recommended and copy mode
+when symlinks are unsuitable.
+
+
+
+
+Archify — InstaPDF Guide                                                                                          4
+04 OFFICIAL AGENTS
+
+
+
+Archify's four explicitly highlighted
+agents
+The Archify README explicitly says it works with Cursor, Claude Code, Codex CLI and OpenCode. The agent
+switcher covers these four.
+
+      Agent                 CLI ID                    Install
+
+      Cursor                cursor                    npx -y skills add tt-a1i/archify --skill archify --agent cursor --global --copy
+                                                      --yes
+
+      Claude Code           claude-code               npx -y skills add tt-a1i/archify --skill archify --agent claude-code --global
+                                                      --copy --yes
+
+      Codex CLI             codex                     npx -y skills add tt-a1i/archify --skill archify --agent codex --global --copy
+                                                      --yes
+
+      OpenCode              opencode                  npx -y skills add tt-a1i/archify --skill archify --agent opencode --global --copy
+                                                      --yes
+
+
+Try without installing
+npx skills use tt-a1i/archify@archify --agent codex
+
+This is a temporary-use path for testing before permanent installation.
+
+
+
+
+Archify — InstaPDF Guide                                                                                                                  5
+05 ALL AVAILABLE AGENTS
+
+
+
+Current skills CLI registry
+The current Vercel Labs skills registry lists the following agent IDs. This is the installer compatibility
+registry; it is not a claim of native Archify integration for every agent.
+
+      Agent                                                                  --agent ID
+
+      AiderDesk                                                              aider-desk
+
+      Amp / Replit / Universal                                               amp / replit / universal
+
+      Antigravity                                                            antigravity
+
+      Antigravity CLI                                                        antigravity-cli
+
+      AstrBot                                                                astrbot
+
+      Autohand Code CLI                                                      autohand-code
+
+      Augment                                                                augment
+
+      IBM Bob                                                                bob
+
+      Claude Code                                                            claude-code
+
+      OpenClaw                                                               openclaw
+
+      Cline / Dexto / Kimi Code CLI / Loaf / Pi / Sarvam Code / Warp / Zed   cline / dexto / kimi-code-cli / loaf / pi /
+                                                                             sarvam-code / warp / zed
+
+      CodeArts Agent                                                         codearts-agent
+
+      CodeBuddy                                                              codebuddy
+
+      Codemaker                                                              codemaker
+
+      Code Studio                                                            codestudio
+
+      Codex                                                                  codex
+
+      Command Code                                                           command-code
+
+      Continue                                                               continue
+
+      Cortex Code                                                            cortex
+
+      Crush                                                                  crush
+
+      Cursor                                                                 cursor
+
+      Deep Agents                                                            deepagents
+
+      Devin for Terminal                                                     devin
+
+      Droid                                                                  droid
+
+      Eve                                                                    eve
+
+      Firebender                                                             firebender
+
+      ForgeCode                                                              forgecode
+
+      fx                                                                     fx
+
+      Gemini CLI                                                             gemini-cli
+
+      GitHub Copilot                                                         github-copilot
+
+      Goose                                                                  goose
+
+      Grok Build                                                             grok
+
+      Hermes Agent                                                           hermes-agent
+
+      inference.sh                                                           inference-sh
+
+      Jazz                                                                   jazz
+
+      Junie                                                                  junie
+
+      iFlow CLI                                                              iflow-cli
+
+      Kilo Code                                                              kilo
+
+      Kimchi                                                                 kimchi
+
+      Kiro CLI                                                               kiro-cli
+
+
+
+Archify — InstaPDF Guide                                                                                                   6
+      Agent                --agent ID
+
+      Kode                 kode
+
+      Lingma               lingma
+
+      MCPJam               mcpjam
+
+      MiniMax Code         minimax-code
+
+      Mistral Vibe         mistral-vibe
+
+      Moxby                moxby
+
+      Mux                  mux
+
+      OpenCode             opencode
+
+      OpenHands            openhands
+
+      Ona                  ona
+
+      Posit Assistant      posit-assistant
+
+      Qoder                qoder
+
+      Qoder CN             qoder-cn
+
+      Qwen Code            qwen-code
+
+      Reasonix             reasonix
+
+      Rovo Dev             rovodev
+
+      Roo Code             roo
+
+      Tabnine CLI          tabnine-cli
+
+      Terramind            terramind
+
+      Tinycloud            tinycloud
+
+      Trae                 trae
+
+      Trae CN              trae-cn
+
+      Windsurf             windsurf
+
+      ZCode                zcode
+
+      Zencoder / Zenflow   zencoder / zenflow
+
+      Neovate              neovate
+
+      Pochi                pochi
+
+      PromptScript         promptscript
+
+      AdaL                 adal
+
+
+
+
+Archify — InstaPDF Guide                        7
+06 AGENT PATHS
+
+
+
+Important global Skill directories
+You normally do not create these manually; the installer handles them. They are useful for troubleshooting
+when an agent cannot see the Skill.
+
+      Agent                                    Global path
+
+      Antigravity                              ~/.gemini/antigravity/skills/
+
+      Antigravity CLI                          ~/.gemini/antigravity-cli/skills/
+
+      Claude Code                              ~/.claude/skills/
+
+      Codex                                    ~/.codex/skills/
+
+      Cursor                                   ~/.cursor/skills/
+
+      Gemini CLI                               ~/.gemini/skills/
+
+      GitHub Copilot                           ~/.copilot/skills/
+
+      OpenCode                                 ~/.config/opencode/skills/
+
+      OpenHands                                ~/.openhands/skills/
+
+      Shared .agents group                     ~/.agents/skills/
+
+      Windsurf                                 ~/.codeium/windsurf/skills/
+
+      Kiro CLI                                 ~/.kiro/skills/
+
+      Roo Code                                 ~/.roo/skills/
+
+      Qwen Code                                ~/.qwen/skills/
+
+      Trae                                     ~/.trae/skills/
+
+      Droid                                    ~/.factory/skills/
+
+      OpenClaw                                 ~/.openclaw/skills/
+
+Antigravity note: the current skills CLI registry lists ~/.gemini/antigravity/skills/ as Antigravity's global Skill path.
+Do not mix this up with older or unrelated Antigravity skill locations.
+
+
+
+
+Archify — InstaPDF Guide                                                                                                    8
+07 USE IT
+
+
+
+Invoke Archify in agent chat
+Basic
+Use Archify to draw: Browser -> API -> Redis cache -> PostgreSQL fallback.
+
+
+Repository architecture
+Analyze this repository, then use Archify to create a high-level runtime architecture diagram.
+Show 8–12 core components, one primary path, external dependencies, and trust boundaries.
+Put supporting detail in cards instead of adding more edges.
+
+
+Refine
+• Add Redis
+• Move auth to the left
+• Highlight the rollback path
+• Switch to the light theme
+
+Diagram types
+      Type                        Best for
+
+      Architecture                Components, services, storage, boundaries
+
+      Workflow                    CI/CD, approvals, tool calls, runbooks
+
+      Sequence                    API calls, cache fallback, auth, async traces
+
+      Data Flow                   Pipelines, lineage, PII, consumers
+
+      Lifecycle                   States, retries, waits, terminal outcomes
+
+
+
+
+Archify — InstaPDF Guide                                                                         9
+08 MANUAL CLI
+
+
+
+Optional repository-development
+workflow
+Use this only when developing/troubleshooting Archify itself or authoring artifacts manually.
+cd archify
+node bin/archify.mjs doctor
+node bin/archify.mjs demo ./archify-demo
+node bin/archify.mjs guide "Show CI/CD checks, approval, deploy, and rollback"
+
+
+Validate
+node bin/archify.mjs validate workflow examples/agent-tool-call.workflow.json --quality showcase --json
+
+
+Preview
+node bin/archify.mjs preview workflow examples/agent-tool-call.workflow.json ./workflow.html --quality showcase
+
+
+Deliver
+node bin/archify.mjs deliver workflow examples/agent-tool-call.workflow.json ./workflow.html --quality showcase --open --json
+
+
+Architecture Delta
+node archify/bin/archify.mjs compare architecture base.json head.json architecture-delta.html --json
+
+Validation principle: the repository describes schema, layout, HTML/SVG, route and label-clearance checks
+before a showcase artifact replaces the last known-good output.
+
+
+
+
+Archify — InstaPDF Guide                                                                                                        10
+09 MAINTAIN
+
+
+
+Updates and privacy controls
+Update the global Skill
+npx skills update archify -g
+
+
+Update all global Skills
+npx skills update -g
+
+
+Disable Archify update-check networking
+setx ARCHIFY_UPDATE_CHECK_DISABLED 1
+
+
+Disable generic skills CLI telemetry
+setx DISABLE_TELEMETRY 1
+
+The skills CLI also documents DO_NOT_TRACK=1 as an alternative telemetry-disable variable. Open a new
+terminal after using setx.
+Archify update check: the repository says it only fetches a fixed stable manifest for an optional reminder and
+never installs updates automatically.
+
+
+
+
+Archify — InstaPDF Guide                                                                                         11
+10 VERIFY
+
+
+
+Installation verification checklist
+      #      Check             Action                                             Expected
+
+      1      Node              node --version                                     18+
+
+      2      npx               npx --version                                      Responds
+
+      3      Install           npx skills add tt-a1i/archify -g                   Completes
+
+      4      List              npx skills ls -g                                   Archify appears
+
+      5      Agent             Restart target agent                               Skill discoverable
+
+      6      Basic test        Use Archify to draw: Browser -> API -> DB          Artifact generated
+
+      7      Repo test         Ask for source-backed architecture                 Diagram grounded in repo
+
+      8      Optional doctor   node bin/archify.mjs doctor                        Runtime passes
+
+
+If the agent cannot see Archify
+1. Run npx skills list. 2. Confirm the target agent is supported by the current registry. 3. Check its global
+Skill path. 4. Restart the IDE/agent. 5. Explicitly ask: Use the Archify skill to map this repository's runtime
+architecture.
+
+
+
+
+Archify — InstaPDF Guide                                                                                          12
+11 WINDOWS RECIPE
+
+
+
+Recommended setup for your machine
+1. Verify Node
+node --version
+npm --version
+npx --version
+
+
+2. Install Archify everywhere
+npx skills add tt-a1i/archify --agent '*' --global --copy --yes
+
+
+3. Verify global installation
+npx skills ls -g
+
+
+4. Restart agents
+Close/reopen Antigravity, Cursor, Claude Code, Codex, OpenCode, etc.
+
+
+5. Test
+Use Archify to draw: Browser -> API -> Supabase
+
+
+6. Test repository mode
+Analyze this repository, then use Archify to create a high-level runtime architecture diagram.
+
+
+7. Update later
+npx skills update archify -g
+
+
+
+
+Archify — InstaPDF Guide                                                                         13
+12 SOURCES
+
+
+
+Official sources used
+Archify repository
+https://github.com/tt-a1i/archify
+Archify English README
+https://github.com/tt-a1i/archify/blob/main/README_EN.md
+Archify Authoring Cookbook
+https://github.com/tt-a1i/archify/blob/main/docs/authoring-cookbook.md
+Archify Changelog
+https://github.com/tt-a1i/archify/blob/main/CHANGELOG.md
+Vercel Labs skills CLI
+https://github.com/vercel-labs/skills
+Agent Skills specification
+https://agentskills.io/
+
+Final recommendation
+For a multi-agent Windows workstation:
+npx skills add tt-a1i/archify --agent '*' --global --copy --yes
+
+Then verify with npx skills ls -g, restart your coding agents, and invoke Archify in chat with a concrete
+diagram request. Remember: the four agents explicitly highlighted by Archify are Cursor, Claude Code,
+Codex CLI and OpenCode; the broader list comes from the current shared skills installer registry.
+
+
+
+
+Archify — InstaPDF Guide                                                                                    14
+

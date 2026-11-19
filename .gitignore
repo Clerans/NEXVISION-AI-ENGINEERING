@@ -1,0 +1,12 @@
+# Logs
+logs/
+*.log
+
+# Temporary test directories
+.test-tmp/
+*.tmp*
+
+# Backups
+*.bak*
+.backups/
+

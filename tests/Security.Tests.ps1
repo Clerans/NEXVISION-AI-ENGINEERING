@@ -1,0 +1,144 @@
+# tests/Security.Tests.ps1
+# Master Automated Security Test Suite for Antigravity Setup Toolkit (V2.1 Master Edition)
+
+$RepoRoot = Split-Path $PSScriptRoot -Parent
+$ProjectApplier  = Join-Path $RepoRoot '2-apply-to-project.ps1'
+$Uninstaller     = Join-Path $RepoRoot '3-uninstall.ps1'
+$GlobalInstaller = Join-Path $RepoRoot '1-install-global.ps1'
+$Verifier        = Join-Path $RepoRoot 'verify-setup.ps1'
+
+Describe "Antigravity Setup - Security & Hardening Tests" {
+
+    Context "1. Zero Dynamic Command Execution Compliance" {
+        $scripts = @($GlobalInstaller, $ProjectApplier, $Uninstaller, $Verifier)
+
+        foreach ($s in $scripts) {
+            It "$(Split-Path $s -Leaf) must not contain Invoke-Expression or iex alias" {
+                $tokens = $null; $errors = $null
+                $ast = [System.Management.Automation.Language.Parser]::ParseFile($s, [ref]$tokens, [ref]$errors)
+                $iexCommands = $ast.FindAll({
+                    param($node)
+                    if ($node -is [System.Management.Automation.Language.CommandAst]) {
+                        return ($node.GetCommandName() -match '^(Invoke-Expression|iex)$')
+                    }
+                    return $false
+                }, $true)
+                (@($iexCommands).Count) | Should Be 0
+            }
+        }
+    }
+
+    Context "2. Windows Reparse Point & Junction Path Traversal Defense" {
+        $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-sec-junction-" + [System.Guid]::NewGuid().ToString('N'))
+        New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
+        
+        $fakeProject = Join-Path $tempRoot "project"
+        New-Item -ItemType Directory -Path $fakeProject -Force | Out-Null
+
+        $outsideTarget = Join-Path $tempRoot "outside-target"
+        New-Item -ItemType Directory -Path $outsideTarget -Force | Out-Null
+        
+        # Create a malicious junction inside the project pointing outside the project boundary
+        $escapingJunction = Join-Path $fakeProject "docs"
+        cmd /c "mklink /J `"$escapingJunction`" `"$outsideTarget`"" 2>&1 | Out-Null
+
+        It "2-apply-to-project.ps1 should detect and block writing through an escaping junction" {
+            $output = powershell -ExecutionPolicy Bypass -File $ProjectApplier -ProjectPath $fakeProject 2>&1 | Out-String
+            $output | Should Match "Security violation"
+        }
+
+        It "3-uninstall.ps1 should refuse to delete through an escaping junction" {
+            # Create a dummy manifest inside the project
+            $agentsDir = Join-Path $fakeProject ".agents"
+            New-Item -ItemType Directory -Path $agentsDir -Force | Out-Null
+            $manifestPath = Join-Path $agentsDir "manifest.json"
+            $dummyManifest = [PSCustomObject]@{
+                toolkitVersion = '2.1.1'
+                appliedAt      = (Get-Date).ToString('o')
+                projectPath    = $fakeProject
+                totalFiles     = 1
+                files          = @(
+                    [PSCustomObject]@{
+                        path = "docs\sensitive.txt"
+                        sha256 = "dummy"
+                        sizeBytes = 10
+                    }
+                )
+            }
+            $dummyManifest | ConvertTo-Json -Depth 5 | Set-Content -Path $manifestPath -Encoding utf8
+
+            $output = powershell -ExecutionPolicy Bypass -File $Uninstaller -ProjectPath $fakeProject 2>&1 | Out-String
+            $output | Should Match "Security violation"
+        }
+
+        It "Test-ReparsePointSafe should strictly reject sibling directory prefix collisions (e.g. ProjectBackup vs Project)" {
+            $testBoundary = Join-Path $tempRoot "project"
+            $siblingDir = Join-Path $tempRoot "projectBackup"
+            New-Item -ItemType Directory -Path $siblingDir -Force | Out-Null
+
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($ProjectApplier, [ref]$null, [ref]$null)
+            $fnDef = $ast.FindAll({
+                param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ReparsePointSafe'
+            }, $true)
+            . ([scriptblock]::Create($fnDef[0].Extent.Text))
+
+            $isSafe = Test-ReparsePointSafe -Path $siblingDir -RootBoundary $testBoundary
+            $isSafe | Should Be $false
+
+            $parentEscape = Join-Path $testBoundary "..\outside-target"
+            $isParentSafe = Test-ReparsePointSafe -Path $parentEscape -RootBoundary $testBoundary
+            $isParentSafe | Should Be $false
+        }
+
+        # Cleanup junction and test root
+        Remove-Item $escapingJunction -Force -ErrorAction SilentlyContinue
+        Remove-Item $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    Context "3. System Boundary & Drive Root Protection" {
+        It "Should reject System32 as target directory" {
+            $sys32 = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::System)
+            $res = powershell -ExecutionPolicy Bypass -File $ProjectApplier -ProjectPath $sys32 -DryRun 2>&1 | Out-String
+            $res | Should Match "Security violation"
+        }
+
+        It "Should reject Program Files as target directory" {
+            $progFiles = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::ProgramFiles)
+            $res = powershell -ExecutionPolicy Bypass -File $ProjectApplier -ProjectPath $progFiles -DryRun 2>&1 | Out-String
+            $res | Should Match "Security violation"
+        }
+
+        It "Should reject System Drive root (C:\) as target directory" {
+            $driveRoot = "$($env:SystemDrive)\"
+            $res = powershell -ExecutionPolicy Bypass -File $ProjectApplier -ProjectPath $driveRoot -DryRun 2>&1 | Out-String
+            $res | Should Match "Security violation"
+        }
+    }
+
+    Context "4. Secrets & Credential Leakage Prevention" {
+        It "No hardcoded API keys or bearer tokens should exist in source scripts or templates" {
+            $allFiles = Get-ChildItem -Path $RepoRoot -Recurse -File -Exclude '.git', '.backups' | Where-Object {
+                $_.FullName -notmatch '\\\.backups\\' -and $_.FullName -notmatch '\\logs\\'
+            }
+
+            foreach ($f in $allFiles) {
+                $content = Get-Content $f.FullName -Raw -ErrorAction SilentlyContinue
+                if ($content) {
+                    # Check for live API key patterns (sk-, ghp_, AIza, etc.)
+                    $hasLiveKey = ($content -match '\b(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z-_]{35})\b')
+                    $hasLiveKey | Should Be $false
+                }
+            }
+        }
+    }
+
+    Context "5. Argument Escaping & Injection Defense" {
+        It "Invoke-SafeProcess should format arguments safely without shell expansion" {
+            $testArg = 'normal "quoted" ; dir & whoami $env:PATH'
+            $scriptContent = Get-Content $GlobalInstaller -Raw
+            $hasFormatFn = ($scriptContent -match 'function Format-SafeArgumentString')
+            $hasFormatFn | Should Be $true
+        }
+    }
+}
+

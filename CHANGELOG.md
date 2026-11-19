@@ -1,0 +1,81 @@
+# Changelog
+
+All notable changes to the Google Antigravity Setup Toolkit will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.1.1] - 2026-11-19
+
+### Production Release & Integrity Hardening
+
+### Fixed
+- **SHA-256 Release Manifest Desynchronization**: Resolved 45 stale checksum mismatches in `SHA256SUMS.txt`, restoring 100% bit-for-bit release parity.
+- **CI Dependency Schema Alignment**: Repaired schema property mismatches in `.github/workflows/ci.yml` to strictly query canonical camelCase properties (`playwrightMcp.pinnedVersion`, `context7Mcp.pinnedVersion`, `scraplingAi.pinnedVersion`).
+- **PowerShell Script CLI Parameter Compatibility**: Harmonized `-ProjectPath` across `2-apply-to-project.ps1` and `3-uninstall.ps1` with backwards-compatible aliases (`TargetProjectDirectory`, `-Install`, `-CleanProject`).
+- **Reparse Point Boundary Containment Flaw**: Replaced naive prefix matching in `Test-ReparsePointSafe` with strict directory separator boundary containment (`Equals` and `StartsWith("$boundaryPrefix")`), preventing sibling directory prefix collision attacks (e.g. `C:\ProjectBackup` vs `C:\Project`).
+- **Relative Symlink Target Resolution**: Resolved relative symlink targets relative to parent directory rather than process working directory.
+
+### Added
+- **Multi-Server Live MCP Verification**: Extended `verify-setup.ps1` with modular, independent stdio JSON-RPC protocol handshakes (`2024-11-05`) for Playwright MCP, Context7 MCP, and Scrapling MCP.
+- **Dual-Mode Automated Regression Runner**: Overhauled `tests/Run-Tests.ps1` to support `-ReleaseMode` (strict gating requiring Pester, enforcing zero skips and propagating exit codes) and `-DiagnosticMode`.
+- **Discrete Machine-Readable Test Evidence**: Emitted individual test records for all 49 Pester assertions and 20 native assertions into `logs/test-run-evidence.json` without aggregate double-counting.
+- **Dedicated Release Integrity Verifier**: Authored `tests/Test-ReleaseIntegrity.ps1` providing deterministic SHA-256 validation, duplicate detection, traversal detection, missing file detection, and unexpected file detection.
+- **Hardened Release Packaging Pipeline**: Enhanced `package-release.ps1` with a 10-stage gated pipeline that verifies test exit codes, generates manifests from staging, and verifies extracted sandbox integrity.
+
+## [2.1.0] - 2026-11-19
+
+### Master Engineering Edition Release
+
+### Added
+- **12 Modern Agent Skills** with validated `SKILL.md` frontmatter located in `project-template/.agents/skills/`:
+  - `project-init`, `project-docs`, `architecture-review`, `ui-review`, `security-audit`, `playwright-testing`, `seo-audit`, `performance-audit`, `accessibility-audit`, `release-readiness`, `mcp-diagnostics`, `powershell-setup-verify`.
+- **15 Standardized Markdown Documentation Templates** in `project-template/docs/templates/`:
+  - `PRD.md`, `TRD.md`, `ARCHITECTURE.md`, `APP_FLOW.md`, `UI_UX_DESIGN.md`, `BACKEND_SCHEMA.md`, `API_SPECIFICATION.md`, `IMPLEMENTATION_PLAN.md`, `SECURITY.md`, `TEST_PLAN.md`, `DEPLOYMENT.md`, `DECISIONS.md`, `MEMORY.md`, `TASKS.md`, `CHANGELOG.md`.
+  - All templates feature strict zero-hallucination placeholders (`[TODO: ...]`, `[UNKNOWN]`).
+- **4 Comprehensive Engineering Standards** in `project-template/docs/standards/`:
+  - `ARCHITECTURE_STANDARDS.md`: Multi-stack architecture guide (Frontend, Backend, Database, Auth, APIs, Queues, Observability).
+  - `DEVELOPMENT_STANDARDS.md`: Production code standards (typing, validation, configuration, 12-factor, expand/contract DB migrations).
+  - `PRODUCTION_CHECKLIST.md`: Full 42-page completeness checklist (15 legal, 16 customer lifecycle, 11 UX states) + 20 launch verification gates.
+  - `PINNED_DEPENDENCIES.json`: Cryptographic version pinning catalog for Playwright, Context7, and Scrapling MCP dependencies.
+- **Security Hardening & NTFS Boundary Protection**:
+  - Implemented `Test-ReparsePointSafe` across `2-apply-to-project.ps1`, `3-uninstall.ps1`, and `verify-setup.ps1` to detect and reject directory junctions or symlinks escaping target boundaries.
+  - Restricted operations on protected Windows system directories (`C:\Windows`, `C:\Program Files`, drive roots).
+- **Automated Test Suites Overhaul**:
+  - `tests/Security.Tests.ps1`: 11 tests covering AST check (zero `Invoke-Expression`), escaping junction traversal rejection, system directory guards, credential leakage scans, argument escaping.
+  - `tests/Compatibility.Tests.ps1`: 7 tests covering Windows PowerShell 5.1 & PowerShell 7+ compatibility, strict mode 2.0, Unicode path handling, and Win32 atomic file replacement.
+  - Expanded `tests/Unit.Tests.ps1` and `tests/Integration.Tests.ps1` to assert 63 template files and complete project lifecycle.
+- **Enhanced Installer Capabilities**:
+  - Added `-Verify` and `-Restore` switches to `2-apply-to-project.ps1`.
+  - Added `-AllowDependencyUpgrade` switch to `1-install-global.ps1` to enforce pinned dependencies by default while allowing controlled upgrades.
+- **MCP Verification & Diagnostics**:
+  - Performed live stdio JSON-RPC protocol handshakes (`2024-11-05`) against Playwright MCP, Context7 MCP, and Scrapling MCP.
+  - Published comprehensive verification reports in `audit-reports/mcp/`.
+- **Command Taxonomy & Prompt Library Index**:
+  - Authored `project-template/docs/reference/SLASH_PROMPT_INDEX.md` categorizing Native Commands, Agent Skills, Workflows, and indexing the 100 UI/UX prompt templates.
+
+### Changed
+- **SEO & Search Crawler Alignment**:
+  - Remediated `project-template/seo-rules/SEO-TECHNICAL.md` §6 and `.agents/rules/seo-website-rules.md` to properly distinguish private staging (HTTP basic auth / IP allowlist) from public preview environments (crawlable in robots.txt + `X-Robots-Tag: noindex, nofollow`).
+- **Template Expansion**:
+  - Expanded verified project template file set from 31 files to 63 files (3 rules, 7 workflows, 12 skills, 16 reference documents, 15 doc templates, 4 standards, 6 SEO specifications).
+- **CI/CD Quality Gates**:
+  - Overhauled `.github/workflows/ci.yml` with multi-job static analysis, security AST scanning, regression testing, and project lifecycle verification.
+
+### Fixed
+- **Atomic File Replacement Crash in PowerShell 5.1**:
+  - Fixed `[System.IO.File]::Replace` failure when passing `$null` backup parameter on .NET Framework 4.8 / Windows PowerShell 5.1 by providing an explicit transient backup path.
+- **Checklist Completeness Discrepancy**:
+  - Corrected header and footer references in `checklist-missing-pages.txt` from 34 pages to the complete 42-page taxonomy.
+
+---
+
+## [2.0.0] - 2026-11-15
+
+### Hardened Release
+- Separated global environment installation (`1-install-global.ps1`) from project scaffolding (`2-apply-to-project.ps1`).
+- Added manifest tracking (`.antigravity-manifest.json`) and backup management (`.antigravity-backups/`).
+- Added safe uninstaller (`3-uninstall.ps1`) and verification utility (`verify-setup.ps1`).
+- Integrated initial Pester unit and integration test suites.
+- Integrated Context7 and Playwright MCP initial configuration.
+

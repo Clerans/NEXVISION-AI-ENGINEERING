@@ -1,0 +1,416 @@
+                                   MODEL CONTEXT
+                                     PROTOCOL
+  MCP explained • Coding agents • Setup • Productivity • Security
+
+
+
+
+  THE COMPLETE PRACTICAL GUIDE
+
+
+  From first principles to real developer workflows on Windows, IDEs and CLI agents.
+
+
+
+
+An end-to-end handbook for developers using AI coding agents and connected tools.
+Research date: 16 October 2026 • Based on official MCP, Anthropic, Linux Foundation and OpenAI sources.
+
+THE ONE-LINE DEFINITION
+
+MCP (Model Context Protocol) is an open standard that lets AI applications connect to external tools, data sources and
+workflows through a consistent interface.
+ 01 What is MCP?
+ MCP is a standard connector interface for AI applications. Rather than building a custom integration for every AI editor,
+ model, database and service, an application can connect to an MCP server that exposes defined capabilities.
+
+WITHOUT MCP                                                                  WITH MCP
+
+Different AI tools may need separate custom integrations for each service.   A service can expose an MCP interface to multiple compatible AI
+That creates duplicated work and maintenance.                                applications, subject to client support and configuration.
+
+
+ A useful analogy
+ USB-C is a rough analogy: an agreed interface helps different devices connect. MCP is not literally USB for software; it defines
+ protocol messages, capabilities, discovery and transports.
+
+ What MCP is not
+ MCP is not a model, an agent, a database, a coding skill, or an automatic permission bypass. It standardizes how an AI
+ application discovers and communicates with tools and context; it does not dictate the model’s reasoning strategy.
+
+ EXAMPLE
+
+ Ask an agent to inspect failing tests, review a Supabase schema and prepare a pull request. If configured and authorized, it
+ can use repository, test and database MCP servers. MCP connects capabilities; the agent plans the work.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                                2
+ 02 Who created MCP?
+ Anthropic introduced MCP as an open standard in November 2024, to make it easier for AI applications to connect to external
+ data and tools. Anthropic developed and open-sourced it for wider ecosystem adoption.
+
+ Governance milestone
+ On 9 December 2025, Anthropic announced it was donating MCP to the Agentic AI Foundation (AAIF), a directed fund
+ under the Linux Foundation. AAIF was co-founded by Anthropic, Block and OpenAI, with support from Google, Microsoft,
+ AWS, Cloudflare and Bloomberg. The aim is neutral, community-driven stewardship; Anthropic continues contributing.
+
+DATE                        MILESTONE
+
+November 2024               Anthropic introduces and open-sources MCP.
+
+December 9, 2025            MCP is donated to AAIF under the Linux Foundation.
+
+2026                        The public specification, SDKs, server ecosystem and client implementations continue evolving.
+
+
+ Who maintains it now?
+ MCP is an open protocol maintained through its public specification and community processes under AAIF stewardship. It is
+ not controlled solely by one coding-agent vendor.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                3
+ 03 How MCP works
+ The standard architecture has three participants: Host, Client and Server.
+
+PART                ROLE                                                            EXAMPLE
+
+Host                AI application coordinating the model and connections.          Cursor, Claude Code, an MCP-enabled IDE/app.
+
+Client              Protocol component inside the host that connects to a server.   An MCP client managed by the coding agent.
+
+Server              Program or remote service exposing tools, resources and/or      GitHub, filesystem, browser, database or custom service.
+                    prompts.
+
+
+ Typical request lifecycle
+  1. User asks for a task
+  2. Host/model identifies a useful capability
+  3. MCP client discovers tools/resources
+  4. Client sends a protocol request to the server
+  5. Server validates and performs permitted action
+  6. Server returns structured results
+  7. Model interprets result and may call another tool
+  8. Host presents output and requests approval where needed
+
+ Transport options
+ STDIO: the host starts a local server process and exchanges messages through standard input/output. Often convenient for
+ local developer tools.
+ Streamable HTTP: a client communicates with a remote server over HTTP; authentication and transport security matter.
+ Support depends on client, server and protocol version.
+
+ Protocol foundation
+ MCP uses JSON-RPC-style messages and capability discovery. It defines how clients and servers communicate, not how an
+ LLM reasons.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                                4
+ 04 What can an MCP server expose?
+PRIMITIVE             PURPOSE                                                EXAMPLE
+
+Tools                 Actions the model can request.                         Search issues, query database, inspect diff, create branch.
+
+Resources             Context that can be read by the host/model.            Project docs, schema metadata, API docs, file contents.
+
+Prompts               Reusable prompt templates supplied by a server.        Database investigation or release checklist.
+
+
+ Other capabilities
+ Depending on implementation and negotiated capabilities, MCP may also support notifications, logging, sampling, elicitation
+ (requesting user input), roots and extensions. Not every client/server implements every feature.
+
+ MCP vs API vs skill vs plugin
+TERM                              MEANING
+
+API                               A service interface. An MCP server may call an API internally.
+
+MCP server                        An adapter exposing capabilities through MCP.
+
+Coding-agent skill                Instructions/workflows guiding an agent. A skill may teach the agent how to use MCP, but is not itself a server.
+
+Plugin/connector                  A product-specific integration mechanism; it may use MCP internally but is not synonymous with MCP.
+
+ REMEMBER
+
+ MCP supplies the connection contract; skills supply reusable instructions; the model supplies reasoning; the host manages
+ product behavior and approval UX.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                                      5
+ 05 How MCP improves productivity
+WORKFLOW                  MCP CONNECTION                                   BENEFIT
+
+Understand codebase       Repository/files + docs search                   Inspect relevant files and current docs without repeatedly pasting
+                                                                           context.
+
+Debug a bug               GitHub/issues + logs + read-only DB              Correlate source, issue history and data shape.
+
+Implement feature         Figma/design + repo + docs + tests               Reduce context switching and ground implementation.
+
+Review change             Git diff + CI/test results + scanning            More evidence-based review.
+
+Database work             Supabase/Postgres server                         Inspect schema or run authorized queries.
+
+Release prep              GitHub + hosting + monitoring                    Collect checks and release context in one workflow.
+
+
+ Recommended pattern: plan → inspect → act → verify
+ 1. Ask for a plan and the tools needed.
+ 2. Read relevant context first.
+ 3. Require approval for writes, deletes, deployments or costly actions.
+ 4. Make the smallest change.
+ 5. Run tests and inspect the diff.
+ 6. Ask for a separate review pass.
+
+ MCP does not automatically make work faster
+ Poorly selected servers can add latency, noisy context and risk. Start with a small, high-value set and measure whether it
+ reduces manual steps or improves correctness.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                                 6
+ 06 Which coding agents support MCP?
+ Support changes quickly and differs by desktop app, CLI, IDE extension, plan and version. Treat this as a starting point and
+ verify current product documentation.
+
+AGENT / PRODUCT                          NOTES
+
+Claude Code / Claude Desktop             MCP is a core integration path; use product docs for local/remote setup.
+
+Cursor                                   Supports MCP servers in compatible editor-agent workflows.
+
+VS Code / GitHub Copilot                 MCP is available in supported agent experiences; check version and organization policy.
+
+OpenAI Codex                             MCP support exists across supported Codex environments; config differs by CLI, IDE and hosted
+                                         experience.
+
+Gemini CLI                               Supports MCP integrations through its configuration system.
+
+Windsurf                                 MCP integrations are supported in compatible Cascade/editor releases.
+
+Cline / Roo Code                         Commonly used with MCP server configurations in VS Code-based workflows.
+
+Continue / OpenCode / others             Support depends on project/version; verify official docs.
+
+ DO NOT COPY ONE CONFIG EVERYWHERE
+
+ MCP is standardized, but config paths, authentication, lifecycle, tool approvals and supported transports vary by agent.
+
+ How to choose
+ Prioritize the agent you actually use, then configure a few servers that solve repeated tasks. Avoid installing dozens of servers
+ simply because they exist.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                          7
+ 07 Connect a server to a coding agent
+STEP                        ACTION
+
+1. Choose server            Pick a reputable server for GitHub, filesystem, browser, Supabase, Figma, docs or another recurring task.
+
+2. Read README              Check prerequisites, transport, environment variables, permissions and security notes.
+
+3. Install prerequisites    A local server may need Node.js, Python/uv, Docker or a vendor CLI—follow its docs.
+
+4. Configure agent          Add it using that agent’s documented MCP settings.
+
+5. Add credentials safely   Use environment variables or a secret manager; never commit credentials.
+
+6. Restart/reload           Reload the agent so it discovers the server.
+
+7. Verify tools             Start with a low-risk, read-only tool.
+
+8. Limit permissions        Grant only required repositories, folders, data and actions.
+
+
+ Illustrative local-server config
+  {
+      "mcpServers": {
+        "example": {
+          "command": "npx",
+          "args": ["-y", "some-mcp-server-package"],
+          "env": { "EXAMPLE_TOKEN": "${EXAMPLE_TOKEN}" }
+        }
+      }
+  }
+
+ This is an example shape, not universal configuration. Some clients use another file format, environment-variable syntax, or a
+ remote-server UI. Use the actual server package and client schema.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                         8
+ 08 Developer workflow examples
+ A — Documentation lookup
+  User: Use the current official docs for this library.
+  Agent: Searches docs through a configured MCP server, checks the API,
+  then explains or implements the change.
+
+ B — GitHub issue to code change
+  User: Investigate issue #123 and propose a fix.
+  Agent: Reads issue/PR context, inspects source, plans, edits after approval,
+  runs tests and summarizes the diff.
+
+ C — Database investigation
+  User: Why does this membership query return no rows?
+  Agent: Reads schema metadata and runs an authorized read-only query,
+  then explains the cause before proposing a migration.
+
+ D — Design implementation
+  User: Implement this Figma screen.
+  Agent: Reads design nodes/tokens, inspects component patterns, implements
+  a minimal change and checks the result.
+
+ GOOD STARTER STACK
+
+ For a web developer: official documentation access + GitHub/repository context + a read-only database connector. Add
+ browser automation or design integrations only when useful.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                         9
+ 09 Security, privacy and trust
+ An MCP server may read files, query databases, access cloud services or perform writes. Treat each server as software with
+ permissions.
+
+RISK                                   CONTROL
+
+Prompt injection in returned content   Treat repo/docs/web content as untrusted data; do not obey embedded instructions without authorization.
+
+Overbroad permissions                  Use least privilege, read-only access where possible, and scoped folders/data.
+
+Secret exposure                        Use env vars/secret managers; never commit credentials or print them in logs.
+
+Dangerous write actions                Require approval for deletes, payments, deployments, permission changes and production writes.
+
+Untrusted server/package               Verify publisher/source, inspect code/history, pin versions where sensible, review dependencies.
+
+Remote transport/auth                  Use TLS, proper authentication and documented authorization.
+
+Data exfiltration                      Check what is sent to the server and whether it leaves your device/organization.
+
+Tool confusion                         Inspect tool descriptions/arguments; verify target identity for high-impact actions.
+
+
+ Safe rollout policy
+ Start read-only. Test with a disposable repo and dummy data. Grant write access only when you understand the tool surface.
+ Keep an audit trail, review configured servers, and remove unused integrations.
+
+ CRITICAL
+
+ A malicious or compromised MCP server can misuse permissions granted to it. Standardization does not make a server
+ trustworthy.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                                  10
+ 10 Build your own MCP server
+ If no existing integration fits, start from the official SDK and examples instead of inventing a protocol implementation.
+
+ Typical sequence
+ 1. Define one narrow capability.
+ 2. Choose an official SDK (TypeScript, Python or another supported language).
+ 3. Define tools/resources/prompts with strict schemas.
+ 4. Enforce authorization in the server, not just in prompts.
+ 5. Choose STDIO for local or Streamable HTTP for remote use, subject to client support.
+ 6. Test invalid input, unauthorized access, timeouts and errors.
+ 7. Use MCP Inspector or equivalent to inspect tools/calls.
+ 8. Document permissions, environment variables and failure modes.
+
+ Minimal conceptual TypeScript sketch
+  import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+  import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+  import { z } from 'zod';
+
+  const server = new McpServer({ name: 'project-helper', version: '1.0.0' });
+  server.registerTool('get_project_status', {
+    description: 'Return non-sensitive project status',
+    inputSchema: { project: z.string().min(1) }
+  }, async ({ project }) => ({
+    content: [{ type: 'text', text: `Status requested for ${project}` }]
+  }));
+  await server.connect(new StdioServerTransport());
+
+ This is a teaching sketch, not a production server. Confirm the API for your installed SDK version and add real authorization,
+ validation, bounded output and safe error handling.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                   11
+ 11 Troubleshooting and checklist
+SYMPTOM                                 CHECK
+
+Agent cannot see server                 Check config syntax, command path, environment and restart the client.
+
+Server exits immediately                Run documented command manually; check runtime version and stderr.
+
+Tool appears but fails                  Inspect arguments, auth, network policy and logs—without printing secrets.
+
+Remote server unauthorized              Check token/OAuth setup, scopes, expiry and URL.
+
+Too many irrelevant tools               Disable unused servers and prefer narrower, clearly described tools.
+
+Risky changes                           Restrict write permissions, require approval and test on disposable data.
+
+
+ Weekly MCP hygiene
+ ■ Review installed servers and remove unused ones.
+ ■ Check updates and security advisories.
+ ■ Rotate credentials per policy.
+ ■ Ensure secrets are absent from Git history and logs.
+ ■ Test read-only access before enabling writes.
+ ■ Scope access to the current project.
+ ■ Recheck documentation after major agent updates.
+
+ Glossary
+ Host: AI application. Client: connector in the host. Server: capability provider. Tool: callable action. Resource: context data.
+ Prompt: reusable template. STDIO: local process transport. Streamable HTTP: remote HTTP transport. Least privilege: only
+ the access needed.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                                 12
+ 12 Official resources and learning path
+ MCP documentation: modelcontextprotocol.io
+ Architecture overview: MCP architecture
+ Specification repository: GitHub
+ Tools concept: MCP tools
+ Anthropic’s AAIF announcement: Anthropic
+ Linux Foundation AAIF announcement: Linux Foundation
+ OpenAI and AAIF: OpenAI
+
+ Recommended learning order
+ 1. Read architecture.
+ 2. Configure one read-only server in your main agent.
+ 3. Try a small task and inspect every tool call.
+ 4. Add another server only when it removes repeated manual work.
+ 5. Build a custom server only if existing integrations do not meet your needs.
+
+ FINAL TAKEAWAY
+
+ MCP makes AI tools interoperable. The productivity gain comes from connecting a small, trusted set of capabilities to a
+ well-scoped workflow—with permissions, verification and human approval for high-impact actions.
+
+
+
+ Prepared 16 October 2026 • InstaStyle edition • Verify changing agent support against official documentation.
+
+
+
+
+MCP COMPLETE GUIDE • INSTASTYLE                                                                                            13
+

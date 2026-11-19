@@ -1,0 +1,177 @@
+ AI-BUILT WEBSITE
+ LAUNCH CHECKLIST
+ A practical pre-launch and client-handover checklist for websites built with AI coding tools.
+
+
+
+
+  BEFORE YOU HAND OVER THE WEBSITE
+  Do not treat a successful build or a polished preview as proof that the website is production-ready. Verify security, real user flows,
+  content, mobile behaviour, SEO, legal pages and ownership before launch.
+
+
+
+
+  HOW TO USE THIS CHECKLIST
+  Work through each section and confirm the items against the live website and its actual services. Mark an item complete only after you
+  have tested or verified it.
+
+
+
+
+ 8 QUALITY GATES • SECURITY FIRST • CLIENT-READY HANDOVER
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                                1
+                                                                     01
+
+
+ Security — the biggest risk
+ Treat security as the first release gate. AI-generated code can expose credentials or leave access controls incomplete.
+ ■ No secrets in the code. Search the repository and Git history for API keys, tokens and passwords. Rotate any credentials that
+ were ever exposed.
+ ■ Environment variables are configured in the hosting environment, and `.env` is not committed.
+ ■ Authentication and permissions are tested: login, logout and password reset work; users cannot access another user’s data by
+ changing an ID in a URL.
+ ■ Database rules are checked. For Supabase or Firebase, verify Row Level Security or the equivalent; do not assume tables
+ are protected by default.
+ ■ Form and input validation happens on the server, not only in the browser.
+ ■ Dependencies are reviewed. Run `npm audit` and remove packages you do not recognise or need.
+ ■ HTTPS is enforced and security headers are configured.
+
+  RELEASE BLOCKER
+  If credentials have been exposed, rotate them. If authorization or database access rules are not verified, do not hand over the site.
+
+
+                                                                     02
+
+
+ Does it actually work?
+ Test real behaviour, not just the appearance of the pages.
+ ■ Click every button, link and form. Identify dead links, placeholder buttons and fake success messages.
+ ■ Submit the contact form and confirm the client actually receives the email; check the spam folder too.
+ ■ Test payment, booking and login flows end to end in the real environment, not only in test mode.
+ ■ Test error states: empty fields, invalid input, no internet connection and a 404 page.
+
+  VERIFY THE OUTCOME
+  A success message in the browser is not proof that an email, payment, booking or login action completed. Verify the result at the
+  receiving service or account.
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                               2
+                                                                   03
+
+
+ Content and placeholders
+ ■ Search for `lorem ipsum`, `your company`, `example.com`, demo phone numbers and stock-photo captions.
+ ■ Verify every claim, testimonial, statistic and price. AI-generated content can invent details.
+ ■ Confirm the real business name, address, opening hours and social links everywhere they appear.
+ ■ Check image and text licensing; stock or AI-generated assets may have usage restrictions.
+
+
+                                                                   04
+
+
+ Mobile, speed and accessibility
+ ■ Test on a real phone and a small screen, not only by resizing a desktop browser.
+ ■ Run Lighthouse or PageSpeed. Compress images, remove unused code and check load times.
+ ■ Check alt text, colour contrast, keyboard navigation and readable font sizes.
+
+  PRACTICAL TEST
+  Use a real phone to inspect navigation, forms, tap targets, text wrapping and page loading. A responsive preview alone does not
+  replace device testing.
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                         3
+                                                                     05
+
+
+ SEO and Google readiness
+ ■ Each page has a unique title and meta description, and one H1.
+ ■ `sitemap.xml` and `robots.txt` are present; the site is not accidentally marked `noindex`.
+ ■ Open Graph image and title are set for link previews.
+ ■ Google Search Console and Analytics are connected.
+ ■ Favicon, canonical URLs and clean page URLs are in place.
+
+
+                                                                     06
+
+
+ Legal and trust pages
+ ■ Privacy policy and terms are published; add a cookie notice if needed.
+ ■ Real contact details are visible.
+ ■ Do not copy a template policy blindly. Ask the client to confirm that it fits their business.
+
+  CLIENT CONFIRMATION
+  The client should review and confirm the business details and policy wording. A generic template is not a substitute for a policy that
+  matches the actual business.
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                                4
+                                                                  07
+
+
+ Ownership and handover
+ ■ The client owns the domain, hosting, repository, analytics and third-party service accounts.
+ ■ Document how to deploy, where environment variables are stored and how to update content.
+ ■ Backups are configured, and responsibility for post-launch fixes is agreed.
+ ■ Provide a short walkthrough or video showing how to edit text and images safely.
+ ■ Agree the support period and what is included, in writing.
+
+  HANDOVER PRINCIPLE
+  Avoid leaving essential production services under the developer’s personal logins. Confirm account access and ownership before final
+  delivery.
+
+
+                                                                  08
+
+
+ Final sanity check
+ ■ Ask someone who did not build the site to try using it. Fresh eyes catch issues the builder may miss.
+ ■ Review AI-written code for duplicated files, leftover test code and `console.log` statements.
+ ■ Take a final backup before handover.
+
+
+  FINAL SIGN-OFF
+  ■ Security reviewed
+  ■ Critical user journeys tested
+  ■ Content and business details verified
+  ■ Mobile, performance and accessibility checked
+  ■ SEO and trust pages checked
+  ■ Client ownership and handover confirmed
+  ■ Backup completed
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                              5
+ BUILD WITH AI.
+ VERIFY LIKE A PRO.
+ A website is ready for handover only after its security, functionality, content, performance and ownership
+ have been verified.
+
+
+
+
+  THE LAST RULE
+  Never hand over a website just because it looks finished. Hand it over when the important checks have been performed and the client
+  knows how to own and operate it.
+
+
+
+
+ AI WEBSITE LAUNCH CHECKLIST • INSTAPDF STYLE
+
+
+
+
+AI WEBSITE LAUNCH CHECKLIST                                                                                                             6
+

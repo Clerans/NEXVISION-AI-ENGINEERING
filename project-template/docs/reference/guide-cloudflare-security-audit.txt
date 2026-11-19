@@ -1,0 +1,271 @@
+  SECURITY AUDIT
+  SKILL
+  Prerequisites • Install • All compatible coding agents • Safe usage
+
+
+
+
+  CLOUDFLARE / SECURITY-AUDIT-SKILL
+
+
+  A Windows-first, step-by-step InstaPDF guide researched from the official repository.
+
+
+
+
+The key distinction
+Installing the skill makes its instructions and helper files available. It does not automatically provide safe parallel-agent
+orchestration or an OS-enforced sandbox. The official skill requires those capabilities for a complete audit.
+Research checked: 10 October 2026 • License: MIT • Source: cloudflare/security-audit-skill
+ 01 What this skill does
+ Cloudflare’s security-audit is an agent skill for structured, source-grounded security reviews—not a standalone
+ scanner. It organizes the audit into six phases:
+
+ #       PHASE                           PURPOSE
+
+ 1       Reconnaissance                  Map architecture, trust boundaries, input surfaces, and coverage.
+
+ 2       Coverage-led hunting            Assign isolated hunters and track reviewed areas.
+
+ 3       Candidate validation            A fresh verifier tries to disprove each candidate.
+
+ 4       Structured findings             Record confirmed, needs-validation, and rejected candidates.
+
+ 5       Independent verification        Separate agents verify final source claims.
+
+ 6       Reporting                       Generate reports from verified findings and coverage records.
+
+
+
+
+ Output artifacts
+ Full runs can create REPORT.md, FINDINGS-DETAIL.md, NEEDS-VALIDATION.md, findings.json,
+ architecture.md, coverage-ledger.json, and run metadata.
+
+  Core principle
+
+  A missing best practice is not automatically a vulnerability. Findings need a concrete trust boundary, affected
+  principal/resource, source trace, and bounded evidence.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                          2
+ 02 Prerequisites checklist
+ REQUIREMENT                       DETAIL
+
+ Coding agent + capable model      Must support tool use and parallel sub-agents for the complete workflow.
+
+ Node.js                           Required by the zero-dependency findings and coverage-ledger validators.
+
+ OS-enforced sandbox               Required before running target-controlled builds, tests, browsers, emulators, fuzzers, or fixtures.
+
+ Local dependencies                Do not install dependencies or let audit builds fetch packages during controlled execution.
+
+ Separate output path              Full-audit output defaults outside the target repository.
+
+
+
+
+ Sandbox requirements — do not skip
+ The skill specifies: no external network; an empty environment populated from an explicit safe allowlist; read-only
+ target/toolchain; writes limited to an assigned scratch directory; scratch-local HOME/temp/cache; and explicit CPU,
+ memory, process, file-size, disk, and wall-clock limits.
+
+  If you cannot enforce the sandbox
+
+  Do not execute target-controlled code. Keep the review source-only where appropriate, mark unresolved leads as
+  needs-validation, and report the exact missing control. A normal terminal or generic permission prompt is not an
+  OS-enforced sandbox.
+
+
+ Windows recommendation
+ Use PowerShell. Check node --version and npm --version. A current Node.js release is recommended; Node.js
+ 22.20+ is a practical baseline for the current Skills CLI ecosystem. The Cloudflare skill itself lists Node.js as its
+ validator prerequisite.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                                               3
+ 03 Install to all supported agents
+ The Cloudflare README documents installation through the Skills CLI. Use the wildcard agent selector to target all
+ agent integrations recognized by your installed CLI.
+
+ Step 1 — check prerequisites
+  node --version
+  npm --version
+  npx skills --help
+
+ Step 2 — global install for all CLI-supported agents
+  npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit --global --agent "*" --cop
+
+ Flag reference
+ FLAG                              MEANING
+
+ --skill security-audit            Selects this skill.
+
+ --global                          User-level installation.
+
+ --agent "*"                       Targets agent IDs recognized by the installed Skills CLI.
+
+ --copy                            Copies files rather than symlinking, where supported.
+
+ --yes                             Accepts supported prompts/non-interactive confirmation.
+
+
+
+  If wildcard install fails
+
+  Run npx skills --help and follow the options in your installed CLI version. For one agent use --agent <agent-id>.
+  The supported-agent catalog evolves; not every editor or agent is necessarily listed.
+
+
+ Step 3 — verify
+  npx skills list
+  npx skills --help
+
+ Inspect the installed folder and confirm it contains SKILL.md plus its companion Markdown files, schema, and
+ validator scripts. Restart/reload the agent if it caches skills.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                            4
+ 04 One agent at a time + supported-agent coverage
+ Use this pattern to install to one supported agent. Replace the placeholder with an agent ID accepted by the CLI:
+  npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit --global --agent <agent-id
+
+ The Skills CLI supports many agent integrations (the repository currently advertises OpenCode, Claude Code, Codex,
+ Cursor, and 75+ more). Use --agent "*" instead of maintaining a manual list, then verify each target agent actually
+ received the skill.
+
+ Agent families include
+ Terminal/CLI: Claude Code, Codex, OpenCode, Gemini CLI, Aider and other CLI integrations listed by Skills CLI.
+ IDE/editor: Cursor, Windsurf, VS Code-based integrations and other listed agents.
+ Other integrations: the CLI’s current supported-agent catalog; names and support can change.
+
+ Why verify the installed directory?
+ This skill relies on relative companion files: reconnaissance, hunting, attack classes, domain-specific guides, reporting
+ instructions, JSON schema, and validator scripts. Do not accept an install that copies only SKILL.md. An early
+ repository-layout issue was closed with a fix, but verification is still sensible.
+
+  Important
+
+  A successful install does not guarantee that the agent can orchestrate sub-agents or enforce a safe sandbox. Those
+  are separate runtime capabilities.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                                   5
+ 05 Google Antigravity + manual fallback
+ You use Google Antigravity on Windows. First try the all-agents Skills CLI command. If Antigravity is not recognized by
+ the current CLI or the skill does not appear, use Antigravity’s currently documented skill installation path. Do not
+ assume the wildcard targets an agent unknown to the CLI.
+
+ Antigravity verification steps
+ 1. Check CLI output/help for Antigravity or Google-specific agent IDs.
+ 2. Inspect the actual global skills directory Antigravity reads.
+ 3. Confirm the full security-audit folder is present.
+ 4. Restart Antigravity and ask it to list/read the skill.
+ 5. If there is no Antigravity target, use its documented manual installation path.
+
+  Path reminder
+
+  Your previously confirmed global skills path was C:\Users\suriy\.gemini\config\skills. Verify current configuration
+  before copying; do not guess a path. Copy the entire skill folder.
+
+
+ Manual fallback
+  git clone https://github.com/cloudflare/security-audit-skill.git
+  # Skill source folder:
+  # security-audit-skill\skills\security-audit\
+  # Copy the ENTIRE security-audit folder to the agent's
+  # documented skills directory; preserve all files.
+
+ Confirm the folder contains SKILL.md, RECONNAISSANCE.md, HUNTING.md, ATTACK-CLASSES.md,
+ VALIDATION-AND-REPORTING.md, domain companion files, report-schema.json, and both validator scripts/tests.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                                 6
+ 06 Use it correctly
+ Start your agent in (or point it at) the repository you want audited, then use a direct request.
+
+ Prompt examples
+  security audit this codebase
+
+  find security vulnerabilities in ./src
+
+  Perform a full, end-to-end security audit of this repository.
+  Write report artifacts to a new directory outside the repo:
+  ~/security-audit-skill/<repo-name>/run-1.
+  Do not modify source, deploy, or contact live production systems.
+
+ Guidance vs full audit
+ MODE               WHEN                                              BEHAVIOR
+
+ Guidance           Security questions, focused review, triage.       Use relevant skill sections; do not automatically run all six phases
+                                                                      or create artifacts.
+
+ Full audit         Explicit full/comprehensive audit, pen test, or   Run all six phases and create defined outputs; default output is
+                    requested report artifacts.                       outside target repo.
+
+
+
+  Safe audit defaults
+
+  Use a reviewed source revision, dummy identities/secrets, an output directory outside the repository, and no live
+  production probing. Never report a sandbox-blocked or partial run as a complete audit.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                                                   7
+ 07 Troubleshooting + final checklist
+ PROBLEM                             ACTION
+
+ npx/command fails                   Repair Node.js/npm, reopen PowerShell, recheck versions.
+
+ Skill not detected                  Restart agent; verify global vs project install and actual skills folder.
+
+ Only SKILL.md copied                Reinstall with current CLI; verify every referenced companion file and validator exists.
+
+ No sub-agent support                Install may work, but full orchestration is unsupported in that environment.
+
+ No OS-enforced sandbox              Do not execute target-controlled code; record needs-validation and the missing control.
+
+ Output inside target repo           Stop and move output outside unless an ignored in-repo location was explicitly approved.
+
+
+
+ Final checklist
+ ■ Node.js/npm works in PowerShell
+ ■ Skills CLI install completed
+ ■ Skill visible in intended agent(s)
+ ■ Full companion files and validators present
+ ■ Tool use and parallel sub-agents available for full audit mode
+ ■ OS-enforced sandbox actually available before code execution
+ ■ Audit output is outside target repo
+ ■ No live production endpoint/shared service will be probed
+
+ Official sources
+ Cloudflare repository: github.com/cloudflare/security-audit-skill
+ Skill instructions: SKILL.md
+ Skills CLI: github.com/vercel-labs/skills
+ Repository layout issue: issue #1 (closed)
+
+
+
+  InstaPDF takeaway
+
+  Install globally across CLI-supported agents, verify the complete folder in each one, and separately confirm
+  sub-agent + sandbox capabilities before trusting a full audit.
+
+
+
+
+CLOUDFLARE SECURITY-AUDIT-SKILL • INSTAPDF                                                                                      8
+

@@ -1,0 +1,154 @@
+                                     WEBSITE AUDIT CHECKLIST
+
+
+
+         The Pages Your Site
+          Is Probably Missing
+42 production-grade pages that separate a real audit from a surface-level one, grouped
+                       into the 3 categories teams skip most.
+            3 CATEGORIES      •   42 PAGES    •   AUDIT CHECKLIST   •   FOUNDER FRIENDLY
+
+
+
+           01                                       02                                  03
+           Legal                             Customer Lifecycle                     UX States
+
+
+
+
+                   A quick-reference checklist for auditing production-grade websites
+    THE PROBLEM
+
+
+
+
+Most audits stop at the homepage.
+Production sites don't.
+Teams pour weeks into the landing page and the core product flow, then ship without a real
+Refund Policy, a working 404, or a page for when payment fails. Those are exactly the
+moments that decide whether a site feels trustworthy or half-built.
+
+
+  WHY THIS MATTERS
+  Missing legal pages create compliance risk. Missing lifecycle pages cause support tickets.
+  Missing UX states cause silent drop-off nobody can explain in analytics.
+
+
+
+
+  A REAL EXAMPLE
+  A SaaS product had a polished dashboard but no Session Expired or Payment Failed page
+  — users just hit a blank screen and quietly left.
+   CATEGORY 01 OF
+         03
+
+
+
+
+Legal
+The pages that protect the business and set expectations with users. Auditors and lawyers look
+for these first — and their absence is one of the fastest ways to lose trust with enterprise
+buyers.
+
+
+  THE CHECKLIST
+  — Privacy Policy
+  — Terms of Service
+  — Cookie Policy
+  — Cookie Preferences
+  — Refund Policy
+  — Cancellation Policy
+  — Shipping Policy
+  — Return / Exchange Policy
+  — Disclaimer
+  — Accessibility Statement
+  — Data Processing Agreement
+  — Acceptable Use Policy
+  — Security Policy
+  — Responsible Disclosure
+  — Community Guidelines
+
+
+
+
+  GOOD TO KNOW
+  Cookie Policy vs. Cookie Preferences: one explains what you track, the other lets users
+  actually control it. Sites with only the first are usually not GDPR-compliant.
+  CATEGORY 02 OF
+        03
+
+
+
+
+Customer Lifecycle
+Every screen a user touches between signing up and becoming a paying, retained customer.
+These pages get the least design attention but the most real-world traffic.
+
+
+  THE CHECKLIST
+  — Login
+  — Register
+  — Email Verification
+  — Forgot Password
+  — Reset Password
+  — Onboarding
+  — Account Settings
+  — Billing
+  — Upgrade
+  — Downgrade
+  — Cancel Subscription
+  — Payment Success
+  — Payment Failed
+  — Payment Pending
+  — Support
+  — Help Center
+
+
+
+
+  GOOD TO KNOW
+  Cancel Subscription is a retention page, not a punishment page: the sites that handle
+  it well use it to offer a pause or downgrade before the user leaves for good.
+   CATEGORY 03 OF
+         03
+
+
+
+
+UX States
+The states that show up when something goes right, wrong, or in-between. Designing only the
+"happy path" leaves every one of these to a default browser error or a blank screen.
+
+
+  THE CHECKLIST
+  — 404
+  — 403
+  — 500
+  — Maintenance
+  — Offline
+  — Empty State
+  — No Search Results
+  — Loading State
+  — Error State
+  — Success State
+  — Session Expired
+
+
+
+
+  GOOD TO KNOW
+  Session Expired is the most skipped state on this list: without it, users silently lose form
+  data and assume the site is broken.
+                    WEBSITE AUDIT CHECKLIST
+
+
+
+42 pages, 3 categories,
+  zero excuses left.
+                     Now go audit your site.
+
+
+
+
+   A quick-reference checklist for auditing production-grade websites
+

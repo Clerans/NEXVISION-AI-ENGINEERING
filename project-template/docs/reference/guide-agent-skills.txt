@@ -1,0 +1,269 @@
+                                              AGENT SKILLS
+
+
+
+                             Cross-Agent
+                   Installation Guide
+Addy Osmani's production-oriented engineering workflow pack, installed into every major
+                                   AI coding agent.
+         25 SKILLS   •   70+ AGENTS VIA NPX    •   NATIVE + UNIVERSAL   •   VERIFIED 26 SEP 2026
+
+
+
+       01                     02                    03                   04                   05
+   Install model          Universal CLI        Native agents          Antigravity         Troubleshoot
+
+
+
+
+                         Verified: 26 Sep 2026 • github.com/addyosmani/agent-skills
+  THE INSTALLATION
+        MODEL
+
+
+
+
+One skill format, three ways in.
+Agent Skills is a portable Markdown workflow format. The host agent determines how
+those SKILL.md files are discovered and executed — natively, through the universal CLI, or
+both.
+
+
+  THREE LAYERS
+  Skills = workflow instructions (TDD, code review, security hardening). Native integration =
+  the agent's own plugin mechanism. Universal CLI = npx skills add, which reaches 70+
+  agents.
+
+
+
+
+  IMPORTANT
+  Don't copy the repo's root AGENTS.md or CLAUDE.md into your own projects — those
+  files configure contributors to the agent-skills repo itself. Reusable assets live under skills/.
+    STEP 01 OF 09
+
+
+
+
+Universal Installation — Any Supported Agent
+This is the easiest route when your target agent is handled by the open skills CLI.
+
+
+  COPY-PASTE COMMANDS
+
+  npx --version
+  npx skills add addyosmani/agent-skills --list
+  npx skills add addyosmani/agent-skills
+
+
+
+
+  CURRENT SCOPE
+  The target list evolves, so run --list to see what's supported right now, then restart the agent
+  so skill discovery refreshes.
+    STEP 02 OF 09
+
+
+
+
+Agents Documented by the Upstream Repo
+Beyond the universal CLI, the repository documents native integrations for these agents
+specifically.
+
+
+  NATIVE INTEGRATIONS AT A GLANCE
+  Claude Code (plugin marketplace), Cursor (.cursor/skills/), Antigravity CLI (agy plugin install),
+  Gemini CLI (gemini skills install), Codex CLI v0.122+ (plugin marketplace), GitHub Copilot CLI
+  + VS Code (.github/skills/), Windsurf (.windsurfrules), OpenCode (.opencode/skills/), Kiro
+  (.kiro/skills/), Command Code (cmd skills add).
+
+
+
+
+  GOOD TO KNOW
+  10+ agents get a documented native path — the universal CLI covers everything else across
+  70+ agents.
+    STEP 03 OF 09
+
+
+
+
+Antigravity — Exact Setup
+If you already have agy installed, the next step is the native plugin install documented by Addy
+Osmani.
+
+
+  INSTALL + VERIFY
+
+  agy plugin install https://github.com/addyosmani/agent-skills.git
+  agy plugin list
+  # restart Antigravity, start a fresh Agent session
+  /agent-skills:
+
+
+
+
+  ROUTING TIP
+  If the host already discovers skills natively, don't also preload the full meta-skill
+  into always-on instructions — that duplicates routing and context overhead.
+    STEP 04 OF 09
+
+
+
+
+Claude Code + Cursor + Gemini CLI
+Use the native route where the host provides one.
+
+
+  NATIVE COMMANDS
+
+  # Claude Code
+  /plugin marketplace add https://github.com/addyosmani/agent-skills.git
+  /plugin install agent-skills@addy-agent-skills
+
+
+  # Cursor - sync into .cursor/skills/
+  git clone https://github.com/addyosmani/agent-skills.git
+
+
+  # Gemini CLI
+  gemini skills install https://github.com/addyosmani/agent-skills.git --path skills
+
+
+
+
+  VERIFY
+  Gemini: confirm with /skills list — it activates matching skills on demand. Claude Code local
+  dev: claude --plugin-dir /path/to/agent-skills.
+    STEP 05 OF 09
+
+
+
+
+Codex + GitHub Copilot
+Both have native or first-party-compatible install paths in the current docs.
+
+
+  CODEX CLI (V0.122+)
+
+  codex plugin marketplace add addyosmani/agent-skills
+  codex plugin add agent-skills@agent-skills
+
+
+
+
+  GITHUB COPILOT
+
+  copilot plugin install addyosmani/agent-skills
+  # VS Code: create .github/skills/<name>/ and .github/agents/*.agent.md
+
+
+
+
+  FILE NAME MATTERS
+  Custom agent files must use the .agent.md suffix — plain .md agent files may be
+  ignored by Copilot.
+    STEP 06 OF 09
+
+
+
+
+Windsurf + OpenCode + Kiro + Command Code
+These four integrations each use a different host mechanism.
+
+
+  FOUR MORE INTEGRATIONS
+
+  # Windsurf - append a SKILL.md into .windsurfrules
+  cat skills/test-driven-development/SKILL.md > .windsurfrules
+
+
+  # OpenCode
+  npx skills add addyosmani/agent-skills
+
+
+  # Kiro - place skills under .kiro/skills/
+
+
+  # Command Code
+  cmd skills add addyosmani/agent-skills --global
+
+
+
+
+  KEEP IT SMALL
+  Windsurf loads .windsurfrules on every request — keep it focused on 2–3 essential skills
+  and add more only when needed.
+    STEP 07 OF 09
+
+
+
+
+What's Inside the Pack
+The current README describes a 25-skill pack. Skills are workflows, not reference docs —
+inspect the live skills/ directory for the complete current catalog.
+
+
+  EXAMPLES FROM THE CATALOG
+  code-review-and-quality, interview-me, test-driven-development, spec-driven-development,
+  incremental-implementation, security-and-hardening.
+
+
+
+
+  GOOD TO KNOW
+  Skills are processes the agent follows — with triggers, verification and anti-pattern
+  guidance — not static reference docs.
+    STEP 08 OF 09
+
+
+
+
+Recommended Multi-Agent Workflow
+A simple loop for keeping skills consistent across every agent you actually use.
+
+
+  THE FIVE-STEP LOOP
+  Clone the official repo as your source of truth. Use the universal CLI (--list) for supported
+  agents. Prefer native integration where documented. Keep project rules separate from
+  reusable skills. Restart and verify after every install.
+
+
+
+
+  PORTABILITY
+  SKILL.md files are intentionally portable across Claude Code, Cursor, Gemini CLI,
+  Antigravity and other spec-conformant clients.
+    STEP 09 OF 09
+
+
+
+
+Troubleshooting
+The most common install issues, and the fastest check for each.
+
+
+  QUICK FIXES
+  agy not recognized: restart PowerShell, check PATH. Plugin installed but no skills: restart the
+  agent, start a new session. Cursor can't see skills: confirm .cursor/skills/<name>/SKILL.md.
+  Codex plugin command missing: check for CLI v0.122+.
+
+
+
+
+  STILL NOT TRIGGERING?
+  Check the skill's name/description match, and invoke it explicitly wherever the host supports
+  manual invocation.
+                          AGENT SKILLS
+
+
+
+     One skill pack.
+Every agent you use.
+ Native where it's documented, universal everywhere else.
+
+
+
+
+     Verified: 26 Sep 2026 • github.com/addyosmani/agent-skills
+

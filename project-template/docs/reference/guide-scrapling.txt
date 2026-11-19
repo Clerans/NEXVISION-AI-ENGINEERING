@@ -1,0 +1,213 @@
+                                        DEV TOOLING SETUP GUIDE
+
+
+
+                                       Scrapling
+Skill + MCP for Any Coding
+                                            Agent
+Give your agent both the scraping know-how and the actual tools — HTTP fetching, stealth
+       browsing, adaptive parsing, and crawling, wired into 79+ supported agents.
+                          SKILL + MCP   •   WINDOWS    •    6 STEPS   •      79+ AGENTS
+
+
+
+      01                  02                03                  04                  05               06
+Install the Agent   Choose global vs    Wire up your       Install the MCP      Configure MCP   Verify & scrape
+       Skill            project            agent               server               client           safely
+
+
+
+
+                     Based on Scrapling & Vercel Labs Skills CLI docs, checked Sept 2026
+    THE PROBLEM
+
+
+
+
+Your agent knows how to write a scraper. It
+still can't run one.
+An agent can reason about selectors and fetch strategies all day, but without a real toolchain
+it's guessing at HTML it has never actually fetched. Knowledge and execution are two
+different problems — Scrapling splits them into a Skill and an MCP server on purpose.
+
+
+  THE TWO PIECES
+  Skill = knowledge/workflow. MCP = executable scraping tools (HTTP fetching,
+  browser/stealth fetching, adaptive parsing, spiders). Install both for the full setup.
+
+
+
+
+  CHECK BEFORE YOU INSTALL
+  79 agent targets exist in the registry, but that's a software-tool list, not a guarantee — it
+  doesn't mean every listed agent is installed on your machine or supports every MCP transport.
+    STEP 01 OF 06
+
+
+
+
+Install the Agent Skill
+Use the official skills.sh CLI. Interactive mode auto-detects installed agents; explicit targeting
+gives you a deterministic install.
+
+
+  FIRST / INTERACTIVE INSTALL
+
+  npx skills add D4Vinci/Scrapling --skill scrapling-official
+
+
+
+
+  GOOD TO KNOW
+  The wildcard --agent '*' only targets the CLI's supported integrations, not every AI product
+  that exists. Use it only when you actually want every target.
+    STEP 02 OF 06
+
+
+
+
+Choose Global vs. Project Scope
+Project scope is committed and shared with one repository. Global scope makes the skill
+available across every project for that agent — pick this intentionally, not by default.
+
+
+  SCOPE COMMANDS
+
+  # project
+  npx skills add D4Vinci/Scrapling --skill scrapling-official
+
+
+  # global
+  npx skills add D4Vinci/Scrapling --skill scrapling-official --global
+
+
+
+
+  ANTIGRAVITY NOTE
+  The current source lists Antigravity's global skills directory as ~/.gemini/antigravity/skills/
+  — but always follow the path your installed CLI actually reports.
+    STEP 03 OF 06
+
+
+
+
+Wire Up the Agents You Actually Use
+Skip the wildcard and target your real agents by name. You can also pass multiple --agent
+flags in a single command.
+
+
+  HIGH-VALUE AGENT COMMANDS
+
+  npx skills add D4Vinci/Scrapling --skill scrapling-official --agent antigravity --
+  global --yes
+  npx skills add D4Vinci/Scrapling --skill scrapling-official --agent claude-code --
+  global --yes
+  npx skills add D4Vinci/Scrapling --skill scrapling-official --agent cursor --global
+  --yes
+
+
+
+
+  GOOD TO KNOW
+  Multiple agents at once: chain flags like --agent antigravity --agent cursor --agent claude-
+  code --global --yes.
+    STEP 04 OF 06
+
+
+
+
+Install the Scrapling MCP Server
+Keep the MCP in its own Python environment so the runtime and browser dependencies don't
+pollute your application projects.
+
+
+  WINDOWS CMD
+
+  cd /d "%USERPROFILE%"
+  mkdir scrapling-mcp
+  cd scrapling-mcp
+  py -m venv .venv
+  .venv\Scripts\activate.bat
+  pip install "scrapling[ai]"
+  scrapling install
+  scrapling --version
+  scrapling-mcp --help
+  where scrapling-mcp
+
+
+
+
+  GOOD TO KNOW
+  PATH inheritance unreliable? where scrapling-mcp finds the full executable path — you'll
+  need it for the next step.
+      STEP 05 OF 06
+
+
+
+
+Configure the MCP Client
+Scrapling maps the scrapling-mcp shortcut directly to scrapling mcp. Use the exact
+executable path returned by your machine — never a guessed one.
+
+
+  GENERIC MCP JSON
+
+  {
+      "mcpServers": {
+          "ScraplingServer": {
+        "command": "C:\\Users\\YOUR_USER\\scrapling-mcp\\.venv\\Scripts\\scrapling-
+  mcp.exe"
+          }
+      }
+  }
+
+
+
+
+  DO NOT GUESS THE PATH
+  Claude Code: claude mcp add ScraplingServer "<path>". Cursor, Windsurf and similar clients
+  use the same config logic. Restart the client after saving.
+    STEP 06 OF 06
+
+
+
+
+Verify, Then Scrape Responsibly
+Run a real test before trusting the setup, and keep the safety rules in view every time you
+point an agent at a live site.
+
+
+  COPY-PASTE PROMPT
+
+  Use Scrapling to scrape: https://example.com
+  Extract:
+  1. Page title
+  2. H1/H2 headings
+  3. Navigation links
+  4. Main content
+  5. CTA text and URLs
+  Use Scrapling MCP for web extraction.
+  Do not use Playwright MCP unless browser interaction
+  is specifically required.
+  Return structured JSON.
+
+
+
+
+  SAFETY RULES
+  Only scrape what you're authorized to. Respect robots.txt, throttle large crawls, never
+  scrape personal data, and never bypass paywalls or auth.
+                                   DEV TOOLING SETUP GUIDE
+
+
+
+  Knowledge from the Skill,
+    execution from the MCP.
+That combination is the whole point — re-check the official repos before reusing this guide,
+                     the registry and dependency versions move fast.
+
+
+
+
+                 Based on Scrapling & Vercel Labs Skills CLI docs, checked Sept 2026
+
