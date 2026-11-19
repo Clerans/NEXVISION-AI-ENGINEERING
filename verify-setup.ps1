@@ -130,7 +130,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
     }
 
     if (-not $SkipMcpLiveProbe) {
-        Write-Host "`n  --- Live MCP Process Probing ---" -ForegroundColor DarkCyan
+        Write-Host "`n  --- Live MCP JSON-RPC Protocol Verification (2024-11-05) ---" -ForegroundColor DarkCyan
 
         function Find-NpxPackageScript([string]$pkgFilter, [string]$scriptName) {
             $npxBase = Join-Path $env:LOCALAPPDATA 'npm-cache\_npx'
@@ -145,101 +145,218 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             return $null
         }
 
+        function Resolve-ScraplingExecutable([string]$ConfiguredCommand) {
+            if ($ConfiguredCommand -and (Test-Path -LiteralPath $ConfiguredCommand)) {
+                return $ConfiguredCommand
+            }
+            if ($ConfiguredCommand -and $ConfiguredCommand -match '%.*%') {
+                $expanded = [System.Environment]::ExpandEnvironmentVariables($ConfiguredCommand)
+                if (Test-Path -LiteralPath $expanded) { return $expanded }
+            }
+            $userHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
+            $stdPaths = @(
+                (Join-Path $userHome 'scrapling-mcp\.venv\Scripts\scrapling-mcp.exe'),
+                (Join-Path $userHome '.scrapling-mcp\Scripts\scrapling-mcp.exe'),
+                (Join-Path $userHome 'scrapling\.venv\Scripts\scrapling-mcp.exe')
+            )
+            foreach ($p in $stdPaths) {
+                if (Test-Path -LiteralPath $p) { return $p }
+            }
+            $cmd = Get-Command 'scrapling-mcp.exe' -ErrorAction SilentlyContinue
+            if ($cmd) { return $cmd.Source }
+            return $null
+        }
+
+        function Test-McpServerJsonRpc {
+            param(
+                [Parameter(Mandatory = $true)][string]$ServerName,
+                [Parameter(Mandatory = $true)][string]$Executable,
+                [Parameter(Mandatory = $false)][string[]]$Arguments = @(),
+                [Parameter(Mandatory = $false)][string[]]$ExpectedTools = @(),
+                [Parameter(Mandatory = $false)][int]$StartupTimeoutMs = 4500
+            )
+
+            $res = @{
+                ServerName      = $ServerName
+                Status          = 'FAIL'
+                ProtocolVersion = $null
+                ServerInfo      = $null
+                ToolsCount      = 0
+                DiscoveredTools = @()
+                ExpectedTools   = $ExpectedTools
+                Errors          = @()
+            }
+
+            if (-not (Test-Path -LiteralPath $Executable)) {
+                $res.Status = 'BLOCKED'
+                $res.Errors += "Executable not found: $Executable"
+                return $res
+            }
+
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName = $Executable
+            if ($Arguments -and $Arguments.Count -gt 0) {
+                $psi.Arguments = ($Arguments | ForEach-Object { if ($_ -match '\s') { "`"$_`"" } else { $_ } }) -join ' '
+            }
+            $psi.RedirectStandardInput = $true
+            $psi.RedirectStandardOutput = $true
+            $psi.RedirectStandardError = $true
+            $psi.UseShellExecute = $false
+            $psi.CreateNoWindow = $true
+
+            $p = $null
+            try {
+                $p = [System.Diagnostics.Process]::Start($psi)
+                if ($null -eq $p -or $p.HasExited) {
+                    $res.Errors += "Process failed to launch or exited immediately."
+                    return $res
+                }
+
+                $readJsonLine = {
+                    param([int]$timeoutMs)
+                    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+                    while ($sw.ElapsedMilliseconds -lt $timeoutMs -and -not $p.HasExited) {
+                        if (-not $p.StandardOutput.EndOfStream) {
+                            $l = $p.StandardOutput.ReadLine()
+                            if (-not [string]::IsNullOrWhiteSpace($l)) {
+                                return $l
+                            }
+                        }
+                        Start-Sleep -Milliseconds 50
+                    }
+                    return $null
+                }
+
+                # 1. initialize request (id: 1)
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.2"}}}'
+                $p.StandardInput.WriteLine($initReq)
+                $p.StandardInput.Flush()
+
+                $initRaw = & $readJsonLine $StartupTimeoutMs
+                if (-not $initRaw) {
+                    $res.Errors += "Timeout waiting for JSON-RPC initialize response ($StartupTimeoutMs ms)"
+                    return $res
+                }
+
+                $initJson = $null
+                try {
+                    $initJson = $initRaw | ConvertFrom-Json
+                } catch {
+                    $res.Errors += "JSON parse failed on initialize: $initRaw"
+                    return $res
+                }
+
+                if ($initJson.jsonrpc -ne '2.0' -or $initJson.id -ne 1 -or -not $initJson.result) {
+                    $res.Errors += "Invalid JSON-RPC response structure: $initRaw"
+                    return $res
+                }
+
+                $res.ProtocolVersion = $initJson.result.protocolVersion
+                $res.ServerInfo = $initJson.result.serverInfo
+
+                # 2. notifications/initialized
+                $p.StandardInput.WriteLine('{"jsonrpc":"2.0","method":"notifications/initialized"}')
+                $p.StandardInput.Flush()
+
+                # 3. tools/list request (id: 2)
+                $p.StandardInput.WriteLine('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
+                $p.StandardInput.Flush()
+
+                $toolsRaw = & $readJsonLine 3500
+                if ($toolsRaw) {
+                    try {
+                        $toolsJson = $toolsRaw | ConvertFrom-Json
+                        if ($toolsJson.jsonrpc -eq '2.0' -and $toolsJson.id -eq 2 -and $toolsJson.result.tools) {
+                            $res.DiscoveredTools = @($toolsJson.result.tools | ForEach-Object { $_.name })
+                            $res.ToolsCount = $res.DiscoveredTools.Count
+                        }
+                    } catch {
+                        $res.Errors += "Failed to parse tools/list response: $toolsRaw"
+                    }
+                }
+
+                # 4. Check expected tools
+                $allExpected = $true
+                foreach ($et in $ExpectedTools) {
+                    if (-not ($res.DiscoveredTools -contains $et)) {
+                        $allExpected = $false
+                        $res.Errors += "Expected tool missing: $et"
+                    }
+                }
+
+                if ($allExpected -and $res.ProtocolVersion -and $res.ToolsCount -gt 0) {
+                    $res.Status = 'PASS'
+                } elseif ($res.ProtocolVersion) {
+                    $res.Status = 'PARTIAL'
+                } else {
+                    $res.Status = 'FAIL'
+                }
+
+            } catch {
+                $res.Errors += $_.Exception.Message
+            } finally {
+                if ($p -and -not $p.HasExited) {
+                    try { $p.StandardInput.Close() } catch { }
+                    try { $p.Kill() } catch { }
+                    try { $p.Dispose() } catch { }
+                }
+            }
+            return $res
+        }
+
+        $mcpEvidence = @()
+        $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
+
         # 1. Probe Playwright MCP
         if ($mcpConfig.mcpServers.playwright) {
             $pwScript = Find-NpxPackageScript '@playwright\mcp' 'cli.js'
-            $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
             if ($pwScript -and $nodeCmd) {
-                try {
-                    $psi = New-Object System.Diagnostics.ProcessStartInfo
-                    $psi.FileName = $nodeCmd
-                    $psi.Arguments = "`"$pwScript`""
-                    $psi.RedirectStandardInput = $true
-                    $psi.RedirectStandardOutput = $true
-                    $psi.RedirectStandardError = $true
-                    $psi.UseShellExecute = $false
-                    $psi.CreateNoWindow = $true
-                    $p = [System.Diagnostics.Process]::Start($psi)
-                    $initMsg = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"agy-verify","version":"1.0"}}}'
-                    $p.StandardInput.WriteLine($initMsg)
-                    $p.StandardInput.Flush()
-                    Start-Sleep -Milliseconds 2000
-                    $out = if (-not $p.StandardOutput.EndOfStream) { $p.StandardOutput.ReadLine() } else { "" }
-                    try { $p.Kill() } catch { }
-                    $pwOk = $out.Contains('"Playwright"') -or $out.Contains('"protocolVersion"') -or $out.Contains('"result"')
-                    Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $pwOk -Details "Playwright core initialized (2024-11-05)"
-                } catch {
-                    Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details $_.Exception.Message
-                }
+                $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments @($pwScript) -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close')
+                $mcpEvidence += $pwRes
+                $passed = ($pwRes.Status -eq 'PASS')
+                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount)"
+                Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
-                Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Executable or cached package not found" -IsWarning $true
+                Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
             }
         }
 
         # 2. Probe Context7 MCP
         if ($mcpConfig.mcpServers.context7) {
             $c7Script = Find-NpxPackageScript '@upstash\context7-mcp' 'dist\index.js'
-            $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
             if ($c7Script -and $nodeCmd) {
-                try {
-                    $psi = New-Object System.Diagnostics.ProcessStartInfo
-                    $psi.FileName = $nodeCmd
-                    $psi.Arguments = "`"$c7Script`""
-                    $psi.RedirectStandardInput = $true
-                    $psi.RedirectStandardOutput = $true
-                    $psi.RedirectStandardError = $true
-                    $psi.UseShellExecute = $false
-                    $psi.CreateNoWindow = $true
-                    $p = [System.Diagnostics.Process]::Start($psi)
-                    $initMsg = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"agy-verify","version":"1.0"}}}'
-                    $p.StandardInput.WriteLine($initMsg)
-                    $p.StandardInput.Flush()
-                    Start-Sleep -Milliseconds 2000
-                    $out = if (-not $p.StandardOutput.EndOfStream) { $p.StandardOutput.ReadLine() } else { "" }
-                    try { $p.Kill() } catch { }
-                    $c7Ok = $out.Contains('"Context7"') -or $out.Contains('"protocolVersion"') -or $out.Contains('"result"')
-                    Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $c7Ok -Details "Context7 initialized (2024-11-05)"
-                } catch {
-                    Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $false -Details $_.Exception.Message
-                }
+                $c7Res = Test-McpServerJsonRpc -ServerName 'Context7' -Executable $nodeCmd -Arguments @($c7Script) -ExpectedTools @('resolve-library-id', 'query-docs')
+                $mcpEvidence += $c7Res
+                $passed = ($c7Res.Status -eq 'PASS')
+                $details = "Protocol: $($c7Res.ProtocolVersion), Tools: $($c7Res.ToolsCount)"
+                Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
-                Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Executable or cached package not found" -IsWarning $true
+                Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
             }
         }
 
         # 3. Probe ScraplingServer if registered
         if ($mcpConfig.mcpServers.ScraplingServer) {
-            $cmdPath = $mcpConfig.mcpServers.ScraplingServer.command
-            $exeExists = Test-Path $cmdPath
-            Write-CheckResult -Name "Scrapling Server Executable Exists" -Passed $exeExists -Details $cmdPath
+            $configuredCmd = $mcpConfig.mcpServers.ScraplingServer.command
+            $resolvedExe = Resolve-ScraplingExecutable $configuredCmd
+            $exeExists = ($null -ne $resolvedExe -and (Test-Path $resolvedExe))
+            Write-CheckResult -Name "Scrapling Server Executable Exists" -Passed $exeExists -Details $(if ($exeExists) { $resolvedExe } else { 'Not resolved' })
             if ($exeExists) {
-                try {
-                    $psi = New-Object System.Diagnostics.ProcessStartInfo
-                    $psi.FileName = $cmdPath
-                    $psi.RedirectStandardInput = $true
-                    $psi.RedirectStandardOutput = $true
-                    $psi.RedirectStandardError = $true
-                    $psi.UseShellExecute = $false
-                    $psi.CreateNoWindow = $true
-                    $p = [System.Diagnostics.Process]::Start($psi)
-                    $initMsg = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"agy-verify","version":"1.0"}}}'
-                    $p.StandardInput.WriteLine($initMsg)
-                    $p.StandardInput.Flush()
-                    Start-Sleep -Milliseconds 2500
-                    try {
-                        $p.StandardInput.WriteLine('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
-                        $p.StandardInput.Flush()
-                        Start-Sleep -Milliseconds 1500
-                    } catch { }
-                    $out = if (-not $p.StandardOutput.EndOfStream) { $p.StandardOutput.ReadLine() } else { "" }
-                    try { $p.Kill() } catch { }
-                    $hasTools = $out.Contains('"tools"') -or $out.Contains('"capabilities"') -or $out.Contains('"Scrapling"') -or $out.Contains('"protocolVersion"') -or $out.Contains('"result"')
-                    Write-CheckResult -Name "Scrapling MCP JSON-RPC Protocol Handshake" -Passed $hasTools -Details "Capabilities/Tools Discovered"
-                } catch {
-                    Write-CheckResult -Name "Scrapling MCP JSON-RPC Protocol Handshake" -Passed $false -Details $_.Exception.Message
-                }
+                $scRes = Test-McpServerJsonRpc -ServerName 'Scrapling' -Executable $resolvedExe -ExpectedTools @('browser_open', 'browser_fetch') -StartupTimeoutMs 5000
+                $mcpEvidence += $scRes
+                $passed = ($scRes.Status -eq 'PASS')
+                $details = "Protocol: $($scRes.ProtocolVersion), Tools: $($scRes.ToolsCount)"
+                Write-CheckResult -Name "Scrapling MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             }
         }
+
+        # Export MCP evidence log
+        try {
+            $logsDir = Join-Path $PSScriptRoot 'logs'
+            if (-not (Test-Path $logsDir)) { New-Item -ItemType Directory -Path $logsDir -Force | Out-Null }
+            $evidencePath = Join-Path $logsDir 'mcp-verification-evidence.json'
+            $mcpEvidence | ConvertTo-Json -Depth 5 | Out-File -FilePath $evidencePath -Encoding utf8
+        } catch { }
     }
 }
 

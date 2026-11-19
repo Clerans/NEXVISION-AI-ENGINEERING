@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.1 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.2 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.
@@ -31,7 +31,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.1)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.2)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
@@ -61,10 +61,14 @@ $duplicateEntries = 0
 
 foreach ($line in $rawLines) {
     $trimmed = $line.Trim()
+    # Strip UTF-8 BOM if present on any line
+    if ($trimmed.Length -gt 0 -and [int]$trimmed[0] -eq 0xFEFF) {
+        $trimmed = $trimmed.Substring(1).Trim()
+    }
     if ([string]::IsNullOrWhiteSpace($trimmed) -or $trimmed.StartsWith('#')) { continue }
 
     $totalEntries++
-    if ($trimmed -notmatch '^([a-fA-F0-9]{64})\s+(.+)$') {
+    if ($trimmed -notmatch '^([a-fA-F0-9]{64})[\s*]+(.+)$') {
         Write-Host "  [-] MALFORMED LINE: $trimmed" -ForegroundColor Red
         $malformedEntries++
         continue
@@ -72,6 +76,11 @@ foreach ($line in $rawLines) {
 
     $expectedHash = $matches[1].ToLowerInvariant()
     $relPath = $matches[2].Trim()
+
+    # Normalize relative path: remove leading ./ or .\
+    if ($relPath.StartsWith('./') -or $relPath.StartsWith('.\')) {
+        $relPath = $relPath.Substring(2).Trim()
+    }
 
     # Path traversal detection
     if ($relPath.Contains('..') -or [System.IO.Path]::IsPathRooted($relPath) -or $relPath.StartsWith('/') -or $relPath.StartsWith('\')) {

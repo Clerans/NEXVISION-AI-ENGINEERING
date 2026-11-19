@@ -1,17 +1,17 @@
 # package-release.ps1
-# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.1 Master Edition)
+# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.2 Master Edition)
 <#
 .SYNOPSIS
     Builds, tests, validates, packages, and cryptographically certifies the Antigravity Setup release.
 
 .DESCRIPTION
-    Executes the 25-stage mandatory release pipeline:
-    1. Validates repository root and version (2.1.1).
+    Executes the 10-stage mandatory release pipeline:
+    1. Validates repository root and version (2.1.2).
     2. Runs test gating in ReleaseMode (asserts exit code 0).
     3. Runs verify-setup.ps1 diagnostic harness (asserts exit code 0).
     4. Stages only approved release files, strictly excluding caches and backups.
-    5. Computes deterministic SHA-256 manifest (SHA256SUMS.txt).
-    6. Generates antigravity-setup-v2.1.1-master.zip.
+    5. Computes deterministic SHA-256 manifest (SHA256SUMS.txt) in UTF-8 without BOM.
+    6. Generates antigravity-setup-v2.1.2-master.zip.
     7. Extracts archive to clean isolated test sandbox.
     8. Performs strict SHA-256 integrity verification on extracted files.
     9. Executes verify-setup.ps1 inside extracted sandbox (asserts exit code 0).
@@ -31,7 +31,7 @@ $rootDir = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Definition)).Fu
 if (-not $OutputDir) { $OutputDir = $rootDir }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP V2.1.1 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP V2.1.2 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
 Write-Host " Repository Root: $rootDir" -ForegroundColor Cyan
 Write-Host " Output Directory: $OutputDir" -ForegroundColor Cyan
 Write-Host " Time:            $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
@@ -41,14 +41,14 @@ Write-Host "====================================================================
 $versionFile = Join-Path $rootDir 'VERSION'
 if (-not (Test-Path $versionFile)) { throw "VERSION file missing in repository root!" }
 $version = (Get-Content $versionFile -Raw).Trim()
-if ($version -ne '2.1.1') { throw "Expected VERSION '2.1.1', found '$version'!" }
+if ($version -ne '2.1.2') { throw "Expected VERSION '2.1.2', found '$version'!" }
 Write-Host "[+] Stage 1: Version validated as $version" -ForegroundColor Green
 
 # Stage 2: Validate Pinned Dependencies Catalog
 $pinnedJson = Join-Path $rootDir 'project-template\docs\standards\PINNED_DEPENDENCIES.json'
 if (-not (Test-Path $pinnedJson)) { throw "PINNED_DEPENDENCIES.json missing!" }
 $pinnedData = Get-Content $pinnedJson -Raw | ConvertFrom-Json
-if ($pinnedData.version -ne '2.1.1') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
+if ($pinnedData.version -ne '2.1.2') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
 Write-Host "[+] Stage 2: Pinned dependencies catalog validated" -ForegroundColor Green
 
 # Stage 3: Pre-Release Quality Gates & Automated Tests
@@ -73,13 +73,14 @@ if (-not $SkipPreTests) {
 
 # Stage 5: Clean Staging Construction
 $guid = [System.Guid]::NewGuid().ToString('N').Substring(0, 8)
-$stagingDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v211-staging-$guid")
+$stagingDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v212-staging-$guid")
 New-Item -ItemType Directory -Path $stagingDir -Force | Out-Null
 
 try {
     Write-Host "[*] Stage 5: Assembling clean release staging directory..." -ForegroundColor Cyan
     $approvedRootFiles = @(
         '.gitignore',
+        'START-HERE.md',
         '1-install-global.ps1',
         '2-apply-to-project.ps1',
         '3-uninstall.ps1',
@@ -123,8 +124,8 @@ try {
 
     Write-Host "[+] Stage 5: Clean staging completed ($((Get-ChildItem -Path $stagingDir -Recurse -File).Count) files)" -ForegroundColor Green
 
-    # Stage 6: Deterministic SHA-256 Manifest Generation
-    Write-Host "[*] Stage 6: Generating deterministic SHA256SUMS.txt manifest..." -ForegroundColor Cyan
+    # Stage 6: Deterministic SHA-256 Manifest Generation (UTF-8 without BOM)
+    Write-Host "[*] Stage 6: Generating deterministic SHA256SUMS.txt manifest (UTF-8 without BOM)..." -ForegroundColor Cyan
     $allStagedFiles = Get-ChildItem -Path $stagingDir -Recurse -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' }
     $manifestLines = [System.Collections.Generic.List[string]]::new()
     foreach ($f in $allStagedFiles) {
@@ -134,11 +135,12 @@ try {
     }
 
     $stagingManifest = Join-Path $stagingDir 'SHA256SUMS.txt'
-    $manifestLines | Sort-Object | Out-File -FilePath $stagingManifest -Encoding utf8
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllLines($stagingManifest, [string[]]($manifestLines | Sort-Object), $utf8NoBom)
 
     # Mirror manifest to release output directory
     Copy-Item -LiteralPath $stagingManifest -Destination (Join-Path $OutputDir 'SHA256SUMS.txt') -Force
-    Write-Host "[+] Stage 6: SHA-256 manifest generated ($($manifestLines.Count) entries, zero mismatches)" -ForegroundColor Green
+    Write-Host "[+] Stage 6: SHA-256 manifest generated ($($manifestLines.Count) entries, zero mismatches, UTF-8 no BOM)" -ForegroundColor Green
 
     # Stage 7: Compress Archive
     $zipName = "antigravity-setup-v$version-master.zip"
@@ -150,7 +152,7 @@ try {
 
     # Stage 8: Independent Extraction & Verification
     Write-Host "[*] Stage 8: Extracting release archive to clean sandbox..." -ForegroundColor Cyan
-    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v211-verify-$guid")
+    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v212-verify-$guid")
     Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
     Write-Host "[+] Stage 8: Archive extracted to: $extractDir" -ForegroundColor Green
 
@@ -188,7 +190,7 @@ try {
     Remove-Item -Path $extractDir -Recurse -Force -ErrorAction SilentlyContinue
 
     Write-Host "`n================================================================================" -ForegroundColor Green
-    Write-Host " >>> ANTIGRAVITY SETUP V2.1.1 RELEASE PACKAGING & AUDIT CERTIFIED <<<" -ForegroundColor Green
+    Write-Host " >>> ANTIGRAVITY SETUP V2.1.2 RELEASE PACKAGING & AUDIT CERTIFIED <<<" -ForegroundColor Green
     Write-Host " Release Archive: $zipPath" -ForegroundColor Green
     Write-Host " Archive Size:    $zipSize bytes" -ForegroundColor Green
     Write-Host " Manifest File:   $(Join-Path $OutputDir 'SHA256SUMS.txt')" -ForegroundColor Green

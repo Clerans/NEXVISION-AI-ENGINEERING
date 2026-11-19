@@ -1,4 +1,4 @@
-name: Antigravity Setup V2.1 Master CI/CD Quality Gates
+name: Antigravity Setup V2.1.2 Master CI/CD Quality Gates
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           $templateFiles = Get-ChildItem -Path .\project-template -Recurse -File
           Write-Host "Found $($templateFiles.Count) template files."
           if ($templateFiles.Count -ne 63) {
-            Write-Error "Expected exactly 63 template files in V2.1 Master Edition, found $($templateFiles.Count)!"
+            Write-Error "Expected exactly 63 template files in V2.1.2 Master Edition, found $($templateFiles.Count)!"
             exit 1
           }
           Write-Host "[+] Template integrity verified: 63 files."
@@ -117,7 +117,7 @@ jobs:
           Write-Host "[+] Zero hardcoded credentials or private keys detected."
 
   automated-test-suites:
-    name: Regression & Pester Test Execution
+    name: Regression & Pester Test Execution (Release Gated)
     runs-on: windows-latest
     needs: static-analysis-and-security
     steps:
@@ -126,11 +126,15 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run Master Automated Regression Test Suite
+      - name: Run Master Automated Regression Test Suite (ReleaseMode Gated)
         shell: powershell
         run: |
           if (-not (Test-Path logs)) { New-Item -ItemType Directory -Path logs -Force | Out-Null }
-          powershell -ExecutionPolicy Bypass -File .\tests\Run-Tests.ps1 -OutputFile .\logs\ci-test-results.json
+          $proc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\tests\Run-Tests.ps1', '-ReleaseMode', '-OutputFile', '.\logs\ci-test-results.json') -Wait -PassThru -NoNewWindow
+          if ($proc.ExitCode -ne 0) {
+            Write-Error "Regression test runner failed with exit code $($proc.ExitCode)!"
+            exit $proc.ExitCode
+          }
 
       - name: Upload Test Evidence Artifact
         uses: actions/upload-artifact@v4
@@ -153,13 +157,19 @@ jobs:
       - name: Verify Setup Script
         shell: powershell
         run: |
-          powershell -ExecutionPolicy Bypass -File .\verify-setup.ps1
+          $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
+          if ($vProc.ExitCode -ne 0) {
+            Write-Error "verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
+            exit $vProc.ExitCode
+          }
 
       - name: Verify Global Installer DryRun & Status
         shell: powershell
         run: |
-          powershell -ExecutionPolicy Bypass -File .\1-install-global.ps1 -DryRun
-          powershell -ExecutionPolicy Bypass -File .\1-install-global.ps1 -Status
+          $dProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-DryRun') -Wait -PassThru -NoNewWindow
+          if ($dProc.ExitCode -ne 0) { exit $dProc.ExitCode }
+          $sProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-Status') -Wait -PassThru -NoNewWindow
+          if ($sProc.ExitCode -ne 0) { exit $sProc.ExitCode }
 
       - name: Verify Project Isolation & Lifecycle
         shell: powershell
@@ -168,12 +178,41 @@ jobs:
           New-Item -ItemType Directory -Path $tempTestDir -Force | Out-Null
           try {
             Write-Host "Applying to test project: $tempTestDir"
-            powershell -ExecutionPolicy Bypass -File .\2-apply-to-project.ps1 -ProjectPath $tempTestDir
-            powershell -ExecutionPolicy Bypass -File .\2-apply-to-project.ps1 -ProjectPath $tempTestDir -Verify
-            powershell -ExecutionPolicy Bypass -File .\2-apply-to-project.ps1 -ProjectPath $tempTestDir -Status
-            powershell -ExecutionPolicy Bypass -File .\3-uninstall.ps1 -ProjectPath $tempTestDir -DryRun
-            powershell -ExecutionPolicy Bypass -File .\3-uninstall.ps1 -ProjectPath $tempTestDir -Force
+            $p1 = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\2-apply-to-project.ps1', '-ProjectPath', "`"$tempTestDir`"") -Wait -PassThru -NoNewWindow
+            if ($p1.ExitCode -ne 0) { throw "2-apply-to-project failed ($($p1.ExitCode))" }
+
+            $p2 = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\2-apply-to-project.ps1', '-ProjectPath', "`"$tempTestDir`"", '-Verify') -Wait -PassThru -NoNewWindow
+            if ($p2.ExitCode -ne 0) { throw "2-apply-to-project -Verify failed ($($p2.ExitCode))" }
+
+            $p3 = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\2-apply-to-project.ps1', '-ProjectPath', "`"$tempTestDir`"", '-Status') -Wait -PassThru -NoNewWindow
+            if ($p3.ExitCode -ne 0) { throw "2-apply-to-project -Status failed ($($p3.ExitCode))" }
+
+            $p4 = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\3-uninstall.ps1', '-ProjectPath', "`"$tempTestDir`"", '-DryRun') -Wait -PassThru -NoNewWindow
+            if ($p4.ExitCode -ne 0) { throw "3-uninstall -DryRun failed ($($p4.ExitCode))" }
+
+            $p5 = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\3-uninstall.ps1', '-ProjectPath', "`"$tempTestDir`"", '-Force') -Wait -PassThru -NoNewWindow
+            if ($p5.ExitCode -ne 0) { throw "3-uninstall -Force failed ($($p5.ExitCode))" }
+
             Write-Host "[+] Project lifecycle completed cleanly."
           } finally {
             if (Test-Path $tempTestDir) { Remove-Item -Path $tempTestDir -Recurse -Force -ErrorAction SilentlyContinue }
+          }
+
+  release-packaging-verification:
+    name: Release Packaging & Clean Extraction Verification
+    runs-on: windows-latest
+    needs: [automated-test-suites, lifecycle-verification]
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run Release Packaging & Extraction Sandbox Verification
+        shell: powershell
+        run: |
+          $pkgProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\package-release.ps1') -Wait -PassThru -NoNewWindow
+          if ($pkgProc.ExitCode -ne 0) {
+            Write-Error "Master release packaging pipeline failed with exit code $($pkgProc.ExitCode)!"
+            exit $pkgProc.ExitCode
           }

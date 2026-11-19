@@ -103,26 +103,42 @@ function Test-ReparsePointSafe {
         return $false
     }
 
+    $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+
     while ($current -and $current.Length -ge $canonicalBoundary.Length) {
+        if (-not $visited.Add($current)) {
+            # Circular path or reparse point loop detected: fail closed
+            return $false
+        }
+
         if (Test-Path -LiteralPath $current) {
             $item = Get-Item -LiteralPath $current -Force -ErrorAction SilentlyContinue
             if ($item -and ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
                 $target = $item.Target
-                if ($target) {
-                    $parentDir = if ($item.PSIsContainer) { $item.Parent.FullName } else { $item.DirectoryName }
-                    if (-not $parentDir) { $parentDir = Split-Path $item.FullName -Parent }
+                if ($target -is [array]) { $target = $target[0] }
+                if ([string]::IsNullOrWhiteSpace($target)) {
+                    # Reparse point target cannot be safely resolved: fail closed
+                    return $false
+                }
 
+                $parentDir = if ($item.PSIsContainer) { $item.Parent.FullName } else { $item.DirectoryName }
+                if (-not $parentDir) { $parentDir = Split-Path $item.FullName -Parent }
+
+                $canonicalTarget = $null
+                try {
                     $canonicalTarget = if ([System.IO.Path]::IsPathRooted($target)) {
                         [System.IO.Path]::GetFullPath($target).TrimEnd('\', '/')
                     } else {
                         [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($parentDir, $target)).TrimEnd('\', '/')
                     }
+                } catch {
+                    return $false
+                }
 
-                    $isTargetContained = $canonicalTarget.Equals($canonicalBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or `
-                                         $canonicalTarget.StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)
-                    if (-not $isTargetContained) {
-                        return $false # Reparse point target escapes the project boundary!
-                    }
+                $isTargetContained = $canonicalTarget.Equals($canonicalBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or `
+                                     $canonicalTarget.StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)
+                if (-not $isTargetContained) {
+                    return $false # Reparse point target escapes the project boundary!
                 }
             }
         }
