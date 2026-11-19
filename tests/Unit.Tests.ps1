@@ -54,7 +54,7 @@ Describe "Antigravity Setup - Unit Tests" {
             $depFile = Join-Path $templateDir 'docs\standards\PINNED_DEPENDENCIES.json'
             (Test-Path $depFile) | Should Be $true
             $json = Get-Content $depFile -Raw | ConvertFrom-Json
-            $json.version | Should Be '2.1.1'
+            $json.version | Should Be '2.1.2'
             $json.dependencies.playwrightMcp.pinnedVersion | Should Be '0.0.82'
             $json.dependencies.context7Mcp.pinnedVersion | Should Be '4.7.3'
             $json.dependencies.scraplingAi.pinnedVersion | Should Be '0.5.1'

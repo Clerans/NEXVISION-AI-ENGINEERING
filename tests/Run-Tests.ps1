@@ -1,5 +1,5 @@
 # tests/Run-Tests.ps1
-# Master Automated Regression Test Runner for Antigravity Setup Toolkit (V2.1.1 Master Edition)
+# Master Automated Regression Test Runner for Antigravity Setup Toolkit (V2.1.2 Master Edition)
 <#
 .SYNOPSIS
     Executes unit tests, integration tests, security tests, compatibility tests, and native static analysis.
@@ -31,7 +31,7 @@ $CompatibilityTests = Join-Path $PSScriptRoot 'Compatibility.Tests.ps1'
 $modeName = if ($ReleaseMode) { "RELEASE GATING MODE" } else { "DIAGNOSTIC MODE" }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP AUTOMATED REGRESSION TEST RUNNER (V2.1.1 Master Edition)" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP AUTOMATED REGRESSION TEST RUNNER (V2.1.2 Master Edition)" -ForegroundColor Cyan
 Write-Host " Mode: $modeName | Root: $RepoRoot" -ForegroundColor Cyan
 Write-Host " Time: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan

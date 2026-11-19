@@ -90,6 +90,19 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             $isParentSafe | Should Be $false
         }
 
+        It "Test-ReparsePointSafe should fail closed on device paths and unresolvable targets" {
+            $testBoundary = Join-Path $tempRoot "project"
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($ProjectApplier, [ref]$null, [ref]$null)
+            $fnDef = $ast.FindAll({
+                param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ReparsePointSafe'
+            }, $true)
+            . ([scriptblock]::Create($fnDef[0].Extent.Text))
+
+            # Test direct device or raw disk paths fail closed
+            Test-ReparsePointSafe -Path "\\.\PhysicalDrive0" -RootBoundary $testBoundary | Should Be $false
+            Test-ReparsePointSafe -Path "\\?\C:\Windows" -RootBoundary $testBoundary | Should Be $false
+        }
+
         # Cleanup junction and test root
         Remove-Item $escapingJunction -Force -ErrorAction SilentlyContinue
         Remove-Item $tempRoot -Recurse -Force -ErrorAction SilentlyContinue

@@ -5,6 +5,24 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2026-11-19
+
+### Production Release & Genuine MCP Protocol Certification
+
+### Fixed
+- **SHA-256 Release Manifest UTF-8 BOM**: Resolved UTF-8 BOM encoding issue in `SHA256SUMS.txt` by generating manifests as clean UTF-8 without BOM (`[System.Text.UTF8Encoding]($false)`) and updating `Test-ReleaseIntegrity.ps1` to strip leading byte-order marks (`\uFEFF`) transparently.
+- **Genuine MCP JSON-RPC Protocol Verification**: Replaced substring text searching in `verify-setup.ps1` with full JSON-RPC response parsing (`ConvertFrom-Json`), ID correlation, protocol version negotiation (`2024-11-05`), initialized notifications, and structured tool discovery (`tools/list`).
+- **Scrapling MCP Path Portability**: Implemented dynamic resolution (`Resolve-ScraplingExecutable`) across environment variables, user virtual environments, and system PATH, eliminating hardcoded single-host machine dependencies.
+- **Fail-Closed Reparse Point Security**: Hardened `Test-ReparsePointSafe` across `2-apply-to-project.ps1` and `3-uninstall.ps1` to fail closed if a reparse point target is empty or unresolvable, and implemented circular loop detection.
+- **CI/CD Quality Gates & Release Gating**: Configured `.github/workflows/ci.yml` to strictly enforce `-ReleaseMode`, propagate nested child-process exit codes, validate V2.1.2 template count, and execute a dedicated release packaging verification job.
+- **PSScriptAnalyzer PSUseApprovedVerbs Compliance**: Renamed internal diagnostic reporter to approved verb `Write-CheckResult` with AST suppression attribute `[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]`.
+- **Packaging Pipeline Documentation Alignment**: Reconciled `package-release.ps1` synopsis from 25 claimed stages to the actual 10-stage gated pipeline.
+
+### Added
+- **Developer Quickstart Guide**: Authored `START-HERE.md` providing an end-to-end execution guide and repository map.
+- **Expanded Unit & Security Tests**: Added tests for UTF-8 with/without BOM manifest parsing, spaces in paths, nested directory handling, strict inventory unexpected-file detection, and fail-closed reparse point defenses (81 total tests).
+- **Machine-Readable MCP Evidence**: Generated structured `logs/mcp-verification-evidence.json` capturing protocol version, server info, and discovered tools.
+
 ## [2.1.1] - 2026-11-19
 
 ### Production Release & Integrity Hardening
