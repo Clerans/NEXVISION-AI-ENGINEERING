@@ -182,6 +182,40 @@ Describe "Antigravity Setup - Unit Tests" {
             $LASTEXITCODE | Should Be 1
         }
 
+        It "Manifest encoded in UTF-8 WITH BOM passes verification" {
+            $utf8Bom = New-Object System.Text.UTF8Encoding($true)
+            [System.IO.File]::WriteAllLines($manifestPath, [string[]]@("$sampleHash  sample.txt"), $utf8Bom)
+            $null = powershell -ExecutionPolicy Bypass -File $integrityScript -TargetDirectory $testEnvDir -ManifestPath $manifestPath
+            $LASTEXITCODE | Should Be 0
+        }
+
+        It "Manifest encoded in UTF-8 WITHOUT BOM passes verification" {
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            [System.IO.File]::WriteAllLines($manifestPath, [string[]]@("$sampleHash  sample.txt"), $utf8NoBom)
+            $null = powershell -ExecutionPolicy Bypass -File $integrityScript -TargetDirectory $testEnvDir -ManifestPath $manifestPath
+            $LASTEXITCODE | Should Be 0
+        }
+
+        It "Manifest with spaces and nested directories passes verification" {
+            $nestedDir = Join-Path $testEnvDir 'nested subfolder'
+            New-Item -ItemType Directory -Path $nestedDir -Force | Out-Null
+            $nestedFile = Join-Path $nestedDir 'file with spaces.txt'
+            Set-Content -Path $nestedFile -Value 'nested spaces' -Encoding utf8
+            $nestedHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $nestedFile).Hash.ToLowerInvariant()
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            [System.IO.File]::WriteAllLines($manifestPath, [string[]]@("$sampleHash  sample.txt", "$nestedHash  nested subfolder/file with spaces.txt"), $utf8NoBom)
+            $null = powershell -ExecutionPolicy Bypass -File $integrityScript -TargetDirectory $testEnvDir -ManifestPath $manifestPath
+            $LASTEXITCODE | Should Be 0
+        }
+
+        It "Strict inventory detects unexpected unmanifested files" {
+            $unmanifested = Join-Path $testEnvDir 'extra-untracked.txt'
+            Set-Content -Path $unmanifested -Value 'extra' -Encoding utf8
+            $null = powershell -ExecutionPolicy Bypass -File $integrityScript -TargetDirectory $testEnvDir -ManifestPath $manifestPath -StrictInventory 2>&1
+            $LASTEXITCODE | Should Be 1
+            Remove-Item -Path $unmanifested -Force -ErrorAction SilentlyContinue
+        }
+
         Remove-Item -Path $testEnvDir -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
