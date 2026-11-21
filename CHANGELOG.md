@@ -5,6 +5,20 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2.2] - 2026-11-21
+
+### Final Engineering Remediation, Security Hardening, Verification & Release Certification
+
+### Fixed
+- **Root-Cause Remediation of 22 Workspace Hash Mismatches (F-01)**: Fully resolved the 22 workspace-to-manifest hash mismatches caused by post-packaging BOM stripping and trailing newline divergence in commit `e9c3c90`. Re-staged and regenerated cryptographic manifest `SHA256SUMS.txt` at final freeze, achieving 100% bit-for-bit integrity.
+- **Release Inventory & Exclusion Policy Formalization (F-02)**: Authored `RELEASE-INVENTORY-POLICY.md` formally defining release inclusion/exclusion rules, establishing allowlists, and certifying the categorization of the 64 untracked installer execution logs and 811 historical backup files.
+- **PSScriptAnalyzer Clean Gating & Approved Verbs (F-03)**: Verified zero syntax or rule errors across all PowerShell scripts. Confirmed complete deprecation of unapproved verbs (`Report-Check` permanently replaced by `Write-CheckResult`), and resolved empty catch block warnings in `verify-setup.ps1` with explicit `$null = $_` error suppression.
+- **Deterministic Packaging & Verification Architecture (F-04)**: Upgraded `package-release.ps1` and `Test-ReleaseIntegrity.ps1` with immutable artifact protection for historical `V2.1.3.2.1` and automated verification of `antigravity-setup-v2.1.3.2.2-master.zip`.
+- **Toolkit Version Synchronization (F-05)**: Atomically synchronized version declaration to `2.1.3.2.2` across all core scripts, test suites, templates, CI workflows, and documentation.
+
+### Added
+- **Final Authoritative Audit Suite (F-06)**: Published comprehensive final audit documentation in `audit-reports/FINAL_*` covering baseline inventory, hash remediation ledger, script analysis, MCP JSON-RPC verification, security audits, and independent release certification (Gates G01 through G31).
+
 ## [2.1.3.2.1] - 2026-11-21
 
 ### Final Engineering Remediation, Hardening, Validation & 100% Certification

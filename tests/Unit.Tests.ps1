@@ -1,5 +1,5 @@
 # tests/Unit.Tests.ps1
-# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3.2.1 Master Edition)
+# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3.2.2 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
 $GlobalInstaller = Join-Path $RepoRoot '1-install-global.ps1'
@@ -37,7 +37,7 @@ Describe "Antigravity Setup - Unit Tests" {
     Context "2. Project Template Structure & Constraints" {
         $templateDir = Join-Path $RepoRoot 'project-template'
 
-        It "Should contain exactly 63 template files in V2.1 Master Edition" {
+        It "Should contain exactly 63 template files in V2.1.3.2.2 Master Edition" {
             $files = Get-ChildItem -Path $templateDir -Recurse -File
             $files.Count | Should Be 63
         }
@@ -54,7 +54,7 @@ Describe "Antigravity Setup - Unit Tests" {
             $depFile = Join-Path $templateDir 'docs\standards\PINNED_DEPENDENCIES.json'
             (Test-Path $depFile) | Should Be $true
             $json = Get-Content $depFile -Raw | ConvertFrom-Json
-            $json.version | Should Be '2.1.3.2.1'
+            $json.version | Should Be '2.1.3.2.2'
             $json.dependencies.playwrightMcp.pinnedVersion | Should Be '0.0.82'
             $json.dependencies.context7Mcp.pinnedVersion | Should Be '4.7.3'
             $json.dependencies.scraplingAi.pinnedVersion | Should Be '0.5.1'

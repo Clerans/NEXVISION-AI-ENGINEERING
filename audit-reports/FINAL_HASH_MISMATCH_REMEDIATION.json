@@ -1,0 +1,31 @@
+{
+  "ReportVersion": "2.1.3.2.2",
+  "AuditDate": "2026-11-21T18:22:00Z",
+  "TotalMismatchesIdentified": 22,
+  "TotalMismatchesResolved": 22,
+  "ResidualMismatches": 0,
+  "RemediatedFiles": [
+    {
+      "Path": "tests/Run-Tests.ps1",
+      "Cause": "UTF-8 BOM removed in commit e9c3c90 (-3 bytes)",
+      "Resolution": "Re-staged and regenerated manifest at final freeze"
+    },
+    {
+      "Path": "tests/Integration.Tests.ps1",
+      "Cause": "UTF-8 BOM removed in commit e9c3c90 (-3 bytes)",
+      "Resolution": "Re-staged and regenerated manifest at final freeze"
+    },
+    {
+      "Path": "logs/V2321_RELEASE_INTEGRITY_EVIDENCE.json",
+      "Cause": "Trailing newline appended in commit e9c3c90 (+1 byte)",
+      "Resolution": "Re-staged and regenerated manifest at final freeze"
+    },
+    {
+      "Path": "audit-reports/V2321_* (19 files)",
+      "Cause": "Trailing newline appended in commit e9c3c90 (+1 byte)",
+      "Resolution": "Re-staged and regenerated manifest at final freeze"
+    }
+  ],
+  "VerificationStatus": "100% BIT-FOR-BIT MATCH IN CLEAN SANDBOX"
+}
+

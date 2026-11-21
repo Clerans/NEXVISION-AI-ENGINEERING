@@ -1,4 +1,4 @@
-name: Antigravity Setup V2.1.3.2.1 Master CI/CD Quality Gates
+name: Antigravity Setup V2.1.3.2.2 Master CI/CD Quality Gates
 
 on:
   push:
@@ -55,7 +55,7 @@ jobs:
           $templateFiles = Get-ChildItem -Path .\project-template -Recurse -File
           Write-Host "Found $($templateFiles.Count) template files."
           if ($templateFiles.Count -ne 63) {
-            Write-Error "Expected exactly 63 template files in V2.1.3.2.1 Master Edition, found $($templateFiles.Count)!"
+            Write-Error "Expected exactly 63 template files in V2.1.3.2.2 Master Edition, found $($templateFiles.Count)!"
             exit 1
           }
           Write-Host "[+] Template integrity verified: 63 files."

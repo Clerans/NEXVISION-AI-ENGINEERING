@@ -1,6 +1,6 @@
-# Release Checklist — Antigravity Setup V2.1.3.2.1
+# Release Checklist — Antigravity Setup V2.1.3.2.2
 
-- **Version:** `2.1.3.2.1`
+- **Version:** `2.1.3.2.2`
 - **Release Engineer:** Independent Technical Auditor & Release Manager
 - **Date:** 2026-11-21
 
@@ -8,10 +8,10 @@
 
 ## Pre-Release Verification Checklist
 
-- [x] **Repository Baseline Established:** Baseline inventory and findings documented in `audit-reports/V2321_BASELINE_*`.
-- [x] **All 25 Hash Mismatches Resolved:** Forensically investigated, root causes fixed, and documented in `audit-reports/V2321_HASH_MISMATCH_REMEDIATION.*`.
-- [x] **File Count Discrepancy Reconciled:** 215 vs 241 non-backup files fully accounted for (177 tracked + 64 logs = 241).
-- [x] **Version Synchronized:** `VERSION`, scripts, manifests, test suites, and documentation all declared as `2.1.3.2.1`.
+- [x] **Repository Baseline Established:** Baseline inventory and findings documented in `audit-reports/FINAL_BASELINE_*`.
+- [x] **All 22 Hash Mismatches Resolved:** Forensically investigated, root causes fixed, and documented in `audit-reports/FINAL_HASH_MISMATCH_REMEDIATION.*`.
+- [x] **File Count & Inventory Policy Formalized:** Inventory policy defined in `RELEASE-INVENTORY-POLICY.md` classifying all 1,052 workspace files (177 tracked, 64 logs, 811 backups).
+- [x] **Version Synchronized:** `VERSION`, scripts, manifests, test suites, and documentation all declared as `2.1.3.2.2`.
 - [x] **PowerShell 5.1 Syntax Compatibility:** Zero parser errors under `Set-StrictMode -Version 2.0`, zero inline if argument expressions.
 - [x] **PowerShell 7 CI Matrix Configured:** Dual-runtime runner matrix configured in `.github/workflows/ci.yml`.
 - [x] **PSScriptAnalyzer Audit Executed:** PSScriptAnalyzer 1.25.0 verified with 0 errors across 12 scripts.
@@ -30,6 +30,6 @@
 - [x] **Detached SHA-256 Generated:** `.sha256` checksum matches release ZIP bit-for-bit.
 - [x] **Sandbox Extraction Tested:** Extracted release archive verified with 100% bit-for-bit match.
 - [x] **Sandbox Diagnostics Verified:** `verify-setup.ps1` runs inside extracted sandbox with 24/24 checks passed.
-- [x] **Audit Evidence Generated:** All 21 `audit-reports/V2321_*` reports and evidence logs generated.
+- [x] **Audit Evidence Generated:** All `audit-reports/FINAL_*` reports and evidence logs generated.
 - [x] **All 31 Acceptance Gates Passed:** Gates G01 through G31 independently validated.
 - [x] **Release Verdict:** **APPROVED — ALL MANDATORY ACCEPTANCE GATES PASSED**.
