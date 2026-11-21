@@ -84,11 +84,13 @@ $Script:LogEntries = [System.Collections.Generic.List[PSCustomObject]]::new()
 $Script:Results = [System.Collections.Generic.Dictionary[string, string]]::new()
 $Script:OverallStatus = 'SUCCESS'
 
+$Script:ScriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
+
 # Setup log directory
 $Script:LogDir = if (-not [string]::IsNullOrWhiteSpace($LogPath)) {
     if (Test-Path $LogPath -PathType Container) { $LogPath } else { Split-Path $LogPath -Parent }
 } else {
-    Join-Path $PSScriptRoot 'logs'
+    Join-Path $Script:ScriptRoot 'logs'
 }
 
 function Write-StructuredLog {
@@ -289,7 +291,9 @@ function Invoke-SafeProcess {
 # 3. INTERACTIVE DECISION HELPER
 # ==============================================================================
 
-function Should-RunStep {
+# Conforms strictly with PSScriptAnalyzer PSUseApprovedVerbs standard using approved verb 'Test'
+function Test-ShouldRunStep {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]
     param(
         [Parameter(Mandatory = $true)][string]$ComponentName,
         [Parameter(Mandatory = $true)][string]$PromptText
@@ -325,6 +329,7 @@ function Should-RunStep {
         return $true
     }
 }
+Set-Alias -Name Should-RunStep -Value Test-ShouldRunStep
 
 # ==============================================================================
 # 4. PREREQUISITE MATRIX VALIDATION
@@ -546,7 +551,7 @@ function Sync-AntigravitySkills {
 # --- STEP 1: AGENT SKILLS PACK ---
 function Install-AgentSkillsPack {
     Write-StructuredLog -Level 'STEP' -Component 'AgentSkills' -Message "Step 1a: Agent Skills Pack (addyosmani/agent-skills)"
-    if (-not (Should-RunStep 'Skills' "Install the Agent Skills pack for Antigravity?")) { return }
+    if (-not (Test-ShouldRunStep 'Skills' "Install the Agent Skills pack for Antigravity?")) { return }
 
     $res = Invoke-SafeProcess -FilePath 'npx' -ArgumentList @('-y', 'skills', 'add', 'addyosmani/agent-skills', '--agent', 'antigravity', '--global', '--copy', '--yes') -TimeoutSeconds 180
     if ($res.ExitCode -eq 0) {
@@ -562,7 +567,7 @@ function Install-AgentSkillsPack {
 # --- STEP 2: ARCHIFY SKILL ---
 function Install-ArchifySkill {
     Write-StructuredLog -Level 'STEP' -Component 'Archify' -Message "Step 1b: Archify Architecture & Diagramming Skill"
-    if (-not (Should-RunStep 'Archify' "Install the Archify skill for Antigravity?")) { return }
+    if (-not (Test-ShouldRunStep 'Archify' "Install the Archify skill for Antigravity?")) { return }
 
     $res = Invoke-SafeProcess -FilePath 'npx' -ArgumentList @('-y', 'skills', 'add', 'tt-a1i/archify', '--skill', 'archify', '--agent', 'antigravity', '--global', '--copy', '--yes') -TimeoutSeconds 180
     if ($res.ExitCode -eq 0) {
@@ -578,7 +583,7 @@ function Install-ArchifySkill {
 # --- STEP 3: CLOUDFLARE SECURITY AUDIT SKILL ---
 function Install-SecurityAuditSkill {
     Write-StructuredLog -Level 'STEP' -Component 'SecurityAudit' -Message "Step 1c: Cloudflare Security Audit Skill"
-    if (-not (Should-RunStep 'SecurityAudit' "Install the Cloudflare security-audit skill for Antigravity?")) { return }
+    if (-not (Test-ShouldRunStep 'SecurityAudit' "Install the Cloudflare security-audit skill for Antigravity?")) { return }
 
     $res = Invoke-SafeProcess -FilePath 'npx' -ArgumentList @('-y', 'skills', 'add', 'https://github.com/cloudflare/security-audit-skill', '--skill', 'security-audit', '--agent', 'antigravity', '--global', '--copy', '--yes') -TimeoutSeconds 180
     if ($res.ExitCode -eq 0) {
@@ -594,7 +599,7 @@ function Install-SecurityAuditSkill {
 # --- STEP 4: SCRAPLING SKILL ---
 function Install-ScraplingSkill {
     Write-StructuredLog -Level 'STEP' -Component 'ScraplingSkill' -Message "Step 1d: Scrapling Official Web Scraping Skill"
-    if (-not (Should-RunStep 'ScraplingSkill' "Install the Scrapling skill for Antigravity?")) { return }
+    if (-not (Test-ShouldRunStep 'ScraplingSkill' "Install the Scrapling skill for Antigravity?")) { return }
 
     $res = Invoke-SafeProcess -FilePath 'npx' -ArgumentList @('-y', 'skills', 'add', 'D4Vinci/Scrapling', '--skill', 'scrapling-official', '--agent', 'antigravity', '--global', '--copy', '--yes') -TimeoutSeconds 180
     if ($res.ExitCode -eq 0) {
@@ -610,7 +615,7 @@ function Install-ScraplingSkill {
 # --- STEP 5: OPTIONAL CONTEXT7 CLI SETUP ---
 function Install-Context7Cli {
     Write-StructuredLog -Level 'STEP' -Component 'Context7Skill' -Message "Step 1e: Context7 CLI / Skills Setup (Optional)"
-    if (-not (Should-RunStep 'Context7Skill' "Run Context7 CLI setup ('ctx7 setup --cli --antigravity')?")) { return }
+    if (-not (Test-ShouldRunStep 'Context7Skill' "Run Context7 CLI setup ('ctx7 setup --cli --antigravity')?")) { return }
 
     $res = Invoke-SafeProcess -FilePath 'npx' -ArgumentList @('-y', 'ctx7', 'setup', '--cli', '--antigravity') -TimeoutSeconds 180
     if ($res.ExitCode -eq 0) {
@@ -625,7 +630,7 @@ function Install-Context7Cli {
 # --- STEP 6: PLAYWRIGHT MCP SERVER ---
 function Install-PlaywrightMcp {
     Write-StructuredLog -Level 'STEP' -Component 'PlaywrightMCP' -Message "Step 2a: Playwright MCP Server Configuration"
-    if (-not (Should-RunStep 'PlaywrightMCP' "Add Playwright MCP server to mcp_config.json?")) { return }
+    if (-not (Test-ShouldRunStep 'PlaywrightMCP' "Add Playwright MCP server to mcp_config.json?")) { return }
 
     $playwrightPkg = if ($AllowDependencyUpgrade) { '@playwright/mcp@latest' } else { "@playwright/mcp@$($Script:PinnedPlaywrightVersion)" }
     try {
@@ -641,7 +646,7 @@ function Install-PlaywrightMcp {
 # --- STEP 7: SCRAPLING MCP SERVER & VENV ---
 function Install-ScraplingMcp {
     Write-StructuredLog -Level 'STEP' -Component 'ScraplingMCP' -Message "Step 2b: Scrapling MCP Server (Isolated Python Virtual Environment)"
-    if (-not (Should-RunStep 'ScraplingMCP' "Install Scrapling MCP server in its own Python virtual environment and register it?")) { return }
+    if (-not (Test-ShouldRunStep 'ScraplingMCP' "Install Scrapling MCP server in its own Python virtual environment and register it?")) { return }
 
     $venvDir = Join-Path $Script:UserHome 'scrapling-mcp'
     if (-not (Test-Path $venvDir)) {

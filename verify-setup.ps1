@@ -39,6 +39,7 @@ $GlobalRoots = @(
 $Script:TestsPassed = 0
 $Script:TestsFailed = 0
 $Script:TestsWarned = 0
+$Script:ScriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 
 # Conforms strictly with PSScriptAnalyzer PSUseApprovedVerbs standard using approved verb 'Write'
 function Write-CheckResult {
@@ -60,7 +61,6 @@ function Write-CheckResult {
         Write-Host "  [-] FAIL: $Name $(if ($Details) { "($Details)" })" -ForegroundColor Red
     }
 }
-Set-Alias -Name Report-Check -Value Write-CheckResult
 
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host " ANTIGRAVITY PRODUCTION VERIFICATION & DIAGNOSTIC HARNESS" -ForegroundColor Cyan
@@ -423,7 +423,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
 
         # Export MCP evidence log
         try {
-            $logsDir = Join-Path $PSScriptRoot 'logs'
+            $logsDir = Join-Path $Script:ScriptRoot 'logs'
             if (-not (Test-Path $logsDir)) { New-Item -ItemType Directory -Path $logsDir -Force | Out-Null }
             $evidencePath = Join-Path $logsDir 'mcp-verification-evidence.json'
             $mcpEvidence | ConvertTo-Json -Depth 5 | Out-File -FilePath $evidencePath -Encoding utf8
@@ -446,7 +446,7 @@ foreach ($root in $GlobalRoots) {
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
 Write-Host "`n4. Project Template & Standards Integrity (V2.1.3 Master Edition):" -ForegroundColor Cyan
 
-$templateDir = Join-Path $PSScriptRoot 'project-template'
+$templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
 Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
@@ -469,12 +469,12 @@ $pinnedDepFile = Join-Path $templateDir 'docs\standards\PINNED_DEPENDENCIES.json
 Write-CheckResult -Name "Pinned Dependencies Catalog Exists" -Passed (Test-Path $pinnedDepFile) -Details "docs/standards/PINNED_DEPENDENCIES.json"
 
 # Validate reparse point safety function
-$applierScript = Join-Path $PSScriptRoot '2-apply-to-project.ps1'
+$applierScript = Join-Path $Script:ScriptRoot '2-apply-to-project.ps1'
 $applierContent = Get-Content $applierScript -Raw
 $hasReparseGuard = ($applierContent -match 'Test-ReparsePointSafe')
 Write-CheckResult -Name "Reparse-Point & Junction Boundary Guard in Project Applier" -Passed $hasReparseGuard -Details "Test-ReparsePointSafe active"
 
-$uninstallerScript = Join-Path $PSScriptRoot '3-uninstall.ps1'
+$uninstallerScript = Join-Path $Script:ScriptRoot '3-uninstall.ps1'
 $uninstallerContent = Get-Content $uninstallerScript -Raw
 $hasUninstallReparseGuard = ($uninstallerContent -match 'Test-ReparsePointSafe')
 Write-CheckResult -Name "Reparse-Point & Junction Boundary Guard in Uninstaller" -Passed $hasUninstallReparseGuard -Details "Test-ReparsePointSafe active"

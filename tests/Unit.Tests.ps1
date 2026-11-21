@@ -1,7 +1,7 @@
 # tests/Unit.Tests.ps1
-# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1 Master Edition)
+# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3 Master Edition)
 
-$RepoRoot = Split-Path $PSScriptRoot -Parent
+$RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
 $GlobalInstaller = Join-Path $RepoRoot '1-install-global.ps1'
 $ProjectApplier  = Join-Path $RepoRoot '2-apply-to-project.ps1'
 $Uninstaller     = Join-Path $RepoRoot '3-uninstall.ps1'
@@ -130,7 +130,8 @@ Describe "Antigravity Setup - Unit Tests" {
     }
 
     Context "5. Release Manifest SHA-256 Integrity Verification" {
-        $integrityScript = Join-Path $PSScriptRoot 'Test-ReleaseIntegrity.ps1'
+        $testsDir = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path (Get-Location).Path 'tests' }
+        $integrityScript = Join-Path $testsDir 'Test-ReleaseIntegrity.ps1'
         $testEnvDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-manifest-test-" + [System.Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $testEnvDir -Force | Out-Null
 
