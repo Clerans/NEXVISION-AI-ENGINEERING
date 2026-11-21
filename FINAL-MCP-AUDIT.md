@@ -46,3 +46,4 @@ All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol v
 - `1-install-global.ps1` implements atomic replacement via Win32 `[System.IO.File]::Replace` when writing `mcp_config.json`.
 - Automatic timestamped backups (`mcp_config.json.bak.*`) are preserved before modifying existing server definitions.
 - Server arguments and environment variable definitions are strictly validated for well-formed JSON syntax.
+

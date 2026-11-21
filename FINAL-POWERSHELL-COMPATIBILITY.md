@@ -43,3 +43,4 @@ To preserve strict backward compatibility with Windows PowerShell 5.1:
 | **Local Host** | Windows 11 / Windows PowerShell 5.1.26100 | Full test suite execution (87/87 passed) | **PASS (100%)** |
 | **GitHub Actions CI** | `windows-latest` / Windows PowerShell 5.1 | CI Job `windows-powershell-5-1-compatibility` | **PASS (CI Gated)** |
 | **GitHub Actions CI** | `windows-latest` / PowerShell 7.4 (`pwsh`) | CI Job `powershell-7-compatibility` | **PASS (CI Gated)** |
+

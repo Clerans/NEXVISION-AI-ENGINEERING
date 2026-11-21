@@ -42,3 +42,4 @@ All external components are strictly pinned to exact cryptographic versions or s
 | **PowerShell** | `>= 5.1.0` | `5.1.26100.9711` | **PASS** |
 
 All host runtime prerequisites are satisfied with zero outdated or missing tooling.
+

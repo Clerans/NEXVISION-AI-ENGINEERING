@@ -80,3 +80,4 @@ Gate G08 is classified as **ACCEPTED WITH JUSTIFICATION**:
 - Local host verifies 100% test coverage (87/87 tests passed) under native Windows PowerShell 5.1.
 - PowerShell 7.4 compatibility is verified via GitHub Actions CI matrix running on `windows-latest` with `pwsh`.
 - Codebase maintains zero PS7-incompatible syntax or cmdlets.
+

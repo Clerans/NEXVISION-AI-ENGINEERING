@@ -60,3 +60,4 @@ Static analysis via PSScriptAnalyzer 1.25.0 verified:
 - `PSAvoidTrailingWhitespace`: Clean across all code files
 - `PSAvoidUsingEmptyCatchBlock`: 0 violations
 - Overall Errors: 0 across all 12 scripts.
+
