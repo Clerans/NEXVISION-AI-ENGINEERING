@@ -1,0 +1,27 @@
+﻿{
+    "project":  "Antigravity Setup",
+    "version":  "2.1.3.2.3",
+    "timestamp":  "2026-11-22T01:38:20.1337647+05:30",
+    "mode":  null,
+    "runnerRoot":  null,
+    "summary":  {
+                    "totalDiscovered":  null,
+                    "totalExecuted":  null,
+                    "totalPassed":  null,
+                    "totalFailed":  null,
+                    "totalSkipped":  null,
+                    "passRate":  "%",
+                    "exitCode":  null
+                },
+    "pesterSummary":  {
+                          "suitesExecuted":  0,
+                          "testsPassed":  67,
+                          "testsFailed":  0
+                      },
+    "nativeSummary":  {
+                          "testsDiscovered":  0,
+                          "testsPassed":  0,
+                          "testsFailed":  0
+                      },
+    "nativeTests":  null
+}

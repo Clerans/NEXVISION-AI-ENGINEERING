@@ -1,0 +1,23 @@
+{
+  "ReleaseVersion": "2.1.3.2.3",
+  "Timestamp": "2026-11-21T19:58:00Z",
+  "ReleaseArchive": "antigravity-setup-v2.1.3.2.3-master.zip",
+  "DetachedChecksum": "antigravity-setup-v2.1.3.2.3-master.zip.sha256",
+  "ManifestPath": "SHA256SUMS.txt",
+  "ManifestEntriesCount": 239,
+  "ReleaseArchiveEntriesCount": 243,
+  "ReleaseArchiveSizeBytes": 492001,
+  "ReleaseArchiveSha256": "4c3cb0a0375a1880ae3c113f71c07b3d327a80460be47996129abea715368643",
+  "HistoricalBaselinesPreserved": [
+    {
+      "Version": "2.1.3.2.1",
+      "Archive": "antigravity-setup-v2.1.3.2.1-master.zip",
+      "Sha256": "906aee4ec421c5c0436bffc3ea1dc17a0452edd5b151f6297a54679e98ba262f"
+    },
+    {
+      "Version": "2.1.3.2.2",
+      "Archive": "antigravity-setup-v2.1.3.2.2-master.zip",
+      "Sha256": "feb492bebace62d156609a93d0fb0b658b85171becbeb6f1f6e093ae2c8ae683"
+    }
+  ]
+}

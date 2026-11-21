@@ -189,15 +189,22 @@ $evidenceObj = [PSCustomObject]@{
 }
 
 if (-not $NoWriteEvidence) {
-    try {
-        $logsTarget = Join-Path $canonicalTarget 'logs'
-        if (-not (Test-Path $logsTarget)) { New-Item -ItemType Directory -Path $logsTarget -Force | Out-Null }
-        $evidenceJsonPath = Join-Path $logsTarget 'release-integrity-evidence.json'
-        $v2321EvidenceJsonPath = Join-Path $logsTarget 'V2321_RELEASE_INTEGRITY_EVIDENCE.json'
-        $evidenceJson = $evidenceObj | ConvertTo-Json -Depth 5
-        [System.IO.File]::WriteAllText($evidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
-        [System.IO.File]::WriteAllText($v2321EvidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
-    } catch { $null = $_ }
+    # If the manifest tracks release-integrity-evidence.json, writing to it would mutate manifested files
+    $manifestTracksEvidence = $false
+    if (Test-Path -LiteralPath $ManifestPath) {
+        $manifestTracksEvidence = (Select-String -LiteralPath $ManifestPath -Pattern 'logs/release-integrity-evidence\.json|logs/V2321_RELEASE_INTEGRITY_EVIDENCE\.json' -Quiet)
+    }
+    if (-not $manifestTracksEvidence) {
+        try {
+            $logsTarget = Join-Path $canonicalTarget 'logs'
+            if (-not (Test-Path $logsTarget)) { New-Item -ItemType Directory -Path $logsTarget -Force | Out-Null }
+            $evidenceJsonPath = Join-Path $logsTarget 'release-integrity-evidence.json'
+            $v2321EvidenceJsonPath = Join-Path $logsTarget 'V2321_RELEASE_INTEGRITY_EVIDENCE.json'
+            $evidenceJson = $evidenceObj | ConvertTo-Json -Depth 5
+            [System.IO.File]::WriteAllText($evidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
+            [System.IO.File]::WriteAllText($v2321EvidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
+        } catch { $null = $_ }
+    }
 }
 
 if ($hasErrors) {
