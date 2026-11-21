@@ -1,5 +1,5 @@
 # 2-apply-to-project.ps1
-# Production-Hardened Project Template Installer for Google Antigravity (V2.1.3.2.2 Master Edition)
+# Production-Hardened Project Template Installer for Google Antigravity (V2.1.3.2.3 Master Edition)
 # Copies rules, workflows, agent skills, SEO standards, documentation templates, and reference guides
 # with cryptographic SHA-256 hash tracking, transactional backups, reparse-point boundary security,
 # dry-run simulation, verify mode, restore mode, and integrity validation.
@@ -456,7 +456,7 @@ if (-not $DryRun -and $Stats.Errors -eq 0) {
         New-Item -ItemType Directory -Path $AgentsDir -Force | Out-Null
     }
     $manifestData = [PSCustomObject]@{
-        toolkitVersion = '2.1.3.2.2'
+        toolkitVersion = '2.1.3.2.3'
         appliedAt      = (Get-Date).ToString('o')
         projectPath    = $CanonicalTarget
         totalFiles     = $InstalledManifestEntries.Count
@@ -474,7 +474,7 @@ if (-not $DryRun -and $Stats.Errors -eq 0) {
     } else {
         Move-Item -Path $tempManifest -Destination $ManifestPath -Force
     }
-    Write-Host "`n[+] Generated installation manifest at $ManifestPath (toolkit v2.1.3.2.2)" -ForegroundColor Green
+    Write-Host "`n[+] Generated installation manifest at $ManifestPath (toolkit v2.1.3.2.3)" -ForegroundColor Green
 }
 
 Write-Host "`n================================================================================" -ForegroundColor Cyan

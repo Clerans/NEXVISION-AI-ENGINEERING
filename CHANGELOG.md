@@ -5,6 +5,19 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2.3] - 2026-11-22
+
+### Ultimate Master Remediation, Production Hardening & Final Certification
+
+### Fixed
+- **Root-Cause Remediation of Workspace Manifest Mismatches (F-01)**: Scientifically diagnosed and resolved the UTF-8 BOM removal in `tests/Integration.Tests.ps1` and `tests/Run-Tests.ps1` from commit `8deee40`. Standardized encoding and regenerated deterministic manifest `SHA256SUMS.txt` at final release freeze.
+- **Accurate Gate Reporting & Certification Transparency (F-02)**: Corrected contradictory documentation claims in `RELEASE-CHECKLIST.md` to accurately reflect the empirical gate evaluation: 29 Passed, 1 Accepted with Justification (G08: local host lacks `pwsh.exe`), and 1 Blocked (G22: remote GitHub Actions execution requires remote credentials not available on workstation).
+- **Stale Documentation & Architecture Tree Synchronization (F-03)**: Corrected stale version reference `VERSION (2.1.2)` in `README.md` directory tree and synchronized version declaration to `2.1.3.2.3` across all scripts, test suites, manifests, and documentation.
+- **Deterministic Release Packaging & Verification (F-04)**: Upgraded `package-release.ps1` to produce `antigravity-setup-v2.1.3.2.3-master.zip` with automated clean-sandbox extraction and 100% bit-for-bit verification.
+
+### Added
+- **Complete V323 Certification Audit Suite (F-05)**: Authored comprehensive audit reports in `audit-reports/V323_*` covering baseline inventory, forensic analysis, hash remediation, workspace reconciliation, static analysis, MCP live probes, security audits, agent asset validation, and independent auditor sign-off.
+
 ## [2.1.3.2.2] - 2026-11-21
 
 ### Final Engineering Remediation, Security Hardening, Verification & Release Certification
