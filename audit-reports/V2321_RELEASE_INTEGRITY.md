@@ -36,3 +36,4 @@ All files in the release distribution were verified using SHA-256 cryptographic 
 3. **Encoding:** The manifest `SHA256SUMS.txt` is encoded strictly in UTF-8 without Byte Order Mark (BOM).
 4. **Decoupled Verification:** `tests/Test-ReleaseIntegrity.ps1` runs with `-NoWriteEvidence`, ensuring that validating the manifest does not alter runtime evidence files or introduce self-modifying circular hash discrepancies.
 5. **Sandbox Extraction Verification:** The release packaging pipeline (`package-release.ps1`) automatically decompressed `antigravity-setup-v2.1.3.2.1-master.zip` into an isolated temporary directory and verified 100% integrity before granting release certification.
+

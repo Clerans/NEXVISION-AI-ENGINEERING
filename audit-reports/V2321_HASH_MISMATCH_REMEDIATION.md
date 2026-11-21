@@ -40,3 +40,4 @@ The previous independent audit detected 25 files in the workspace whose SHA-256 
 | `audit-reports/V232_*.md / .json` (19 files) | Report | Various | Various | Frozen in git prior to manifest generation |
 
 **Current Status:** All 25 mismatches resolved. Zero unexplained hash mismatches remain.
+
