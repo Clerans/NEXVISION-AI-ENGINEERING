@@ -53,3 +53,4 @@ The live MCP diagnostic subsystem in [`verify-setup.ps1`](file:///c:/Users/micha
 ## 4. Verification Verdict
 
 All 3 MCP servers operate strictly in compliance with Model Context Protocol specification `2024-11-05`. Zero connection drops, pipe hangs, or schema errors detected.
+

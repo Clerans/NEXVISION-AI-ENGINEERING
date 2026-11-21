@@ -1,4 +1,4 @@
-﻿# tests/Integration.Tests.ps1
+# tests/Integration.Tests.ps1
 # Automated Integration Test Suite for Antigravity Setup Toolkit (V2.1 Master Edition)
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent

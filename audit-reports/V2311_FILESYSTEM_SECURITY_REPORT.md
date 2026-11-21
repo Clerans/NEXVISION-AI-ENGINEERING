@@ -60,3 +60,4 @@ The filesystem security controls implemented in [`2-apply-to-project.ps1`](file:
 ## 3. Security Audit Verdict
 
 The filesystem isolation and reparse-point safeguards in Antigravity Setup V2.1.3.1 are robust, fail-closed, and verified against all tested directory traversal and privilege escalation vectors.
+

@@ -1,4 +1,4 @@
-﻿# tests/Run-Tests.ps1
+# tests/Run-Tests.ps1
 # Master Automated Regression Test Runner for Antigravity Setup Toolkit (V2.1.3.1 Master Edition)
 <#
 .SYNOPSIS

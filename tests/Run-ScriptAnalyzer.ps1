@@ -126,3 +126,4 @@ if ($errorsCount -gt 0) {
 
 Write-Host ">>> PSSCRIPTANALYZER PASSED (Zero mandatory rule errors) <<<`n" -ForegroundColor Green
 exit 0
+

@@ -63,3 +63,4 @@ All 191 active files in the workspace (excluding `.git` and `.backups`) were dis
 A complete backup of the baseline state has been captured in:
 `.backups/v2.1.3-baseline-20261121-194600`
 No user files or historical data were deleted.
+

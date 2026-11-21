@@ -79,3 +79,4 @@ The 212 warnings discovered by PSScriptAnalyzer fall exclusively into benign, ex
 ## 4. Certification Verdict
 
 PSScriptAnalyzer static analysis passes all release gates. Zero errors exist in the codebase.
+

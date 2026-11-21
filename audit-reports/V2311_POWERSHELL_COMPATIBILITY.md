@@ -55,3 +55,4 @@ All core lifecycle scripts:
 - [`package-release.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/package-release.ps1)
 
 were verified under `Set-StrictMode -Version 2.0`, confirming zero uninitialized variable lookups, zero invalid property references, and clean exit codes across all execution paths.
+
