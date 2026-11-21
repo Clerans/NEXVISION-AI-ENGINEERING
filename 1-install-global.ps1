@@ -1,5 +1,5 @@
 # 1-install-global.ps1
-# Production-Hardened Global Installer for Google Antigravity (V2.1.1 Master Edition - Windows PowerShell 5.1 & PowerShell 7+)
+# Production-Hardened Global Installer for Google Antigravity (V2.1.3 Master Edition - Windows PowerShell 5.1 & PowerShell 7+)
 # Provides safe process execution, transactional atomic MCP updates, structured logging, and verified skill discovery.
 <#
 .SYNOPSIS

@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.2 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.3 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.
@@ -17,13 +17,17 @@
 
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $false)][string]$TargetDirectory = (Split-Path $PSScriptRoot -Parent),
-    [Parameter(Mandatory = $false)][string]$ManifestPath,
+    [Parameter(Mandatory = $false)][string]$TargetDirectory = '',
+    [Parameter(Mandatory = $false)][string]$ManifestPath = '',
     [Parameter()][switch]$StrictInventory
 )
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
+
+if ([string]::IsNullOrWhiteSpace($TargetDirectory)) {
+    $TargetDirectory = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
+}
 
 $canonicalTarget = [System.IO.Path]::GetFullPath($TargetDirectory).TrimEnd('\', '/')
 if (-not $ManifestPath) {
@@ -31,7 +35,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.2)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan

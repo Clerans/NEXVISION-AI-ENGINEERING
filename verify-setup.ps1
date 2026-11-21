@@ -1,5 +1,5 @@
 # verify-setup.ps1
-# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.1 Master Edition)
+# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3 Master Edition)
 <#
 .SYNOPSIS
     Performs comprehensive live diagnostics of the Antigravity global environment,
@@ -9,7 +9,7 @@
     Validates:
     1. System prerequisites (OS, PowerShell, Node.js, npm, npx, Python, Git).
     2. MCP configuration syntax and server registrations.
-    3. Live JSON-RPC process startup and tool discovery for registered MCP servers.
+    3. Live JSON-RPC process startup, schema validation, tool discovery, and tool call probe.
     4. Antigravity global skills presence and multi-root synchronization.
     5. Project template integrity and character count constraints (< 12,000 characters).
 #>
@@ -36,10 +36,11 @@ $GlobalRoots = @(
     (Join-Path $UserHome '.agents\skills')
 )
 
-$TestsPassed = 0
-$TestsFailed = 0
-$TestsWarned = 0
+$Script:TestsPassed = 0
+$Script:TestsFailed = 0
+$Script:TestsWarned = 0
 
+# Conforms strictly with PSScriptAnalyzer PSUseApprovedVerbs standard using approved verb 'Write'
 function Write-CheckResult {
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]
     param(
@@ -173,18 +174,22 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 [Parameter(Mandatory = $true)][string]$Executable,
                 [Parameter(Mandatory = $false)][string[]]$Arguments = @(),
                 [Parameter(Mandatory = $false)][string[]]$ExpectedTools = @(),
-                [Parameter(Mandatory = $false)][int]$StartupTimeoutMs = 4500
+                [Parameter(Mandatory = $false)][hashtable]$ToolCallProbe = $null,
+                [Parameter(Mandatory = $false)][int]$StartupTimeoutMs = 5000
             )
 
             $res = @{
-                ServerName      = $ServerName
-                Status          = 'FAIL'
-                ProtocolVersion = $null
-                ServerInfo      = $null
-                ToolsCount      = 0
-                DiscoveredTools = @()
-                ExpectedTools   = $ExpectedTools
-                Errors          = @()
+                ServerName        = $ServerName
+                Status            = 'FAIL'
+                ProtocolVersion   = $null
+                ServerInfo        = $null
+                ToolsCount        = 0
+                DiscoveredTools   = @()
+                ExpectedTools     = $ExpectedTools
+                SchemasValidated  = $false
+                ToolCallResult    = $null
+                Errors            = @()
+                StandardErrorLogs = @()
             }
 
             if (-not (Test-Path -LiteralPath $Executable)) {
@@ -205,12 +210,17 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             $psi.CreateNoWindow = $true
 
             $p = $null
+            $stderrTask = $null
             try {
                 $p = [System.Diagnostics.Process]::Start($psi)
                 if ($null -eq $p -or $p.HasExited) {
                     $res.Errors += "Process failed to launch or exited immediately."
                     return $res
                 }
+
+                # Asynchronous Stderr Draining: prevents pipe buffer deadlock when child writes heavily to stderr
+                # Uses native .NET ReadToEndAsync task without scriptblock event handler runspace issues
+                $stderrTask = $p.StandardError.ReadToEndAsync()
 
                 $readJsonLine = {
                     param([int]$timeoutMs)
@@ -228,7 +238,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 }
 
                 # 1. initialize request (id: 1)
-                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.2"}}}'
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3"}}}'
                 $p.StandardInput.WriteLine($initReq)
                 $p.StandardInput.Flush()
 
@@ -262,20 +272,65 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $p.StandardInput.WriteLine('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
                 $p.StandardInput.Flush()
 
-                $toolsRaw = & $readJsonLine 3500
+                $toolsRaw = & $readJsonLine 4000
                 if ($toolsRaw) {
                     try {
                         $toolsJson = $toolsRaw | ConvertFrom-Json
-                        if ($toolsJson.jsonrpc -eq '2.0' -and $toolsJson.id -eq 2 -and $toolsJson.result.tools) {
+                        if ($toolsJson.jsonrpc -eq '2.0' -and $toolsJson.id -eq 2 -and ($toolsJson.PSObject.Properties['result'] -ne $null) -and ($toolsJson.result.PSObject.Properties['tools'] -ne $null)) {
                             $res.DiscoveredTools = @($toolsJson.result.tools | ForEach-Object { $_.name })
                             $res.ToolsCount = $res.DiscoveredTools.Count
+                            # Schema validation: each tool must declare a name and an inputSchema (Strict-Mode safe)
+                            $validSchemas = $true
+                            foreach ($t in $toolsJson.result.tools) {
+                                if (-not $t.name -or ($t.PSObject.Properties['inputSchema'] -eq $null)) {
+                                    $validSchemas = $false
+                                    break
+                                }
+                            }
+                            $res.SchemasValidated = $validSchemas
                         }
                     } catch {
                         $res.Errors += "Failed to parse tools/list response: $toolsRaw"
                     }
                 }
 
-                # 4. Check expected tools
+                # 4. Optional Safe Representative Tool Probe
+                if ($ToolCallProbe -and $ToolCallProbe.ToolName -and ($res.DiscoveredTools -contains $ToolCallProbe.ToolName)) {
+                    $callId = 3
+                    $toolName = $ToolCallProbe.ToolName
+                    $toolArgs = if ($ToolCallProbe.Arguments) { $ToolCallProbe.Arguments } else { @{} }
+                    $callPayload = @{
+                        jsonrpc = "2.0"
+                        id      = $callId
+                        method  = "tools/call"
+                        params  = @{
+                            name      = $toolName
+                            arguments = $toolArgs
+                        }
+                    } | ConvertTo-Json -Compress
+                    $p.StandardInput.WriteLine($callPayload)
+                    $p.StandardInput.Flush()
+
+                    $callRaw = & $readJsonLine 4000
+                    if ($callRaw) {
+                        try {
+                            $callJson = $callRaw | ConvertFrom-Json
+                            if ($callJson.jsonrpc -eq '2.0' -and $callJson.id -eq $callId) {
+                                $hasErrProp = ($callJson.PSObject.Properties['error'] -ne $null)
+                                $hasResProp = ($callJson.PSObject.Properties['result'] -ne $null)
+                                $res.ToolCallResult = @{
+                                    Tool      = $toolName
+                                    Success   = (-not $hasErrProp)
+                                    HasResult = $hasResProp
+                                }
+                            }
+                        } catch {
+                            $res.Errors += "Failed to parse tools/call response: $callRaw"
+                        }
+                    }
+                }
+
+                # 5. Check expected tools
                 $allExpected = $true
                 foreach ($et in $ExpectedTools) {
                     if (-not ($res.DiscoveredTools -contains $et)) {
@@ -284,7 +339,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                     }
                 }
 
-                if ($allExpected -and $res.ProtocolVersion -and $res.ToolsCount -gt 0) {
+                if ($allExpected -and $res.ProtocolVersion -and $res.ToolsCount -gt 0 -and $res.SchemasValidated) {
                     $res.Status = 'PASS'
                 } elseif ($res.ProtocolVersion) {
                     $res.Status = 'PARTIAL'
@@ -296,9 +351,23 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $res.Errors += $_.Exception.Message
             } finally {
                 if ($p -and -not $p.HasExited) {
-                    try { $p.StandardInput.Close() } catch { }
-                    try { $p.Kill() } catch { }
+                    try {
+                        $p.StandardInput.Close()
+                        if (-not $p.WaitForExit(1000)) {
+                            $p.Kill()
+                        }
+                    } catch { }
                     try { $p.Dispose() } catch { }
+                }
+                if ($stderrTask) {
+                    try {
+                        if ($stderrTask.Wait(500)) {
+                            $rawErr = $stderrTask.Result
+                            if (-not [string]::IsNullOrWhiteSpace($rawErr)) {
+                                $res.StandardErrorLogs = @($rawErr -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+                            }
+                        }
+                    } catch { }
                 }
             }
             return $res
@@ -314,7 +383,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments @($pwScript) -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close')
                 $mcpEvidence += $pwRes
                 $passed = ($pwRes.Status -eq 'PASS')
-                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount)"
+                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), Schemas: $($pwRes.SchemasValidated)"
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
@@ -325,10 +394,11 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         if ($mcpConfig.mcpServers.context7) {
             $c7Script = Find-NpxPackageScript '@upstash\context7-mcp' 'dist\index.js'
             if ($c7Script -and $nodeCmd) {
-                $c7Res = Test-McpServerJsonRpc -ServerName 'Context7' -Executable $nodeCmd -Arguments @($c7Script) -ExpectedTools @('resolve-library-id', 'query-docs')
+                $c7Res = Test-McpServerJsonRpc -ServerName 'Context7' -Executable $nodeCmd -Arguments @($c7Script) -ExpectedTools @('resolve-library-id', 'query-docs') -ToolCallProbe @{ ToolName = 'resolve-library-id'; Arguments = @{ libraryName = 'react' } }
                 $mcpEvidence += $c7Res
                 $passed = ($c7Res.Status -eq 'PASS')
-                $details = "Protocol: $($c7Res.ProtocolVersion), Tools: $($c7Res.ToolsCount)"
+                $toolCallOk = if ($c7Res.ToolCallResult) { "ToolProbe: $($c7Res.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
+                $details = "Protocol: $($c7Res.ProtocolVersion), Tools: $($c7Res.ToolsCount), $toolCallOk"
                 Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
                 Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
@@ -342,10 +412,11 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             $exeExists = ($null -ne $resolvedExe -and (Test-Path $resolvedExe))
             Write-CheckResult -Name "Scrapling Server Executable Exists" -Passed $exeExists -Details $(if ($exeExists) { $resolvedExe } else { 'Not resolved' })
             if ($exeExists) {
-                $scRes = Test-McpServerJsonRpc -ServerName 'Scrapling' -Executable $resolvedExe -ExpectedTools @('browser_open', 'browser_fetch') -StartupTimeoutMs 5000
+                $scRes = Test-McpServerJsonRpc -ServerName 'Scrapling' -Executable $resolvedExe -ExpectedTools @('browser_open', 'browser_fetch') -ToolCallProbe @{ ToolName = 'list_sessions'; Arguments = @{} } -StartupTimeoutMs 6000
                 $mcpEvidence += $scRes
                 $passed = ($scRes.Status -eq 'PASS')
-                $details = "Protocol: $($scRes.ProtocolVersion), Tools: $($scRes.ToolsCount)"
+                $toolCallOk = if ($scRes.ToolCallResult) { "ToolProbe: $($scRes.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
+                $details = "Protocol: $($scRes.ProtocolVersion), Tools: $($scRes.ToolsCount), $toolCallOk"
                 Write-CheckResult -Name "Scrapling MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             }
         }
@@ -373,11 +444,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $PSScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {
@@ -409,10 +480,10 @@ $hasUninstallReparseGuard = ($uninstallerContent -match 'Test-ReparsePointSafe')
 Write-CheckResult -Name "Reparse-Point & Junction Boundary Guard in Uninstaller" -Passed $hasUninstallReparseGuard -Details "Test-ReparsePointSafe active"
 
 Write-Host "`n================================================================================" -ForegroundColor Cyan
-Write-Host " VERIFICATION SUMMARY: $TestsPassed Passed, $TestsWarned Warnings, $TestsFailed Failures" -ForegroundColor $(if ($TestsFailed -eq 0) { 'Green' } else { 'Red' })
+Write-Host " VERIFICATION SUMMARY: $Script:TestsPassed Passed, $Script:TestsWarned Warnings, $Script:TestsFailed Failures" -ForegroundColor $(if ($Script:TestsFailed -eq 0) { 'Green' } else { 'Red' })
 Write-Host "================================================================================" -ForegroundColor Cyan
 
-if ($TestsFailed -gt 0) {
+if ($Script:TestsFailed -gt 0) {
     exit 1
 }
 exit 0

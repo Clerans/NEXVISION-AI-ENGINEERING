@@ -17,7 +17,7 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
             
             (Test-Path $manifestPath) | Should Be $true
             $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
-            $manifest.toolkitVersion | Should Be '2.1.1'
+            $manifest.toolkitVersion | Should Be '2.1.3'
             $manifest.totalFiles | Should Be 63
             $manifest.files.Count | Should Be 63
         }

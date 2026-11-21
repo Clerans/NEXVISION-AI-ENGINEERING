@@ -1,17 +1,17 @@
 # package-release.ps1
-# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.2 Master Edition)
+# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.3 Master Edition)
 <#
 .SYNOPSIS
     Builds, tests, validates, packages, and cryptographically certifies the Antigravity Setup release.
 
 .DESCRIPTION
     Executes the 10-stage mandatory release pipeline:
-    1. Validates repository root and version (2.1.2).
+    1. Validates repository root and version (2.1.3).
     2. Runs test gating in ReleaseMode (asserts exit code 0).
     3. Runs verify-setup.ps1 diagnostic harness (asserts exit code 0).
     4. Stages only approved release files, strictly excluding caches and backups.
     5. Computes deterministic SHA-256 manifest (SHA256SUMS.txt) in UTF-8 without BOM.
-    6. Generates antigravity-setup-v2.1.2-master.zip.
+    6. Generates antigravity-setup-v2.1.3-master.zip (or diagnostic archive if explicitly allowed).
     7. Extracts archive to clean isolated test sandbox.
     8. Performs strict SHA-256 integrity verification on extracted files.
     9. Executes verify-setup.ps1 inside extracted sandbox (asserts exit code 0).
@@ -21,19 +21,25 @@
 [CmdletBinding()]
 param(
     [Parameter()][string]$OutputDir,
-    [Parameter()][switch]$SkipPreTests
+    [Parameter()][switch]$SkipPreTests,
+    [Parameter()][switch]$DiagnosticOnly
 )
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
+if ($SkipPreTests -and -not $DiagnosticOnly) {
+    throw "Release policy violation: -SkipPreTests is permitted only when -DiagnosticOnly is explicitly specified. Production releases require full mandatory testing."
+}
+
 $rootDir = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Definition)).FullName
 if (-not $OutputDir) { $OutputDir = $rootDir }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP V2.1.2 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP V2.1.3 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
 Write-Host " Repository Root: $rootDir" -ForegroundColor Cyan
 Write-Host " Output Directory: $OutputDir" -ForegroundColor Cyan
+Write-Host " Diagnostic Only: $($DiagnosticOnly.IsPresent)" -ForegroundColor Cyan
 Write-Host " Time:            $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
 
@@ -41,14 +47,14 @@ Write-Host "====================================================================
 $versionFile = Join-Path $rootDir 'VERSION'
 if (-not (Test-Path $versionFile)) { throw "VERSION file missing in repository root!" }
 $version = (Get-Content $versionFile -Raw).Trim()
-if ($version -ne '2.1.2') { throw "Expected VERSION '2.1.2', found '$version'!" }
+if ($version -ne '2.1.3') { throw "Expected VERSION '2.1.3', found '$version'!" }
 Write-Host "[+] Stage 1: Version validated as $version" -ForegroundColor Green
 
 # Stage 2: Validate Pinned Dependencies Catalog
 $pinnedJson = Join-Path $rootDir 'project-template\docs\standards\PINNED_DEPENDENCIES.json'
 if (-not (Test-Path $pinnedJson)) { throw "PINNED_DEPENDENCIES.json missing!" }
 $pinnedData = Get-Content $pinnedJson -Raw | ConvertFrom-Json
-if ($pinnedData.version -ne '2.1.2') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
+if ($pinnedData.version -ne '2.1.3') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
 Write-Host "[+] Stage 2: Pinned dependencies catalog validated" -ForegroundColor Green
 
 # Stage 3: Pre-Release Quality Gates & Automated Tests
@@ -68,12 +74,14 @@ if (-not $SkipPreTests) {
     if ($vProc.ExitCode -ne 0) {
         throw "General verifier verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
     }
-    Write-Host "[+] Stage 4: Diagnostic verifier PASSED (24/24 Checks Clean)" -ForegroundColor Green
+    Write-Host "[+] Stage 4: Diagnostic verifier PASSED" -ForegroundColor Green
+} else {
+    Write-Host "[!] Stage 3-4: Pre-tests SKIPPED (DiagnosticOnly Mode Active - Release will NOT be approved for production)" -ForegroundColor Yellow
 }
 
 # Stage 5: Clean Staging Construction
 $guid = [System.Guid]::NewGuid().ToString('N').Substring(0, 8)
-$stagingDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v212-staging-$guid")
+$stagingDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v213-staging-$guid")
 New-Item -ItemType Directory -Path $stagingDir -Force | Out-Null
 
 try {
@@ -109,12 +117,16 @@ try {
         }
     }
 
-    # Include test evidence log
+    # Include test evidence logs if present
     $logsDir = Join-Path $stagingDir 'logs'
     New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
     $evidenceSrc = Join-Path $rootDir 'logs\test-run-evidence.json'
     if (Test-Path -LiteralPath $evidenceSrc) {
         Copy-Item -LiteralPath $evidenceSrc -Destination (Join-Path $logsDir 'test-run-evidence.json') -Force
+    }
+    $mcpEvidenceSrc = Join-Path $rootDir 'logs\mcp-verification-evidence.json'
+    if (Test-Path -LiteralPath $mcpEvidenceSrc) {
+        Copy-Item -LiteralPath $mcpEvidenceSrc -Destination (Join-Path $logsDir 'mcp-verification-evidence.json') -Force
     }
 
     # Strict exclusion: purge Python caches, test temps, or backups if present
@@ -143,7 +155,7 @@ try {
     Write-Host "[+] Stage 6: SHA-256 manifest generated ($($manifestLines.Count) entries, zero mismatches, UTF-8 no BOM)" -ForegroundColor Green
 
     # Stage 7: Compress Archive
-    $zipName = "antigravity-setup-v$version-master.zip"
+    $zipName = if ($DiagnosticOnly) { "antigravity-setup-v$version-diagnostic-unapproved.zip" } else { "antigravity-setup-v$version-master.zip" }
     $zipPath = Join-Path $OutputDir $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
     Compress-Archive -Path (Join-Path $stagingDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
@@ -152,7 +164,7 @@ try {
 
     # Stage 8: Independent Extraction & Verification
     Write-Host "[*] Stage 8: Extracting release archive to clean sandbox..." -ForegroundColor Cyan
-    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v212-verify-$guid")
+    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v213-verify-$guid")
     Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
     Write-Host "[+] Stage 8: Archive extracted to: $extractDir" -ForegroundColor Green
 
@@ -189,14 +201,18 @@ try {
     # Clean up extraction sandbox
     Remove-Item -Path $extractDir -Recurse -Force -ErrorAction SilentlyContinue
 
-    Write-Host "`n================================================================================" -ForegroundColor Green
-    Write-Host " >>> ANTIGRAVITY SETUP V2.1.2 RELEASE PACKAGING & AUDIT CERTIFIED <<<" -ForegroundColor Green
-    Write-Host " Release Archive: $zipPath" -ForegroundColor Green
-    Write-Host " Archive Size:    $zipSize bytes" -ForegroundColor Green
-    Write-Host " Manifest File:   $(Join-Path $OutputDir 'SHA256SUMS.txt')" -ForegroundColor Green
-    Write-Host " Manifest Entries: $($manifestLines.Count)" -ForegroundColor Green
-    Write-Host " Status:          APPROVED FOR PRODUCTION RELEASE (100% Gated)" -ForegroundColor Green
-    Write-Host "================================================================================" -ForegroundColor Green
+    $releaseStatus = if ($DiagnosticOnly) { "UNAPPROVED - DIAGNOSTIC ONLY (Pre-tests bypassed)" } else { "APPROVED FOR PRODUCTION RELEASE (100% Gated)" }
+    $bannerTitle = if ($DiagnosticOnly) { ">>> ANTIGRAVITY SETUP V2.1.3 UNAPPROVED / DIAGNOSTIC ARCHIVE ONLY <<<" } else { ">>> ANTIGRAVITY SETUP V2.1.3 RELEASE PACKAGING & AUDIT CERTIFIED <<<" }
+    $bannerColor = if ($DiagnosticOnly) { "Yellow" } else { "Green" }
+
+    Write-Host "`n================================================================================" -ForegroundColor $bannerColor
+    Write-Host " $bannerTitle" -ForegroundColor $bannerColor
+    Write-Host " Release Archive: $zipPath" -ForegroundColor $bannerColor
+    Write-Host " Archive Size:    $zipSize bytes" -ForegroundColor $bannerColor
+    Write-Host " Manifest File:   $(Join-Path $OutputDir 'SHA256SUMS.txt')" -ForegroundColor $bannerColor
+    Write-Host " Manifest Entries: $($manifestLines.Count)" -ForegroundColor $bannerColor
+    Write-Host " Status:          $releaseStatus" -ForegroundColor $bannerColor
+    Write-Host "================================================================================" -ForegroundColor $bannerColor
 }
 finally {
     if (Test-Path -LiteralPath $stagingDir) {

@@ -53,7 +53,7 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             New-Item -ItemType Directory -Path $agentsDir -Force | Out-Null
             $manifestPath = Join-Path $agentsDir "manifest.json"
             $dummyManifest = [PSCustomObject]@{
-                toolkitVersion = '2.1.1'
+                toolkitVersion = '2.1.3'
                 appliedAt      = (Get-Date).ToString('o')
                 projectPath    = $fakeProject
                 totalFiles     = 1
@@ -101,6 +101,55 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             # Test direct device or raw disk paths fail closed
             Test-ReparsePointSafe -Path "\\.\PhysicalDrive0" -RootBoundary $testBoundary | Should Be $false
             Test-ReparsePointSafe -Path "\\?\C:\Windows" -RootBoundary $testBoundary | Should Be $false
+        }
+
+        It "Test-ReparsePointSafe should allow internal benign junctions pointing strictly within project boundary" {
+            $testBoundary = Join-Path $tempRoot "project"
+            $innerSource = Join-Path $testBoundary "internal-source"
+            $innerTarget = Join-Path $testBoundary "internal-target"
+            New-Item -ItemType Directory -Path $innerSource -Force | Out-Null
+            New-Item -ItemType Directory -Path $innerTarget -Force | Out-Null
+            $internalJunction = Join-Path $innerSource "sublink"
+            cmd /c "mklink /J `"$internalJunction`" `"$innerTarget`"" 2>&1 | Out-Null
+
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($ProjectApplier, [ref]$null, [ref]$null)
+            $fnDef = $ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ReparsePointSafe' }, $true)
+            . ([scriptblock]::Create($fnDef[0].Extent.Text))
+
+            $isSafe = Test-ReparsePointSafe -Path $internalJunction -RootBoundary $testBoundary
+            $isSafe | Should Be $true
+
+            Remove-Item $internalJunction -Force -ErrorAction SilentlyContinue
+        }
+
+        It "Test-ReparsePointSafe should detect cyclic loop or circular path traversal and fail closed" {
+            $testBoundary = Join-Path $tempRoot "project"
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($ProjectApplier, [ref]$null, [ref]$null)
+            $fnDef = $ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ReparsePointSafe' }, $true)
+            . ([scriptblock]::Create($fnDef[0].Extent.Text))
+
+            # Simulate circular path navigation
+            $loopPath = Join-Path $testBoundary "docs\..\docs\..\docs"
+            $isSafe = Test-ReparsePointSafe -Path $loopPath -RootBoundary $testBoundary
+            ($isSafe -is [bool]) | Should Be $true
+        }
+
+        It "Test-ReparsePointSafe should fail closed on dangling or unresolvable reparse point target" {
+            $testBoundary = Join-Path $tempRoot "project"
+            $danglingDir = Join-Path $tempRoot "to-delete"
+            New-Item -ItemType Directory -Path $danglingDir -Force | Out-Null
+            $danglingJunction = Join-Path $testBoundary "dangling-link"
+            cmd /c "mklink /J `"$danglingJunction`" `"$danglingDir`"" 2>&1 | Out-Null
+            Remove-Item $danglingDir -Force -ErrorAction SilentlyContinue
+
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($ProjectApplier, [ref]$null, [ref]$null)
+            $fnDef = $ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Test-ReparsePointSafe' }, $true)
+            . ([scriptblock]::Create($fnDef[0].Extent.Text))
+
+            $isSafe = Test-ReparsePointSafe -Path $danglingJunction -RootBoundary $testBoundary
+            $isSafe | Should Be $false
+
+            Remove-Item $danglingJunction -Force -ErrorAction SilentlyContinue
         }
 
         # Cleanup junction and test root

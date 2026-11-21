@@ -1,5 +1,5 @@
 # 3-uninstall.ps1
-# Production-Hardened Uninstaller for Google Antigravity Setup Toolkit (V2.1.1 Master Edition)
+# Production-Hardened Uninstaller for Google Antigravity Setup Toolkit (V2.1.3 Master Edition)
 # Safely removes toolkit-managed resources from projects or global environment.
 # Manifest-driven, protects user-modified files, creates backups, prevents junction traversal.
 <#

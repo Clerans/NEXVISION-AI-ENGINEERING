@@ -54,7 +54,7 @@ Describe "Antigravity Setup - Unit Tests" {
             $depFile = Join-Path $templateDir 'docs\standards\PINNED_DEPENDENCIES.json'
             (Test-Path $depFile) | Should Be $true
             $json = Get-Content $depFile -Raw | ConvertFrom-Json
-            $json.version | Should Be '2.1.2'
+            $json.version | Should Be '2.1.3'
             $json.dependencies.playwrightMcp.pinnedVersion | Should Be '0.0.82'
             $json.dependencies.context7Mcp.pinnedVersion | Should Be '4.7.3'
             $json.dependencies.scraplingAi.pinnedVersion | Should Be '0.5.1'
@@ -217,5 +217,14 @@ Describe "Antigravity Setup - Unit Tests" {
         }
 
         Remove-Item -Path $testEnvDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    Context "6. Release Pipeline Bypass Protection" {
+        $packagerScript = Join-Path $RepoRoot 'package-release.ps1'
+
+        It "package-release.ps1 should throw and fail closed when -SkipPreTests is passed without -DiagnosticOnly" {
+            $output = powershell -ExecutionPolicy Bypass -Command "& '$packagerScript' -SkipPreTests" 2>&1 | Out-String
+            $output | Should Match "Release policy violation: -SkipPreTests is permitted only when -DiagnosticOnly is explicitly specified"
+        }
     }
 }

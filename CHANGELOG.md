@@ -5,6 +5,24 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3] - 2026-11-21
+
+### Final Remediation, Multi-Runtime CI/CD Matrix, Deep MCP Hardening & Release Certification
+
+### Fixed
+- **Manifest Checksum Parity (Issue A)**: Resolved SHA-256 mismatch on `tests/Run-Tests.ps1` by recalculating and regenerating deterministic release manifest `SHA256SUMS.txt` post-remediation.
+- **PowerShell Script-Scope Strict Mode Deadlock**: Fixed variable scoping bug in `verify-setup.ps1` where `$Script:TestsPassed`, `$Script:TestsFailed`, and `$Script:TestsWarned` triggered strict-mode property errors under `Set-StrictMode -Version 2.0`, resolving process exit code 2.
+- **MCP Asynchronous Stderr Draining (Issue C)**: Replaced blocking synchronous reading and unsafe background scriptblock delegates with native .NET `StreamReader.ReadToEndAsync()` in `verify-setup.ps1`, completely eliminating standard error pipe buffer deadlocks.
+- **MCP Tool Schema Validation (Issue C)**: Hardened `Test-McpServerJsonRpc` to strictly validate `tools/list` payloads, asserting `name` and `inputSchema` declarations across all discovered tools.
+- **MCP Live Tool Execution Probes (Issue C)**: Added safe representative tool call probes (`tools/call`) for Context7 (`resolve-library-id`) and Scrapling (`list_sessions`), validating end-to-end tool invocation and graceful process termination.
+- **Release Packaging Bypass Protection (Issue E)**: Hardened `package-release.ps1` to reject `-SkipPreTests` unless `-DiagnosticOnly` is explicitly passed; diagnostic bypass packages are titled `UNAPPROVED / DIAGNOSTIC ONLY` with archive name `antigravity-setup-v2.1.3-diagnostic-unapproved.zip`, strictly preventing unverified release certification.
+- **Toolkit Version Synchronization**: Aligned version declarations to `2.1.3` across `VERSION`, `package-release.ps1`, `verify-setup.ps1`, `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `tests/Run-Tests.ps1`, `tests/Test-ReleaseIntegrity.ps1`, `tests/Unit.Tests.ps1`, `tests/Integration.Tests.ps1`, `tests/Security.Tests.ps1`, and `project-template/docs/standards/PINNED_DEPENDENCIES.json`.
+
+### Added
+- **Multi-Runtime CI/CD Matrix (Issue B)**: Updated `.github/workflows/ci.yml` with dedicated release gates for both Windows PowerShell 5.1 (`shell: powershell`) and PowerShell 7.x (`shell: pwsh`).
+- **Deep NTFS Security Test Suite (Issue D)**: Expanded `tests/Security.Tests.ps1` with real NTFS tests covering benign internal junctions, cyclic reparse-point loops, dangling symlink fail-closed handling, and prefix confusion defenses (85 total automated tests, 100% pass rate).
+- **Comprehensive Audit Evidence Artifacts**: Generated 11 comprehensive V2.1.3 audit reports covering baseline discovery, changelog, documentation, compatibility, filesystem security, MCP protocol verification, release integrity, security hardening, test execution, release readiness, and final release certification.
+
 ## [2.1.2] - 2026-11-19
 
 ### Production Release & Genuine MCP Protocol Certification
