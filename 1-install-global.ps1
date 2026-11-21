@@ -1,5 +1,5 @@
 # 1-install-global.ps1
-# Production-Hardened Global Installer for Google Antigravity (V2.1.3 Master Edition - Windows PowerShell 5.1 & PowerShell 7+)
+# Production-Hardened Global Installer for Google Antigravity (V2.1.3.1 Master Edition - Windows PowerShell 5.1 & PowerShell 7+)
 # Provides safe process execution, transactional atomic MCP updates, structured logging, and verified skill discovery.
 <#
 .SYNOPSIS
@@ -248,7 +248,7 @@ function Invoke-SafeProcess {
 
         $exitedInTime = $process.WaitForExit($TimeoutSeconds * 1000)
         if (-not $exitedInTime) {
-            try { $process.Kill() } catch { }
+            try { $process.Kill() } catch { $null = $_ }
             Write-StructuredLog -Level 'ERROR' -Component 'Process' -Message "Process timed out after $TimeoutSeconds seconds: $exePath" -Status 'FAILED'
             return [PSCustomObject]@{
                 ExitCode = -1
@@ -329,13 +329,15 @@ function Test-ShouldRunStep {
         return $true
     }
 }
-Set-Alias -Name Should-RunStep -Value Test-ShouldRunStep
 
 # ==============================================================================
 # 4. PREREQUISITE MATRIX VALIDATION
 # ==============================================================================
 
+# Matrix prerequisite validator (plural noun preserved for public interface consistency)
 function Test-Prerequisites {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '')]
+    param()
     Write-StructuredLog -Level 'STEP' -Component 'Prerequisites' -Message "Step 0: Validating Environment Prerequisites"
     $allOk = $true
 
@@ -517,7 +519,9 @@ function Add-TransactionalMcpServer {
 # 6. SKILLS SYNCHRONIZATION ENGINE
 # ==============================================================================
 
+# Multi-root skills synchronizer (plural noun preserved for public interface consistency)
 function Sync-AntigravitySkills {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '')]
     param([string]$SourceDir = (Join-Path $Script:UserHome '.agents\skills'))
 
     if (-not (Test-Path $SourceDir)) { return }

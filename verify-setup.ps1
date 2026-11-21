@@ -1,5 +1,5 @@
 # verify-setup.ps1
-# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3 Master Edition)
+# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.1 Master Edition)
 <#
 .SYNOPSIS
     Performs comprehensive live diagnostics of the Antigravity global environment,
@@ -94,7 +94,9 @@ foreach ($tool in @('node', 'npm', 'npx')) {
             $p = [System.Diagnostics.Process]::Start($psi)
             $ver = ($p.StandardOutput.ReadToEnd()).Trim()
             $null = $p.WaitForExit(5000)
-        } catch { }
+        } catch {
+            $ver = 'Unknown'
+        }
     }
     Write-CheckResult -Name "Tool Availability: $tool" -Passed $hasCmd -Details $ver
 }
@@ -238,7 +240,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 }
 
                 # 1. initialize request (id: 1)
-                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3"}}}'
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.1"}}}'
                 $p.StandardInput.WriteLine($initReq)
                 $p.StandardInput.Flush()
 
@@ -276,13 +278,15 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 if ($toolsRaw) {
                     try {
                         $toolsJson = $toolsRaw | ConvertFrom-Json
-                        if ($toolsJson.jsonrpc -eq '2.0' -and $toolsJson.id -eq 2 -and ($toolsJson.PSObject.Properties['result'] -ne $null) -and ($toolsJson.result.PSObject.Properties['tools'] -ne $null)) {
+                        if ($toolsJson.jsonrpc -eq '2.0' -and $toolsJson.id -eq 2 -and ($null -ne $toolsJson.PSObject.Properties['result']) -and ($null -ne $toolsJson.result.PSObject.Properties['tools'])) {
                             $res.DiscoveredTools = @($toolsJson.result.tools | ForEach-Object { $_.name })
                             $res.ToolsCount = $res.DiscoveredTools.Count
+                            $res.PaginationSupported = ($null -ne $toolsJson.result.PSObject.Properties['nextCursor'])
+                            $res.HasMorePages = if ($res.PaginationSupported -and $toolsJson.result.nextCursor) { $true } else { $false }
                             # Schema validation: each tool must declare a name and an inputSchema (Strict-Mode safe)
                             $validSchemas = $true
                             foreach ($t in $toolsJson.result.tools) {
-                                if (-not $t.name -or ($t.PSObject.Properties['inputSchema'] -eq $null)) {
+                                if (-not $t.name -or ($null -eq $t.PSObject.Properties['inputSchema'])) {
                                     $validSchemas = $false
                                     break
                                 }
@@ -316,8 +320,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                         try {
                             $callJson = $callRaw | ConvertFrom-Json
                             if ($callJson.jsonrpc -eq '2.0' -and $callJson.id -eq $callId) {
-                                $hasErrProp = ($callJson.PSObject.Properties['error'] -ne $null)
-                                $hasResProp = ($callJson.PSObject.Properties['result'] -ne $null)
+                                $hasErrProp = ($null -ne $callJson.PSObject.Properties['error'])
+                                $hasResProp = ($null -ne $callJson.PSObject.Properties['result'])
                                 $res.ToolCallResult = @{
                                     Tool      = $toolName
                                     Success   = (-not $hasErrProp)
@@ -356,8 +360,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                         if (-not $p.WaitForExit(1000)) {
                             $p.Kill()
                         }
-                    } catch { }
-                    try { $p.Dispose() } catch { }
+                    } catch { $null = $_ }
+                    try { $p.Dispose() } catch { $null = $_ }
                 }
                 if ($stderrTask) {
                     try {
@@ -367,7 +371,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                                 $res.StandardErrorLogs = @($rawErr -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
                             }
                         }
-                    } catch { }
+                    } catch { $null = $_ }
                 }
             }
             return $res
@@ -427,7 +431,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             if (-not (Test-Path $logsDir)) { New-Item -ItemType Directory -Path $logsDir -Force | Out-Null }
             $evidencePath = Join-Path $logsDir 'mcp-verification-evidence.json'
             $mcpEvidence | ConvertTo-Json -Depth 5 | Out-File -FilePath $evidencePath -Encoding utf8
-        } catch { }
+        } catch { $null = $_ }
     }
 }
 
@@ -444,11 +448,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1.3 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.1 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.1)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {

@@ -53,7 +53,7 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             New-Item -ItemType Directory -Path $agentsDir -Force | Out-Null
             $manifestPath = Join-Path $agentsDir "manifest.json"
             $dummyManifest = [PSCustomObject]@{
-                toolkitVersion = '2.1.3'
+                toolkitVersion = '2.1.3.1'
                 appliedAt      = (Get-Date).ToString('o')
                 projectPath    = $fakeProject
                 totalFiles     = 1

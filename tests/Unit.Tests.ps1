@@ -1,5 +1,5 @@
 # tests/Unit.Tests.ps1
-# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3 Master Edition)
+# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3.1 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
 $GlobalInstaller = Join-Path $RepoRoot '1-install-global.ps1'
@@ -54,7 +54,7 @@ Describe "Antigravity Setup - Unit Tests" {
             $depFile = Join-Path $templateDir 'docs\standards\PINNED_DEPENDENCIES.json'
             (Test-Path $depFile) | Should Be $true
             $json = Get-Content $depFile -Raw | ConvertFrom-Json
-            $json.version | Should Be '2.1.3'
+            $json.version | Should Be '2.1.3.1'
             $json.dependencies.playwrightMcp.pinnedVersion | Should Be '0.0.82'
             $json.dependencies.context7Mcp.pinnedVersion | Should Be '4.7.3'
             $json.dependencies.scraplingAi.pinnedVersion | Should Be '0.5.1'
@@ -217,6 +217,16 @@ Describe "Antigravity Setup - Unit Tests" {
             Remove-Item -Path $unmanifested -Force -ErrorAction SilentlyContinue
         }
 
+        It "Strict inventory detects unexpected unmanifested log files in logs directory" {
+            $testLogsDir = Join-Path $testEnvDir 'logs'
+            New-Item -ItemType Directory -Path $testLogsDir -Force | Out-Null
+            $unmanifestedLog = Join-Path $testLogsDir 'unmanifested-audit.json'
+            Set-Content -Path $unmanifestedLog -Value '{"tampered":true}' -Encoding utf8
+            $null = powershell -ExecutionPolicy Bypass -File $integrityScript -TargetDirectory $testEnvDir -ManifestPath $manifestPath -StrictInventory 2>&1
+            $LASTEXITCODE | Should Be 1
+            Remove-Item -Path $testLogsDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+
         Remove-Item -Path $testEnvDir -Recurse -Force -ErrorAction SilentlyContinue
     }
 
@@ -226,6 +236,15 @@ Describe "Antigravity Setup - Unit Tests" {
         It "package-release.ps1 should throw and fail closed when -SkipPreTests is passed without -DiagnosticOnly" {
             $output = powershell -ExecutionPolicy Bypass -Command "& '$packagerScript' -SkipPreTests" 2>&1 | Out-String
             $output | Should Match "Release policy violation: -SkipPreTests is permitted only when -DiagnosticOnly is explicitly specified"
+        }
+    }
+
+    Context "7. PSScriptAnalyzer Static Analysis Gating" {
+        $analyzerScript = Join-Path $PSScriptRoot 'Run-ScriptAnalyzer.ps1'
+
+        It "Run-ScriptAnalyzer.ps1 should pass with exit code 0 and zero mandatory errors" {
+            $null = powershell -ExecutionPolicy Bypass -File $analyzerScript
+            $LASTEXITCODE | Should Be 0
         }
     }
 }

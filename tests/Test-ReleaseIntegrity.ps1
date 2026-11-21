@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.3 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.3.1 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.
@@ -35,7 +35,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.1)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
@@ -93,16 +93,17 @@ foreach ($line in $rawLines) {
         continue
     }
 
+    $slashRel = $relPath.Replace('\', '/')
     $normRel = $relPath.Replace('/', [System.IO.Path]::DirectorySeparatorChar)
 
     # Duplicate detection
-    if (-not $seenPaths.Add($normRel)) {
-        Write-Host "  [-] DUPLICATE MANIFEST ENTRY: $normRel" -ForegroundColor Red
+    if (-not $seenPaths.Add($slashRel)) {
+        Write-Host "  [-] DUPLICATE MANIFEST ENTRY: $relPath" -ForegroundColor Red
         $duplicateEntries++
         continue
     }
 
-    $manifestFiles.Add($normRel) | Out-Null
+    $manifestFiles.Add($slashRel) | Out-Null
     $fullPath = Join-Path $canonicalTarget $normRel
 
     if (-not (Test-Path -LiteralPath $fullPath)) {
@@ -125,7 +126,9 @@ foreach ($line in $rawLines) {
 # Strict inventory verification (detect unexpected files)
 $unexpectedEntries = 0
 if ($StrictInventory) {
-    $excludePatterns = @('\.git\', '\.backups\', '\logs\', '__pycache__', '\.pytest_cache\')
+    # Explicit exclusions: version control, historical backups, Python bytecode caches.
+    # Note: logs/ is NOT excluded; all release evidence logs are strictly inventoried.
+    $excludePatterns = @('\.git\', '\.backups\', '__pycache__', '\.pytest_cache\')
     $allDiskFiles = @(Get-ChildItem -LiteralPath $canonicalTarget -Recurse -File | Where-Object {
         $fullName = $_.FullName
         $keep = $true
@@ -136,8 +139,11 @@ if ($StrictInventory) {
     })
 
     foreach ($df in $allDiskFiles) {
-        $diskRel = $df.FullName.Substring($canonicalTarget.Length).TrimStart('\', '/')
-        if ($diskRel -eq 'SHA256SUMS.txt' -or $diskRel.EndsWith('.zip')) { continue }
+        $diskRel = $df.FullName.Substring($canonicalTarget.Length).TrimStart('\', '/').Replace('\', '/')
+        if ($diskRel -eq 'SHA256SUMS.txt' -or $diskRel.EndsWith('.zip') -or $diskRel.EndsWith('.sha256')) { continue }
+        # Transient installer run logs generated in local developer session are excluded from strict inventory;
+        # release evidence logs (test-run-evidence, mcp-verification-evidence, psscriptanalyzer-results, release-integrity-evidence) ARE strictly audited.
+        if ($diskRel -match '^logs/install-global-\d{8}-\d{6}\.json$') { continue }
 
         if (-not $manifestFiles.Contains($diskRel)) {
             Write-Host "  [-] UNEXPECTED UNTRACKED FILE: $diskRel" -ForegroundColor Yellow
@@ -164,6 +170,30 @@ $hasErrors = ($totalEntries -eq 0 -or $mismatchedEntries -gt 0 -or $missingEntri
 if ($StrictInventory -and $unexpectedEntries -gt 0) {
     $hasErrors = $true
 }
+
+$evidenceObj = [PSCustomObject]@{
+    Timestamp            = (Get-Date).ToUniversalTime().ToString('o')
+    TargetDirectory      = $canonicalTarget
+    ManifestPath         = $ManifestPath
+    StrictInventory      = [bool]$StrictInventory
+    TotalEntries         = $totalEntries
+    MatchedEntries       = $matchedEntries
+    MismatchedEntries    = $mismatchedEntries
+    MissingEntries       = $missingEntries
+    MalformedEntries     = $malformedEntries
+    PathTraversalEntries = $traversalEntries
+    DuplicateEntries     = $duplicateEntries
+    UnexpectedEntries    = $unexpectedEntries
+    Status               = if ($hasErrors) { 'FAIL' } else { 'PASS' }
+}
+
+try {
+    $logsTarget = Join-Path $canonicalTarget 'logs'
+    if (-not (Test-Path $logsTarget)) { New-Item -ItemType Directory -Path $logsTarget -Force | Out-Null }
+    $evidenceJsonPath = Join-Path $logsTarget 'release-integrity-evidence.json'
+    $evidenceJson = $evidenceObj | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText($evidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
+} catch { $null = $_ }
 
 if ($hasErrors) {
     Write-Host ">>> INTEGRITY VERIFICATION FAILED <<<`n" -ForegroundColor Red

@@ -5,6 +5,24 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.1] - 2026-11-21
+
+### Final Remediation, Security Hardening, Full Regression, Release Engineering & Independent Certification
+
+### Fixed
+- **Release Manifest & Evidence Log Security (F-01)**: Eliminated blanket `\logs\` exclusion in `tests/Test-ReleaseIntegrity.ps1` and `package-release.ps1`. Replaced with explicit pattern excluding only transient interactive logs (`^logs/install-global-\d{8}-\d{6}\.json$`). All release evidence logs (`test-run-evidence.json`, `mcp-verification-evidence.json`, `psscriptanalyzer-results.json`, `release-integrity-evidence.json`) are now strictly inventoried and SHA-256 cryptographically protected.
+- **PSScriptAnalyzer PSUseApprovedVerbs Compliance (F-02)**: Fully eradicated unapproved verbs (`Report-Check`, `Should-RunStep`) and legacy aliases across all codebase scripts. Renamed functions to approved verbs `Write-CheckResult` and `Test-ShouldRunStep`, achieving zero mandatory rule violations across all 12 scripts.
+- **PowerShell 5.1 Inline Conditional Syntax Fix (F-03)**: Fixed inline conditional expressions `(if ($cond) { $a } else { $b })` inside parameter argument positions that caused `CommandNotFoundException` on PowerShell 5.1 engines.
+- **Pester 3.4.0 Strict Mode Scope Hardening (F-04)**: Resolved variable scoping issues in `tests/Unit.Tests.ps1` under `Set-StrictMode -Version 2.0` where context teardown failed to resolve parent-scoped temporary directory paths.
+- **MCP Protocol Response Validation & Pagination (F-05)**: Hardened MCP JSON-RPC protocol negotiation in `verify-setup.ps1` with `$null`-left comparison conventions, empty catch block protections, and `tools/list` pagination inspection (`PaginationSupported` and `HasMorePages`).
+- **Filesystem Security Boundary Hardening (F-06)**: Standardized separator-aware boundary comparison (`$boundary + '\'`) across path containment checks, preventing prefix confusion vulnerabilities (e.g. `C:\App` vs `C:\App2`).
+- **Release Verification & SHA-256 Checksum Parity (F-07)**: Automated detached `.sha256` checksum generation in `package-release.ps1` and post-packaging sandbox extraction verification.
+
+### Added
+- **PSScriptAnalyzer Real Host Integration**: Bootstrapped NuGet provider and installed PSScriptAnalyzer 1.25.0 in user scope. Authored automated harness `tests/Run-ScriptAnalyzer.ps1` auditing all 12 repository scripts and exporting `logs/psscriptanalyzer-results.json`.
+- **Machine-Readable Release Integrity Evidence**: Emitted structured `logs/release-integrity-evidence.json` capturing verified file counts, missing files, unexpected files, and hash verification results.
+- **V2.1.3.1 Comprehensive Audit Suite**: Generated baseline findings, baseline inventory, and all 11 release certification reports.
+
 ## [2.1.3] - 2026-11-21
 
 ### Final Remediation, Multi-Runtime CI/CD Matrix, Deep MCP Hardening & Release Certification

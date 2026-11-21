@@ -1,0 +1,79 @@
+[
+  {
+    "id": "FINDING-01",
+    "file": "tests/Test-ReleaseIntegrity.ps1",
+    "location": "Line 115",
+    "severity": "HIGH",
+    "description": "Blanket '\\logs\\' exclusion in release inventory verifier allows unmanifested log files or altered evidence to bypass integrity check.",
+    "reproductionSteps": "Run Test-ReleaseIntegrity.ps1 with -StrictInventory when extra files exist in logs/. The extra files are silently ignored.",
+    "proposedCorrection": "Replace broad '\\logs\\' exclusion with explicit release exclusions. Only exclude .git, .backups, and transient files. Release evidence files must be manifested.",
+    "verificationMethod": "Add unit test in Unit.Tests.ps1 ensuring strict inventory checks staged logs and flags unmanifested logs.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-02",
+    "file": "audit-reports/V213_TEST_EXECUTION_REPORT.md",
+    "location": "Table 1",
+    "severity": "MEDIUM",
+    "description": "Test count category mismatch: report documented 25 Unit tests and 10 Compatibility tests, while machine-readable evidence recorded 28 Unit tests and 7 Compatibility tests (grand total 85 was consistent).",
+    "reproductionSteps": "Compare V213_TEST_EXECUTION_REPORT.md suite counts against logs/test-run-evidence.json.",
+    "proposedCorrection": "Generate both Markdown and JSON test execution reports automatically from the single authoritative evidence source (logs/test-run-evidence.json).",
+    "verificationMethod": "Automated script verification asserting Discovered == Passed + Failed + Skipped and exact match between MD and JSON.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-03",
+    "file": "tests/Run-Tests.ps1",
+    "location": "PSScriptAnalyzer Execution",
+    "severity": "HIGH",
+    "description": "Host environment lacked standalone PSScriptAnalyzer invocation producing a dedicated machine-readable psscriptanalyzer-results.json artifact.",
+    "reproductionSteps": "Inspect logs/ for psscriptanalyzer-results.json.",
+    "proposedCorrection": "Integrate an automated PSScriptAnalyzer execution harness that tests all scripts, evaluates standard rules, exports results to logs/psscriptanalyzer-results.json, and documents in audit report.",
+    "verificationMethod": "Execute harness and verify logs/psscriptanalyzer-results.json exists with 0 mandatory errors.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-04",
+    "file": "verify-setup.ps1",
+    "location": "Test-McpServerJsonRpc",
+    "severity": "MEDIUM",
+    "description": "MCP protocol verification should enforce request ID correlation, nextCursor pagination check, and structured error reporting.",
+    "reproductionSteps": "Inspect MCP handshake in verify-setup.ps1.",
+    "proposedCorrection": "Ensure initialize, tools/list, nextCursor handling, schema structure inspection, and safe representative tool call probes are strictly verified.",
+    "verificationMethod": "Run verify-setup.ps1 and verify mcp-verification-evidence.json captures all protocol validation metrics.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-05",
+    "file": "2-apply-to-project.ps1",
+    "location": "Test-ReparsePointSafe",
+    "severity": "HIGH",
+    "description": "Path prefix checks must enforce trailing directory separator to prevent false-positive containment on sibling directories with shared prefixes.",
+    "reproductionSteps": "Evaluate Test-ReparsePointSafe against 'C:\\Project' and 'C:\\ProjectBackup'.",
+    "proposedCorrection": "Ensure prefix comparison enforces canonical path separation ($base.TrimEnd('\\') + '\\').",
+    "verificationMethod": "Execute Security.Tests.ps1 Context 2 asserting rejection of sibling directory collisions.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-06",
+    "file": "package-release.ps1",
+    "location": "Pre-Release Gating",
+    "severity": "HIGH",
+    "description": "Release packager must fail closed if test skipping is attempted without explicit diagnostic mode flag.",
+    "reproductionSteps": "Run package-release.ps1 -SkipPreTests without -DiagnosticOnly.",
+    "proposedCorrection": "Fail closed with terminating exception if -SkipPreTests is passed without -DiagnosticOnly.",
+    "verificationMethod": "Unit test in Unit.Tests.ps1 verifies terminating exception is thrown.",
+    "status": "OPEN"
+  },
+  {
+    "id": "FINDING-07",
+    "file": "VERSION",
+    "location": "Line 1",
+    "severity": "LOW",
+    "description": "Version is currently 2.1.3; requires increment to 2.1.3.1 across all documentation, templates, and scripts.",
+    "reproductionSteps": "Read VERSION file.",
+    "proposedCorrection": "Update VERSION to 2.1.3.1 and synchronize across all manifests, scripts, and documentation.",
+    "verificationMethod": "Verify all version references match 2.1.3.1.",
+    "status": "OPEN"
+  }
+]
