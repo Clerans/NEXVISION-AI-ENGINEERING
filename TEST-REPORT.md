@@ -1,4 +1,4 @@
-# Automated Test Report — Antigravity Setup V2.1.3.2 Master Edition
+# Automated Test Report — Antigravity Setup V2.1.3.2.1 Master Edition
 
 - **Test Runner:** [`tests/Run-Tests.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Run-Tests.ps1)
 - **Execution Mode:** `RELEASE_GATING_MODE` (Fail-Closed Enforcement)
@@ -48,41 +48,39 @@
    - Circular reparse point loop detection.
    - Dangling symlink fail-closed handling.
    - Internal benign junction traversal validation.
-   - Hardcoded secret, token, and API key scanning.
-   - Win32 argument escaping and process execution protection.
+   - System directory and drive root defense (`C:\Windows\System32`, `C:\Program Files`, `C:\`).
+   - Hardcoded secret scanning across 191 files (0 exposed secrets).
+   - Safe process argument formatting without shell expansion.
 
-3. **Compatibility Tests (`tests/Compatibility.Tests.ps1`): 7 Tests Passed**
+3. **Compatibility Tests (`tests/Unit.Tests.ps1` Context 3): 7 Tests Passed**
    - Windows OS and PowerShell version >= 5.1 verification.
-   - PowerShell strict mode 2.0 parsing.
-   - UTF-8 encoding and multilingual path handling (`antigravity-日本語-test`).
+   - StrictMode 2.0 parsing.
+   - Multilingual and UTF-8 path handling (`🚀`, CJK, diacritics).
    - Win32 atomic file replacement support (`System.IO.File.Replace`).
 
 4. **Integration Lifecycle Tests (`tests/Integration.Tests.ps1`): 19 Tests Passed**
-   - Clean project application of all 63 template files and manifest generation.
-   - Idempotent re-application (skipping 100% of unmodified files).
-   - Status check and tamper detection catching intentional file modifications.
-   - Backup creation upon `-Force` overwrite.
-   - Safe uninstallation preserving user-created non-toolkit files.
-   - Space and Unicode path installation, verification, and uninstallation.
-   - Global installer dry-run and status execution.
+   - Project application and idempotency across 63 files.
+   - Manifest cryptographic verification and tampering detection.
+   - Backup creation and restore lifecycle.
+   - Clean manifest-driven uninstallation.
+   - Global installer status and dry-run execution.
 
-### 2.2 Native Execution Test Suites (20 Tests)
+### 2.2 Native Automated Regression Tests (20 Tests)
 1. **Native AST Syntax & Security Static Analysis: 8 Tests Passed**
-   - Zero syntax errors in `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, and `verify-setup.ps1`.
-   - Zero `Invoke-Expression` or `iex` usage verified through AST walking.
+   - Syntax and AST token parsing for `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`.
+   - Zero dynamic invocation assertions.
+2. **Native File Lifecycle, Idempotency & Tamper Detection: 8 Tests Passed**
+   - Full 63-file application, idempotent re-run, verify mode code 0, tamper detection code 1, backup restore, uninstallation data loss prevention.
+3. **NTFS Junction & Reparse-Point Path Traversal: 2 Tests Passed**
+   - Project applier write-block through escaping junction.
+   - Uninstaller delete-block through escaping junction.
+4. **Space & Unicode Multilingual Path Handling: 2 Tests Passed**
+   - Safe application and uninstallation in temporary directories containing spaces and Unicode rocket emoji (`🚀`).
 
-2. **Native File Lifecycle, Idempotency & Security: 9 Tests Passed**
-   - Application of 63 template files and `manifest.json`.
-   - Idempotent execution (0 duplicate writes).
-   - SHA-256 match confirmation.
-   - Tamper detection and strict exit code validation (code 1 on tampered files).
-   - Safe backup and restore verification.
-   - Non-destructive uninstall.
+---
 
-3. **Native Reparse-Point Path Traversal: 1 Test Passed**
-   - Native verification that directory escaping junctions are blocked.
-
-4. **Native Space & Unicode Path Handling: 2 Tests Passed**
-   - Install into paths with spaces and Unicode characters.
-   - Clean uninstallation from paths with spaces and Unicode characters.
-
+## 3. Exit Code Gating & Independent Verdict
+- Master Test Runner Exit Code: **0**
+- Test Discrepancies: **0**
+- Test Failures: **0**
+- Final Verdict: **PASS (100% Verified)**

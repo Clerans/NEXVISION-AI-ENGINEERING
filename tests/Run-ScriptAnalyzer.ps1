@@ -1,5 +1,5 @@
 # tests/Run-ScriptAnalyzer.ps1
-# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2 Master Edition)
+# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2.1 Master Edition)
 <#
 .SYNOPSIS
     Executes real PSScriptAnalyzer rules against all repository PowerShell scripts,
@@ -27,7 +27,7 @@ if ([string]::IsNullOrWhiteSpace($OutputJson)) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2)" -ForegroundColor Cyan
+Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2.1)" -ForegroundColor Cyan
 Write-Host " Target Root: $repoRoot" -ForegroundColor Cyan
 Write-Host " Time:        $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan

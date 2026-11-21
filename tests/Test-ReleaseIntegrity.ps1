@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2.1 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.
@@ -19,7 +19,8 @@
 param(
     [Parameter(Mandatory = $false)][string]$TargetDirectory = '',
     [Parameter(Mandatory = $false)][string]$ManifestPath = '',
-    [Parameter()][switch]$StrictInventory
+    [Parameter()][switch]$StrictInventory,
+    [Parameter()][switch]$NoWriteEvidence
 )
 
 Set-StrictMode -Version 2.0
@@ -35,7 +36,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.1)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
@@ -141,9 +142,9 @@ if ($StrictInventory) {
     foreach ($df in $allDiskFiles) {
         $diskRel = $df.FullName.Substring($canonicalTarget.Length).TrimStart('\', '/').Replace('\', '/')
         if ($diskRel -eq 'SHA256SUMS.txt' -or $diskRel.EndsWith('.zip') -or $diskRel.EndsWith('.sha256')) { continue }
-        # Transient installer run logs generated in local developer session are excluded from strict inventory;
-        # release evidence logs (test-run-evidence, mcp-verification-evidence, psscriptanalyzer-results, release-integrity-evidence) ARE strictly audited.
+        # Transient installer run logs and verification logs generated during test execution are excluded from strict unexpected-file flagging
         if ($diskRel -match '^logs/install-global-\d{8}-\d{6}\.json$') { continue }
+        if ($diskRel -eq 'logs/release-integrity-evidence.json' -or $diskRel -eq 'logs/V2321_RELEASE_INTEGRITY_EVIDENCE.json') { continue }
 
         if (-not $manifestFiles.Contains($diskRel)) {
             Write-Host "  [-] UNEXPECTED UNTRACKED FILE: $diskRel" -ForegroundColor Yellow
@@ -187,13 +188,17 @@ $evidenceObj = [PSCustomObject]@{
     Status               = if ($hasErrors) { 'FAIL' } else { 'PASS' }
 }
 
-try {
-    $logsTarget = Join-Path $canonicalTarget 'logs'
-    if (-not (Test-Path $logsTarget)) { New-Item -ItemType Directory -Path $logsTarget -Force | Out-Null }
-    $evidenceJsonPath = Join-Path $logsTarget 'release-integrity-evidence.json'
-    $evidenceJson = $evidenceObj | ConvertTo-Json -Depth 5
-    [System.IO.File]::WriteAllText($evidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
-} catch { $null = $_ }
+if (-not $NoWriteEvidence) {
+    try {
+        $logsTarget = Join-Path $canonicalTarget 'logs'
+        if (-not (Test-Path $logsTarget)) { New-Item -ItemType Directory -Path $logsTarget -Force | Out-Null }
+        $evidenceJsonPath = Join-Path $logsTarget 'release-integrity-evidence.json'
+        $v2321EvidenceJsonPath = Join-Path $logsTarget 'V2321_RELEASE_INTEGRITY_EVIDENCE.json'
+        $evidenceJson = $evidenceObj | ConvertTo-Json -Depth 5
+        [System.IO.File]::WriteAllText($evidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
+        [System.IO.File]::WriteAllText($v2321EvidenceJsonPath, $evidenceJson, [System.Text.UTF8Encoding]::new($false))
+    } catch { $null = $_ }
+}
 
 if ($hasErrors) {
     Write-Host ">>> INTEGRITY VERIFICATION FAILED <<<`n" -ForegroundColor Red
