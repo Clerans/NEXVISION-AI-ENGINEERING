@@ -1,5 +1,5 @@
 # verify-setup.ps1
-# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.1 Master Edition)
+# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.2 Master Edition)
 <#
 .SYNOPSIS
     Performs comprehensive live diagnostics of the Antigravity global environment,
@@ -224,27 +224,36 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 # Uses native .NET ReadToEndAsync task without scriptblock event handler runspace issues
                 $stderrTask = $p.StandardError.ReadToEndAsync()
 
-                $readJsonLine = {
-                    param([int]$timeoutMs)
+                # ID-correlated JSON-RPC response reader: filters out server-initiated notifications
+                $readJsonResponse = {
+                    param([int]$expectedId, [int]$timeoutMs)
                     $sw = [System.Diagnostics.Stopwatch]::StartNew()
                     while ($sw.ElapsedMilliseconds -lt $timeoutMs -and -not $p.HasExited) {
                         if (-not $p.StandardOutput.EndOfStream) {
                             $l = $p.StandardOutput.ReadLine()
                             if (-not [string]::IsNullOrWhiteSpace($l)) {
-                                return $l
+                                try {
+                                    $parsed = $l | ConvertFrom-Json
+                                    if ($null -ne $parsed.PSObject.Properties['id'] -and $parsed.id -eq $expectedId) {
+                                        return $l
+                                    }
+                                } catch {
+                                    # Non-JSON or malformed line, skip
+                                    $null = $_
+                                }
                             }
                         }
-                        Start-Sleep -Milliseconds 50
+                        Start-Sleep -Milliseconds 25
                     }
                     return $null
                 }
 
                 # 1. initialize request (id: 1)
-                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.1"}}}'
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.2"}}}'
                 $p.StandardInput.WriteLine($initReq)
                 $p.StandardInput.Flush()
 
-                $initRaw = & $readJsonLine $StartupTimeoutMs
+                $initRaw = & $readJsonResponse 1 $StartupTimeoutMs
                 if (-not $initRaw) {
                     $res.Errors += "Timeout waiting for JSON-RPC initialize response ($StartupTimeoutMs ms)"
                     return $res
@@ -274,7 +283,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $p.StandardInput.WriteLine('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
                 $p.StandardInput.Flush()
 
-                $toolsRaw = & $readJsonLine 4000
+                $toolsRaw = & $readJsonResponse 2 5000
                 if ($toolsRaw) {
                     try {
                         $toolsJson = $toolsRaw | ConvertFrom-Json
@@ -315,7 +324,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                     $p.StandardInput.WriteLine($callPayload)
                     $p.StandardInput.Flush()
 
-                    $callRaw = & $readJsonLine 4000
+                    $callRaw = & $readJsonResponse $callId 5000
                     if ($callRaw) {
                         try {
                             $callJson = $callRaw | ConvertFrom-Json
@@ -384,10 +393,11 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         if ($mcpConfig.mcpServers.playwright) {
             $pwScript = Find-NpxPackageScript '@playwright\mcp' 'cli.js'
             if ($pwScript -and $nodeCmd) {
-                $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments @($pwScript) -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close')
+                $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments @($pwScript) -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close') -ToolCallProbe @{ ToolName = 'browser_tabs'; Arguments = @{ action = 'list' } }
                 $mcpEvidence += $pwRes
-                $passed = ($pwRes.Status -eq 'PASS')
-                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), Schemas: $($pwRes.SchemasValidated)"
+                $passed = ($pwRes.Status -eq 'PASS' -and $pwRes.ToolCallResult -and $pwRes.ToolCallResult.Success)
+                $toolCallOk = if ($pwRes.ToolCallResult) { "ToolProbe: $($pwRes.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
+                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), Schemas: $($pwRes.SchemasValidated), $toolCallOk"
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
@@ -448,11 +458,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.1 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.1)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {

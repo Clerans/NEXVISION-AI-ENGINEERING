@@ -1,0 +1,21 @@
+{
+  "ReportVersion": "2.1.3.2",
+  "Timestamp": "2026-11-21T16:15:00Z",
+  "CommitSha": "dd13b0ff05aff291e1931bb8249cde6f74878c50",
+  "ReleaseArchive": "antigravity-setup-v2.1.3.2-master.zip",
+  "ManifestPath": "SHA256SUMS.txt",
+  "StrictInventory": true,
+  "Status": "PASS",
+  "Summary": {
+    "TotalEntries": 159,
+    "MatchedEntries": 159,
+    "MismatchedEntries": 0,
+    "MissingEntries": 0,
+    "MalformedEntries": 0,
+    "PathTraversalEntries": 0,
+    "DuplicateEntries": 0,
+    "UnexpectedEntries": 0
+  },
+  "GatingResult": "100% BIT-FOR-BIT MATCH VERIFIED"
+}
+

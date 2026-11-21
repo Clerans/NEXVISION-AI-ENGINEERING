@@ -1,17 +1,17 @@
 # package-release.ps1
-# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.3.1 Master Edition)
+# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.3.2 Master Edition)
 <#
 .SYNOPSIS
     Builds, tests, validates, packages, and cryptographically certifies the Antigravity Setup release.
 
 .DESCRIPTION
     Executes the 10-stage mandatory release pipeline:
-    1. Validates repository root and version (2.1.3.1).
+    1. Validates repository root and version (2.1.3.2).
     2. Runs test gating in ReleaseMode and PSScriptAnalyzer (asserts exit code 0).
     3. Runs verify-setup.ps1 diagnostic harness (asserts exit code 0).
     4. Stages only approved release files, strictly excluding caches and backups.
     5. Computes deterministic SHA-256 manifest (SHA256SUMS.txt) in UTF-8 without BOM.
-    6. Generates antigravity-setup-v2.1.3.1-master.zip (or diagnostic archive if explicitly allowed).
+    6. Generates antigravity-setup-v2.1.3.2-master.zip (or diagnostic archive if explicitly allowed).
     7. Extracts archive to clean isolated test sandbox.
     8. Performs strict SHA-256 integrity verification on extracted files.
     9. Executes verify-setup.ps1 inside extracted sandbox (asserts exit code 0).
@@ -36,7 +36,7 @@ $rootDir = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Definition)).Fu
 if (-not $OutputDir) { $OutputDir = $rootDir }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP V2.1.3.1 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP V2.1.3.2 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
 Write-Host " Repository Root: $rootDir" -ForegroundColor Cyan
 Write-Host " Output Directory: $OutputDir" -ForegroundColor Cyan
 Write-Host " Diagnostic Only: $($DiagnosticOnly.IsPresent)" -ForegroundColor Cyan
@@ -47,14 +47,14 @@ Write-Host "====================================================================
 $versionFile = Join-Path $rootDir 'VERSION'
 if (-not (Test-Path $versionFile)) { throw "VERSION file missing in repository root!" }
 $version = (Get-Content $versionFile -Raw).Trim()
-if ($version -ne '2.1.3.1') { throw "Expected VERSION '2.1.3.1', found '$version'!" }
+if ($version -ne '2.1.3.2') { throw "Expected VERSION '2.1.3.2', found '$version'!" }
 Write-Host "[+] Stage 1: Version validated as $version" -ForegroundColor Green
 
 # Stage 2: Validate Pinned Dependencies Catalog
 $pinnedJson = Join-Path $rootDir 'project-template\docs\standards\PINNED_DEPENDENCIES.json'
 if (-not (Test-Path $pinnedJson)) { throw "PINNED_DEPENDENCIES.json missing!" }
 $pinnedData = Get-Content $pinnedJson -Raw | ConvertFrom-Json
-if ($pinnedData.version -ne '2.1.3.1') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
+if ($pinnedData.version -ne '2.1.3.2') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
 Write-Host "[+] Stage 2: Pinned dependencies catalog validated" -ForegroundColor Green
 
 # Stage 3: Pre-Release Quality Gates & Automated Tests
@@ -104,6 +104,9 @@ try {
         'package-release.ps1',
         'README.md',
         'CHANGELOG.md',
+        'RELEASE-NOTES.md',
+        'RELEASE-CHECKLIST.md',
+        'TEST-REPORT.md',
         'VERSION'
     )
     foreach ($rf in $approvedRootFiles) {
@@ -177,7 +180,7 @@ try {
 
     # Stage 8: Independent Extraction & Verification
     Write-Host "[*] Stage 8: Extracting release archive to clean sandbox..." -ForegroundColor Cyan
-    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v2131-verify-$guid")
+    $extractDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v2132-verify-$guid")
     Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
     Write-Host "[+] Stage 8: Archive extracted to: $extractDir" -ForegroundColor Green
 
@@ -215,7 +218,7 @@ try {
     Remove-Item -Path $extractDir -Recurse -Force -ErrorAction SilentlyContinue
 
     $releaseStatus = if ($DiagnosticOnly) { "UNAPPROVED - DIAGNOSTIC ONLY (Pre-tests bypassed)" } else { "APPROVED FOR PRODUCTION RELEASE (100% Gated)" }
-    $bannerTitle = if ($DiagnosticOnly) { ">>> ANTIGRAVITY SETUP V2.1.3.1 UNAPPROVED / DIAGNOSTIC ARCHIVE ONLY <<<" } else { ">>> ANTIGRAVITY SETUP V2.1.3.1 RELEASE PACKAGING & AUDIT CERTIFIED <<<" }
+    $bannerTitle = if ($DiagnosticOnly) { ">>> ANTIGRAVITY SETUP V2.1.3.2 UNAPPROVED / DIAGNOSTIC ARCHIVE ONLY <<<" } else { ">>> ANTIGRAVITY SETUP V2.1.3.2 RELEASE PACKAGING & AUDIT CERTIFIED <<<" }
     $bannerColor = if ($DiagnosticOnly) { "Yellow" } else { "Green" }
 
     Write-Host "`n================================================================================" -ForegroundColor $bannerColor

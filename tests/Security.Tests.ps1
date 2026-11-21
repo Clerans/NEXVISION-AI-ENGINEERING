@@ -1,5 +1,5 @@
 # tests/Security.Tests.ps1
-# Master Automated Security Test Suite for Antigravity Setup Toolkit (V2.1 Master Edition)
+# Master Automated Security Test Suite for Antigravity Setup Toolkit (V2.1.3.2 Master Edition)
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
 $ProjectApplier  = Join-Path $RepoRoot '2-apply-to-project.ps1'
@@ -53,7 +53,7 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             New-Item -ItemType Directory -Path $agentsDir -Force | Out-Null
             $manifestPath = Join-Path $agentsDir "manifest.json"
             $dummyManifest = [PSCustomObject]@{
-                toolkitVersion = '2.1.3.1'
+                toolkitVersion = '2.1.3.2'
                 appliedAt      = (Get-Date).ToString('o')
                 projectPath    = $fakeProject
                 totalFiles     = 1

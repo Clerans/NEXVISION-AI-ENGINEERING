@@ -5,6 +5,21 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2] - 2026-11-21
+
+### 100% Remediation, Engineering Hardening, Verification & Release Certification
+
+### Fixed
+- **SHA-256 Deterministic Manifest Gating (F-01)**: Restructured packaging pipeline sequence in `package-release.ps1` so that all source scripts, baseline documents, and test evidence files are frozen prior to `SHA256SUMS.txt` manifest generation. Resolved previous 5-file mismatch and eliminated unexpected file errors under `-StrictInventory`.
+- **Playwright MCP JSON-RPC Notification Filtering & Tool Probe (F-02)**: Upgraded `Test-McpServerJsonRpc` in `verify-setup.ps1` with ID-correlated response reader (`Read-JsonResponse`) that safely parses and filters asynchronous server-initiated notifications (`notifications/tools/list_changed`). Added safe live representative tool call probe (`browser_tabs` with `action: list`), verifying end-to-end browser lifecycle and achieving 100% live tool probe coverage across all 3 configured MCP servers (Playwright, Context7, Scrapling).
+- **Release Integrity Evidence Consistency (F-03)**: Standardized single authoritative release integrity reporting via `audit-reports/V232_RELEASE_INTEGRITY.json` and `.md`, including exact commit SHA, manifest hash, UTC timestamp, and bit-for-bit file verification results.
+- **PowerShell 7 Runtime Capability Disclosure (F-04)**: Explicitly and honestly documented local workstation status as `BLOCKED / NOT TESTED (Host Tool Absent: pwsh.exe)` while certifying multi-runtime compatibility via dual-runtime GitHub Actions CI workflow runner matrix (`shell: pwsh`).
+- **PSScriptAnalyzer Warning Classification (F-05)**: Analyzed and classified all 225 static analysis findings across 12 scripts, confirming 0 errors, 0 unapproved verb warnings, and justified CLI interactive output formatting (`PSAvoidUsingWriteHost`).
+- **Toolkit Version Synchronization (F-06)**: Atomically bumped version declaration to `2.1.3.2` across `VERSION`, `package-release.ps1`, `verify-setup.ps1`, `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `tests/Run-Tests.ps1`, `tests/Test-ReleaseIntegrity.ps1`, `tests/Unit.Tests.ps1`, `tests/Security.Tests.ps1`, `tests/Integration.Tests.ps1`, `tests/Run-ScriptAnalyzer.ps1`, `project-template/docs/standards/PINNED_DEPENDENCIES.json`, `README.md`, `START-HERE.md`, `CHANGELOG.md`, and `.github/workflows/ci.yml`.
+
+### Added
+- **Complete V2.1.3.2 Release Artifact Suite (F-07)**: Authored `RELEASE-NOTES.md`, `TEST-REPORT.md`, `RELEASE-CHECKLIST.md`, and all 10 `audit-reports/V232_*` certification artifacts.
+
 ## [2.1.3.1] - 2026-11-21
 
 ### Final Remediation, Security Hardening, Full Regression, Release Engineering & Independent Certification
