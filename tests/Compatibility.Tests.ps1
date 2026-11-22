@@ -55,6 +55,7 @@ Describe "Antigravity Setup - Compatibility Tests" {
 
         It "Should apply project template to complex multilingual path" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeTestDir | Out-String
+            $output | Should -Not -BeNullOrEmpty
             $LASTEXITCODE | Should -Be 0
 
             $manifestPath = Join-Path $script:unicodeTestDir '.agents\manifest.json'
@@ -72,6 +73,7 @@ Describe "Antigravity Setup - Compatibility Tests" {
 
         It "Uninstaller should cleanly remove files from complex multilingual path" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:unicodeTestDir -Force | Out-String
+            $output | Should -Not -BeNullOrEmpty
             $LASTEXITCODE | Should -Be 0
 
             (Test-Path (Join-Path $script:unicodeTestDir '.agents\manifest.json')) | Should -Be $false

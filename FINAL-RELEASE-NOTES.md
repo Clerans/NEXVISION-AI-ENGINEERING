@@ -4,8 +4,8 @@
 - **Release Version:** `2.1.3.2.3`
 - **Release Date:** 2026-11-22
 - **Distribution Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `499,458 bytes`
-- **Archive SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
+- **Archive Size:** `497,294 bytes`
+- **Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Manifest File:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 - **Target OS:** Windows 10 & Windows 11 (64-bit)
@@ -35,13 +35,13 @@ This release successfully completes all engineering remediation requirements, el
    - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors across all 12 scripts.
 
 3. **Remote CI/CD Pipeline Clearance:**
-   - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `e2b78a2c098658b1478897db5c382a092fbfc1b2` (Run ID: `44995703481`).
+   - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38` (Run ID: `45003586455`; preceded by baseline run `44995703481`).
    - All 5 jobs completed with `conclusion: success`:
-     - Static Analysis, AST & Security Scan (`137126148747`)
-     - Windows PowerShell 5.1 Gating Suite (`137126285209`)
-     - PowerShell 7.x Cross-Platform Gating Suite (`137126285212`)
-     - Lifecycle, Dry-Run & Project Isolation (`137126285224`)
-     - Release Packaging & Clean Extraction Verification (`137126705618`)
+     - Static Analysis, AST & Security Scan (`137150176129`)
+     - Lifecycle, Dry-Run & Project Isolation (`137150321752`)
+     - PowerShell 7.x Cross-Platform Gating Suite (`137150321781`)
+     - Windows PowerShell 5.1 Gating Suite (`137150321810`)
+     - Release Packaging & Clean Extraction Verification (`137150770987`)
 
 4. **Enterprise Security & Path Defense:**
    - Zero dynamic code execution (`Invoke-Expression` ban enforced by AST parser).

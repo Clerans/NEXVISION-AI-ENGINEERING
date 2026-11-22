@@ -139,7 +139,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Project') {
     Write-Host "================================================================================" -ForegroundColor Cyan
     Write-Host " ANTIGRAVITY PROJECT UNINSTALLATION (V2.1 Master Edition)" -ForegroundColor Cyan
     Write-Host " Target: $CanonicalTarget" -ForegroundColor Cyan
-    Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } else { 'LIVE' })" -ForegroundColor Cyan
+    Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } elseif ($CleanProject) { 'CLEAN-PROJECT' } else { 'LIVE' })" -ForegroundColor Cyan
     Write-Host "================================================================================" -ForegroundColor Cyan
 
     if (-not (Test-Path $ManifestPath)) {

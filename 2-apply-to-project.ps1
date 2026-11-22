@@ -344,7 +344,7 @@ if ($Status -or $Verify) {
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host " APPLYING ANTIGRAVITY PROJECT TEMPLATE (V2.1 Master Edition)" -ForegroundColor Cyan
 Write-Host " Target: $CanonicalTarget" -ForegroundColor Cyan
-Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } elseif ($Repair) { 'REPAIR' } elseif ($Force) { 'FORCE (with auto-backup)' } else { 'STANDARD' })" -ForegroundColor Cyan
+Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } elseif ($Repair) { 'REPAIR' } elseif ($Force) { 'FORCE (with auto-backup)' } elseif ($Install) { 'INSTALL' } else { 'STANDARD' })" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
 
 $TemplateFiles = Get-ChildItem -Path $ResolvedTemplate -Recurse -File

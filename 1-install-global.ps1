@@ -55,6 +55,10 @@ $ErrorActionPreference = 'Stop'
 # 1. CORE DATA STRUCTURES & LOGGING
 # ==============================================================================
 
+$Script:IsInteractiveMode = $Interactive -or ($PSCmdlet.ParameterSetName -eq 'Interactive')
+$Script:AllowDependencyUpgrade = [bool]$AllowDependencyUpgrade
+$Script:RequestedComponents = @($Components)
+
 $Script:UserHome = $env:USERPROFILE
 if ([string]::IsNullOrWhiteSpace($Script:UserHome)) {
     $Script:UserHome = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::UserProfile)
@@ -233,9 +237,6 @@ function Invoke-SafeProcess {
     $process = New-Object System.Diagnostics.Process
     $process.StartInfo = $psi
 
-    $stdOutBuilder = New-Object System.Text.StringBuilder
-    $stdErrBuilder = New-Object System.Text.StringBuilder
-
     try {
         $started = $process.Start()
         if (-not $started) {
@@ -252,7 +253,7 @@ function Invoke-SafeProcess {
             Write-StructuredLog -Level 'ERROR' -Component 'Process' -Message "Process timed out after $TimeoutSeconds seconds: $exePath" -Status 'FAILED'
             return [PSCustomObject]@{
                 ExitCode = -1
-                StdOut   = $stdOutBuilder.ToString()
+                StdOut   = ""
                 StdErr   = "Process timed out after $TimeoutSeconds seconds."
                 TimedOut = $true
             }

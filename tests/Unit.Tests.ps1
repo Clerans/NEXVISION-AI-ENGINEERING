@@ -27,6 +27,7 @@ Describe "Antigravity Setup - Unit Tests" {
         It "Should parse 1-install-global.ps1 without syntax or token errors" {
             $tokens = $null; $errors = $null
             $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:GlobalInstaller, [ref]$tokens, [ref]$errors)
+            $ast | Should -Not -BeNullOrEmpty
             $errors.Count | Should -Be 0
         }
 
@@ -46,6 +47,7 @@ Describe "Antigravity Setup - Unit Tests" {
         It "Should parse 2-apply-to-project.ps1 without syntax or token errors" {
             $tokens = $null; $errors = $null
             $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:ProjectApplier, [ref]$tokens, [ref]$errors)
+            $ast | Should -Not -BeNullOrEmpty
             $errors.Count | Should -Be 0
         }
 
@@ -65,6 +67,7 @@ Describe "Antigravity Setup - Unit Tests" {
         It "Should parse 3-uninstall.ps1 without syntax or token errors" {
             $tokens = $null; $errors = $null
             $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:Uninstaller, [ref]$tokens, [ref]$errors)
+            $ast | Should -Not -BeNullOrEmpty
             $errors.Count | Should -Be 0
         }
 
@@ -84,6 +87,7 @@ Describe "Antigravity Setup - Unit Tests" {
         It "Should parse verify-setup.ps1 without syntax or token errors" {
             $tokens = $null; $errors = $null
             $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:Verifier, [ref]$tokens, [ref]$errors)
+            $ast | Should -Not -BeNullOrEmpty
             $errors.Count | Should -Be 0
         }
 

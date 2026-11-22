@@ -57,7 +57,7 @@ $infoCount = 0
 foreach ($file in $psFiles) {
     $relName = $file.FullName.Substring($repoRoot.Length).TrimStart('\', '/')
     $results = @(Invoke-ScriptAnalyzer -Path $file.FullName -ErrorAction SilentlyContinue)
-    
+
     foreach ($r in $results) {
         $severityStr = $r.Severity.ToString()
         if ($severityStr -eq 'Error') { $errorsCount++ }

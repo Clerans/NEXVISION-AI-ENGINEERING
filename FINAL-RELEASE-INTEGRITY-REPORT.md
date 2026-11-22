@@ -6,8 +6,8 @@
 - **Certification Date:** 2026-11-22
 - **Lead Release Engineer:** Principal DevSecOps & Supply Chain Security Architect
 - **Distributable Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `499,458 bytes`
-- **Archive SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
+- **Archive Size:** `497,294 bytes`
+- **Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Cryptographic Manifest:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 

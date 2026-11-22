@@ -1,4 +1,4 @@
-# tests/Integration.Tests.ps1
+﻿# tests/Integration.Tests.ps1
 # Automated Integration Test Suite for Antigravity Setup Toolkit (V2.1.3.2.3 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
@@ -31,9 +31,10 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
         }
 
         It "Should apply all 63 template files and generate manifest.json" {
-            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:testProj
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:testProj | Out-String
+            $output | Should -Not -BeNullOrEmpty
             $manifestPath = Join-Path $script:testProj '.agents\manifest.json'
-            
+
             (Test-Path $manifestPath) | Should -Be $true
             $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
             $manifest.toolkitVersion | Should -Be '2.1.3.2.3'
@@ -62,7 +63,7 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
         It "Should detect when a file is modified by a user" {
             $targetRule = Join-Path $script:testProj '.agents\rules\mcp-and-tool-safety.md'
             Add-Content -Path $targetRule -Value "`n# User added custom security rule"
-            
+
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:testProj -Status | Out-String
             $output | Should -Match "1 user-modified"
             $output | Should -Match "62 verified"
@@ -70,6 +71,7 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
 
         It "Verify mode should fail with exit code 1 when a file is modified" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:testProj -Verify | Out-String
+            $output | Should -Match "Verification failed"
             $LASTEXITCODE | Should -Be 1
         }
 
@@ -86,7 +88,7 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
             # Modify a file again
             $targetRule = Join-Path $script:testProj '.agents\rules\mcp-and-tool-safety.md'
             Set-Content -Path $targetRule -Value "# Tampered file before restore"
-            
+
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:testProj -Restore | Out-String
             $LASTEXITCODE | Should -Be 0
             $output | Should -Match "Restore complete"
@@ -95,7 +97,7 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
         It "Uninstall should safely remove all toolkit files and clean directories" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:testProj -Force | Out-String
             $output | Should -Match "Removed manifest"
-            
+
             # Verify manifest is gone
             (Test-Path (Join-Path $script:testProj '.agents\manifest.json')) | Should -Be $false
         }
@@ -114,11 +116,12 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
 
         It "Should successfully apply template to path containing spaces and Unicode" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeProj | Out-String
+            $output | Should -Not -BeNullOrEmpty
             $LASTEXITCODE | Should -Be 0
-            
+
             $manifestPath = Join-Path $script:unicodeProj '.agents\manifest.json'
             (Test-Path $manifestPath) | Should -Be $true
-            
+
             $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
             $manifest.totalFiles | Should -Be 63
         }
@@ -131,8 +134,9 @@ Describe "Antigravity Setup - Integration Lifecycle Tests" {
 
         It "Should safely uninstall from path containing spaces and Unicode" {
             $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:unicodeProj | Out-String
+            $output | Should -Not -BeNullOrEmpty
             $LASTEXITCODE | Should -Be 0
-            
+
             (Test-Path (Join-Path $script:unicodeProj '.agents\manifest.json')) | Should -Be $false
         }
     }

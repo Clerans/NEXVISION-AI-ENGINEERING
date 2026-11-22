@@ -1,4 +1,4 @@
-# tests/Run-Tests.ps1
+﻿# tests/Run-Tests.ps1
 # Master Automated Regression Test Runner for Antigravity Setup Toolkit (V2.1.3.2.3 Master Edition)
 <#
 .SYNOPSIS
@@ -28,7 +28,7 @@ $IntegrationTests = Join-Path $PSScriptRoot 'Integration.Tests.ps1'
 $SecurityTests = Join-Path $PSScriptRoot 'Security.Tests.ps1'
 $CompatibilityTests = Join-Path $PSScriptRoot 'Compatibility.Tests.ps1'
 
-$modeName = if ($ReleaseMode) { "RELEASE GATING MODE" } else { "DIAGNOSTIC MODE" }
+$modeName = if ($ReleaseMode) { "RELEASE GATING MODE" } elseif ($DiagnosticMode) { "DIAGNOSTIC MODE (Explicit)" } else { "DIAGNOSTIC MODE" }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host " ANTIGRAVITY SETUP AUTOMATED REGRESSION TEST RUNNER (V2.1.3.2.3 Master Edition)" -ForegroundColor Cyan
@@ -119,26 +119,26 @@ if ($hasPester) {
             foreach ($pt in $pesterTests) {
                 $PesterStats.Discovered++
                 $pName = $pt.Name
-                $pSuite = if ($pt.PSObject.Properties['Describe'] -and $pt.Describe) { 
-                    $pt.Describe 
+                $pSuite = if ($pt.PSObject.Properties['Describe'] -and $pt.Describe) {
+                    $pt.Describe
                 } elseif ($pt.PSObject.Properties['Block'] -and $pt.Block) {
                     $pt.Block.ToString()
-                } elseif ($pt.PSObject.Properties['Parent'] -and $pt.Parent) { 
-                    $pt.Parent.ToString() 
-                } else { 
-                    "PesterSuite" 
+                } elseif ($pt.PSObject.Properties['Parent'] -and $pt.Parent) {
+                    $pt.Parent.ToString()
+                } else {
+                    "PesterSuite"
                 }
                 $pPassed = ($pt.PSObject.Properties['Passed'] -and $pt.Passed -eq $true) -or ($pt.PSObject.Properties['Result'] -and $pt.Result -eq 'Passed')
                 $pSkipped = ($pt.PSObject.Properties['Result'] -and ($pt.Result -match 'Skipped|Pending|Inconclusive'))
-                $pFailMsg = if ($pt.PSObject.Properties['FailureMessage'] -and $pt.FailureMessage) { 
-                    $pt.FailureMessage 
-                } elseif ($pt.PSObject.Properties['ErrorRecord'] -and $pt.ErrorRecord) { 
-                    $pt.ErrorRecord.ToString() 
+                $pFailMsg = if ($pt.PSObject.Properties['FailureMessage'] -and $pt.FailureMessage) {
+                    $pt.FailureMessage
+                } elseif ($pt.PSObject.Properties['ErrorRecord'] -and $pt.ErrorRecord) {
+                    $pt.ErrorRecord.ToString()
                 } else { '' }
-                $pDuration = if ($pt.PSObject.Properties['Time'] -and $pt.Time) { 
-                    "$([math]::Round($pt.Time.TotalMilliseconds))ms" 
-                } elseif ($pt.PSObject.Properties['Duration'] -and $pt.Duration) { 
-                    "$([math]::Round($pt.Duration.TotalMilliseconds))ms" 
+                $pDuration = if ($pt.PSObject.Properties['Time'] -and $pt.Time) {
+                    "$([math]::Round($pt.Time.TotalMilliseconds))ms"
+                } elseif ($pt.PSObject.Properties['Duration'] -and $pt.Duration) {
+                    "$([math]::Round($pt.Duration.TotalMilliseconds))ms"
                 } else { '' }
 
                 if ($pSkipped) {

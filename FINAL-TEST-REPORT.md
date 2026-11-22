@@ -5,9 +5,11 @@
 - **Target Release:** `2.1.3.2.3` (Master Engineering Edition)
 - **Test Harness:** `tests/Run-Tests.ps1`
 - **Execution Mode:** ReleaseMode (Strict Production Quality Gating)
-- **Execution Timestamp:** 2026-11-22
+- **Execution Timestamp:** 2026-11-22 14:54:58+05:30 (PS 5.1) / 14:57:09+05:30 (PS 7.4)
 - **Lead QA Architect:** Principal Software Test Engineer
-- **Host Runtime:** Windows 11 Enterprise (PowerShell 5.1.26100.9711)
+- **Host Runtimes Verified:**
+  - Windows PowerShell 5.1.26100.9818 (.NET CLR 4.0.30319.42000)
+  - PowerShell Core 7.4.6 (.NET Core 8.0.10)
 
 ---
 
@@ -15,18 +17,17 @@
 
 | Test Category | Tests Discovered | Tests Executed | Tests Passed | Tests Failed | Skipped | Pass Rate |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Pester Unit Tests** | 22 | 22 | 22 | 0 | 0 | 100% |
-| **Pester Security Tests** | 15 | 15 | 15 | 0 | 0 | 100% |
-| **Pester Compatibility Tests** | 7 | 7 | 7 | 0 | 0 | 100% |
-| **Pester Integration Tests** | 23 | 23 | 23 | 0 | 0 | 100% |
+| **Pester Unit Tests (`Unit.Tests.ps1`)** | 30 | 30 | 30 | 0 | 0 | 100% |
+| **Pester Security Tests (`Security.Tests.ps1`)** | 16 | 16 | 16 | 0 | 0 | 100% |
+| **Pester Compatibility Tests (`Compatibility.Tests.ps1`)** | 7 | 7 | 7 | 0 | 0 | 100% |
+| **Pester Integration Tests (`Integration.Tests.ps1`)** | 14 | 14 | 14 | 0 | 0 | 100% |
 | **Subtotal Pester Tests** | **67** | **67** | **67** | **0** | **0** | **100%** |
 | **Native AST & Security Tests** | 8 | 8 | 8 | 0 | 0 | 100% |
-| **Native Lifecycle & Idempotency** | 8 | 8 | 8 | 0 | 0 | 100% |
+| **Native Lifecycle & Idempotency** | 9 | 9 | 9 | 0 | 0 | 100% |
 | **Native Junction Defense Tests** | 1 | 1 | 1 | 0 | 0 | 100% |
 | **Native Unicode & Spaces Tests** | 2 | 2 | 2 | 0 | 0 | 100% |
-| **Native Diagnostic / Status Tests** | 1 | 1 | 1 | 0 | 0 | 100% |
 | **Subtotal Native Tests** | **20** | **20** | **20** | **0** | **0** | **100%** |
-| **GRAND TOTAL** | **87** | **87** | **87** | **0** | **0** | **100.0%** |
+| **GRAND TOTAL (Dual Runtime Verified)** | **87** | **87** | **87** | **0** | **0** | **100.0%** |
 
 **Harness Exit Code:** `0` (Zero errors, zero warnings, zero bypassed checks).
 
@@ -34,17 +35,17 @@
 
 ## 2. Detailed Test Suite Breakdown
 
-### 2.1 Unit Tests (`tests/Unit.Tests.ps1`) — 22 Tests
+### 2.1 Unit Tests (`tests/Unit.Tests.ps1`) — 30 Tests
 - **AST Parsing & Syntax Verification:** Verified `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1` parse without errors.
 - **Dynamic Execution Prohibition:** Verified absence of `Invoke-Expression` and `iex` across all scripts.
-- **Project Template Architecture:** Verified 63 template files, character limits under 12,000 characters, valid `PINNED_DEPENDENCIES.json`, 15 standard documentation files, and 12 modern Agent Skills.
+- **Project Template Architecture:** Verified 63 template files, character limits under 12,000 characters, valid `PINNED_DEPENDENCIES.json`, 15 standard documentation templates, and 12 modern Agent Skills.
 - **Atomic Replacement Engine:** Verified `[System.IO.File]::Replace` creates backups and replaces files without data loss.
 - **Path Boundary Defenses:** Verified drive roots (`C:\`) and Windows system directories (`System32`) are rejected.
 - **Manifest SHA-256 Engine:** Verified manifest verifier correctly validates pristine files, catches modified files, catches missing files, detects malformed hashes, catches duplicate entries, blocks path traversal (`..\`), handles BOM/non-BOM manifests, and strictly detects unmanifested files.
 - **Pipeline Bypass Protection:** Verified `package-release.ps1` throws exception and fails closed if `-SkipPreTests` is supplied without `-DiagnosticOnly`.
 - **Static Analysis Gate:** Verified `Run-ScriptAnalyzer.ps1` runs with exit code 0.
 
-### 2.2 Security & Hardening Tests (`tests/Security.Tests.ps1`) — 15 Tests
+### 2.2 Security & Hardening Tests (`tests/Security.Tests.ps1`) — 16 Tests
 - **Dynamic Invocation Ban:** Confirmed zero dynamic string evaluation in all 4 root scripts.
 - **Windows Reparse Point Defenses:** Tested junction blocking in `2-apply-to-project.ps1` and `3-uninstall.ps1`. Tested `Test-ReparsePointSafe` against sibling prefix collisions, device paths, cyclic loops, and dangling junctions.
 - **System Boundary Protections:** Confirmed rejection of `System32`, `Program Files`, and system root directory.
@@ -57,7 +58,7 @@
 - **Internationalization & Multilingual Paths:** Verified application, status check, and uninstallation on paths containing Chinese, Japanese, and accented characters.
 - **Win32 Filesystem Support:** Confirmed target filesystem supports atomic file replacement.
 
-### 2.4 Integration Lifecycle Tests (`tests/Integration.Tests.ps1`) — 23 Tests
+### 2.4 Integration Lifecycle Tests (`tests/Integration.Tests.ps1`) — 14 Tests
 - **Fresh Project Lifecycle:** Verified application of 63 template files, manifest generation, idempotency (zero redundant writes), status verification, and verify mode exit code 0.
 - **Tamper Detection & Verification:** Verified detection of user-modified file, verify mode failing with exit code 1, force mode backup creation, and restore mode recovery.
 - **Safe Uninstallation:** Verified clean removal of toolkit files while preserving user modifications.
@@ -66,15 +67,16 @@
 
 ### 2.5 Native Regression Suites — 20 Tests
 - 8 AST and security checks verifying syntax and dynamic invocation absence.
-- 8 file lifecycle, idempotency, hash validation, and tamper detection tests.
+- 9 file lifecycle, idempotency, hash validation, and tamper detection tests.
 - 1 reparse-point junction escape blocking test.
 - 2 space and Unicode directory handling tests.
-- 1 dry-run simulation test.
 
 ---
 
 ## 3. Test Evidence Artifacts
-- **Detailed Machine-Readable JSON:** `logs/test-run-evidence.json`
-- **Certified Summary Results:** `FINAL-TEST-RESULTS.json`
-- **Release Gating Validation:** Stage 3 and Stage 8 of `package-release.ps1` executed all tests in an isolated sandbox, confirming 100% pass rate.
+- **Primary Machine-Readable Evidence (PS 5.1):** `logs/test-run-evidence.json`
+- **Dual-Runtime Evidence (PS 7.4 Core):** `logs/pwsh7-test-evidence.json`
+- **Certified Master Results:** `FINAL-TEST-RESULTS.json`
+- **Static Analysis Evidence:** `logs/psscriptanalyzer-results.json`
+- **Release Gating Validation:** Stage 3 and Stage 8 of `package-release.ps1` execute all tests in an isolated sandbox, confirming 100% pass rate.
 

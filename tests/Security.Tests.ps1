@@ -79,13 +79,13 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
         BeforeAll {
             $script:tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-sec-junction-" + [System.Guid]::NewGuid().ToString('N'))
             New-Item -ItemType Directory -Path $script:tempRoot -Force | Out-Null
-            
+
             $script:fakeProject = Join-Path $script:tempRoot "project"
             New-Item -ItemType Directory -Path $script:fakeProject -Force | Out-Null
 
             $script:outsideTarget = Join-Path $script:tempRoot "outside-target"
             New-Item -ItemType Directory -Path $script:outsideTarget -Force | Out-Null
-            
+
             # Create a malicious junction inside the project pointing outside the project boundary
             $script:escapingJunction = Join-Path $script:fakeProject "docs"
             cmd /c "mklink /J `"$($script:escapingJunction)`" `"$($script:outsideTarget)`"" 2>&1 | Out-Null
@@ -250,7 +250,6 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
 
     Context "5. Argument Escaping & Injection Defense" {
         It "Invoke-SafeProcess should format arguments safely without shell expansion" {
-            $testArg = 'normal "quoted" ; dir & whoami $env:PATH'
             $scriptContent = Get-Content $script:GlobalInstaller -Raw
             $hasFormatFn = ($scriptContent -match 'function Format-SafeArgumentString')
             $hasFormatFn | Should -Be $true

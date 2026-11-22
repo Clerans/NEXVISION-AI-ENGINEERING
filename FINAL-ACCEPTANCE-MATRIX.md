@@ -7,7 +7,7 @@
 - **Lead Auditor:** Principal DevSecOps & QA Automation Architect
 - **Operating Environment:** Windows 11 Enterprise (PowerShell 5.1.26100.9818 & PowerShell 7.4.6 Core)
 - **Cryptographic Release Artifact:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Release Archive SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
+- **Release Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
 
 ---
 
@@ -28,7 +28,7 @@
 
 | Gate ID | Quality Gate Description | Category | Status | Empirical Evidence & Audit Rationale |
 | :---: | :--- | :--- | :---: | :--- |
-| **G01** | **Release Package Determinism** | Release Engineering | **PASS** | Distributable archive `antigravity-setup-v2.1.3.2.3-master.zip` (499,458 bytes) assembled via clean isolated staging; SHA-256: `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`. |
+| **G01** | **Release Package Determinism** | Release Engineering | **PASS** | Distributable archive `antigravity-setup-v2.1.3.2.3-master.zip` (497,294 bytes) assembled via clean isolated staging; SHA-256: `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`. |
 | **G02** | **SHA-256 Manifest Bit-for-Bit Integrity** | Cryptographic Integrity | **PASS** | `SHA256SUMS.txt` contains 240 entries. `Test-ReleaseIntegrity.ps1` verified 240/240 matched (0 mismatches, 0 missing). |
 | **G03** | **Zero Unmanifested Payload Files** | Supply Chain Security | **PASS** | `Test-ReleaseIntegrity.ps1 -StrictInventory` passed with zero unexpected or unmanifested files in extracted package. |
 | **G04** | **Archive Structure & Header Normalization** | Release Packaging | **PASS** | Zip contains exactly 244 entries: 240 non-zero payload files + 1 manifest + 3 directory markers. |
@@ -49,7 +49,7 @@
 | **G19** | **Project Template Integrity** | Template Governance | **PASS** | Exactly 63 template files present across `.agents/rules/`, `.agents/workflows/`, `.agents/skills/`, and `docs/`. |
 | **G20** | **Agent Asset Character Limit Compliance** | IDE Architecture | **PASS** | All agent rules, workflows, and skills are strictly under the 12,000 character limit (max observed: 8,421 chars). |
 | **G21** | **Pinned Dependencies Catalog Integrity** | Dependency Governance | **PASS** | `PINNED_DEPENDENCIES.json` valid for version 2.1.3.2.3 with explicit versions for all tools. |
-| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `e2b78a2c098658b1478897db5c382a092fbfc1b2` (Run ID: `44995703481`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. |
+| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38` (Run ID: `45003586455`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by baseline run `44995703481`). |
 | **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 0 unapproved verbs, 0 empty catch blocks, exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
 | **G24** | **Multilingual & Unicode Path Handling** | Internationalization | **PASS** | Complete installation, status verification, and uninstallation tested on paths with Unicode characters. |
 | **G25** | **Path-with-Spaces Handling** | Windows Compatibility | **PASS** | All scripts strictly employ `-LiteralPath` parameter binding; paths with spaces operate seamlessly. |
@@ -66,13 +66,14 @@
 
 | Job Name | Job ID | Runner / Shell | Status | Conclusion | Started At | Completed At |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Static Analysis, AST & Security Scan** | `137126148747` | `windows-latest` / powershell | completed | **success** | 2026-11-22T06:52:55Z | 2026-11-22T06:53:32Z |
-| **Windows PowerShell 5.1 Gating Suite** | `137126285209` | `windows-latest` / powershell | completed | **success** | 2026-11-22T06:53:33Z | 2026-11-22T06:55:29Z |
-| **PowerShell 7.x Cross-Platform Gating Suite** | `137126285212` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T06:53:33Z | 2026-11-22T06:55:28Z |
-| **Lifecycle, Dry-Run & Project Isolation** | `137126285224` | `windows-latest` / powershell | completed | **success** | 2026-11-22T06:53:33Z | 2026-11-22T06:54:32Z |
-| **Release Packaging & Clean Extraction Verification** | `137126705618` | `windows-latest` / powershell | completed | **success** | 2026-11-22T06:55:30Z | 2026-11-22T06:57:28Z |
+| **Static Analysis, AST & Security Scan** | `137150176129` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:16Z | 2026-11-22T08:36:51Z |
+| **Lifecycle, Dry-Run & Project Isolation** | `137150321752` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:53Z | 2026-11-22T08:37:51Z |
+| **PowerShell 7.x Cross-Platform Gating Suite** | `137150321781` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T08:36:52Z | 2026-11-22T08:38:48Z |
+| **Windows PowerShell 5.1 Gating Suite** | `137150321810` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:52Z | 2026-11-22T08:38:48Z |
+| **Release Packaging & Clean Extraction Verification** | `137150770987` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:38:49Z | 2026-11-22T08:41:12Z |
 
-- **Workflow Run ID:** `44995703481`
-- **Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/44995703481
-- **Target Commit SHA:** `e2b78a2c098658b1478897db5c382a092fbfc1b2`
+- **Certified Workflow Run ID:** `45003586455`
+- **Certified Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45003586455
+- **Certified Commit SHA:** `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38`
+- **Historical Baseline Predecessor:** Run `44995703481` (Commit `e2b78a2c098658b1478897db5c382a092fbfc1b2`)
 - **Overall Result:** **100% GATED & PASSED**

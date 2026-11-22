@@ -42,7 +42,45 @@ All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol v
 
 ---
 
-## 4. MCP Configuration Governance & Atomic Updates
+## 4. Operational Scope: Schema Discovery vs. Representative Live Probing
+
+To balance complete protocol verification with non-destructive testing:
+- **Discovered Tools (44 Tools):** All 44 tool definitions across the 3 servers are enumerated via the MCP `tools/list` protocol method. Their parameter schemas, required fields, and type annotations are parsed and validated against the JSON Schema draft-07 specification.
+- **Representative Live Functional Probes (3 Probes):** A targeted, non-destructive, read-only functional invocation is executed against each active server daemon to verify true end-to-end IPC communication:
+  1. `playwright` → `browser_tabs`: Queries active browser tabs; validates Chromium automation daemon responsiveness.
+  2. `context7` → `resolve-library-id`: Queries documentation index; validates API connectivity and token parsing.
+  3. `ScraplingServer` → `list_sessions`: Queries in-memory scraping session store; validates Python venv daemon stability.
+
+---
+
+## 5. Protocol Capabilities & Pagination Support
+
+| Protocol Feature | Specification Support | Implementation Status | Notes |
+| :--- | :---: | :---: | :--- |
+| **JSON-RPC Version** | `2.0` | **Supported** | Full bidirectional JSON-RPC 2.0 framing over standard IO (`stdio`). |
+| **Cursor Pagination** | `tools/list`, `resources/list` | **Supported** | Servers implement standard MCP cursor pagination (`nextCursor` string token) to handle large toolsets cleanly without buffer overflow. |
+| **Tool Calling** | `tools/call` | **Supported** | Verified across all 3 servers with parameter validation. |
+| **Sampling** | `sampling/createMessage` | **Unsupported** | Not required for tool execution; client-side agent handles prompt sampling. |
+| **Roots List Change** | `notifications/roots/list_changed` | **Unsupported** | Workspace roots are passed statically during session initialization. |
+
+---
+
+## 6. Security Analysis & Governance of `browser_run_code_unsafe`
+
+The Playwright MCP server exposes `browser_run_code_unsafe`, which permits direct execution of arbitrary JavaScript within the active browser execution context.
+
+### 6.1 Threat Modeling & Risk Assessment
+- **Vulnerability Surface:** If an autonomous agent is prompted with untrusted user input or poisoned web content, `browser_run_code_unsafe` could be leveraged for Cross-Site Scripting (DOM-XSS), extracting authenticated session tokens/cookies from the browser DOM, or bypassing client-side validation logic.
+- **Host Escape Isolation:** The browser execution context is strictly isolated within the Chromium sandbox process. `browser_run_code_unsafe` cannot directly access the host operating system filesystem, execute PowerShell/CMD commands, or compromise host processes.
+
+### 6.2 Hardening & Mitigation Controls
+1. **Sandboxing:** Browser runs in a dedicated Chromium sub-process under standard OS sandboxing restrictions.
+2. **Context-Specific Usage:** `browser_run_code_unsafe` is intended exclusively for complex DOM traversal, canvas manipulation, and client-side single-page application (SPA) state extraction where high-level Playwright selectors are insufficient.
+3. **Enterprise Defense-in-Depth:** In production environments or automated pipelines where untrusted external web pages are visited, administrators may disable `browser_run_code_unsafe` in `mcp_config.json` or restrict its availability via Antigravity tool access filters.
+
+---
+
+## 7. MCP Configuration Governance & Atomic Updates
 - `1-install-global.ps1` implements atomic replacement via Win32 `[System.IO.File]::Replace` when writing `mcp_config.json`.
 - Automatic timestamped backups (`mcp_config.json.bak.*`) are preserved before modifying existing server definitions.
 - Server arguments and environment variable definitions are strictly validated for well-formed JSON syntax.
