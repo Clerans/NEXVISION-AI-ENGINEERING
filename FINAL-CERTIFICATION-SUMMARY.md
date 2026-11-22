@@ -37,7 +37,7 @@
 - **Detached Checksum File:** `antigravity-setup-v2.1.3.2.4-master.zip.sha256`
 - **Cryptographic Manifest:** `SHA256SUMS.txt` (240 payload entries, UTF-8 without BOM)
 - **Total Archive Entries:** 244 entries (240 payload files + 1 manifest file + 3 directory markers)
-- **Source Code Freeze Commit:** `1744cd3619095006e1f0b8fd13bffe5d04e2e43a`
+- **Source Code Freeze Commit:** `494513481aa05695a94a4c7598eb1e1b65840a60`
 - **Historical Baseline Release:** `antigravity-setup-v2.1.3.2.3-master.zip` (497,196 bytes, SHA-256 `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`) preserved intact as an immutable baseline.
 - **Certified CI Execution:** GitHub Actions Run ID `45027907902` on branch `fix/v2.1.3.2.3-ultimate-certification`
 - **CI Conclusion:** `success` across all 5 jobs:

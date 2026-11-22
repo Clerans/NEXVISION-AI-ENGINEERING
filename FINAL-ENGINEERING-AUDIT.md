@@ -6,7 +6,7 @@
 - **Audit Date:** 2026-11-23
 - **Lead Auditor:** Principal Software Architect & Lead Release Engineer
 - **Git Branch:** `fix/v2.1.3.2.3-ultimate-certification`
-- **Release Source Freeze Commit:** `1744cd3619095006e1f0b8fd13bffe5d04e2e43a`
+- **Release Source Freeze Commit:** `494513481aa05695a94a4c7598eb1e1b65840a60`
 - **Host Runtime:** Windows 11 Enterprise | Windows PowerShell 5.1 (`5.1.26100.9818`) & PowerShell 7.4.6 Core (`pwsh.exe`)
 - **Release Package:** `antigravity-setup-v2.1.3.2.4-master.zip` (498,627 bytes)
 - **Package SHA-256:** `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`
