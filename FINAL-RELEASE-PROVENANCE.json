@@ -2,57 +2,72 @@
   "project": "Antigravity Setup",
   "version": "2.1.3.2.3",
   "edition": "Master Engineering Edition",
-  "timestamp": "2026-11-22T14:02:10+05:30",
+  "timestamp": "2026-11-22T14:11:30+05:30",
   "git": {
     "repository": "https://github.com/Clerans/NEXVISION-AI-ENGINEERING.git",
     "branch": "fix/v2.1.3.2.3-ultimate-certification",
-    "baselineCommit": "1064b67d4244e68e7aef25634af81c759c77a569",
+    "sourceCommit": "f201f1d2ed1ad7cf9fafe8213c12b767b9039f38",
     "workingTreeStatus": "Clean"
   },
   "cicd": {
     "provider": "GitHub Actions",
     "workflow": "Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates",
     "workflowPath": ".github/workflows/ci.yml",
-    "runId": 44995703481,
-    "runUrl": "https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/44995703481",
+    "runId": 45003586455,
+    "runUrl": "https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45003586455",
     "overallStatus": "completed",
     "overallConclusion": "success",
     "jobs": [
       {
-        "id": 137126148747,
+        "id": 137150176129,
         "name": "Static Analysis, AST & Security Scan",
         "runner": "windows-latest",
         "shell": "powershell",
+        "startedAt": "2026-11-22T08:36:16Z",
+        "completedAt": "2026-11-22T08:36:51Z",
         "conclusion": "success"
       },
       {
-        "id": 137126285209,
-        "name": "Windows PowerShell 5.1 Gating Suite",
-        "runner": "windows-latest",
-        "shell": "powershell",
-        "conclusion": "success"
-      },
-      {
-        "id": 137126285212,
-        "name": "PowerShell 7.x Cross-Platform Gating Suite",
-        "runner": "windows-latest",
-        "shell": "pwsh",
-        "conclusion": "success"
-      },
-      {
-        "id": 137126285224,
+        "id": 137150321752,
         "name": "Lifecycle, Dry-Run & Project Isolation",
         "runner": "windows-latest",
         "shell": "powershell",
+        "startedAt": "2026-11-22T08:36:53Z",
+        "completedAt": "2026-11-22T08:37:51Z",
         "conclusion": "success"
       },
       {
-        "id": 137126705618,
+        "id": 137150321781,
+        "name": "PowerShell 7.x Cross-Platform Gating Suite",
+        "runner": "windows-latest",
+        "shell": "pwsh",
+        "startedAt": "2026-11-22T08:36:52Z",
+        "completedAt": "2026-11-22T08:38:48Z",
+        "conclusion": "success"
+      },
+      {
+        "id": 137150321810,
+        "name": "Windows PowerShell 5.1 Gating Suite",
+        "runner": "windows-latest",
+        "shell": "powershell",
+        "startedAt": "2026-11-22T08:36:52Z",
+        "completedAt": "2026-11-22T08:38:48Z",
+        "conclusion": "success"
+      },
+      {
+        "id": 137150770987,
         "name": "Release Packaging & Clean Extraction Verification",
         "runner": "windows-latest",
         "shell": "powershell",
+        "startedAt": "2026-11-22T08:38:49Z",
+        "completedAt": "2026-11-22T08:41:12Z",
         "conclusion": "success"
       }
+    ],
+    "artifacts": [
+      { "name": "test-evidence-ps51", "sizeBytes": 4435 },
+      { "name": "test-evidence-ps7", "sizeBytes": 4272 },
+      { "name": "antigravity-setup-v2.1.3.2.3-master", "sizeBytes": 487848 }
     ]
   },
   "releasePackage": {
