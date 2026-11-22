@@ -142,3 +142,4 @@ The testing architecture provides dual-runtime verification across 87 tests:
 - **Idempotency:** Re-running setup or project application results in a clean no-op without unintended mutations.
 - **Fail-Closed Safety:** Unresolvable paths, ambiguous junctions, and missing permissions immediately abort without data loss.
 - **Cross-Platform Compatibility:** Runs identically on Windows PowerShell 5.1 and modern PowerShell 7.4.6 Core.
+

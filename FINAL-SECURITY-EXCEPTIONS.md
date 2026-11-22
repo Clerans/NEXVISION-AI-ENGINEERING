@@ -57,3 +57,4 @@ In accordance with enterprise DevSecOps principles, zero security vulnerabilitie
 - **Compensating Controls:**
   1. Automated test suite explicitly exercises junction traversal, path escapes, argument injection, and entropy scanning.
   2. Documentation explicitly disclaims manual external red-team testing to maintain honest audit integrity.
+

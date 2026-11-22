@@ -108,3 +108,4 @@ The Google Antigravity Setup Toolkit automates the provisioning, configuration, 
 2. **Third-Party Upstream Dependencies:**  
    - *Residual Risk:* Vulnerabilities in upstream npm packages (`@executeautomation/playwright-mcp-server`) or Python packages (`scrapling`).  
    - *Compensating Control:* Pinned to explicit versions in `PINNED_DEPENDENCIES.json` and isolated in dedicated virtual environments.
+

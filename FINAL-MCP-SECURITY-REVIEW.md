@@ -85,3 +85,4 @@ The Playwright MCP server publishes the tool `browser_run_code_unsafe`, which al
 ## 6. Security Conclusion
 
 The MCP subsystem in Antigravity Setup V2.1.3.2.3 adheres to strict least-privilege principles, enforces process boundary sandboxing, and prevents host system compromise.
+
