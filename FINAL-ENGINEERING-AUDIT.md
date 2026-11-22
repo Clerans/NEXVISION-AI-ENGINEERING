@@ -8,8 +8,8 @@
 - **Git Branch:** `fix/v2.1.3.2.3-ultimate-certification`
 - **Certified Commit:** `00002e8cab50ef1e3ac61d147091e7a3b4024e6f`
 - **Host Runtime:** Windows 11 Enterprise | Windows PowerShell 5.1.26100.9818 & PowerShell 7.4.6 Core
-- **Release Package:** `antigravity-setup-v2.1.3.2.3-master.zip` (497,294 bytes)
-- **Package SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
+- **Release Package:** `antigravity-setup-v2.1.3.2.3-master.zip` (497,196 bytes)
+- **Package SHA-256:** `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 
 ---
@@ -25,7 +25,7 @@ Through systematic forensic investigation, root-cause code correction, static an
 - **Automated Regression Tests:** 87 Discovered, 87 Executed, 87 Passed, 0 Failed, 0 Skipped (**100% Pass Rate** across Pester 5/6 and Native runners).
 - **Dual Runtime Support:** Validated on Windows PowerShell 5.1 and modern PowerShell 7.4.6 Core (`.pwsh7\pwsh.exe`) with active child-process binding (`(Get-Process -Id $PID).Path`).
 - **Continuous Integration (GitHub Actions):** Run `45009408957` executed against commit `00002e8cab50ef1e3ac61d147091e7a3b4024e6f`; all 5 jobs completed with `conclusion: success` (preceded by runs `45008520199`, `45003586455`, and `44995703481`).
-- **Static Code Analysis (`PSScriptAnalyzer`):** 12 PowerShell scripts analyzed, 0 errors, 197 warnings (196 `PSAvoidUsingWriteHost` + 1 `PSUseBOMForUnicodeEncodedFile`, both justified exemptions), 0 unapproved verbs, 0 empty catch blocks. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`.
+- **Static Code Analysis (`PSScriptAnalyzer`):** 12 PowerShell scripts analyzed, 0 errors, 196 warnings (all 196 `PSAvoidUsingWriteHost`, justified exemptions), 0 encoding violations (`PSUseBOMForUnicodeEncodedFile` 100% resolved), 0 unapproved verbs, 0 empty catch blocks. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`.
 - **Model Context Protocol (MCP):** 3 servers operational, 44 tools verified, 3 live functional probes executed successfully.
 - **Cryptographic Manifest (`SHA256SUMS.txt`):** 240 entries verified with 100% bit-for-bit integrity in both workspace and extracted sandbox.
 

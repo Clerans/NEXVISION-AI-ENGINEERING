@@ -17,7 +17,7 @@
       "name": "Release Package Determinism",
       "category": "Release Engineering",
       "status": "PASS",
-      "evidence": "antigravity-setup-v2.1.3.2.3-master.zip produced via clean staging pipeline; size 497294 bytes, hash d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d",
+      "evidence": "antigravity-setup-v2.1.3.2.3-master.zip produced via clean staging pipeline; size 497196 bytes, hash e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
       "notes": "Staged exclusively from verified approved file and directory allowlists."
     },
     {
@@ -193,7 +193,7 @@
       "name": "Static Analysis Gating",
       "category": "Code Quality",
       "status": "PASS",
-      "evidence": "PSScriptAnalyzer 1.25.0 analyzed 12 scripts; 0 errors, 197 warnings (196 PSAvoidUsingWriteHost, 1 PSUseBOMForUnicodeEncodedFile, both justified exemptions), 0 unapproved verbs, 0 empty catch blocks, exit code 0.",
+      "evidence": "PSScriptAnalyzer 1.25.0 analyzed 12 scripts; 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0.",
       "notes": "Saved to logs/psscriptanalyzer-results.json and certified in FINAL-POWERSHELL-STATIC-ANALYSIS.md."
     },
     {

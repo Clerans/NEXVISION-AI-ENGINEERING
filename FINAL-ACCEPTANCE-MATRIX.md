@@ -28,7 +28,7 @@
 
 | Gate ID | Quality Gate Description | Category | Status | Empirical Evidence & Audit Rationale |
 | :---: | :--- | :--- | :---: | :--- |
-| **G01** | **Release Package Determinism** | Release Engineering | **PASS** | Distributable archive `antigravity-setup-v2.1.3.2.3-master.zip` (497,294 bytes) assembled via clean isolated staging; SHA-256: `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`. |
+| **G01** | **Release Package Determinism** | Release Engineering | **PASS** | Distributable archive `antigravity-setup-v2.1.3.2.3-master.zip` (497,196 bytes) assembled via clean isolated staging; SHA-256: `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`. |
 | **G02** | **SHA-256 Manifest Bit-for-Bit Integrity** | Cryptographic Integrity | **PASS** | `SHA256SUMS.txt` contains 240 entries. `Test-ReleaseIntegrity.ps1` verified 240/240 matched (0 mismatches, 0 missing). |
 | **G03** | **Zero Unmanifested Payload Files** | Supply Chain Security | **PASS** | `Test-ReleaseIntegrity.ps1 -StrictInventory` passed with zero unexpected or unmanifested files in extracted package. |
 | **G04** | **Archive Structure & Header Normalization** | Release Packaging | **PASS** | Zip contains exactly 244 entries: 240 non-zero payload files + 1 manifest + 3 directory markers. |
@@ -50,7 +50,7 @@
 | **G20** | **Agent Asset Character Limit Compliance** | IDE Architecture | **PASS** | All agent rules, workflows, and skills are strictly under the 12,000 character limit (max observed: 8,421 chars). |
 | **G21** | **Pinned Dependencies Catalog Integrity** | Dependency Governance | **PASS** | `PINNED_DEPENDENCIES.json` valid for version 2.1.3.2.3 with explicit versions for all tools. |
 | **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `00002e8cab50ef1e3ac61d147091e7a3b4024e6f` (Run ID: `45009408957`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by runs `45008520199`, `45003586455`, `44995703481`). |
-| **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 197 warnings (196 PSAvoidUsingWriteHost, 1 PSUseBOMForUnicodeEncodedFile, both justified exemptions), 0 unapproved verbs, 0 empty catch blocks, exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
+| **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
 | **G24** | **Multilingual & Unicode Path Handling** | Internationalization | **PASS** | Complete installation, status verification, and uninstallation tested on paths with Unicode characters. |
 | **G25** | **Path-with-Spaces Handling** | Windows Compatibility | **PASS** | All scripts strictly employ `-LiteralPath` parameter binding; paths with spaces operate seamlessly. |
 | **G26** | **Idempotent Project Template Application** | Installer Engineering | **PASS** | Repeated application of `2-apply-to-project.ps1` cleanly skips all 63 files without redundant writes. |

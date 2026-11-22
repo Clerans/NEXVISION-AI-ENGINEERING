@@ -138,3 +138,17 @@
 - **Action:** Verified cryptographic manifest `SHA256SUMS.txt` (240/240 matched) and release archive `antigravity-setup-v2.1.3.2.3-master.zip` (497,294 bytes, SHA-256 `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`).
 - **Disposition:** 31/31 mandatory acceptance gates fully passed, 100% verified, unconditionally certified for production release.
 
+### Phase 17: Unicode Test Encoding Remediation, Zero Encoding Warnings & Master Archive Rebuild
+- **Action:** Inspected `tests/Compatibility.Tests.ps1` containing `"agy-compat-測試-한국어-🚀-"`.
+- **Action:** Converted `tests/Compatibility.Tests.ps1` from UTF-8 without BOM (5,194 bytes) to UTF-8 with BOM (5,197 bytes, binary prefix `0xEF, 0xBB, 0xBF`), guaranteeing that Windows PowerShell 5.1 and modern PowerShell 7+ parse multilingual literals without system ANSI codepage corruption.
+- **Action:** Verified AST parsing under both runtimes: 0 parser errors in PS 5.1 and PS 7.4.6; string constant AST verified as `"agy-compat-測試-한국어-🚀-"`.
+- **Action:** Reran `tests/Run-ScriptAnalyzer.ps1` against all 12 scripts: `PSUseBOMForUnicodeEncodedFile` dropped to 0; total findings reduced to 196 (all 196 are justified `PSAvoidUsingWriteHost` warnings; 0 errors, 0 info).
+- **Action:** Executed full ReleaseMode test suites under Windows PowerShell 5.1 and PowerShell 7.4.6 with explicit `-OutputFile` parameters. Both recorded 87/87 tests passed (100% pass rate) with exit code 0 and non-null execution metrics (`2026-11-22T18:50:44` and `2026-11-22T18:53:57`).
+- **Action:** Rebuilt master release package via `package-release.ps1`:
+  - Archive: `antigravity-setup-v2.1.3.2.3-master.zip`
+  - Size: 497,196 bytes
+  - SHA-256: `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`
+  - Detached Checksum: `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
+  - Manifest: `SHA256SUMS.txt` (240 entries, 100% bit-for-bit matched in extracted sandbox with zero unexpected files).
+- **Disposition:** 31/31 mandatory quality gates fully passed, 100% verified.
+

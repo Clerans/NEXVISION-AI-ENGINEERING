@@ -1,4 +1,4 @@
-# tests/Compatibility.Tests.ps1
+﻿# tests/Compatibility.Tests.ps1
 # Master Compatibility Test Suite for Antigravity Setup Toolkit (V2.1 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }

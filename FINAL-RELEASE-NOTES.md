@@ -32,7 +32,7 @@ This release successfully completes all engineering remediation requirements, el
    - 87 total automated tests executed (67 Pester + 20 Native) with a 100% pass rate.
    - Pester 5/6 syntax and scoping normalized across all test suites.
    - Dual-runtime compatibility verified natively on PowerShell 7.4.6 and Windows PowerShell 5.1 with active runtime child-process binding (`(Get-Process -Id $PID).Path`).
-   - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors and 197 justified warnings across all 12 scripts.
+   - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors and 196 justified warnings (zero encoding findings) across all 12 scripts.
 
 3. **Remote CI/CD Pipeline Clearance:**
    - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `00002e8cab50ef1e3ac61d147091e7a3b4024e6f` (Run ID: `45009408957`; preceded by runs `45008520199`, `45003586455`, and `44995703481`).

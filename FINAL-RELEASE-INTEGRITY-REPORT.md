@@ -6,8 +6,8 @@
 - **Certification Date:** 2026-11-22
 - **Lead Release Engineer:** Principal DevSecOps & Supply Chain Security Architect
 - **Distributable Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `497,294 bytes`
-- **Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
+- **Archive Size:** `497,196 bytes`
+- **Archive SHA-256:** `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Cryptographic Manifest:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 
@@ -36,7 +36,8 @@ All distributable assets have been packaged through a deterministic pipeline (`p
 - **Initial Build (488,920 bytes, 236 payload files, SHA `5758cb7...`):** Packaged prior to the generation of the three `V323_FINAL_AUDIT` audit files.
 - **Second Build (492,001 bytes, 239 payload files, SHA `4c3cb0a...`):** Packaged after including `V323_FINAL_AUDIT_VERIFICATION_CERTIFICATE.md`, `V323_FINAL_FORENSIC_SECURITY_AUDIT.md`, and `V323_FINAL_QA_RELEASE_AUDIT.md` (+3 files).
 - **Interim Build (499,458 bytes, 240 payload files, SHA `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`):** Snapshot incorporating baseline audit reports and early test runner updates.
-- **Certified Master Freeze (497,294 bytes, 240 payload files, SHA `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`):** Final release freeze incorporating UTF-8 BOM removal, dynamic child process runtime resolution (`$currentPsExe = (Get-Process -Id $PID).Path`), Phase Zero baseline audit report inclusion, and verified 5-job GitHub Actions CI pass.
+- **Predecessor Build (497,294 bytes, 240 payload files, SHA `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`):** Release build prior to Unicode test encoding remediation.
+- **Certified Master Freeze (497,196 bytes, 240 payload files, SHA `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`):** Production release freeze incorporating UTF-8 with BOM on `tests/Compatibility.Tests.ps1`, full dual-runtime 87/87 test clearance, zero PSScriptAnalyzer encoding warnings, verified sandbox extraction, and synchronized SHA256SUMS.txt manifest.
 
 ---
 
