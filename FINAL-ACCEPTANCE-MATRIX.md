@@ -35,7 +35,7 @@
 | **G05** | **Pester Automated Test Execution** | QA Automation | **PASS** | 67 Pester tests executed across Unit, Security, Compatibility, Integration suites: 67 passed, 0 failed, 0 skipped. |
 | **G06** | **Native Verification Test Execution** | QA Automation | **PASS** | 20 native regression tests executed: 20 passed, 0 failed. Combined grand total: 87/87 tests passed (100%). |
 | **G07** | **Windows PowerShell 5.1 Compatibility** | Runtime Compatibility | **PASS** | Native host Windows PowerShell 5.1 executed all scripts, AST parses, and test harnesses with exit code 0. |
-| **G08** | **PowerShell 7+ Dual-Runtime Compatibility** | Runtime Compatibility | **PASS** | PowerShell 7.4.6 runtime executed full 87/87 test suite (67 Pester, 20 Native) with exit code 0 (`logs/pwsh7-test-evidence.json`). Dynamic child process binding verified. GitHub Actions CI job `PowerShell 7.x Cross-Platform Gating Suite` (`137168266144`) passed on `windows-latest`. |
+| **G08** | **PowerShell 7+ Dual-Runtime Compatibility** | Runtime Compatibility | **PASS** | PowerShell 7.4.6 runtime executed full 87/87 test suite (67 Pester, 20 Native) with exit code 0 (`logs/pwsh7-test-evidence.json`). Dynamic child process binding verified. GitHub Actions CI job `PowerShell 7.x Cross-Platform Gating Suite` (`137225017888`) passed on `windows-latest`. |
 | **G09** | **Win32 Atomic File Replacement** | Filesystem Reliability | **PASS** | `[System.IO.File]::Replace` verified with automatic backup creation during concurrent write operations. |
 | **G10** | **Windows Reparse-Point & Junction Defense** | Application Security | **PASS** | `Test-ReparsePointSafe` blocks directory traversal, cyclic loops, dangling junctions, and sibling prefix collisions. |
 | **G11** | **Drive Root & System Directory Protection** | Application Security | **PASS** | Installer strictly refuses deployment to `C:\`, `System32`, and `Program Files`. |
@@ -49,7 +49,7 @@
 | **G19** | **Project Template Integrity** | Template Governance | **PASS** | Exactly 63 template files present across `.agents/rules/`, `.agents/workflows/`, `.agents/skills/`, and `docs/`. |
 | **G20** | **Agent Asset Character Limit Compliance** | IDE Architecture | **PASS** | All agent rules, workflows, and skills are strictly under the 12,000 character limit (max observed: 8,421 chars). |
 | **G21** | **Pinned Dependencies Catalog Integrity** | Dependency Governance | **PASS** | `PINNED_DEPENDENCIES.json` valid for version 2.1.3.2.3 with explicit versions for all tools. |
-| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `00002e8cab50ef1e3ac61d147091e7a3b4024e6f` (Run ID: `45009408957`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by runs `45008520199`, `45003586455`, `44995703481`). |
+| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `326e07f345e4abcadb24d1923c4cf822f4a6b231` (Run ID: `45027907902`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by runs `45025147211`, `45009408957`, `45008520199`, `45003586455`, `44995703481`). |
 | **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
 | **G24** | **Multilingual & Unicode Path Handling** | Internationalization | **PASS** | Complete installation, status verification, and uninstallation tested on paths with Unicode characters. |
 | **G25** | **Path-with-Spaces Handling** | Windows Compatibility | **PASS** | All scripts strictly employ `-LiteralPath` parameter binding; paths with spaces operate seamlessly. |
@@ -66,14 +66,14 @@
 
 | Job Name | Job ID | Runner / Shell | Status | Conclusion | Started At | Completed At |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Static Analysis, AST & Security Scan** | `137168168248` | `windows-latest` / powershell | completed | **success** | 2026-11-22T10:14:14Z | 2026-11-22T10:14:40Z |
-| **Lifecycle, Dry-Run & Project Isolation** | `137168266123` | `windows-latest` / powershell | completed | **success** | 2026-11-22T10:14:41Z | 2026-11-22T10:15:15Z |
-| **PowerShell 7.x Cross-Platform Gating Suite** | `137168266144` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T10:14:41Z | 2026-11-22T10:16:03Z |
-| **Windows PowerShell 5.1 Gating Suite** | `137168266070` | `windows-latest` / powershell | completed | **success** | 2026-11-22T10:14:41Z | 2026-11-22T10:17:28Z |
-| **Release Packaging & Clean Extraction Verification** | `137168729460` | `windows-latest` / powershell | completed | **success** | 2026-11-22T10:17:30Z | 2026-11-22T10:19:47Z |
+| **Static Analysis, AST & Security Scan** | `137224858018` | `windows-latest` / powershell | completed | **success** | 2026-11-22T13:31:36Z | 2026-11-22T13:31:58Z |
+| **Lifecycle, Dry-Run & Project Isolation** | `137225017987` | `windows-latest` / powershell | completed | **success** | 2026-11-22T13:32:00Z | 2026-11-22T13:32:30Z |
+| **PowerShell 7.x Cross-Platform Gating Suite** | `137225017888` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T13:32:00Z | 2026-11-22T13:33:28Z |
+| **Windows PowerShell 5.1 Gating Suite** | `137225017889` | `windows-latest` / powershell | completed | **success** | 2026-11-22T13:32:00Z | 2026-11-22T13:33:58Z |
+| **Release Packaging & Clean Extraction Verification** | `137225504452` | `windows-latest` / powershell | completed | **success** | 2026-11-22T13:34:00Z | 2026-11-22T13:36:18Z |
 
-- **Certified Workflow Run ID:** `45009408957`
-- **Certified Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45009408957
-- **Certified Commit SHA:** `00002e8cab50ef1e3ac61d147091e7a3b4024e6f`
-- **Historical Predecessor Runs:** Run `45008520199` (Commit `97e3b9f...`), Run `45003586455` (Commit `f201f1d...`), Run `44995703481` (Commit `e2b78a2...`)
+- **Certified Workflow Run ID:** `45027907902`
+- **Certified Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902
+- **Certified Commit SHA:** `326e07f345e4abcadb24d1923c4cf822f4a6b231`
+- **Historical Predecessor Runs:** Run `45025147211` (Commit `a295dd6...`), Run `45009408957` (Commit `00002e8...`), Run `45008520199` (Commit `97e3b9f...`), Run `45003586455`, Run `44995703481`
 - **Overall Result:** **100% GATED & PASSED**
