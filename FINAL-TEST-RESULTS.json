@@ -1,15 +1,15 @@
 {
     "ReportVersion":  "2.1.3.2.3",
-    "Timestamp":  "2026-11-22T02:36:29.3049709+05:30",
+    "Timestamp":  "2026-11-22T11:57:02.0253087+05:30",
     "ExecutionMode":  "RELEASE GATING MODE",
     "ExitCode":  0,
     "IsReconciled":  true,
     "Environment":  {
                         "OS":  "Microsoft Windows NT 10.0.26200.0",
-                        "PowerShellVer":  "5.1.26100.9711",
+                        "PowerShellVer":  "5.1.26100.9818",
                         "CLRVersion":  "4.0.30319.42000",
                         "PesterAvailable":  true,
-                        "PesterVersion":  "3.4.0"
+                        "PesterVersion":  "6.2.0"
                     },
     "Summary":  {
                     "Discovered":  87,
@@ -42,739 +42,739 @@
                   {
                       "Id":  "TEST-001",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should parse 1-install-global.ps1 without syntax or token errors",
                       "Status":  "PASS",
-                      "Duration":  "916ms",
+                      "Duration":  "609ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7153736+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7156877+05:30"
                   },
                   {
                       "Id":  "TEST-002",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should NOT contain dangerous Invoke-Expression in 1-install-global.ps1",
                       "Status":  "PASS",
-                      "Duration":  "208ms",
+                      "Duration":  "116ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7222874+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7220205+05:30"
                   },
                   {
                       "Id":  "TEST-003",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should parse 2-apply-to-project.ps1 without syntax or token errors",
-                      "Status":  "PASS",
-                      "Duration":  "28ms",
-                      "Details":  "",
-                      "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7245316+05:30"
-                  },
-                  {
-                      "Id":  "TEST-004",
-                      "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
-                      "Name":  "Should NOT contain dangerous Invoke-Expression in 2-apply-to-project.ps1",
                       "Status":  "PASS",
                       "Duration":  "54ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7274591+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7242599+05:30"
+                  },
+                  {
+                      "Id":  "TEST-004",
+                      "Type":  "Pester",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
+                      "Name":  "Should NOT contain dangerous Invoke-Expression in 2-apply-to-project.ps1",
+                      "Status":  "PASS",
+                      "Duration":  "52ms",
+                      "Details":  "",
+                      "FailureReason":  "",
+                      "Timestamp":  "2026-11-22T11:56:28.7299500+05:30"
                   },
                   {
                       "Id":  "TEST-005",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should parse 3-uninstall.ps1 without syntax or token errors",
                       "Status":  "PASS",
-                      "Duration":  "25ms",
+                      "Duration":  "59ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7302012+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7334429+05:30"
                   },
                   {
                       "Id":  "TEST-006",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should NOT contain dangerous Invoke-Expression in 3-uninstall.ps1",
                       "Status":  "PASS",
-                      "Duration":  "45ms",
+                      "Duration":  "55ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7329748+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7356094+05:30"
                   },
                   {
                       "Id":  "TEST-007",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should parse verify-setup.ps1 without syntax or token errors",
                       "Status":  "PASS",
-                      "Duration":  "28ms",
+                      "Duration":  "71ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7351479+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7383759+05:30"
                   },
                   {
                       "Id":  "TEST-008",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 1. Static Analysis \u0026 PowerShell AST Syntax Parsing",
                       "Name":  "Should NOT contain dangerous Invoke-Expression in verify-setup.ps1",
                       "Status":  "PASS",
-                      "Duration":  "65ms",
+                      "Duration":  "99ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7378895+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7406154+05:30"
                   },
                   {
                       "Id":  "TEST-009",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 2. Project Template Structure \u0026 Constraints",
                       "Name":  "Should contain exactly 63 template files in V2.1.3.2.3 Master Edition",
                       "Status":  "PASS",
-                      "Duration":  "147ms",
+                      "Duration":  "55ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7400131+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7427494+05:30"
                   },
                   {
                       "Id":  "TEST-010",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 2. Project Template Structure \u0026 Constraints",
                       "Name":  "All workflow, rule, and skill files must be under 12,000 characters limit",
                       "Status":  "PASS",
-                      "Duration":  "104ms",
+                      "Duration":  "392ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7447843+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7467899+05:30"
                   },
                   {
                       "Id":  "TEST-011",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 2. Project Template Structure \u0026 Constraints",
                       "Name":  "Should contain valid PINNED_DEPENDENCIES.json catalog",
                       "Status":  "PASS",
-                      "Duration":  "109ms",
+                      "Duration":  "158ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7468783+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7490981+05:30"
                   },
                   {
                       "Id":  "TEST-012",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 2. Project Template Structure \u0026 Constraints",
                       "Name":  "Should contain all 15 standardized documentation templates",
                       "Status":  "PASS",
-                      "Duration":  "64ms",
+                      "Duration":  "170ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7497015+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7516322+05:30"
                   },
                   {
                       "Id":  "TEST-013",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 2. Project Template Structure \u0026 Constraints",
                       "Name":  "Should contain all 12 modern Agent Skills",
-                      "Status":  "PASS",
-                      "Duration":  "70ms",
-                      "Details":  "",
-                      "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7524930+05:30"
-                  },
-                  {
-                      "Id":  "TEST-014",
-                      "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
-                      "Name":  "Should atomically replace target file and create backup without data loss",
                       "Status":  "PASS",
                       "Duration":  "110ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7545109+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7551635+05:30"
+                  },
+                  {
+                      "Id":  "TEST-014",
+                      "Type":  "Pester",
+                      "Suite":  "[+] 3. MCP Configuration Atomic Replacement Logic",
+                      "Name":  "Should atomically replace target file and create backup without data loss",
+                      "Status":  "PASS",
+                      "Duration":  "125ms",
+                      "Details":  "",
+                      "FailureReason":  "",
+                      "Timestamp":  "2026-11-22T11:56:28.7581790+05:30"
                   },
                   {
                       "Id":  "TEST-015",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 4. Security \u0026 Path Boundary Validation",
                       "Name":  "Should reject drive root as a target path in 2-apply-to-project.ps1",
                       "Status":  "PASS",
-                      "Duration":  "758ms",
+                      "Duration":  "874ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7570208+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7606979+05:30"
                   },
                   {
                       "Id":  "TEST-016",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 4. Security \u0026 Path Boundary Validation",
                       "Name":  "Should reject Windows system directory as a target path in 2-apply-to-project.ps1",
                       "Status":  "PASS",
-                      "Duration":  "793ms",
+                      "Duration":  "801ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7590268+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7637104+05:30"
                   },
                   {
                       "Id":  "TEST-017",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "All valid files pass verification",
                       "Status":  "PASS",
-                      "Duration":  "1060ms",
+                      "Duration":  "915ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7610298+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7677123+05:30"
                   },
                   {
                       "Id":  "TEST-018",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Modified file fails verification",
                       "Status":  "PASS",
-                      "Duration":  "936ms",
+                      "Duration":  "904ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7625400+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7712341+05:30"
                   },
                   {
                       "Id":  "TEST-019",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Missing file fails verification",
                       "Status":  "PASS",
-                      "Duration":  "795ms",
+                      "Duration":  "782ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7645493+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7742661+05:30"
                   },
                   {
                       "Id":  "TEST-020",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Malformed hash fails verification",
                       "Status":  "PASS",
-                      "Duration":  "774ms",
+                      "Duration":  "776ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7675522+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7762481+05:30"
                   },
                   {
                       "Id":  "TEST-021",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Duplicate manifest entry fails verification",
                       "Status":  "PASS",
-                      "Duration":  "1135ms",
+                      "Duration":  "1013ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7705471+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7817650+05:30"
                   },
                   {
                       "Id":  "TEST-022",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Path traversal entry fails verification",
                       "Status":  "PASS",
-                      "Duration":  "787ms",
+                      "Duration":  "1245ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7725495+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7847768+05:30"
                   },
                   {
                       "Id":  "TEST-023",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Empty manifest fails verification",
                       "Status":  "PASS",
-                      "Duration":  "774ms",
+                      "Duration":  "1111ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7745624+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7877851+05:30"
                   },
                   {
                       "Id":  "TEST-024",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Manifest encoded in UTF-8 WITH BOM passes verification",
                       "Status":  "PASS",
-                      "Duration":  "907ms",
+                      "Duration":  "1081ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7765709+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7897744+05:30"
                   },
                   {
                       "Id":  "TEST-025",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Manifest encoded in UTF-8 WITHOUT BOM passes verification",
                       "Status":  "PASS",
-                      "Duration":  "964ms",
+                      "Duration":  "923ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7785722+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7917729+05:30"
                   },
                   {
                       "Id":  "TEST-026",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Manifest with spaces and nested directories passes verification",
                       "Status":  "PASS",
-                      "Duration":  "1146ms",
+                      "Duration":  "914ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7805701+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7932810+05:30"
                   },
                   {
                       "Id":  "TEST-027",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Strict inventory detects unexpected unmanifested files",
                       "Status":  "PASS",
-                      "Duration":  "2074ms",
+                      "Duration":  "957ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7830803+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7962906+05:30"
                   },
                   {
                       "Id":  "TEST-028",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 5. Release Manifest SHA-256 Integrity Verification",
                       "Name":  "Strict inventory detects unexpected unmanifested log files in logs directory",
                       "Status":  "PASS",
-                      "Duration":  "1090ms",
+                      "Duration":  "1011ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7860906+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.7992857+05:30"
                   },
                   {
                       "Id":  "TEST-029",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 6. Release Pipeline Bypass Protection",
                       "Name":  "package-release.ps1 should throw and fail closed when -SkipPreTests is passed without -DiagnosticOnly",
                       "Status":  "PASS",
-                      "Duration":  "708ms",
+                      "Duration":  "937ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7880907+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8012849+05:30"
                   },
                   {
                       "Id":  "TEST-030",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Unit Tests",
+                      "Suite":  "[+] 7. PSScriptAnalyzer Static Analysis Gating",
                       "Name":  "Run-ScriptAnalyzer.ps1 should pass with exit code 0 and zero mandatory errors",
                       "Status":  "PASS",
-                      "Duration":  "10263ms",
+                      "Duration":  "9777ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7915983+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8083121+05:30"
                   },
                   {
                       "Id":  "TEST-031",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 1. Zero Dynamic Command Execution Compliance",
                       "Name":  "1-install-global.ps1 must not contain Invoke-Expression or iex alias",
                       "Status":  "PASS",
-                      "Duration":  "684ms",
+                      "Duration":  "137ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7941099+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8103096+05:30"
                   },
                   {
                       "Id":  "TEST-032",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 1. Zero Dynamic Command Execution Compliance",
                       "Name":  "2-apply-to-project.ps1 must not contain Invoke-Expression or iex alias",
                       "Status":  "PASS",
-                      "Duration":  "90ms",
+                      "Duration":  "93ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7951153+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8128179+05:30"
                   },
                   {
                       "Id":  "TEST-033",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 1. Zero Dynamic Command Execution Compliance",
                       "Name":  "3-uninstall.ps1 must not contain Invoke-Expression or iex alias",
                       "Status":  "PASS",
-                      "Duration":  "94ms",
+                      "Duration":  "106ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.7971168+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8158315+05:30"
                   },
                   {
                       "Id":  "TEST-034",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 1. Zero Dynamic Command Execution Compliance",
                       "Name":  "verify-setup.ps1 must not contain Invoke-Expression or iex alias",
                       "Status":  "PASS",
-                      "Duration":  "258ms",
+                      "Duration":  "121ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8001192+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8188312+05:30"
                   },
                   {
                       "Id":  "TEST-035",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "2-apply-to-project.ps1 should detect and block writing through an escaping junction",
                       "Status":  "PASS",
-                      "Duration":  "2586ms",
+                      "Duration":  "2895ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8026392+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8218250+05:30"
                   },
                   {
                       "Id":  "TEST-036",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "3-uninstall.ps1 should refuse to delete through an escaping junction",
                       "Status":  "PASS",
-                      "Duration":  "1043ms",
+                      "Duration":  "1064ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8091562+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8250397+05:30"
                   },
                   {
                       "Id":  "TEST-037",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "Test-ReparsePointSafe should strictly reject sibling directory prefix collisions (e.g. ProjectBackup vs Project)",
                       "Status":  "PASS",
-                      "Duration":  "97ms",
+                      "Duration":  "177ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8121547+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8280485+05:30"
                   },
                   {
                       "Id":  "TEST-038",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "Test-ReparsePointSafe should fail closed on device paths and unresolvable targets",
                       "Status":  "PASS",
-                      "Duration":  "47ms",
+                      "Duration":  "74ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8141552+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8320501+05:30"
                   },
                   {
                       "Id":  "TEST-039",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "Test-ReparsePointSafe should allow internal benign junctions pointing strictly within project boundary",
                       "Status":  "PASS",
-                      "Duration":  "130ms",
+                      "Duration":  "168ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8176772+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8355661+05:30"
                   },
                   {
                       "Id":  "TEST-040",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "Test-ReparsePointSafe should detect cyclic loop or circular path traversal and fail closed",
                       "Status":  "PASS",
-                      "Duration":  "49ms",
+                      "Duration":  "71ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8206701+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8375696+05:30"
                   },
                   {
                       "Id":  "TEST-041",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 2. Windows Reparse Point \u0026 Junction Path Traversal Defense",
                       "Name":  "Test-ReparsePointSafe should fail closed on dangling or unresolvable reparse point target",
                       "Status":  "PASS",
-                      "Duration":  "90ms",
+                      "Duration":  "114ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8226696+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8405683+05:30"
                   },
                   {
                       "Id":  "TEST-042",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 3. System Boundary \u0026 Drive Root Protection",
                       "Name":  "Should reject System32 as target directory",
                       "Status":  "PASS",
-                      "Duration":  "714ms",
+                      "Duration":  "957ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8251754+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8425681+05:30"
                   },
                   {
                       "Id":  "TEST-043",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 3. System Boundary \u0026 Drive Root Protection",
                       "Name":  "Should reject Program Files as target directory",
                       "Status":  "PASS",
-                      "Duration":  "834ms",
+                      "Duration":  "1220ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8266882+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8470976+05:30"
                   },
                   {
                       "Id":  "TEST-044",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 3. System Boundary \u0026 Drive Root Protection",
                       "Name":  "Should reject System Drive root (C:\\) as target directory",
                       "Status":  "PASS",
-                      "Duration":  "778ms",
+                      "Duration":  "972ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8286886+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8510853+05:30"
                   },
                   {
                       "Id":  "TEST-045",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 4. Secrets \u0026 Credential Leakage Prevention",
                       "Name":  "No hardcoded API keys or bearer tokens should exist in source scripts or templates",
                       "Status":  "PASS",
-                      "Duration":  "1700ms",
+                      "Duration":  "6738ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8326920+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8530856+05:30"
                   },
                   {
                       "Id":  "TEST-046",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Security \u0026 Hardening Tests",
+                      "Suite":  "[+] 5. Argument Escaping \u0026 Injection Defense",
                       "Name":  "Invoke-SafeProcess should format arguments safely without shell expansion",
                       "Status":  "PASS",
-                      "Duration":  "62ms",
+                      "Duration":  "28ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8352075+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8575973+05:30"
                   },
                   {
                       "Id":  "TEST-047",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 1. Windows \u0026 PowerShell Runtime Compatibility",
                       "Name":  "Should run on Windows operating system",
                       "Status":  "PASS",
-                      "Duration":  "117ms",
+                      "Duration":  "23ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8382161+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8606002+05:30"
                   },
                   {
                       "Id":  "TEST-048",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 1. Windows \u0026 PowerShell Runtime Compatibility",
                       "Name":  "Current PowerShell version must be \u003e= 5.1",
                       "Status":  "PASS",
-                      "Duration":  "30ms",
+                      "Duration":  "25ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8402183+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8664418+05:30"
                   },
                   {
                       "Id":  "TEST-049",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 1. Windows \u0026 PowerShell Runtime Compatibility",
                       "Name":  "Scripts must parse cleanly under strict mode 2.0",
                       "Status":  "PASS",
-                      "Duration":  "36ms",
+                      "Duration":  "35ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8422190+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8694500+05:30"
                   },
                   {
                       "Id":  "TEST-050",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 2. UTF-8 Encoding \u0026 Multilingual Path Handling",
                       "Name":  "Should apply project template to complex multilingual path",
                       "Status":  "PASS",
-                      "Duration":  "2809ms",
+                      "Duration":  "2501ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8442175+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8724411+05:30"
                   },
                   {
                       "Id":  "TEST-051",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 2. UTF-8 Encoding \u0026 Multilingual Path Handling",
                       "Name":  "Status check should succeed on complex multilingual path",
                       "Status":  "PASS",
-                      "Duration":  "2070ms",
+                      "Duration":  "2080ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8467328+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8759456+05:30"
                   },
                   {
                       "Id":  "TEST-052",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 2. UTF-8 Encoding \u0026 Multilingual Path Handling",
                       "Name":  "Uninstaller should cleanly remove files from complex multilingual path",
                       "Status":  "PASS",
-                      "Duration":  "2087ms",
+                      "Duration":  "2056ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8497400+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8799650+05:30"
                   },
                   {
                       "Id":  "TEST-053",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Compatibility Tests",
+                      "Suite":  "[+] 3. Win32 Atomic File Replacement Support",
                       "Name":  "Target filesystem must support System.IO.File.Replace",
                       "Status":  "PASS",
-                      "Duration":  "113ms",
+                      "Duration":  "58ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8522516+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8829582+05:30"
                   },
                   {
                       "Id":  "TEST-054",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Should apply all 63 template files and generate manifest.json",
                       "Status":  "PASS",
-                      "Duration":  "3268ms",
+                      "Duration":  "3193ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8547686+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8864581+05:30"
                   },
                   {
                       "Id":  "TEST-055",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Should be idempotent: applying again skips all 63 files without error",
                       "Status":  "PASS",
-                      "Duration":  "2422ms",
+                      "Duration":  "2382ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8572868+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8894650+05:30"
                   },
                   {
                       "Id":  "TEST-056",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Status check should verify 63 files as matching and uncorrupted",
                       "Status":  "PASS",
-                      "Duration":  "2218ms",
+                      "Duration":  "1942ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8602841+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8914647+05:30"
                   },
                   {
                       "Id":  "TEST-057",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Verify mode should return exit code 0 when all 63 files are intact",
                       "Status":  "PASS",
-                      "Duration":  "2477ms",
+                      "Duration":  "2053ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8622878+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8934633+05:30"
                   },
                   {
                       "Id":  "TEST-058",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Should detect when a file is modified by a user",
                       "Status":  "PASS",
-                      "Duration":  "1876ms",
+                      "Duration":  "2515ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8658072+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.8980165+05:30"
                   },
                   {
                       "Id":  "TEST-059",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Verify mode should fail with exit code 1 when a file is modified",
                       "Status":  "PASS",
-                      "Duration":  "2455ms",
+                      "Duration":  "2204ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8693325+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9010118+05:30"
                   },
                   {
                       "Id":  "TEST-060",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Force mode should backup modified file before overwriting",
                       "Status":  "PASS",
-                      "Duration":  "2436ms",
+                      "Duration":  "2685ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8713345+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9030090+05:30"
                   },
                   {
                       "Id":  "TEST-061",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Restore mode should restore backed up files safely",
                       "Status":  "PASS",
-                      "Duration":  "912ms",
+                      "Duration":  "958ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8733353+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9050083+05:30"
                   },
                   {
                       "Id":  "TEST-062",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 1. Fresh Project Application Lifecycle",
                       "Name":  "Uninstall should safely remove all toolkit files and clean directories",
                       "Status":  "PASS",
-                      "Duration":  "2424ms",
+                      "Duration":  "2846ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8758501+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9075150+05:30"
                   },
                   {
                       "Id":  "TEST-063",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 2. Paths With Spaces and Unicode Characters",
                       "Name":  "Should successfully apply template to path containing spaces and Unicode",
                       "Status":  "PASS",
-                      "Duration":  "2557ms",
+                      "Duration":  "2861ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8773920+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9095223+05:30"
                   },
                   {
                       "Id":  "TEST-064",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 2. Paths With Spaces and Unicode Characters",
                       "Name":  "Should verify status on path containing spaces and Unicode",
                       "Status":  "PASS",
-                      "Duration":  "1635ms",
+                      "Duration":  "2438ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8793864+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9125291+05:30"
                   },
                   {
                       "Id":  "TEST-065",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 2. Paths With Spaces and Unicode Characters",
                       "Name":  "Should safely uninstall from path containing spaces and Unicode",
                       "Status":  "PASS",
-                      "Duration":  "2777ms",
+                      "Duration":  "3229ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8813864+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9155242+05:30"
                   },
                   {
                       "Id":  "TEST-066",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 3. Global Installer Dry-Run and Status Operations",
                       "Name":  "1-install-global.ps1 -Status should exit with code 0",
                       "Status":  "PASS",
-                      "Duration":  "2396ms",
+                      "Duration":  "3348ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8833886+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9175230+05:30"
                   },
                   {
                       "Id":  "TEST-067",
                       "Type":  "Pester",
-                      "Suite":  "Antigravity Setup - Integration Lifecycle Tests",
+                      "Suite":  "[+] 3. Global Installer Dry-Run and Status Operations",
                       "Name":  "1-install-global.ps1 -DryRun should simulate without error",
                       "Status":  "PASS",
-                      "Duration":  "2468ms",
+                      "Duration":  "3026ms",
                       "Details":  "",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8853861+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9190423+05:30"
                   },
                   {
                       "Id":  "TEST-068",
@@ -785,7 +785,7 @@
                       "Duration":  "",
                       "Details":  "No syntax errors",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.8959006+05:30"
+                      "Timestamp":  "2026-11-22T11:56:28.9340736+05:30"
                   },
                   {
                       "Id":  "TEST-069",
@@ -796,7 +796,7 @@
                       "Duration":  "",
                       "Details":  "Safe process execution verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9400060+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0017514+05:30"
                   },
                   {
                       "Id":  "TEST-070",
@@ -807,7 +807,7 @@
                       "Duration":  "",
                       "Details":  "No syntax errors",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9459463+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0143974+05:30"
                   },
                   {
                       "Id":  "TEST-071",
@@ -818,7 +818,7 @@
                       "Duration":  "",
                       "Details":  "Safe process execution verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9742173+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0301204+05:30"
                   },
                   {
                       "Id":  "TEST-072",
@@ -829,7 +829,7 @@
                       "Duration":  "",
                       "Details":  "No syntax errors",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9788116+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0348677+05:30"
                   },
                   {
                       "Id":  "TEST-073",
@@ -840,7 +840,7 @@
                       "Duration":  "",
                       "Details":  "Safe process execution verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9907731+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0477577+05:30"
                   },
                   {
                       "Id":  "TEST-074",
@@ -851,7 +851,7 @@
                       "Duration":  "",
                       "Details":  "No syntax errors",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:03.9976287+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0538976+05:30"
                   },
                   {
                       "Id":  "TEST-075",
@@ -862,7 +862,7 @@
                       "Duration":  "",
                       "Details":  "Safe process execution verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:04.0196740+05:30"
+                      "Timestamp":  "2026-11-22T11:56:29.0756627+05:30"
                   },
                   {
                       "Id":  "TEST-076",
@@ -873,7 +873,7 @@
                       "Duration":  "",
                       "Details":  "63 template files + manifest installed",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:06.5786455+05:30"
+                      "Timestamp":  "2026-11-22T11:56:32.4102573+05:30"
                   },
                   {
                       "Id":  "TEST-077",
@@ -884,7 +884,7 @@
                       "Duration":  "",
                       "Details":  "Zero duplicate writes",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:08.5528288+05:30"
+                      "Timestamp":  "2026-11-22T11:56:35.1269771+05:30"
                   },
                   {
                       "Id":  "TEST-078",
@@ -895,7 +895,7 @@
                       "Duration":  "",
                       "Details":  "SHA-256 match confirmed",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:10.0891176+05:30"
+                      "Timestamp":  "2026-11-22T11:56:37.8610842+05:30"
                   },
                   {
                       "Id":  "TEST-079",
@@ -906,7 +906,7 @@
                       "Duration":  "",
                       "Details":  "100% integrity confirmed",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:12.0663849+05:30"
+                      "Timestamp":  "2026-11-22T11:56:40.4811550+05:30"
                   },
                   {
                       "Id":  "TEST-080",
@@ -917,7 +917,7 @@
                       "Duration":  "",
                       "Details":  "Hash mismatch caught",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:13.8775410+05:30"
+                      "Timestamp":  "2026-11-22T11:56:42.7676272+05:30"
                   },
                   {
                       "Id":  "TEST-081",
@@ -928,7 +928,7 @@
                       "Duration":  "",
                       "Details":  "Strict quality gate verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:15.3795285+05:30"
+                      "Timestamp":  "2026-11-22T11:56:44.9921325+05:30"
                   },
                   {
                       "Id":  "TEST-082",
@@ -939,7 +939,7 @@
                       "Duration":  "",
                       "Details":  "Restore verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:18.6726275+05:30"
+                      "Timestamp":  "2026-11-22T11:56:50.4856998+05:30"
                   },
                   {
                       "Id":  "TEST-083",
@@ -950,7 +950,7 @@
                       "Duration":  "",
                       "Details":  "Data loss prevented",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:20.8500809+05:30"
+                      "Timestamp":  "2026-11-22T11:56:52.7750101+05:30"
                   },
                   {
                       "Id":  "TEST-084",
@@ -961,7 +961,7 @@
                       "Duration":  "",
                       "Details":  "Backup verified",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:22.5349117+05:30"
+                      "Timestamp":  "2026-11-22T11:56:54.6891546+05:30"
                   },
                   {
                       "Id":  "TEST-085",
@@ -972,7 +972,7 @@
                       "Duration":  "",
                       "Details":  "Reparse point traversal prevented",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:24.2866365+05:30"
+                      "Timestamp":  "2026-11-22T11:56:56.6479542+05:30"
                   },
                   {
                       "Id":  "TEST-086",
@@ -983,7 +983,7 @@
                       "Duration":  "",
                       "Details":  "Directory created \u0026 manifest written",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:26.7486666+05:30"
+                      "Timestamp":  "2026-11-22T11:56:59.5979317+05:30"
                   },
                   {
                       "Id":  "TEST-087",
@@ -994,7 +994,7 @@
                       "Duration":  "",
                       "Details":  "Cleaned up successfully",
                       "FailureReason":  "",
-                      "Timestamp":  "2026-11-22T02:36:29.2373957+05:30"
+                      "Timestamp":  "2026-11-22T11:57:01.9768518+05:30"
                   }
               ]
 }

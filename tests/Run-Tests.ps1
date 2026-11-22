@@ -1,4 +1,4 @@
-# tests/Run-Tests.ps1
+﻿# tests/Run-Tests.ps1
 # Master Automated Regression Test Runner for Antigravity Setup Toolkit (V2.1.3.2.3 Master Edition)
 <#
 .SYNOPSIS
@@ -108,8 +108,8 @@ if ($hasPester) {
         }
         $pResult = Invoke-Pester @invParams
         if ($pResult) {
-            # Normalize Pester 3/4 (TestResult) vs Pester 5 (Tests)
-            $pesterTests = if ($pResult.TestResult) { $pResult.TestResult } elseif ($pResult.Tests) { $pResult.Tests } else { @() }
+            # Normalize Pester 3/4 (TestResult) vs Pester 5/6 (Tests)
+            $pesterTests = if ($pResult.PSObject.Properties['TestResult']) { $pResult.TestResult } elseif ($pResult.PSObject.Properties['Tests']) { $pResult.Tests } else { @() }
 
             foreach ($pt in $pesterTests) {
                 $PesterStats.Discovered++

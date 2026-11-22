@@ -204,7 +204,21 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Verify Setup Script
+      - name: Verify Global Installer DryRun
+        shell: powershell
+        run: |
+          $dProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-DryRun') -Wait -PassThru -NoNewWindow
+          if ($dProc.ExitCode -ne 0) { exit $dProc.ExitCode }
+
+      - name: Execute Global Installer to Provision Environment
+        shell: powershell
+        run: |
+          $iProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1') -Wait -PassThru -NoNewWindow
+          if ($iProc.ExitCode -ne 0) { exit $iProc.ExitCode }
+          $sProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-Status') -Wait -PassThru -NoNewWindow
+          if ($sProc.ExitCode -ne 0) { exit $sProc.ExitCode }
+
+      - name: Verify Setup Script Against Provisioned Environment
         shell: powershell
         run: |
           $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
@@ -212,14 +226,6 @@ jobs:
             Write-Error "verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
             exit $vProc.ExitCode
           }
-
-      - name: Verify Global Installer DryRun & Status
-        shell: powershell
-        run: |
-          $dProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-DryRun') -Wait -PassThru -NoNewWindow
-          if ($dProc.ExitCode -ne 0) { exit $dProc.ExitCode }
-          $sProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-Status') -Wait -PassThru -NoNewWindow
-          if ($sProc.ExitCode -ne 0) { exit $sProc.ExitCode }
 
       - name: Verify Project Isolation & Lifecycle
         shell: powershell
