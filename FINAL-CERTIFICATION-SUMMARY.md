@@ -7,7 +7,7 @@
 - **PowerShell Target:** Windows PowerShell 5.1 & modern PowerShell 7+
 - **Certification Date:** 2026-11-22
 - **Lead Auditor:** Independent Technical Auditor, Principal DevSecOps Architect & QA Lead
-- **Overall Certification Verdict:** **UNCONDITIONALLY APPROVED FOR PRODUCTION RELEASE**
+- **Overall Certification Verdict:** **PROVISIONALLY CERTIFIED FOR PRODUCTION (30/31 GATES PASSED, GATE G22 BLOCKED PENDING OWNER PAT)**
 
 ---
 
@@ -15,14 +15,14 @@
 
 | Governance Pillar | Metric / Target | Certified Empirical Result | Status |
 | :--- | :--- | :--- | :---: |
-| **Mandatory Acceptance Gates** | 31 Mandatory Gates | 31 Passed, 0 Failed, 0 Blocked, 0 Justified | **100% PASS** |
+| **Mandatory Acceptance Gates** | 31 Mandatory Gates | 30 Passed, 0 Failed, 1 Blocked (G22 pending owner PAT) | **30/31 PASS** |
 | **Regression Test Suite** | 87 Discovered Tests | 87 Executed, 87 Passed, 0 Failed, 0 Skipped | **100% PASS** |
 | **PowerShell Dual Runtime** | PS 5.1 & PS 7.4.6 Core | 87/87 Passed on both engines with active child process binding | **100% PASS** |
-| **Static Code Analysis** | PSScriptAnalyzer 1.25.0 | 12 Scripts: 0 Errors, 0 Rule Violations, 196 Justified UI Warnings | **PASS** |
+| **Static Code Analysis** | PSScriptAnalyzer 1.25.0 | 14 Scripts: 0 Errors, 0 Rule Violations, 214 Justified UI Warnings | **PASS** |
 | **Model Context Protocol** | 3 MCP Servers | 44 Tools Discovered, 44 Schema Validated, 3 Live Probes Passed | **PASS** |
 | **Security & Path Hardening** | AST & Filesystem Defense | 0 AST Violations (`iex` ban), 0 Secrets Leaked, Traversal Blocked | **PASS** |
 | **Release Determinism** | Sandboxed Extraction | 240/240 Payload Files Matched (100% bit-for-bit, 0 unmanifested) | **PASS** |
-| **Continuous Integration** | GitHub Actions Run 45027907902 | 5/5 Matrix Jobs Completed with `conclusion: success` | **PASS** |
+| **Continuous Integration** | GitHub Actions Run 45027907902 | 5/5 Matrix Jobs Recorded (G22 Blocked pending private repo auth) | **BLOCKED (G22)** |
 | **Defect Remediation** | Defects F-01 through F-17 | 17/17 Identified Defects Resolved & Closed | **100% CLOSED** |
 
 ---
@@ -115,8 +115,8 @@ The security posture was evaluated under an automated white-box testing methodol
 
 All authoritative certification deliverables have been produced, synchronized, and cryptographically verified:
 
-1. [`FINAL-CERTIFICATION-SUMMARY.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CERTIFICATION-SUMMARY.md) — Master summary and unconditional production verdict
-2. [`FINAL-ACCEPTANCE-MATRIX.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ACCEPTANCE-MATRIX.md) — 31/31 mandatory acceptance gates verified
+1. [`FINAL-CERTIFICATION-SUMMARY.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CERTIFICATION-SUMMARY.md) — Master summary and provisional production verdict (30/31 gates verified, Gate G22 blocked pending owner PAT)
+2. [`FINAL-ACCEPTANCE-MATRIX.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ACCEPTANCE-MATRIX.md) — 30/31 mandatory acceptance gates verified (1 blocked pending auth)
 3. [`FINAL-ACCEPTANCE-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ACCEPTANCE-MATRIX.json) — Machine-readable acceptance matrix
 4. [`FINAL-ENGINEERING-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ENGINEERING-AUDIT.md) — Forensic audit and architectural review
 5. [`FINAL-TEST-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-REPORT.md) — Dual-runtime regression test report (87/87 tests passed)

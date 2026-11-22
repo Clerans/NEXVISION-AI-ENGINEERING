@@ -79,7 +79,15 @@ if (-not $SkipPreTests) {
     if ($procAnalyzer.ExitCode -ne 0) {
         throw "PSScriptAnalyzer static analysis failed with exit code $($procAnalyzer.ExitCode)!"
     }
-    Write-Host "[+] Stage 3: Pre-release regression tests & static analysis PASSED (100% Gating Verified)" -ForegroundColor Green
+
+    Write-Host "[*] Stage 3c: Running dynamic cross-document consistency verification..." -ForegroundColor Cyan
+    $consistencyRunner = Join-Path $rootDir 'tests\Test-DocumentConsistency.ps1'
+    $consistencyEvidence = Join-Path $rootDir 'logs\document-consistency-results.json'
+    $procConsistency = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$consistencyRunner`"", '-WorkspaceRoot', "`"$rootDir`"", '-OutputJson', "`"$consistencyEvidence`"") -Wait -PassThru -NoNewWindow
+    if ($procConsistency.ExitCode -ne 0) {
+        throw "Dynamic cross-document consistency verification failed with exit code $($procConsistency.ExitCode)!"
+    }
+    Write-Host "[+] Stage 3: Pre-release regression tests, static analysis & consistency verifier PASSED (100% Gating Verified)" -ForegroundColor Green
 
     Write-Host "[*] Stage 4: Running general diagnostic verifier..." -ForegroundColor Cyan
     # Ensure baseline configuration directory and config exist for standalone CI/runner verification
@@ -137,13 +145,34 @@ try {
         }
     }
 
-    $approvedDirectories = @('project-template', 'tests', '.github', 'audit-reports')
+    $approvedDirectories = @('project-template', '.github', 'audit-reports')
     foreach ($d in $approvedDirectories) {
         $src = Join-Path $rootDir $d
         if (Test-Path -LiteralPath $src) {
             Copy-Item -LiteralPath $src -Destination (Join-Path $stagingDir $d) -Recurse -Force
         } else {
             throw "Approved directory missing: $d"
+        }
+    }
+
+    # Stage approved release test suites per RELEASE-INVENTORY-POLICY.md Section 3.2
+    $testsStagingDir = Join-Path $stagingDir 'tests'
+    New-Item -ItemType Directory -Path $testsStagingDir -Force | Out-Null
+    $approvedTestFiles = @(
+        'Unit.Tests.ps1',
+        'Integration.Tests.ps1',
+        'Security.Tests.ps1',
+        'Compatibility.Tests.ps1',
+        'Run-Tests.ps1',
+        'Run-ScriptAnalyzer.ps1',
+        'Test-ReleaseIntegrity.ps1'
+    )
+    foreach ($tf in $approvedTestFiles) {
+        $tfSrc = Join-Path $rootDir "tests\$tf"
+        if (Test-Path -LiteralPath $tfSrc) {
+            Copy-Item -LiteralPath $tfSrc -Destination (Join-Path $testsStagingDir $tf) -Force
+        } else {
+            throw "Approved test file missing: $tf"
         }
     }
 

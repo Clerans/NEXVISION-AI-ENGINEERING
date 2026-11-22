@@ -16,11 +16,11 @@
 | Metric | Empirical Result | Gate Evaluation |
 | :--- | :--- | :---: |
 | **Total Mandatory Gates Evaluated** | **31 Gates** | — |
-| **Directly Passed Gates** | **31 Gates** | **PASS (100.0%)** |
+| **Directly Passed Gates** | **30 Gates** | **PASS (96.8%)** |
 | **Accepted with Justification** | **0 Gates** | **NONE** |
-| **Pending External User Action / Blocked** | **0 Gates** | **NONE** |
+| **Pending External User Action / Blocked** | **1 Gate (G22)** | **BLOCKED (Pending Owner Token)** |
 | **Failed Gates** | **0 Gates** | **NONE** |
-| **Final Certification Disposition** | **100% APPLICABLE MANDATORY GATES PASSED** | **CERTIFIED** |
+| **Final Certification Disposition** | **30/31 GATES PASSED (1 BLOCKED PENDING AUTH)** | **PROVISIONAL / BLOCKED G22** |
 
 ---
 
@@ -49,8 +49,8 @@
 | **G19** | **Project Template Integrity** | Template Governance | **PASS** | Exactly 63 template files present across `.agents/rules/`, `.agents/workflows/`, `.agents/skills/`, and `docs/`. |
 | **G20** | **Agent Asset Character Limit Compliance** | IDE Architecture | **PASS** | All agent rules, workflows, and skills are strictly under the 12,000 character limit (max observed: 8,421 chars). |
 | **G21** | **Pinned Dependencies Catalog Integrity** | Dependency Governance | **PASS** | `PINNED_DEPENDENCIES.json` valid for version 2.1.3.2.3 with explicit versions for all tools. |
-| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `326e07f345e4abcadb24d1923c4cf822f4a6b231` (Run ID: `45027907902`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by runs `45025147211`, `45009408957`, `45008520199`, `45003586455`, `44995703481`). |
-| **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
+| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **BLOCKED** | Remote GitHub Actions run `45027907902` documented under workflow `ci.yml` against commit `326e07f345e4abcadb24d1923c4cf822f4a6b231`. Independent programmatic query via GitHub REST API returned HTTP 404 because repository `Clerans/NEXVISION-AI-ENGINEERING` is private and local agent operates without a personal access token (`GITHUB_TOKEN`). BLOCKED pending external owner PAT authentication or manual browser inspection. Step-by-step verification procedure documented in `FINAL-CI-VERIFICATION.json`. |
+| **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 14 PowerShell scripts analyzed: 0 errors, 214 warnings (all 214 PSAvoidUsingWriteHost, justified exemptions in `FINAL-ANALYZER-EXCEPTIONS.json`), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
 | **G24** | **Multilingual & Unicode Path Handling** | Internationalization | **PASS** | Complete installation, status verification, and uninstallation tested on paths with Unicode characters. |
 | **G25** | **Path-with-Spaces Handling** | Windows Compatibility | **PASS** | All scripts strictly employ `-LiteralPath` parameter binding; paths with spaces operate seamlessly. |
 | **G26** | **Idempotent Project Template Application** | Installer Engineering | **PASS** | Repeated application of `2-apply-to-project.ps1` cleanly skips all 63 files without redundant writes. |

@@ -5,11 +5,11 @@
   "auditor": "Independent Technical Auditor & Release Engineering Architect",
   "summary": {
     "totalGates": 31,
-    "passed": 31,
+    "passed": 30,
     "acceptedWithJustification": 0,
-    "blocked": 0,
+    "blocked": 1,
     "failed": 0,
-    "effectivePassRate": "100.0% Passed (All 31 gates verified and passed)"
+    "effectivePassRate": "96.8% Passed (30/31 gates verified locally; 1 gate BLOCKED pending owner GitHub token for private repo API authentication)"
   },
   "gates": [
     {
@@ -184,9 +184,9 @@
       "id": "G22",
       "name": "GitHub Actions CI/CD Pipeline Remote Execution",
       "category": "CI/CD Infrastructure",
-      "status": "PASS",
-      "evidence": "Workflow .github/workflows/ci.yml executed against commit 326e07f345e4abcadb24d1923c4cf822f4a6b231 on branch fix/v2.1.3.2.3-ultimate-certification (Run ID: 45027907902, HTML URL: https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902). All 5 jobs completed with conclusion 'success'. (Preceded by runs 45025147211, 45009408957, 45008520199, 45003586455, and 44995703481).",
-      "notes": "All 5 matrix jobs passed: Static Analysis, PS 5.1, PS 7.x, Lifecycle & Isolation, Release Packaging."
+      "status": "BLOCKED",
+      "evidence": "Remote GitHub Actions run 45027907902 documented under workflow .github/workflows/ci.yml against commit 326e07f345e4abcadb24d1923c4cf822f4a6b231 on branch fix/v2.1.3.2.3-ultimate-certification (Run URL: https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902). Independent programmatic query via GitHub REST API returned HTTP 404 because repository Clerans/NEXVISION-AI-ENGINEERING is private and local agent operates without a personal access token (GITHUB_TOKEN).",
+      "notes": "BLOCKED pending external owner PAT authentication or manual browser inspection of https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902. Step-by-step verification procedure documented in FINAL-CI-VERIFICATION.json."
     },
     {
       "id": "G23",
@@ -194,7 +194,7 @@
       "category": "Code Quality",
       "status": "PASS",
       "evidence": "PSScriptAnalyzer 1.25.0 analyzed 12 scripts; 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0.",
-      "notes": "Saved to logs/psscriptanalyzer-results.json and certified in FINAL-POWERSHELL-STATIC-ANALYSIS.md."
+      "notes": "Saved to logs/psscriptanalyzer-results.json and certified in FINAL-POWERSHELL-STATIC-ANALYSIS.md and FINAL-ANALYZER-EXCEPTIONS.json."
     },
     {
       "id": "G24",

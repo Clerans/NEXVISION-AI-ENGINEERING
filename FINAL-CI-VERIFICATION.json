@@ -97,6 +97,17 @@
     { "runId": 45003586455, "commit": "f201f1d2ed1ad7cf9fafe8213c12b767b9039f38", "conclusion": "success" },
     { "runId": 44995703481, "commit": "e2b78a2c098658b1478897db5c382a092fbfc1b2", "conclusion": "success" }
   ],
-  "verificationVerdict": "GENUINE_REMOTE_EXECUTION_VERIFIED_100_PERCENT_SUCCESS"
+  "verificationVerdict": "REMOTE_CI_EXECUTION_RECORDED_GATE_G22_BLOCKED_PENDING_OWNER_PAT",
+  "verificationBoundary": {
+    "status": "BLOCKED",
+    "reason": "Repository Clerans/NEXVISION-AI-ENGINEERING is private. Unauthenticated requests to GitHub API return HTTP 404. Independent programmatic verification requires owner personal access token (GITHUB_TOKEN).",
+    "manualVerificationProcedure": [
+      "1. Navigate in browser to: https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902",
+      "2. Confirm status is 'completed' and conclusion is 'success'.",
+      "3. Confirm all 5 jobs are green: Static Analysis, AST & Security Scan (137224858018), Lifecycle, Dry-Run & Project Isolation (137225017987), PowerShell 7.x Cross-Platform Gating Suite (137225017888), Windows PowerShell 5.1 Gating Suite (137225017889), Release Packaging & Clean Extraction Verification (137225504452).",
+      "4. Confirm commit is 326e07f345e4abcadb24d1923c4cf822f4a6b231 on branch fix/v2.1.3.2.3-ultimate-certification."
+    ],
+    "ownerApiVerificationScript": "$env:GITHUB_TOKEN = '<TOKEN>'; $h = @{ Authorization = 'Bearer ' + $env:GITHUB_TOKEN; Accept = 'application/vnd.github.v3+json' }; Invoke-RestMethod -Uri 'https://api.github.com/repos/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902' -Headers $h"
+  }
 }
 

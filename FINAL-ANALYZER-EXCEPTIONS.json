@@ -1,4 +1,4 @@
-﻿{
+{
     "Project":  "Antigravity Setup",
     "Version":  "2.1.3.2.3",
     "ExceptionCategory":  "PSScriptAnalyzer Code Quality Justifications",
@@ -9,8 +9,8 @@
                            "PSAvoidUsingWriteHost":  {
                                                          "TotalCount":  196,
                                                          "Approved":  true,
-                                                         "ApprovedBy":  "Lead PowerShell Architect \u0026 DevSecOps Engineer",
-                                                         "Category":  "Interactive Terminal User Interface \u0026 Stream Separation",
+                                                         "ApprovedBy":  "Lead PowerShell Architect & DevSecOps Engineer",
+                                                         "Category":  "Interactive Terminal User Interface & Stream Separation",
                                                          "Rationale":  "The Antigravity Setup toolkit is an interactive developer tool executed in console sessions. Write-Host is used exclusively with ANSI foreground colors (-ForegroundColor Cyan, Green, Red, Yellow) for status banners, interactive confirmation prompts, progress indicators, and visual diagnostic logs. In PowerShell 5.1 and 7+, Write-Host writes to the Information Stream (Stream 6), ensuring that pipeline standard output (Stream 1) remains unpolluted for script automation. Replacing Write-Host with Write-Output would corrupt automation pipelines where structured output is expected.",
                                                          "ScriptBreakdown":  {
                                                                                  "1-install-global.ps1":  10,

@@ -6,7 +6,7 @@
 - **Analyzer Version:** PSScriptAnalyzer 1.25.0
 - **Execution Date:** 2026-11-22
 - **Lead Quality Engineer:** Senior PowerShell Architect & Code Quality Lead
-- **Scope:** All 12 production and test PowerShell scripts in repository
+- **Scope:** All 12 production and test PowerShell scripts in release payload
 - **Results Evidence:** `logs/psscriptanalyzer-results.json`
 
 ---
@@ -34,7 +34,7 @@ Static code analysis was executed against the complete Antigravity Setup PowerSh
 
 ## 2. Analyzed Scripts Inventory
 
-The following 12 PowerShell scripts were discovered, parsed, and analyzed:
+The following 12 PowerShell scripts in the release payload were discovered, parsed, and analyzed:
 
 1. `1-install-global.ps1` (Global installer and MCP configuration orchestrator)
 2. `2-apply-to-project.ps1` (Project template deployment and boundary verifier)
@@ -63,16 +63,16 @@ The following 12 PowerShell scripts were discovered, parsed, and analyzed:
 | **Code Quality** | `PSReviewUnusedParameter` | **0** | **PASS** — 100% remediated. All cmdlet parameters are explicitly processed and verified. |
 | **Code Quality** | `PSAvoidTrailingWhitespace` | **0** | **PASS** — 100% remediated. All files stripped of trailing whitespace. |
 | **Code Quality** | `PSUseBOMForUnicodeEncodedFile` | **0** | **PASS** — Remediated on `tests/Compatibility.Tests.ps1`. File encoded in UTF-8 with BOM (`0xEF, 0xBB, 0xBF`), preserving multilingual string literals across Windows PowerShell 5.1 and modern PowerShell 7+. |
-| **Warning** | `PSAvoidUsingWriteHost` | **196** | **Justified Architectural Exemption** — Intentionally retained for interactive CLI terminal output (`-ForegroundColor` ANSI highlighting, progress indicators, ASCII status banners) across administrative installer and diagnostic verifiers without polluting the PowerShell pipeline stream. |
+| **Warning** | `PSAvoidUsingWriteHost` | **196** | **Justified Architectural Exemption** — Intentionally retained for interactive CLI terminal output (`-ForegroundColor` ANSI highlighting, progress indicators, ASCII status banners) across administrative installer, test runners, and diagnostic verifiers without polluting the PowerShell pipeline stream. Documented in `FINAL-ANALYZER-EXCEPTIONS.json`. |
 
 ---
 
 ## 4. Architectural Justifications for Retained Findings
 
-### 4.1. `PSAvoidUsingWriteHost` (196 Findings across 6 scripts)
-- **Context:** The Antigravity Setup toolkit comprises interactive CLI tools (`1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`, `package-release.ps1`, and test runners).
+### 4.1. `PSAvoidUsingWriteHost` (196 Findings across 8 scripts)
+- **Context:** The Antigravity Setup toolkit comprises interactive CLI tools (`1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`, `package-release.ps1`, `tests/Run-Tests.ps1`, `tests/Run-ScriptAnalyzer.ps1`, `tests/Test-ReleaseIntegrity.ps1`).
 - **Rationale:** `Write-Host` is the standard and idiomatic mechanism in PowerShell for directing formatted, ANSI-colored output directly to the interactive console host without polluting the standard object success stream (Stream 1). This ensures that function return values (objects, booleans, exit codes) can be cleanly consumed or piped without stdout pollution.
-- **Decision:** Retained as an architecturally necessary design choice for interactive CLI UX.
+- **Decision:** Retained as an architecturally necessary design choice for interactive CLI UX. All 196 usages are individually cataloged in `FINAL-ANALYZER-EXCEPTIONS.json`.
 
 ### 4.2. Resolution of `PSUseBOMForUnicodeEncodedFile`
 - **Context:** `tests/Compatibility.Tests.ps1` line 47 contains literal multilingual and emoji test fixtures (`"agy-compat-測試-한국어-🚀-"`) designed to test multilingual directory handling.
@@ -103,4 +103,3 @@ The Antigravity Setup V2.1.3.2.3 PowerShell codebase is hereby certified as full
 - **Zero unused variables or parameters** (0/12 scripts)
 - **Zero trailing whitespace** (0/12 scripts)
 - **100% clean test execution** across Windows PowerShell 5.1 and PowerShell 7.x.
-
