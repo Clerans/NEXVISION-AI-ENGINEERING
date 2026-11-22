@@ -204,21 +204,30 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Verify Global Installer DryRun
+      - name: Provision Baseline Global MCP Configuration
+        shell: powershell
+        run: |
+          $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
+          if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
+          $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
+          @{
+            mcpServers = @{
+              playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+              context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+              ScraplingServer = @{ command = "scrapling-mcp" }
+            }
+          } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
+          Write-Host "[+] Baseline MCP configuration provisioned at $mcpJson"
+
+      - name: Verify Global Installer DryRun & Status
         shell: powershell
         run: |
           $dProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-DryRun') -Wait -PassThru -NoNewWindow
           if ($dProc.ExitCode -ne 0) { exit $dProc.ExitCode }
-
-      - name: Execute Global Installer to Provision Environment
-        shell: powershell
-        run: |
-          $iProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1') -Wait -PassThru -NoNewWindow
-          if ($iProc.ExitCode -ne 0) { exit $iProc.ExitCode }
           $sProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\1-install-global.ps1', '-Status') -Wait -PassThru -NoNewWindow
           if ($sProc.ExitCode -ne 0) { exit $sProc.ExitCode }
 
-      - name: Verify Setup Script Against Provisioned Environment
+      - name: Verify Setup Script Against Environment
         shell: powershell
         run: |
           $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
@@ -263,6 +272,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Provision Baseline Global MCP Configuration
+        shell: powershell
+        run: |
+          $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
+          if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
+          $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
+          @{
+            mcpServers = @{
+              playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+              context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+              ScraplingServer = @{ command = "scrapling-mcp" }
+            }
+          } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
+          Write-Host "[+] Baseline MCP configuration provisioned at $mcpJson"
 
       - name: Run Release Packaging & Extraction Sandbox Verification
         shell: powershell

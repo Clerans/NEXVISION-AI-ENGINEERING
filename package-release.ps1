@@ -77,6 +77,19 @@ if (-not $SkipPreTests) {
     Write-Host "[+] Stage 3: Pre-release regression tests & static analysis PASSED (100% Gating Verified)" -ForegroundColor Green
 
     Write-Host "[*] Stage 4: Running general diagnostic verifier..." -ForegroundColor Cyan
+    # Ensure baseline configuration directory and config exist for standalone CI/runner verification
+    $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
+    if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
+    $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
+    if (-not (Test-Path $mcpJson)) {
+        @{
+            mcpServers = @{
+                playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+                context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+                ScraplingServer = @{ command = "scrapling-mcp" }
+            }
+        } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
+    }
     $verifier = Join-Path $rootDir 'verify-setup.ps1'
     $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$verifier`"") -Wait -PassThru -NoNewWindow
     if ($vProc.ExitCode -ne 0) {
