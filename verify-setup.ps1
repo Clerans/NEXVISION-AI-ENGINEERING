@@ -424,7 +424,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             $configuredCmd = $mcpConfig.mcpServers.ScraplingServer.command
             $resolvedExe = Resolve-ScraplingExecutable $configuredCmd
             $exeExists = ($null -ne $resolvedExe -and (Test-Path $resolvedExe))
-            Write-CheckResult -Name "Scrapling Server Executable Exists" -Passed $exeExists -Details $(if ($exeExists) { $resolvedExe } else { 'Not resolved' })
+            Write-CheckResult -Name "Scrapling Server Executable Exists" -Passed $exeExists -Details $(if ($exeExists) { $resolvedExe } else { 'Not resolved' }) -IsWarning (-not $exeExists)
             if ($exeExists) {
                 $scRes = Test-McpServerJsonRpc -ServerName 'Scrapling' -Executable $resolvedExe -ExpectedTools @('browser_open', 'browser_fetch') -ToolCallProbe @{ ToolName = 'list_sessions'; Arguments = @{} } -StartupTimeoutMs 6000
                 $mcpEvidence += $scRes

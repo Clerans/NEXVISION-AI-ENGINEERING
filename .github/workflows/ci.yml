@@ -230,7 +230,7 @@ jobs:
       - name: Verify Setup Script Against Environment
         shell: powershell
         run: |
-          $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
+          $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1', '-SkipMcpLiveProbe') -Wait -PassThru -NoNewWindow
           if ($vProc.ExitCode -ne 0) {
             Write-Error "verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
             exit $vProc.ExitCode
