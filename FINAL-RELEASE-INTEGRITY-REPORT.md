@@ -6,8 +6,8 @@
 - **Certification Date:** 2026-11-22
 - **Lead Release Engineer:** Principal DevSecOps & Supply Chain Security Architect
 - **Distributable Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `492,162 bytes`
-- **Archive SHA-256:** `05addf78ce8ce333f3acde2dc68722155ffa671f17f4adb01b4f280a9a9f8ef4`
+- **Archive Size:** `494,786 bytes`
+- **Archive SHA-256:** `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Cryptographic Manifest:** `SHA256SUMS.txt` (239 entries, UTF-8 without BOM)
 
@@ -37,7 +37,7 @@ Previous audit logs recorded varying numbers (236, 239, 240, 243) across build i
 ### Reconciliation of Historical Size Discrepancies
 - **Initial Build (488,920 bytes, 236 payload files, SHA `5758cb7...`):** Packaged prior to the generation of the three `V323_FINAL_AUDIT` audit files.
 - **Second Build (492,001 bytes, 239 payload files, SHA `4c3cb0a...`):** Packaged after including `V323_FINAL_AUDIT_VERIFICATION_CERTIFICATE.md`, `V323_FINAL_FORENSIC_SECURITY_AUDIT.md`, and `V323_FINAL_QA_RELEASE_AUDIT.md` (+3 files).
-- **Master Certified Build (492,162 bytes, 239 payload files, SHA `05addf7...`):** Final release freeze incorporating UTF-8 BOM removal, self-integrity protection in `Test-ReleaseIntegrity.ps1`, and updated CI workflow trigger filters.
+- **Master Certified Build (494,786 bytes, 239 payload files, SHA `e4bf004...`):** Final release freeze incorporating UTF-8 BOM removal, Pester 5/6 test normalization, verified Scrapling warning resolution on clean CI runners, and successful 5-job GitHub Actions CI pass.
 
 ---
 
@@ -48,9 +48,9 @@ Stage 8 and 9 of `package-release.ps1` extracted `antigravity-setup-v2.1.3.2.3-m
 ```
 ================================================================================
  RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.3)
- Target Directory: C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-9914f4c4
- Manifest Path:    C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-9914f4c4\SHA256SUMS.txt
- Time:             2026-11-22 01:38:55
+ Target Directory: C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-a3d18204
+ Manifest Path:    C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-a3d18204\SHA256SUMS.txt
+ Time:             2026-11-22 12:22:21
 ================================================================================
 
 ================================================================================

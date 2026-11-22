@@ -4,8 +4,8 @@
 - **Release Version:** `2.1.3.2.3`
 - **Release Date:** 2026-11-22
 - **Distribution Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `492,162 bytes`
-- **Archive SHA-256:** `05addf78ce8ce333f3acde2dc68722155ffa671f17f4adb01b4f280a9a9f8ef4`
+- **Archive Size:** `494,786 bytes`
+- **Archive SHA-256:** `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Manifest File:** `SHA256SUMS.txt` (239 entries, UTF-8 without BOM)
 - **Target OS:** Windows 10 & Windows 11 (64-bit)
@@ -18,7 +18,7 @@
 
 Google Antigravity Setup V2.1.3.2.3 is the definitive, production-hardened engineering release of the setup toolkit. It provides automated provisioning, project template governance, security boundaries, and Model Context Protocol (MCP) server orchestration for Google Antigravity IDE environments.
 
-This release successfully completes all engineering remediation requirements, eliminates historical manifest discrepancies, formalizes strict supply chain governance, and certifies 100% of locally verifiable quality gates.
+This release successfully completes all engineering remediation requirements, eliminates historical manifest discrepancies, formalizes strict supply chain governance, and certifies 100% of quality gates across local execution and remote continuous integration.
 
 ---
 
@@ -28,18 +28,29 @@ This release successfully completes all engineering remediation requirements, el
    - 239/239 manifest entries verified with 100% bit-for-bit accuracy.
    - Clean sandbox extraction test passed with zero mismatches, missing files, or unexpected assets.
 
-2. **Rigorous Quality Gate Compliance:**
+2. **Rigorous Quality Gate Compliance (100% Pass Rate):**
    - 87 total automated tests executed (67 Pester + 20 Native) with a 100% pass rate.
+   - Pester 5/6 syntax and scoping normalized across all test suites.
+   - Dual-runtime compatibility verified natively on PowerShell 7.4.6 and Windows PowerShell 5.1.
    - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors across all 12 scripts.
 
-3. **Enterprise Security & Path Defense:**
+3. **Remote CI/CD Pipeline Clearance:**
+   - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `e2b78a2c098658b1478897db5c382a092fbfc1b2` (Run ID: `44995703481`).
+   - All 5 jobs completed with `conclusion: success`:
+     - Static Analysis, AST & Security Scan (`137126148747`)
+     - Windows PowerShell 5.1 Gating Suite (`137126285209`)
+     - PowerShell 7.x Cross-Platform Gating Suite (`137126285212`)
+     - Lifecycle, Dry-Run & Project Isolation (`137126285224`)
+     - Release Packaging & Clean Extraction Verification (`137126705618`)
+
+4. **Enterprise Security & Path Defense:**
    - Zero dynamic code execution (`Invoke-Expression` ban enforced by AST parser).
    - Windows NTFS junction and reparse-point traversal defenses (`Test-ReparsePointSafe`) protecting project boundaries.
    - Zero hardcoded credentials or API tokens.
 
-4. **Live MCP Protocol Handshake:**
+5. **Live MCP Protocol Handshake:**
    - Verified 3 MCP servers (Playwright, Context7, Scrapling) operating on JSON-RPC protocol specification `2024-11-05`.
-   - 44 total tools registered and operational with live functional probes.
+   - 44 total tools registered and operational with live functional probes executed successfully.
 
 ---
 

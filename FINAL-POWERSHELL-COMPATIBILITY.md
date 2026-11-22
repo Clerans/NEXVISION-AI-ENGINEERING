@@ -3,8 +3,9 @@
 
 - **Project:** Google Antigravity Setup Toolkit
 - **Target Release:** `2.1.3.2.3` (Master Engineering Edition)
-- **Local Host Runtime:** Windows PowerShell 5.1.26100.9711 (Desktop Edition)
-- **CI Matrix Target:** PowerShell 7.4+ (`pwsh`) on `windows-latest`
+- **Local Host Runtime (PS 5.1):** Windows PowerShell 5.1.26100.9818 (Desktop Edition)
+- **Local Host Runtime (PS 7):** PowerShell 7.4.6 Core (`C:\Users\micha\.pwsh7\pwsh.exe`, .NET 8.0.10)
+- **CI Matrix Target:** PowerShell 7.4+ (`pwsh`) & Windows PowerShell 5.1 on `windows-latest`
 - **Audit Date:** 2026-11-22
 - **Lead Compatibility Engineer:** Senior Windows PowerShell Engineer
 
@@ -34,13 +35,20 @@ To preserve strict backward compatibility with Windows PowerShell 5.1:
 - Standardized all text files, scripts, manifests, and JSON catalogs on UTF-8 without Byte Order Mark (BOM).
 - Manifest creation and reading explicitly specify `[System.Text.UTF8Encoding]::new($false)` to prevent encoding discrepancies between PowerShell 5.1 (which defaults to ASCII/ANSI in `Out-File`) and PowerShell 7 (which defaults to UTF-8 no BOM).
 
+### 2.4 Pester 5/6 Syntax Normalization
+- Modernized all `tests/*.Tests.ps1` files from legacy un-hyphenated assertions (`Should Be`) to standard hyphenated assertions (`Should -Be`).
+- Corrected outer loop scoping issues in Pester 5/6 Discovery by unrolling parameterized test cases into explicit `It` blocks.
+- Normalized property reflection on `$pResult` under `Set-StrictMode -Version 2.0` across Pester 3/4 and Pester 5/6.
+
 ---
 
 ## 3. Runtime Verification Status
 
 | Environment | Platform / Runtime | Verification Method | Status |
 | :--- | :--- | :--- | :---: |
-| **Local Host** | Windows 11 / Windows PowerShell 5.1.26100 | Full test suite execution (87/87 passed) | **PASS (100%)** |
-| **GitHub Actions CI** | `windows-latest` / Windows PowerShell 5.1 | CI Job `windows-powershell-5-1-compatibility` | **PASS (CI Gated)** |
-| **GitHub Actions CI** | `windows-latest` / PowerShell 7.4 (`pwsh`) | CI Job `powershell-7-compatibility` | **PASS (CI Gated)** |
+| **Local Host (PS 5.1)** | Windows 11 / Windows PowerShell 5.1.26100 | Full test suite execution (87/87 passed) | **PASS (100%)** |
+| **Local Host (PS 7)** | Windows 11 / PowerShell 7.4.6 Core (`.pwsh7\pwsh.exe`) | Full test suite execution (87/87 passed) | **PASS (100%)** |
+| **GitHub Actions CI (PS 5.1)** | `windows-latest` / Windows PowerShell 5.1 | CI Job `Windows PowerShell 5.1 Gating Suite` (`137126285209`) | **PASS (CI Gated)** |
+| **GitHub Actions CI (PS 7)** | `windows-latest` / PowerShell 7.4 (`pwsh`) | CI Job `PowerShell 7.x Cross-Platform Gating Suite` (`137126285212`) | **PASS (CI Gated)** |
 
+Dual-runtime compatibility is certified across both host and continuous integration environments.
