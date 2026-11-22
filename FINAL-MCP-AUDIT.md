@@ -42,25 +42,33 @@ All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol v
 
 ---
 
-## 4. Operational Scope: Schema Discovery vs. Representative Live Probing
+## 4. Six-Stage Verification Framework: Discovery vs. Functional Probing
 
-To balance complete protocol verification with non-destructive testing:
-- **Discovered Tools (44 Tools):** All 44 tool definitions across the 3 servers are enumerated via the MCP `tools/list` protocol method. Their parameter schemas, required fields, and type annotations are parsed and validated against the JSON Schema draft-07 specification.
-- **Representative Live Functional Probes (3 Probes):** A targeted, non-destructive, read-only functional invocation is executed against each active server daemon to verify true end-to-end IPC communication:
-  1. `playwright` → `browser_tabs`: Queries active browser tabs; validates Chromium automation daemon responsiveness.
-  2. `context7` → `resolve-library-id`: Queries documentation index; validates API connectivity and token parsing.
-  3. `ScraplingServer` → `list_sessions`: Queries in-memory scraping session store; validates Python venv daemon stability.
+To balance complete protocol verification with non-destructive, safe testing, the verification pipeline executes across six distinct lifecycle stages:
+
+| Stage | Operation | Mechanism | Target / Scope | Result |
+| :---: | :--- | :--- | :--- | :---: |
+| **Stage 1** | **Server Startup** | `System.Diagnostics.Process::Start` | Node.js / Python daemon execution | **PASS** (3/3 daemons active) |
+| **Stage 2** | **Protocol Handshake** | `initialize` (JSON-RPC 2.0) | Protocol version negotiation `2024-11-05` | **PASS** (Negotiated version matched) |
+| **Stage 3** | **Client Initialization** | `notifications/initialized` | Protocol state transition notification | **PASS** (Acknowledged by daemons) |
+| **Stage 4** | **Tool Discovery** | `tools/list` | Static discovery of all 44 advertised tools | **PASS** (44/44 tools cataloged) |
+| **Stage 5** | **Schema Validation** | Input schema property check | Strict JSON Schema validation on input params | **PASS** (All 44 schemas valid) |
+| **Stage 6** | **Live Functional Probes** | `tools/call` | 3 non-destructive, representative invocations | **PASS** (3/3 returned valid data) |
+
+### 4.1 Explicit Verification Scope & Coverage Limitations
+- **Discovery vs Execution:** All 44 tool definitions are discovered, and their schemas are strictly validated. However, **only 3 representative non-destructive functional calls are executed** (`browser_tabs`, `resolve-library-id`, `list_sessions`).
+- **No Blanket Functional Claim:** Antigravity does **not** claim to have executed 44 functional tests. Destructive or state-altering tools (e.g. `browser_click`, `browser_fill_form`, `browser_open`, `close_session`) were intentionally not invoked to protect user state and local browser sessions.
 
 ---
 
-## 5. Protocol Capabilities & Pagination Support
+## 5. Protocol Capabilities & Pagination Analysis
 
-| Protocol Feature | Specification Support | Implementation Status | Notes |
+| Protocol Feature | Specification Support | Runtime Implementation Status | Notes |
 | :--- | :---: | :---: | :--- |
 | **JSON-RPC Version** | `2.0` | **Supported** | Full bidirectional JSON-RPC 2.0 framing over standard IO (`stdio`). |
-| **Cursor Pagination** | `tools/list`, `resources/list` | **Supported** | Servers implement standard MCP cursor pagination (`nextCursor` string token) to handle large toolsets cleanly without buffer overflow. |
-| **Tool Calling** | `tools/call` | **Supported** | Verified across all 3 servers with parameter validation. |
-| **Sampling** | `sampling/createMessage` | **Unsupported** | Not required for tool execution; client-side agent handles prompt sampling. |
+| **Cursor Pagination** | `tools/list`, `resources/list` | **Single-Page Response** | Servers support single-page return of tools; `PaginationSupported: false` observed in probe evidence as all tools fit within the default payload without requiring `nextCursor`. |
+| **Tool Calling** | `tools/call` | **Supported** | Verified across all 3 servers via representative live probes. |
+| **Sampling** | `sampling/createMessage` | **Unsupported** | Client-side agent manages model prompt generation; server sampling unused. |
 | **Roots List Change** | `notifications/roots/list_changed` | **Unsupported** | Workspace roots are passed statically during session initialization. |
 
 ---

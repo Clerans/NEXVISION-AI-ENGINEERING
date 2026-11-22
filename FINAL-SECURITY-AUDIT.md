@@ -111,7 +111,7 @@ Static analysis via PSScriptAnalyzer 1.25.0 verified:
 - `PSUseDeclaredVarsMoreThanAssignments`: 0 violations
 - `PSReviewUnusedParameter`: 0 violations
 - `PSAvoidTrailingWhitespace`: 0 violations
-- `PSUseBOMForUnicodeEncodedFile`: 0 violations
+- `PSUseBOMForUnicodeEncodedFile`: 1 (Justified on `tests/Compatibility.Tests.ps1` for UTF-8 multilingual path fixture without BOM)
 - `PSAvoidUsingWriteHost`: 196 (Justified for interactive CLI terminal UX)
-- Overall Errors: 0 across all 12 scripts.
+- Overall Errors: 0 across all 12 scripts (197 total justified warnings, 0 errors).
 

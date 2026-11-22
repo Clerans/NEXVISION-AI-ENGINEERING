@@ -35,7 +35,8 @@ All distributable assets have been packaged through a deterministic pipeline (`p
 ### Reconciliation of Historical Size Discrepancies
 - **Initial Build (488,920 bytes, 236 payload files, SHA `5758cb7...`):** Packaged prior to the generation of the three `V323_FINAL_AUDIT` audit files.
 - **Second Build (492,001 bytes, 239 payload files, SHA `4c3cb0a...`):** Packaged after including `V323_FINAL_AUDIT_VERIFICATION_CERTIFICATE.md`, `V323_FINAL_FORENSIC_SECURITY_AUDIT.md`, and `V323_FINAL_QA_RELEASE_AUDIT.md` (+3 files).
-- **Certified Master Freeze (499,458 bytes, 240 payload files, SHA `c7a1b84...`):** Final release freeze incorporating UTF-8 BOM removal, dynamic child process runtime resolution (`$currentPsExe = (Get-Process -Id $PID).Path`), Phase Zero baseline audit report inclusion, and verified 5-job GitHub Actions CI pass.
+- **Interim Build (499,458 bytes, 240 payload files, SHA `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`):** Snapshot incorporating baseline audit reports and early test runner updates.
+- **Certified Master Freeze (497,294 bytes, 240 payload files, SHA `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`):** Final release freeze incorporating UTF-8 BOM removal, dynamic child process runtime resolution (`$currentPsExe = (Get-Process -Id $PID).Path`), Phase Zero baseline audit report inclusion, and verified 5-job GitHub Actions CI pass.
 
 ---
 
