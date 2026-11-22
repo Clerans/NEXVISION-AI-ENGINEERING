@@ -113,7 +113,7 @@ The security posture was evaluated under an automated white-box testing methodol
 
 ## 7. Deliverables & Evidence Index
 
-All 22 certification deliverables have been produced, synchronized, and cryptographically verified:
+All authoritative certification deliverables have been produced, synchronized, and cryptographically verified:
 
 1. [`FINAL-CERTIFICATION-SUMMARY.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CERTIFICATION-SUMMARY.md) — Master summary and unconditional production verdict
 2. [`FINAL-ACCEPTANCE-MATRIX.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ACCEPTANCE-MATRIX.md) — 31/31 mandatory acceptance gates verified
@@ -121,22 +121,37 @@ All 22 certification deliverables have been produced, synchronized, and cryptogr
 4. [`FINAL-ENGINEERING-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ENGINEERING-AUDIT.md) — Forensic audit and architectural review
 5. [`FINAL-TEST-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-REPORT.md) — Dual-runtime regression test report (87/87 tests passed)
 6. [`FINAL-TEST-RESULTS.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-RESULTS.json) — Non-null test execution telemetry
-7. [`FINAL-POWERSHELL-STATIC-ANALYSIS.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-POWERSHELL-STATIC-ANALYSIS.md) — Static analysis certification (0 errors, 196 warnings)
-8. [`FINAL-MCP-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-AUDIT.md) — Multi-server MCP protocol verification
-9. [`FINAL-SECURITY-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SECURITY-AUDIT.md) — Application security and STRIDE threat model
-10. [`FINAL-RELEASE-INTEGRITY-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-INTEGRITY-REPORT.md) — Cryptographic manifest reconciliation
-11. [`FINAL-RELEASE-PROVENANCE.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-PROVENANCE.json) — Commit, CI run, archive hash, and gate provenance
-12. [`FINAL-SOURCE-TO-RELEASE-DIFF.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SOURCE-TO-RELEASE-DIFF.md) — Source workspace to release archive concordance
-13. [`FINAL-FILE-INVENTORY.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-FILE-INVENTORY.md) — Complete repository classification report
-14. [`FINAL-FILE-INVENTORY.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-FILE-INVENTORY.json) — Machine-readable inventory of all 1,486 workspace files
-15. [`FINAL-DEFECT-REGISTER.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-DEFECT-REGISTER.json) — Complete register of defects F-01 through F-17 (100% CLOSED)
-16. [`FINAL-REMEDIATION-LOG.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-REMEDIATION-LOG.md) — Chronological remediation action ledger
-17. [`FINAL-RELEASE-NOTES.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-NOTES.md) — Official production release notes
-18. [`FINAL-CHANGELOG.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CHANGELOG.md) — Structured semantic change log
-19. [`SHA256SUMS.txt`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/SHA256SUMS.txt) — Deterministic SHA-256 release manifest (240 entries)
-20. [`FINAL-RELEASE-CHECKSUM.txt`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-CHECKSUM.txt) — Detached master archive checksum
-21. [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) — Automated cross-document consistency verifier
-22. [`antigravity-setup-v2.1.3.2.3-master.zip`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/antigravity-setup-v2.1.3.2.3-master.zip) — Certified production release archive (497,196 bytes, SHA-256: `e0b64a7...`)
+7. [`FINAL-TEST-REPORT.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-REPORT.json) — Structured test report JSON
+8. [`FINAL-POWERSHELL-STATIC-ANALYSIS.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-POWERSHELL-STATIC-ANALYSIS.md) — Static analysis certification (0 errors, 196 warnings)
+9. [`FINAL-POWERSHELL-STATIC-ANALYSIS.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-POWERSHELL-STATIC-ANALYSIS.json) — Machine-readable static code analysis results
+10. [`FINAL-ANALYZER-EXCEPTIONS.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ANALYZER-EXCEPTIONS.json) — Justified analyzer exceptions register
+11. [`FINAL-MCP-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-AUDIT.md) — Multi-server MCP protocol verification
+12. [`FINAL-MCP-TOOL-COVERAGE.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-TOOL-COVERAGE.json) — 44-tool verification level catalog
+13. [`FINAL-MCP-SECURITY-REVIEW.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-SECURITY-REVIEW.md) — MCP protocol security and sandbox analysis
+14. [`FINAL-SECURITY-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SECURITY-AUDIT.md) — Application security and STRIDE threat model
+15. [`FINAL-SECURITY-FINDINGS.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SECURITY-FINDINGS.json) — Security findings and controls assessment
+16. [`FINAL-THREAT-MODEL.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-THREAT-MODEL.md) — Complete STRIDE architectural threat model
+17. [`FINAL-SECURITY-EXCEPTIONS.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SECURITY-EXCEPTIONS.md) — Formal security exceptions and risk acceptance
+18. [`FINAL-RELEASE-INTEGRITY-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-INTEGRITY-REPORT.md) — Cryptographic manifest reconciliation
+19. [`FINAL-RELEASE-PROVENANCE.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-PROVENANCE.json) — Commit, CI run, archive hash, and gate provenance
+20. [`FINAL-GIT-PROVENANCE.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-GIT-PROVENANCE.md) — Complete commit lineage and source freeze proof
+21. [`FINAL-CI-VERIFICATION.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CI-VERIFICATION.json) — Remote CI run 45027907902 verification
+22. [`FINAL-SOURCE-TO-RELEASE-DIFF.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SOURCE-TO-RELEASE-DIFF.md) — Source workspace to release archive concordance
+23. [`FINAL-FILE-INVENTORY.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-FILE-INVENTORY.md) — Complete repository classification report
+24. [`FINAL-FILE-INVENTORY.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-FILE-INVENTORY.json) — Machine-readable inventory of all repository files
+25. [`FINAL-SOURCE-ARCHITECTURE.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SOURCE-ARCHITECTURE.md) — Comprehensive architectural component specification
+26. [`FINAL-DEPENDENCY-INVENTORY.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-DEPENDENCY-INVENTORY.json) — External dependency and runtime inventory
+27. [`FINAL-DEFECT-REGISTER.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-DEFECT-REGISTER.json) — Register of defects F-01 through F-17 (100% CLOSED)
+28. [`FINAL-REMEDIATION-LOG.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-REMEDIATION-LOG.md) — Chronological remediation action ledger
+29. [`FINAL-RELEASE-NOTES.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-NOTES.md) — Official production release notes
+30. [`FINAL-CHANGELOG.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CHANGELOG.md) — Structured semantic change log
+31. [`FINAL-PACKAGING-VERIFICATION.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-PACKAGING-VERIFICATION.json) — Deterministic packaging pipeline evidence
+32. [`SHA256SUMS.txt`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/SHA256SUMS.txt) — Deterministic SHA-256 release manifest (240 entries)
+33. [`FINAL-RELEASE-CHECKSUM.txt`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-CHECKSUM.txt) — Detached master archive checksum
+34. [`FINAL-CERTIFICATION-SIGNOFF.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CERTIFICATION-SIGNOFF.md) — Multi-disciplinary engineering sign-off
+35. [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) — Dynamic cross-document consistency verifier (41/41 passed)
+36. [`tests/ConsistencyValidator.Tests.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/ConsistencyValidator.Tests.ps1) — Unit tests for the consistency validator harness (3/3 passed)
+37. [`antigravity-setup-v2.1.3.2.3-master.zip`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/antigravity-setup-v2.1.3.2.3-master.zip) — Certified production release archive (497,196 bytes, SHA-256: `e0b64a7...`)
 
 ---
 

@@ -84,6 +84,15 @@ The following 12 PowerShell scripts were discovered, parsed, and analyzed:
   4. Multilingual path lifecycle tests pass 7/7 in both PS 5.1 and PS 7.4.6.
   5. PSScriptAnalyzer confirms 0 occurrences of `PSUseBOMForUnicodeEncodedFile`.
 
+### 4.3. Formal Finding Classification Matrix
+In accordance with engineering audit standards, all static analysis findings are categorized as follows:
+- **Errors:** `0` (Zero parser errors, AST errors, or broken syntax).
+- **Total Warnings:** `196`
+- **Justified Warnings:** `196` (All 196 `PSAvoidUsingWriteHost` occurrences approved for console UI and Stream 6 output).
+- **Unjustified Warnings:** `0` (Zero unaddressed or unexcused warnings).
+- **Suppressed Findings:** `0` (Zero `#pragma` or `[Diagnostics.CodeAnalysis.SuppressMessageAttribute]` suppressions).
+- **Findings Outside Analyzer Scope:** Command pipeline argument binding and external binary invocation error codes are governed by dynamic execution tests (`tests/Integration.Tests.ps1`) rather than static AST analysis.
+
 ---
 
 ## 5. Certification Sign-Off

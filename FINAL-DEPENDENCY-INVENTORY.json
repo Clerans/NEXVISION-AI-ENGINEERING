@@ -1,0 +1,114 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.3",
+  "timestamp": "2026-11-22T20:00:00+05:30",
+  "leadArchitect": "DevSecOps Architect & Supply Chain Security Engineer",
+  "summary": {
+    "totalExternalDependencies": 11,
+    "pinnedDirectDependencies": 6,
+    "runtimeEngines": 3,
+    "testModules": 2,
+    "supplyChainPolicy": "Strict version pinning in PINNED_DEPENDENCIES.json; zero unpinned dependencies permitted."
+  },
+  "dependencies": [
+    {
+      "name": "@executeautomation/playwright-mcp-server",
+      "ecosystem": "npm",
+      "pinnedVersion": "0.0.82",
+      "type": "MCP Daemon Server",
+      "transport": "stdio",
+      "installScope": "Global npx invocation / Node.js cache",
+      "license": "MIT",
+      "verifiedStatus": "VERIFIED (Handshake 2024-11-05 passed, 25 tools discovered)"
+    },
+    {
+      "name": "ctx7",
+      "ecosystem": "npm",
+      "pinnedVersion": "4.7.3",
+      "type": "MCP Daemon Server",
+      "transport": "stdio",
+      "installScope": "Global npx invocation / Node.js cache",
+      "license": "MIT",
+      "verifiedStatus": "VERIFIED (Handshake 2024-11-05 passed, 2 tools discovered)"
+    },
+    {
+      "name": "scrapling",
+      "ecosystem": "PyPI / pip",
+      "pinnedVersion": "0.5.1",
+      "type": "MCP Daemon Server",
+      "transport": "stdio",
+      "installScope": "Isolated Python Virtual Environment (.venv-scrapling)",
+      "license": "Apache-2.0",
+      "verifiedStatus": "VERIFIED (Handshake 2024-11-05 passed, 17 tools discovered)"
+    },
+    {
+      "name": "agent-skills",
+      "ecosystem": "Antigravity Internal",
+      "pinnedVersion": "1.0.0",
+      "type": "Managed Skill Catalog",
+      "installScope": "Project Template (.agents/skills/)",
+      "license": "Internal / Proprietary",
+      "verifiedStatus": "VERIFIED (All 4 project skills deployed and validated)"
+    },
+    {
+      "name": "archify",
+      "ecosystem": "Antigravity Internal",
+      "pinnedVersion": "3.0.1",
+      "type": "Architecture Skill Template",
+      "installScope": "Project Template (.agents/skills/archify/)",
+      "license": "Internal / Proprietary",
+      "verifiedStatus": "VERIFIED (Deployed and validated)"
+    },
+    {
+      "name": "security-audit",
+      "ecosystem": "Antigravity Internal",
+      "pinnedVersion": "1.0.0",
+      "type": "Security Audit Skill Template",
+      "installScope": "Project Template (.agents/skills/security-audit/)",
+      "license": "Internal / Proprietary",
+      "verifiedStatus": "VERIFIED (Deployed and validated)"
+    },
+    {
+      "name": "Windows PowerShell",
+      "ecosystem": "Microsoft Windows",
+      "pinnedVersion": "5.1.26100.9818",
+      "type": "Host Execution Engine",
+      "runtime": ".NET Framework CLR 4.0.30319.42000",
+      "license": "Microsoft Windows OS License",
+      "verifiedStatus": "VERIFIED (87/87 tests passed natively)"
+    },
+    {
+      "name": "PowerShell Core",
+      "ecosystem": "Microsoft / Open Source",
+      "pinnedVersion": "7.4.6",
+      "type": "Cross-Platform Execution Engine",
+      "runtime": ".NET Core 8.0.10",
+      "license": "MIT",
+      "verifiedStatus": "VERIFIED (87/87 tests passed natively)"
+    },
+    {
+      "name": "Node.js",
+      "ecosystem": "OpenJS Foundation",
+      "minimumVersion": "18.0.0",
+      "type": "JavaScript Runtime Engine",
+      "license": "MIT",
+      "verifiedStatus": "VERIFIED (Available in PATH)"
+    },
+    {
+      "name": "Pester",
+      "ecosystem": "PowerShell Gallery",
+      "pinnedVersion": "6.2.0",
+      "type": "Test Automation Framework",
+      "license": "Apache-2.0",
+      "verifiedStatus": "VERIFIED (67 Pester tests passed cleanly across both runtimes)"
+    },
+    {
+      "name": "PSScriptAnalyzer",
+      "ecosystem": "PowerShell Gallery",
+      "pinnedVersion": "1.25.0",
+      "type": "Static Code Analysis Engine",
+      "license": "MIT",
+      "verifiedStatus": "VERIFIED (Analyzed 12 scripts, 0 errors, 196 justified UI warnings)"
+    }
+  ]
+}

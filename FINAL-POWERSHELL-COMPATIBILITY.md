@@ -48,7 +48,7 @@ To preserve strict backward compatibility with Windows PowerShell 5.1:
 | :--- | :--- | :--- | :---: |
 | **Local Host (PS 5.1)** | Windows 11 / Windows PowerShell 5.1.26100 | Full test suite execution (87/87 passed) | **PASS (100%)** |
 | **Local Host (PS 7)** | Windows 11 / PowerShell 7.4.6 Core (`.pwsh7\pwsh.exe`) | Full test suite execution (87/87 passed) | **PASS (100%)** |
-| **GitHub Actions CI (PS 5.1)** | `windows-latest` / Windows PowerShell 5.1 | CI Job `Windows PowerShell 5.1 Gating Suite` (`137126285209`) | **PASS (CI Gated)** |
-| **GitHub Actions CI (PS 7)** | `windows-latest` / PowerShell 7.4 (`pwsh`) | CI Job `PowerShell 7.x Cross-Platform Gating Suite` (`137126285212`) | **PASS (CI Gated)** |
+| **GitHub Actions CI (PS 5.1)** | `windows-latest` / Windows PowerShell 5.1 | CI Job `Windows PowerShell 5.1 Gating Suite` (`137225017889`) | **PASS (CI Gated)** |
+| **GitHub Actions CI (PS 7)** | `windows-latest` / PowerShell 7.4 (`pwsh`) | CI Job `PowerShell 7.x Cross-Platform Gating Suite` (`137225017888`) | **PASS (CI Gated)** |
 
 Dual-runtime compatibility is certified across both host and continuous integration environments.

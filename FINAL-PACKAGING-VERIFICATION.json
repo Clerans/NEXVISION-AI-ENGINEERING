@@ -1,0 +1,51 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.3",
+  "edition": "Master Engineering Edition",
+  "timestamp": "2026-11-22T20:00:00+05:30",
+  "packager": "Principal DevSecOps Architect & Release Build Engineer",
+  "packagingScript": "package-release.ps1",
+  "executionMode": "DETERMINISTIC PRODUCTION FREEZE",
+  "stages": [
+    { "stage": 1, "name": "Version Validation", "target": "VERSION (2.1.3.2.3)", "status": "PASS" },
+    { "stage": 2, "name": "Pinned Dependencies Validation", "target": "PINNED_DEPENDENCIES.json", "status": "PASS" },
+    { "stage": 3, "name": "Full Pre-Release Regression Suite", "target": "87/87 Tests Passed", "status": "PASS" },
+    { "stage": "3b", "name": "Static Code Analysis Gate", "target": "PSScriptAnalyzer 1.25.0 (0 Errors)", "status": "PASS" },
+    { "stage": 4, "name": "Diagnostics & Tool Discovery", "target": "verify-setup.ps1", "status": "PASS" },
+    { "stage": 5, "name": "Clean Staging Assembly", "target": "240 Approved Allowlist Files", "status": "PASS" },
+    { "stage": 6, "name": "Cryptographic Manifest Generation", "target": "SHA256SUMS.txt (240 Entries)", "status": "PASS" },
+    { "stage": 7, "name": "Archive Compression", "target": "antigravity-setup-v2.1.3.2.3-master.zip (497,196 bytes)", "status": "PASS" },
+    { "stage": "7b", "name": "Detached Checksum Generation", "target": ".sha256 & FINAL-RELEASE-CHECKSUM.txt", "status": "PASS" },
+    { "stage": 8, "name": "Clean Sandbox Extraction", "target": "Isolated Temporary Extraction Directory", "status": "PASS" },
+    { "stage": 9, "name": "Strict Manifest Integrity Verification", "target": "240/240 Matched, 0 Unexpected Files", "status": "PASS" },
+    { "stage": 10, "name": "In-Sandbox Diagnostics Verification", "target": "24 Checks Passed in Extracted Payload", "status": "PASS" }
+  ],
+  "releaseArchive": {
+    "fileName": "antigravity-setup-v2.1.3.2.3-master.zip",
+    "sizeBytes": 497196,
+    "sha256": "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
+    "detachedChecksum": "antigravity-setup-v2.1.3.2.3-master.zip.sha256",
+    "totalZipEntries": 244,
+    "payloadFiles": 240,
+    "manifestFiles": 1,
+    "directoryMarkers": 3
+  },
+  "manifest": {
+    "fileName": "SHA256SUMS.txt",
+    "encoding": "UTF-8 without BOM",
+    "entriesCount": 240,
+    "verificationResult": {
+      "matched": 240,
+      "mismatched": 0,
+      "missing": 0,
+      "unexpected": 0,
+      "status": "100% BIT-FOR-BIT REPRODUCIBLE CONCORDANCE"
+    }
+  },
+  "bypassProtection": {
+    "feature": "-SkipPreTests Gating Guard",
+    "enforcement": "Requires explicit -DiagnosticOnly switch; fails closed if omitted",
+    "tested": true,
+    "status": "PASS"
+  }
+}
