@@ -1,5 +1,5 @@
 # verify-setup.ps1
-# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.2.3 Master Edition)
+# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.2.4 Master Edition)
 <#
 .SYNOPSIS
     Performs comprehensive live diagnostics of the Antigravity global environment,
@@ -249,7 +249,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 }
 
                 # 1. initialize request (id: 1)
-                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.2.3"}}}'
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.2.4"}}}'
                 $p.StandardInput.WriteLine($initReq)
                 $p.StandardInput.Flush()
 
@@ -458,11 +458,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.3 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.4 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.3)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.4)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {

@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2.3 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2.4 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.
@@ -36,7 +36,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.3)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.4)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan

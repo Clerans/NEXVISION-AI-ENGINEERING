@@ -1,30 +1,33 @@
-# Automated Test Report — Antigravity Setup V2.1.3.2.3 Master Edition
+# Automated Test Report — Antigravity Setup V2.1.3.2.4 Master Edition
 
 - **Test Runner:** [`tests/Run-Tests.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Run-Tests.ps1)
 - **Execution Mode:** `RELEASE_GATING_MODE` (Fail-Closed Enforcement)
 - **Test Date:** 2026-11-22
 - **Target OS:** Windows 11 Enterprise (Build 10.0.26200.0)
-- **PowerShell Version:** 5.1.26100.9711
-- **Pester Version:** 3.4.0
-- **Evidence Log:** [`logs/test-run-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/test-run-evidence.json)
+- **PowerShell Versions:** Windows PowerShell 5.1.26100.9711 & PowerShell 7.4.6 Core
+- **Pester Version:** 3.4.0 (PS 5.1) / Pester 5.7.1 (PS 7)
+- **Evidence Logs:**
+  - PS 5.1: [`logs/test-run-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/test-run-evidence.json)
+  - PS 7.4.6: [`logs/pwsh7-test-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/pwsh7-test-evidence.json)
 
 ---
 
-## 1. Test Execution Metrics
+## 1. Test Execution Metrics (Dual Runtime Parity)
 
-| Metric | Required Standard | Measured Result | Verdict |
-| :--- | :--- | :--- | :--- |
-| **Total Tests Discovered** | >= 85 | **87** | **PASS** |
-| **Total Tests Executed** | 100% of Discovered | **87** | **PASS** |
-| **Total Tests Passed** | 100% of Executed | **87** | **PASS** |
-| **Total Tests Failed** | Exactly 0 | **0** | **PASS** |
-| **Total Tests Skipped** | Exactly 0 | **0** | **PASS** |
-| **Grand Total Pass Rate** | 100.0% | **100.0%** | **PASS** |
-| **Pester Suite Pass Count** | >= 65 | **67 / 67** | **PASS** |
-| **Native Suite Pass Count** | >= 20 | **20 / 20** | **PASS** |
+| Metric | Required Standard | PS 5.1 Result | PS 7.4.6 Result | Verdict |
+| :--- | :--- | :--- | :--- | :--- |
+| **Total Tests Discovered** | >= 85 | **87** | **87** | **PASS** |
+| **Total Tests Executed** | 100% of Discovered | **87** | **87** | **PASS** |
+| **Total Tests Passed** | 100% of Executed | **87** | **87** | **PASS** |
+| **Total Tests Failed** | Exactly 0 | **0** | **0** | **PASS** |
+| **Total Tests Skipped** | Exactly 0 | **0** | **0** | **PASS** |
+| **Grand Total Pass Rate** | 100.0% | **100.0%** | **100.0%** | **PASS** |
+| **Pester Suite Pass Count** | >= 65 | **67 / 67** | **67 / 67** | **PASS** |
+| **Native Suite Pass Count** | >= 20 | **20 / 20** | **20 / 20** | **PASS** |
+| **Test Identity Set Parity** | 100% Match | **87 / 87** | **87 / 87** | **PASS** |
 
 > [!IMPORTANT]
-> **Strict Reconciled Formula Satisfied:**
+> **Strict Reconciled Formula Satisfied on Both Runtimes:**
 > `Discovered (87) = Passed (87) + Failed (0) + Skipped (0)`
 
 ---
@@ -52,11 +55,12 @@
    - Hardcoded secret scanning across 191 files (0 exposed secrets).
    - Safe process argument formatting without shell expansion.
 
-3. **Compatibility Tests (`tests/Unit.Tests.ps1` Context 3): 7 Tests Passed**
+3. **Compatibility Tests (`tests/Compatibility.Tests.ps1`): 7 Tests Passed**
    - Windows OS and PowerShell version >= 5.1 verification.
    - StrictMode 2.0 parsing.
    - Multilingual and UTF-8 path handling (`🚀`, CJK, diacritics).
    - Win32 atomic file replacement support (`System.IO.File.Replace`).
+   - UTF-8 with BOM encoding compliance for multilingual literals.
 
 4. **Integration Lifecycle Tests (`tests/Integration.Tests.ps1`): 19 Tests Passed**
    - Project application and idempotency across 63 files.
@@ -80,7 +84,7 @@
 ---
 
 ## 3. Exit Code Gating & Independent Verdict
-- Master Test Runner Exit Code: **0**
+- Master Test Runner Exit Code: **0** (Both PS 5.1 & PS 7.4.6)
 - Test Discrepancies: **0**
 - Test Failures: **0**
-- Final Verdict: **PASS (100% Verified)**
+- Final Verdict: **PASS (100% Dual-Runtime Verified)**

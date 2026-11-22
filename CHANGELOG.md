@@ -5,6 +5,20 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2.4] - 2026-11-22
+
+### Master Engineering Remediation, Document Consistency & Production Certification
+
+### Fixed
+- **Source-to-Release Synchronization for Packaging Script (F-01)**: Reconciled `package-release.ps1` hash divergence resulting from post-v2.1.3.2.3 consistency validator staging (commit `1744cd3`), advancing version to `2.1.3.2.4` while preserving `antigravity-setup-v2.1.3.2.3-master.zip` as immutable baseline.
+- **Dynamic Consistency Validator Remediation (F-02)**: Hardened `tests/Test-DocumentConsistency.ps1` with genuine physical file existence checks for gate evidence (Defect C1), bit-for-bit SHA-256 workspace-to-manifest verification (Defect C2), dynamic gate counting and ID uniqueness (Defect C3), dual-runtime engine version and test set symmetry validation (Defect C4), strict git commit format validation and fail-closed checks (Defect C5), and dynamic SHA-256 computation (Defects C6/C7).
+- **Adversarial Mutation Test Expansion (F-03)**: Expanded `tests/ConsistencyValidator.Tests.ps1` to 30 comprehensive mutation tests covering corrupt bytes, missing evidence, duplicate gates, skipped tests, runtime mismatch, and path traversal (D1–D7).
+- **Static Analysis Remediation (F-04)**: Resolved UTF-8 BOM encoding on `tests/Compatibility.Tests.ps1`, leaving exactly 0 errors and 196 documented `Write-Host` CLI-output warnings across the codebase.
+
+### Added
+- **V2.1.3.2.4 Deterministic Release Distribution**: Generated `antigravity-setup-v2.1.3.2.4-master.zip` and detached `.sha256` checksum with 240 bit-for-bit verified payload files.
+- **Forensic Ledger & Certification Artifacts**: Produced `FINAL-FORENSIC-INVENTORY.json`, `FINAL-FORENSIC-AUDIT.md`, `FINAL-RELEASE-DECISION.md`, and complete synchronized audit deliverables.
+
 ## [2.1.3.2.3] - 2026-11-22
 
 ### Ultimate Master Remediation, Production Hardening & Final Certification

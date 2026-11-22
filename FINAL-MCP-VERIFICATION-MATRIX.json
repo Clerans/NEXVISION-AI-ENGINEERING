@@ -1,0 +1,57 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.4",
+  "timestamp": "2026-11-22T23:55:00+05:30",
+  "summary": {
+    "totalServers": 3,
+    "totalTools": 44,
+    "levelsVerified": 6,
+    "schemaValidCount": 44,
+    "functionalProbesPassed": 3,
+    "status": "PASS"
+  },
+  "verificationLevels": [
+    { "level": 1, "name": "Configuration Validation", "description": "JSON syntax, path resolution, and parameter structure", "status": "PASS" },
+    { "level": 2, "name": "Process Execution", "description": "Child process spawning, stdio piping, timeout handling", "status": "PASS" },
+    { "level": 3, "name": "Protocol Handshake", "description": "JSON-RPC 2.0 initialize request/response with version 2024-11-05", "status": "PASS" },
+    { "level": 4, "name": "Tool Schema Discovery", "description": "tools/list enumeration and JSON Schema validation", "status": "PASS" },
+    { "level": 5, "name": "Live Functional Probe", "description": "Safe, non-destructive tools/call execution", "status": "PASS" },
+    { "level": 6, "name": "Pagination & Boundary Handling", "description": "Cursor parsing, catalog completeness, error containment", "status": "PASS" }
+  ],
+  "serverResults": [
+    {
+      "server": "playwright",
+      "toolCount": 25,
+      "protocolVersion": "2024-11-05",
+      "handshakePassed": true,
+      "schemasPassed": true,
+      "probeTool": "browser_tabs",
+      "probeSuccess": true,
+      "paginationSupported": false,
+      "catalogComplete": true
+    },
+    {
+      "server": "context7",
+      "toolCount": 2,
+      "protocolVersion": "2024-11-05",
+      "handshakePassed": true,
+      "schemasPassed": true,
+      "probeTool": "resolve-library-id",
+      "probeSuccess": true,
+      "paginationSupported": false,
+      "catalogComplete": true
+    },
+    {
+      "server": "ScraplingServer",
+      "toolCount": 17,
+      "protocolVersion": "2024-11-05",
+      "handshakePassed": true,
+      "schemasPassed": true,
+      "probeTool": "list_sessions",
+      "probeSuccess": true,
+      "paginationSupported": false,
+      "catalogComplete": true
+    }
+  ]
+}
+

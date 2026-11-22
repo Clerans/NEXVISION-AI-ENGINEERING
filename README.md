@@ -1,8 +1,8 @@
-# Google Antigravity Setup — V2.1.3.2.3 Master Engineering Edition
+# Google Antigravity Setup — V2.1.3.2.4 Master Engineering Edition
 
 **Enterprise-Grade, Secure, Hardened Antigravity Agent Infrastructure for Windows & Cross-Stack Projects**
 
-- **Version:** `2.1.3.2.3` (Master Engineering Edition)
+- **Version:** `2.1.3.2.4` (Master Engineering Edition; patches V2.1.3.2.3 release-to-source reconciliation)
 - **Target Platform:** Windows 10 / Windows 11, Windows PowerShell 5.1 & PowerShell 7+
 - **Status:** Production-Hardened, Reparse-Point Protected & Empirically Verified (100% Pass Rate)
 
@@ -10,7 +10,7 @@
 
 ## 1. Overview & Architectural Capabilities
 
-The **Antigravity Setup Toolkit V2.1.3.2.3 Master Engineering Edition** equips professional software engineering teams and autonomous AI agents with a deterministic, verified, and secure development environment for Google Antigravity. It transitions agent tooling from ad-hoc scripts into an enterprise-grade automation framework:
+The **Antigravity Setup Toolkit V2.1.3.2.4 Master Engineering Edition** equips professional software engineering teams and autonomous AI agents with a deterministic, verified, and secure development environment for Google Antigravity. It transitions agent tooling from ad-hoc scripts into an enterprise-grade automation framework:
 
 * **Reparse Point & Junction Boundary Security:** Prevents NTFS directory junction and symbolic link traversal attacks using recursive path validation (`Test-ReparsePointSafe`), eliminating directory escape vulnerabilities during file operations and uninstallation.
 * **Safe Native PowerShell Execution:** Zero dynamic `Invoke-Expression` execution across the entire codebase. Built on structured Win32 process execution with strict argument escaping and timeout guards.
@@ -36,7 +36,7 @@ antigravity-setup/
 ├── verify-setup.ps1               # 24-point live health check & JSON-RPC protocol verifier
 ├── package-release.ps1            # 10-stage deterministic release packaging pipeline
 ├── RELEASE-INVENTORY-POLICY.md    # Formal release inventory & exclusion governance policy
-├── VERSION                        # Project release version (2.1.3.2.3)
+├── VERSION                        # Project release version (2.1.3.2.4)
 ├── CHANGELOG.md                   # Semantic version changelog
 ├── README.md                      # Master engineering documentation
 ├── SHA256SUMS.txt                 # Cryptographic manifest of all release files (UTF-8 no BOM)

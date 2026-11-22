@@ -1,0 +1,79 @@
+{
+  "testHarness": "tests/ConsistencyValidator.Tests.ps1",
+  "validatorUnderInspection": "tests/Test-DocumentConsistency.ps1",
+  "timestamp": "2026-11-22T23:55:00+05:30",
+  "totalAdversarialTests": 30,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "detectionRate": "100.0%",
+  "categories": [
+    {
+      "category": "D1: Archive & Manifest Structural Mutations",
+      "testCount": 11,
+      "tests": [
+        { "id": "D1-01", "name": "Corrupt Release Archive Byte Injection", "target": "ZIP file binary content", "detectionVector": "System.IO.Compression.ZipFile CRC32 validation", "result": "PASS" },
+        { "id": "D1-02", "name": "Detached Checksum Hash Tampering", "target": ".sha256 file", "detectionVector": "Pillar 2 regex matching computed archive SHA-256", "result": "PASS" },
+        { "id": "D1-03", "name": "FINAL-RELEASE-CHECKSUM.txt Hash Tampering", "target": "FINAL-RELEASE-CHECKSUM.txt", "detectionVector": "Pillar 2 hash matching", "result": "PASS" },
+        { "id": "D1-04", "name": "UTF-8 BOM Injection into Manifest", "target": "SHA256SUMS.txt preamble", "detectionVector": "Pillar 4 byte array check for 0xEF, 0xBB, 0xBF", "result": "PASS" },
+        { "id": "D1-05", "name": "Duplicate Entry Injection in Manifest", "target": "SHA256SUMS.txt", "detectionVector": "HashSet collision detection", "result": "PASS" },
+        { "id": "D1-06", "name": "Unmanifested Extra File Injected into ZIP", "target": "ZIP entries", "detectionVector": "1-to-1 ZIP-to-manifest reconciliation", "result": "PASS" },
+        { "id": "D1-07", "name": "Workspace File Hash Tampering (Defect C2)", "target": "Physical workspace files", "detectionVector": "SHA-256 computation against manifest entries", "result": "PASS" },
+        { "id": "D1-08", "name": "Missing Physical Workspace File", "target": "Workspace filesystem", "detectionVector": "Test-Path check on manifest relative paths", "result": "PASS" },
+        { "id": "D1-09", "name": "Directory Traversal Injection in Manifest", "target": "SHA256SUMS.txt relative path", "detectionVector": "Path normalization & boundary check", "result": "PASS" },
+        { "id": "D1-10", "name": "Zero-Byte Release Archive", "target": "ZIP file size", "detectionVector": "Archive Length > 0 check", "result": "PASS" },
+        { "id": "D1-11", "name": "Missing Physical Release Archive", "target": "Filesystem archive", "detectionVector": "Test-Path archive check", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D2: Gate Evidence Resolution & Non-Empty Defense (Defect C1)",
+      "testCount": 3,
+      "tests": [
+        { "id": "D2-01", "name": "Missing Referenced Gate Evidence File", "target": "Gate evidence string", "detectionVector": "File existence verification across candidate paths", "result": "PASS" },
+        { "id": "D2-02", "name": "Empty Referenced Gate Evidence File (0 Bytes)", "target": "Gate evidence file on disk", "detectionVector": "File length > 0 assertion", "result": "PASS" },
+        { "id": "D2-03", "name": "Whitespace-Only Gate Evidence String", "target": "Gate evidence object property", "detectionVector": "Non-empty string assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D3: Test Telemetry Reconciliation & Identity Parity (Defect C4)",
+      "testCount": 7,
+      "tests": [
+        { "id": "D3-01", "name": "Injected Non-Zero Failed Test Count in PS 5.1", "target": "logs/test-run-evidence.json", "detectionVector": "Summary.Failed == 0 assertion", "result": "PASS" },
+        { "id": "D3-02", "name": "Injected Skipped Test Count in PS 5.1", "target": "logs/test-run-evidence.json", "detectionVector": "Summary.Skipped == 0 assertion", "result": "PASS" },
+        { "id": "D3-03", "name": "Non-Zero Exit Code in Test Evidence", "target": "logs/test-run-evidence.json", "detectionVector": "ExitCode == 0 assertion", "result": "PASS" },
+        { "id": "D3-04", "name": "Missing PowerShell 7 Test Evidence File", "target": "logs/pwsh7-test-evidence.json", "detectionVector": "Dual-runtime telemetry existence check", "result": "PASS" },
+        { "id": "D3-05", "name": "Dual-Runtime Passed Count Divergence", "target": "PS 5.1 vs PS 7 summary", "detectionVector": "PS 5.1 passed == PS 7 passed assertion", "result": "PASS" },
+        { "id": "D3-06", "name": "Duplicate Test Record ID Injection", "target": "Individual test results array", "detectionVector": "Unique ID set collision detection", "result": "PASS" },
+        { "id": "D3-07", "name": "Asymmetric Test Identity Set Divergence", "target": "PS 5.1 vs PS 7 test arrays", "detectionVector": "100% symmetric set equivalence assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D4: Acceptance Matrix & Defect Register Validation (Defect C3)",
+      "testCount": 5,
+      "tests": [
+        { "id": "D4-01", "name": "Unreconciled Gate Summary Counts", "target": "FINAL-ACCEPTANCE-MATRIX.json", "detectionVector": "P + B + A == Total arithmetic check", "result": "PASS" },
+        { "id": "D4-02", "name": "Injected Failed Gate in Matrix", "target": "Gate status 'FAIL'", "detectionVector": "Zero failed gates assertion", "result": "PASS" },
+        { "id": "D4-03", "name": "Summary Discrepancy against Recalculated Gates", "target": "Summary passed count vs gate array", "detectionVector": "Re-aggregation loop over individual gate statuses", "result": "PASS" },
+        { "id": "D4-04", "name": "Duplicate Gate ID Injection", "target": "Gate IDs (e.g. duplicate G01)", "detectionVector": "Gate ID uniqueness check", "result": "PASS" },
+        { "id": "D4-05", "name": "Injected Open Defect in Register", "target": "FINAL-DEFECT-REGISTER.json", "detectionVector": "OpenDefects == 0 and Closed == 100% assertions", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D5: Git Provenance & Code Freeze Defenses (Defect C5)",
+      "testCount": 3,
+      "tests": [
+        { "id": "D5-01", "name": "Malformed Commit SHA Format", "target": "FINAL-RELEASE-PROVENANCE.json sourceCommit", "detectionVector": "40-character hexadecimal regex validation", "result": "PASS" },
+        { "id": "D5-02", "name": "Post-Freeze Release Payload Modification", "target": "git diff between sourceCommit and HEAD", "detectionVector": "Zero modified payload files assertion", "result": "PASS" },
+        { "id": "D5-03", "name": "Missing Git Repository Metadata (.git)", "target": ".git folder", "detectionVector": "Fail-closed repository check", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D6: Version Synchronization Across Deliverables",
+      "testCount": 1,
+      "tests": [
+        { "id": "D6-01", "name": "Declared Version Divergence", "target": "VERSION vs FINAL-RELEASE-PROVENANCE.json", "detectionVector": "Version equality assertion", "result": "PASS" }
+      ]
+    }
+  ]
+}
+

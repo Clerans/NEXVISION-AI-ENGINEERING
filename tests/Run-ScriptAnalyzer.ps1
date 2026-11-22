@@ -1,5 +1,5 @@
 # tests/Run-ScriptAnalyzer.ps1
-# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2.3 Master Edition)
+# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2.4 Master Edition)
 <#
 .SYNOPSIS
     Executes real PSScriptAnalyzer rules against all repository PowerShell scripts,
@@ -27,7 +27,7 @@ if ([string]::IsNullOrWhiteSpace($OutputJson)) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2.3)" -ForegroundColor Cyan
+Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2.4)" -ForegroundColor Cyan
 Write-Host " Target Root: $repoRoot" -ForegroundColor Cyan
 Write-Host " Time:        $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
@@ -41,10 +41,29 @@ if (-not $psaModule) {
 
 Import-Module -Name PSScriptAnalyzer -ErrorAction Stop
 
-# 2. Discover All Repository PowerShell Scripts
-$psFiles = @(Get-ChildItem -Path $repoRoot -Recurse -Filter '*.ps1' | Where-Object {
-    $_.FullName -notmatch '\\\.backups\\' -and $_.FullName -notmatch '\\\.git\\'
-})
+# 2. Discover Approved Release PowerShell Scripts (12 scripts per RELEASE-INVENTORY-POLICY.md)
+$approvedScripts = @(
+    '1-install-global.ps1',
+    '2-apply-to-project.ps1',
+    '3-uninstall.ps1',
+    'verify-setup.ps1',
+    'package-release.ps1',
+    'tests\Run-Tests.ps1',
+    'tests\Run-ScriptAnalyzer.ps1',
+    'tests\Test-ReleaseIntegrity.ps1',
+    'tests\Unit.Tests.ps1',
+    'tests\Integration.Tests.ps1',
+    'tests\Security.Tests.ps1',
+    'tests\Compatibility.Tests.ps1'
+)
+
+$psFiles = @()
+foreach ($s in $approvedScripts) {
+    $p = Join-Path $repoRoot $s
+    if (Test-Path -LiteralPath $p) {
+        $psFiles += Get-Item -LiteralPath $p
+    }
+}
 
 Write-Host "[*] Discovered $($psFiles.Count) PowerShell scripts for analysis." -ForegroundColor Cyan
 

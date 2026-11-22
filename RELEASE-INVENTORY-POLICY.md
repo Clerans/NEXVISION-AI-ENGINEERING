@@ -1,6 +1,6 @@
 # Release Inventory & Exclusion Policy — Google Antigravity Setup
 
-- **Version:** `2.1.3.2.3` (Master Engineering Edition)
+- **Version:** `2.1.3.2.4` (Master Engineering Edition)
 - **Effective Date:** 2026-11-21
 - **Target OS:** Windows 10 / Windows 11 (Windows PowerShell 5.1 & PowerShell 7+)
 - **Authority:** Independent Quality Auditor, Release Engineering Specialist & DevSecOps Architect
@@ -34,7 +34,7 @@ All files residing within the repository workspace belong to exactly one of the 
 
 ## 3. Explicit Inclusion Allowlist (The Distributable Payload)
 
-Only the following files and directories are permitted into the clean staging environment and the resulting `antigravity-setup-v2.1.3.2.3-master.zip` release archive:
+Only the following files and directories are permitted into the clean staging environment and the resulting `antigravity-setup-v2.1.3.2.4-master.zip` release archive:
 
 ### 3.1 Approved Root Files
 1. `1-install-global.ps1`: Global Antigravity installer and MCP orchestrator.
@@ -42,11 +42,11 @@ Only the following files and directories are permitted into the clean staging en
 3. `3-uninstall.ps1`: Safe rollback uninstaller with junction traversal defense.
 4. `verify-setup.ps1`: Comprehensive diagnostics and MCP JSON-RPC protocol verifier.
 5. `package-release.ps1`: Deterministic staging, packaging, and cryptographic certification runner.
-6. `VERSION`: Single source of truth version string (`2.1.3.2.3`).
+6. `VERSION`: Single source of truth version string (`2.1.3.2.4`).
 7. `START-HERE.md`: Rapid onboarding and execution guide.
 8. `README.md`: Master architectural overview and engineering reference.
 9. `CHANGELOG.md`: Structured semantic version change log.
-10. `RELEASE-NOTES.md`: Official V2.1.3.2.3 release notes and certification ledger.
+10. `RELEASE-NOTES.md`: Official V2.1.3.2.4 release notes and certification ledger.
 11. `RELEASE-CHECKLIST.md`: Pre-release verification checklist.
 12. `TEST-REPORT.md`: Master regression test metrics and exit code certification.
 13. `RELEASE-INVENTORY-POLICY.md`: This inventory governance policy document.

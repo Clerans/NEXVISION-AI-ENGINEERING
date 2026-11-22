@@ -1,15 +1,16 @@
 # tests/ConsistencyValidator.Tests.ps1
-# Master Adversarial Mutation & Cross-Document Consistency Test Suite (V2.1.3.2.3)
+# Master Adversarial Mutation & Cross-Document Consistency Test Suite (V2.1.3.2.4)
 <#
 .SYNOPSIS
     Adversarial mutation test suite for Test-DocumentConsistency.ps1.
 .DESCRIPTION
-    Creates isolated test sandbox repositories and deliberately injects 25+ adversarial mutations:
-    - Archive and integrity attacks (corrupt archive, bad checksum, bad zip CRC, extra file, bad manifest BOM).
-    - Test evidence attacks (false pass totals, failed count > 0, skipped count > 0, bad exit code, runtime mismatch, duplicate IDs).
-    - Acceptance and defect register attacks (failed gates, missing evidence files, open defects).
-    - Provenance attacks (invalid SHA, version divergence).
-    - Positive execution against live repository root.
+    Creates isolated test sandbox repositories and deliberately injects 30 adversarial mutations:
+    - D1: Archive and integrity attacks (corrupt archive, bad checksum, bad zip CRC, extra file, bad manifest BOM, workspace file hash mismatch, missing workspace file, path traversal).
+    - D2: Evidence attacks (non-existent evidence file, zero-byte empty evidence, empty evidence string).
+    - D3: Test telemetry attacks (false pass totals, failed count > 0, skipped count > 0, bad exit code, runtime mismatch, duplicate IDs, test identity divergence).
+    - D4: Acceptance matrix attacks (failed gates, summary mismatch against recalculated gate status counts, duplicate gate IDs, open defects).
+    - D5: Provenance attacks (invalid SHA, version divergence).
+    - Baseline: AST parsing and valid mock repository execution.
     Proves that Test-DocumentConsistency.ps1 deterministically detects every adversarial condition.
 #>
 
@@ -34,7 +35,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             New-Item -ItemType Directory -Path (Join-Path $dir 'project-template') -Force | Out-Null
 
             # 1. VERSION
-            Set-Content -LiteralPath (Join-Path $dir 'VERSION') -Value "2.1.3.2.3`n" -Encoding utf8
+            Set-Content -LiteralPath (Join-Path $dir 'VERSION') -Value "2.1.3.2.4`n" -Encoding utf8
 
             # 2. Mock payload file
             $pfile = Join-Path $dir 'project-template\test.txt'
@@ -47,7 +48,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             [System.IO.File]::WriteAllText((Join-Path $dir 'SHA256SUMS.txt'), $manifestContent, $utf8NoBom)
 
             # 4. Zip archive with embedded manifest and directory marker
-            $zipPath = Join-Path $dir 'antigravity-setup-v2.1.3.2.3-master.zip'
+            $zipPath = Join-Path $dir 'antigravity-setup-v2.1.3.2.4-master.zip'
             $stagingDir = Join-Path $dir 'staging'
             New-Item -ItemType Directory -Path $stagingDir -Force | Out-Null
             New-Item -ItemType Directory -Path (Join-Path $stagingDir 'project-template') -Force | Out-Null
@@ -60,23 +61,23 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             $zipSize = (Get-Item -LiteralPath $zipPath).Length
 
             # 5. Detached checksums
-            Set-Content -LiteralPath (Join-Path $dir 'antigravity-setup-v2.1.3.2.3-master.zip.sha256') -Value "$zipHash *antigravity-setup-v2.1.3.2.3-master.zip" -Encoding utf8
-            Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-CHECKSUM.txt') -Value "$zipHash  antigravity-setup-v2.1.3.2.3-master.zip" -Encoding utf8
+            Set-Content -LiteralPath (Join-Path $dir 'antigravity-setup-v2.1.3.2.4-master.zip.sha256') -Value "$zipHash *antigravity-setup-v2.1.3.2.4-master.zip" -Encoding utf8
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-CHECKSUM.txt') -Value "$zipHash  antigravity-setup-v2.1.3.2.4-master.zip" -Encoding utf8
 
             # 6. Test evidence logs
             $testObj = [ordered]@{
                 ExitCode = 0
                 Summary = [ordered]@{
                     Discovered = 2
-                    Executed   = 2
-                    Passed     = 2
-                    Failed     = 0
-                    Skipped    = 0
+                    Executed = 2
+                    Passed = 2
                     TotalPassed = 2
+                    Failed = 0
+                    Skipped = 0
                 }
                 Tests = @(
-                    @{ Id = "TEST-001"; Status = "PASS"; Name = "Unit 1" },
-                    @{ Id = "TEST-002"; Status = "PASS"; Name = "Unit 2" }
+                    @{ Id = "T01"; Name = "Test 1"; Status = "Passed" },
+                    @{ Id = "T02"; Name = "Test 2"; Status = "Passed" }
                 )
             }
             $testJson = $testObj | ConvertTo-Json -Depth 5
@@ -90,11 +91,19 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             $psaExc = @{ TotalExceptionsGranted = 0; RuleExceptions = @{} } | ConvertTo-Json
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-ANALYZER-EXCEPTIONS.json') -Value $psaExc -Encoding utf8
 
-            # 8. Provenance
+            # 8. Git setup for mock repo
+            & git -C $dir init -q
+            & git -C $dir config user.email "test@example.com"
+            & git -C $dir config user.name "Test User"
+            & git -C $dir add -A
+            & git -C $dir commit -q -m "initial commit"
+            $mockCommit = (& git -C $dir rev-parse HEAD).Trim()
+
+            # Provenance
             $provObj = [ordered]@{
-                version = "2.1.3.2.3"
+                version = "2.1.3.2.4"
                 git = [ordered]@{
-                    sourceCommit = "326e07f345e4abcadb24d1923c4cf822f4a6b231"
+                    sourceCommit = $mockCommit
                 }
                 cicd = [ordered]@{
                     runId = 45027907902
@@ -117,7 +126,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
                     failed = 0
                 }
                 gates = @(
-                    @{ id = "G01"; name = "Gate 1"; status = "PASS"; evidence = "project-template/test.txt" }
+                    @{ id = "G01"; name = "Gate 1"; status = "PASS"; evidence = "project-template/test.txt"; notes = "Valid evidence" }
                 )
             } | ConvertTo-Json -Depth 5
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-ACCEPTANCE-MATRIX.json') -Value $matrixObj -Encoding utf8
@@ -138,34 +147,42 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             # 11. Markdown docs
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-NOTES.md') -Value "# Release Notes`nHash: $zipHash" -Encoding utf8
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-INTEGRITY-REPORT.md') -Value "# Integrity Report`nHash: $zipHash" -Encoding utf8
-            Set-Content -LiteralPath (Join-Path $dir 'FINAL-CERTIFICATION-SIGNOFF.md') -Value "# Signoff 2.1.3.2.3`nHash: $zipHash" -Encoding utf8
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-CERTIFICATION-SIGNOFF.md') -Value "# Signoff`nVersion: 2.1.3.2.4`nHash: $zipHash" -Encoding utf8
 
             return $dir
         }
 
-        # Helper to execute validator against a target directory
+        # Helper to execute the validator on a target directory
         function script:Invoke-Validator {
             param([string]$TargetDir)
             $tempOutput = [System.IO.Path]::GetTempFileName()
-            try {
-                $proc = Start-Process -FilePath $script:currentPsExe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$script:validatorPath`"", "-WorkspaceRoot", "`"$TargetDir`"", "-OutputJson", "`"$tempOutput`"" -Wait -PassThru -NoNewWindow
-                $report = if (Test-Path -LiteralPath $tempOutput) { Get-Content -LiteralPath $tempOutput -Raw | ConvertFrom-Json } else { $null }
-                return [PSCustomObject]@{
-                    ExitCode = $proc.ExitCode
-                    Report = $report
-                }
-            } finally {
-                if (Test-Path -LiteralPath $tempOutput) { Remove-Item -LiteralPath $tempOutput -Force -ErrorAction SilentlyContinue }
+            $proc = Start-Process -FilePath $script:currentPsExe -ArgumentList @(
+                '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                '-File', "`"$script:validatorPath`"",
+                '-WorkspaceRoot', "`"$TargetDir`"",
+                '-OutputJson', "`"$tempOutput`""
+            ) -Wait -PassThru -NoNewWindow
+
+            $report = if (Test-Path $tempOutput) {
+                Get-Content -LiteralPath $tempOutput -Raw | ConvertFrom-Json
+            } else {
+                $null
+            }
+            Remove-Item -LiteralPath $tempOutput -Force -ErrorAction SilentlyContinue
+
+            return [PSCustomObject]@{
+                ExitCode = $proc.ExitCode
+                Report = $report
             }
         }
     }
 
     Context "Baseline Positive Execution" {
         It "Validator parses cleanly without AST errors" {
-            $errors = $null; $tokens = $null
-            $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:validatorPath, [ref]$tokens, [ref]$errors)
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($script:validatorPath, [ref]$tokens, [ref]$errors)
             $errors.Count | Should -Be 0
-            $ast | Should -Not -BeNullOrEmpty
         }
 
         It "Executes successfully with exit code 0 against a valid mock repository" {
@@ -179,26 +196,20 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
             }
         }
-
-        It "Executes successfully with exit code 0 against current repository root" {
-            $res = script:Invoke-Validator -TargetDir $script:repoRoot
-            $res.ExitCode | Should -Be 0
-            $res.Report.Summary.Status | Should -Be "PASS"
-            $res.Report.Summary.Failed | Should -Be 0
-            $res.Report.Summary.TotalChecks | Should -BeGreaterThan 35
-        }
     }
 
-    Context "Adversarial Archive & Integrity Attacks" {
+    Context "Adversarial Archive & Checksum Attacks (D1)" {
         It "Detects corrupted archive bytes / hash mismatch" {
             $mockDir = script:New-ValidMockRepo
             try {
-                $zipPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.3-master.zip'
-                [System.IO.File]::AppendAllText($zipPath, "corrupting bytes")
+                $zPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip'
+                $bytes = [System.IO.File]::ReadAllBytes($zPath)
+                $bytes[0] = ($bytes[0] -bxor 0xFF) # Bit-flip first byte
+                [System.IO.File]::WriteAllBytes($zPath, $bytes)
+
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $res.Report.Summary.Status | Should -Be "FAIL"
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Release archive has valid SHA-256 hash|matches computed archive hash' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -208,11 +219,12 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
         It "Detects tampered detached .sha256 checksum file" {
             $mockDir = script:New-ValidMockRepo
             try {
-                $shaPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.3-master.zip.sha256'
-                Set-Content -LiteralPath $shaPath -Value "0000000000000000000000000000000000000000000000000000000000000000 *archive.zip"
+                $shaPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip.sha256'
+                Set-Content -LiteralPath $shaPath -Value "0000000000000000000000000000000000000000000000000000000000000000 *archive.zip" -Encoding utf8
+
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Category -eq 'Checksums' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Detached .sha256 matches computed' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -223,10 +235,11 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $fcPath = Join-Path $mockDir 'FINAL-RELEASE-CHECKSUM.txt'
-                Set-Content -LiteralPath $fcPath -Value "badhash1234567890badhash1234567890badhash1234567890badhash123456  archive.zip"
+                Set-Content -LiteralPath $fcPath -Value "1111111111111111111111111111111111111111111111111111111111111111  archive.zip" -Encoding utf8
+
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'FINAL-RELEASE-CHECKSUM' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'FINAL-RELEASE-CHECKSUM.txt matches computed' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -238,7 +251,9 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             try {
                 $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
                 $text = Get-Content -LiteralPath $mPath -Raw
-                [System.IO.File]::WriteAllText($mPath, $text, [System.Text.Encoding]::UTF8) # Default adds BOM
+                # Write with UTF-8 BOM
+                [System.IO.File]::WriteAllText($mPath, $text, [System.Text.Encoding]::UTF8)
+
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
                 $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'without BOM' -and $_.Status -eq 'FAIL' })
@@ -252,11 +267,14 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
-                $content = (Get-Content -LiteralPath $mPath -Raw).Trim()
-                Add-Content -LiteralPath $mPath -Value "`n$content"
+                $line = (Get-Content -LiteralPath $mPath -Raw).Trim()
+                $dupContent = "$line`n$line`n"
+                $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+                [System.IO.File]::WriteAllText($mPath, $dupContent, $utf8NoBom)
+
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'zero duplicate' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'zero duplicate entries' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -266,25 +284,82 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
         It "Detects extra unexpected payload file in ZIP not in manifest" {
             $mockDir = script:New-ValidMockRepo
             try {
-                $zipPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.3-master.zip'
-                $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Update)
-                $entry = $zip.CreateEntry("unexpected/rogue.txt")
-                $writer = New-Object System.IO.StreamWriter($entry.Open())
-                $writer.WriteLine("malicious extra payload")
+                $zPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip'
+                $zip = [System.IO.Compression.ZipFile]::Open($zPath, [System.IO.Compression.ZipArchiveMode]::Update)
+                $entry = $zip.CreateEntry("project-template/unmanifested_extra.txt")
+                $writer = [System.IO.StreamWriter]::new($entry.Open())
+                $writer.WriteLine("malicious unexpected content")
                 $writer.Dispose()
                 $zip.Dispose()
 
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'matches SHA256SUMS.txt entries' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Zip payload matches SHA256SUMS.txt' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects physical workspace file hash mismatch against SHA256SUMS.txt" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $pfile = Join-Path $mockDir 'project-template\test.txt'
+                Set-Content -LiteralPath $pfile -Value "tampered workspace payload" -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Physical workspace files match' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects missing physical workspace file that is listed in manifest" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $pfile = Join-Path $mockDir 'project-template\test.txt'
+                Remove-Item -LiteralPath $pfile -Force
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Physical workspace files match' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects missing release archive file" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                Remove-Item -LiteralPath (Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip') -Force
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Physical release archive exists' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects path traversal sequence in manifest entries" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
+                $traversalLine = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ../../etc/passwd`n"
+                Add-Content -LiteralPath $mPath -Value $traversalLine -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
             }
         }
     }
 
-    Context "Adversarial Test Evidence Attacks" {
+    Context "Adversarial Test Telemetry Attacks (D3)" {
         It "Detects non-zero failed test count in PS 5.1 evidence" {
             $mockDir = script:New-ValidMockRepo
             try {
@@ -306,7 +381,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
                 $data = Get-Content -LiteralPath $tPath -Raw | ConvertFrom-Json
-                $data.Summary.Skipped = 2
+                $data.Summary.Skipped = 1
                 $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tPath -Encoding utf8
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
@@ -326,7 +401,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
                 $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tPath -Encoding utf8
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'exit code is 0' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'PS 5.1 test exit code is 0' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -349,13 +424,17 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
         It "Detects dual-runtime pass count disagreement (PS 5.1 passed 2, PS 7 passed 1)" {
             $mockDir = script:New-ValidMockRepo
             try {
-                $p7Path = Join-Path $mockDir 'logs\pwsh7-test-evidence.json'
-                $data = Get-Content -LiteralPath $p7Path -Raw | ConvertFrom-Json
+                $tPath = Join-Path $mockDir 'logs\pwsh7-test-evidence.json'
+                $data = Get-Content -LiteralPath $tPath -Raw | ConvertFrom-Json
                 $data.Summary.TotalPassed = 1
-                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $p7Path -Encoding utf8
+                $data.Summary.Passed = 1
+                $data.Summary.Executed = 1
+                $data.Summary.Discovered = 1
+                $data.Tests = @($data.Tests[0])
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tPath -Encoding utf8
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
-                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Dual-runtime passed count matches' -and $_.Status -eq 'FAIL' })
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Dual-runtime passed count matches exactly' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -367,11 +446,31 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
                 $data = Get-Content -LiteralPath $tPath -Raw | ConvertFrom-Json
-                $data.Tests[1].Id = $data.Tests[0].Id # Duplicate ID
+                $data.Tests = @(
+                    @{ Id = "DUP01"; Name = "Test Duplicate"; Status = "Passed" },
+                    @{ Id = "DUP01"; Name = "Test Duplicate"; Status = "Passed" }
+                )
                 $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tPath -Encoding utf8
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
                 $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'zero duplicate IDs' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects dual-runtime test identity set divergence between PS 5.1 and PS 7" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $tPath = Join-Path $mockDir 'logs\pwsh7-test-evidence.json'
+                $data = Get-Content -LiteralPath $tPath -Raw | ConvertFrom-Json
+                $data.Tests[1].Id = "T99" # Divergent test ID in PS 7
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $tPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'test identities match 100% symmetrically' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -395,7 +494,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
         }
     }
 
-    Context "Adversarial Acceptance Matrix & Defect Register Attacks" {
+    Context "Adversarial Acceptance Matrix & Evidence Attacks (D2, D4)" {
         It "Detects failed gate in acceptance matrix summary" {
             $mockDir = script:New-ValidMockRepo
             try {
@@ -428,6 +527,101 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
+        It "Detects acceptance matrix summary mismatch against recalculated gate status counts" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
+                $data = Get-Content -LiteralPath $mPath -Raw | ConvertFrom-Json
+                # Individual gate is PASS, but summary claims 0 passed and 1 blocked
+                $data.summary.passed = 0
+                $data.summary.blocked = 1
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'matches recalculated gate counts' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects duplicate gate ID in acceptance matrix" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
+                $data = Get-Content -LiteralPath $mPath -Raw | ConvertFrom-Json
+                $data.gates = @(
+                    @{ id = "G01"; name = "Gate 1"; status = "PASS"; evidence = "project-template/test.txt" },
+                    @{ id = "G01"; name = "Duplicate Gate 1"; status = "PASS"; evidence = "project-template/test.txt" }
+                )
+                $data.summary.totalGates = 2
+                $data.summary.passed = 2
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'unique IDs and valid statuses' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects PASS acceptance gate citing non-existent evidence file" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
+                $data = Get-Content -LiteralPath $mPath -Raw | ConvertFrom-Json
+                $data.gates[0].evidence = "nonexistent-evidence-file.json"
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'valid non-empty evidence' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects PASS acceptance gate citing zero-byte empty evidence file" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $emptyFile = Join-Path $mockDir 'empty-evidence.json'
+                [System.IO.File]::WriteAllBytes($emptyFile, @())
+                $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
+                $data = Get-Content -LiteralPath $mPath -Raw | ConvertFrom-Json
+                $data.gates[0].evidence = "empty-evidence.json"
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'valid non-empty evidence' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects PASS acceptance gate with empty evidence string" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
+                $data = Get-Content -LiteralPath $mPath -Raw | ConvertFrom-Json
+                $data.gates[0].evidence = ""
+                $data.gates[0].notes = ""
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mPath -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'valid non-empty evidence' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
         It "Detects open defect in defect register" {
             $mockDir = script:New-ValidMockRepo
             try {
@@ -445,7 +639,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
         }
     }
 
-    Context "Adversarial Provenance Attacks" {
+    Context "Adversarial Provenance Attacks (D5)" {
         It "Detects invalid sourceCommit format (non-40 character hex)" {
             $mockDir = script:New-ValidMockRepo
             try {

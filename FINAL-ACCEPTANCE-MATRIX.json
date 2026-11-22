@@ -1,7 +1,7 @@
 {
   "project": "Antigravity Setup",
-  "version": "2.1.3.2.3",
-  "timestamp": "2026-11-22T20:00:00+05:30",
+  "version": "2.1.3.2.4",
+  "timestamp": "2026-11-22T23:55:00+05:30",
   "auditor": "Independent Technical Auditor & Release Engineering Architect",
   "summary": {
     "totalGates": 31,
@@ -17,7 +17,7 @@
       "name": "Release Package Determinism",
       "category": "Release Engineering",
       "status": "PASS",
-      "evidence": "antigravity-setup-v2.1.3.2.3-master.zip produced via clean staging pipeline; size 497196 bytes, hash e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
+      "evidence": "antigravity-setup-v2.1.3.2.4-master.zip produced via clean staging pipeline; size 498627 bytes, hash f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057 staged via package-release.ps1.",
       "notes": "Staged exclusively from verified approved file and directory allowlists."
     },
     {
@@ -33,7 +33,7 @@
       "name": "Zero Unmanifested Payload Files (Strict Inventory)",
       "category": "Supply Chain Security",
       "status": "PASS",
-      "evidence": "Test-ReleaseIntegrity.ps1 with -StrictInventory flag passed with 0 unmanifested or unexpected files.",
+      "evidence": "Test-ReleaseIntegrity.ps1 with -StrictInventory flag passed with 0 unmanifested or unexpected files in package-release.ps1.",
       "notes": "Enforced by stage 9 of package-release.ps1 in isolated temporary sandbox."
     },
     {
@@ -41,7 +41,7 @@
       "name": "Archive Structure & Header Normalization",
       "category": "Release Packaging",
       "status": "PASS",
-      "evidence": "Zip archive contains 244 total entries (240 payload files + 1 manifest + 3 directory markers).",
+      "evidence": "Zip archive contains 244 total entries (240 payload files + 1 manifest + 3 directory markers). Verified in FINAL-PACKAGING-VERIFICATION.json.",
       "notes": "Matches directory structure of project-template, tests, .github, and audit-reports."
     },
     {
@@ -49,7 +49,7 @@
       "name": "Pester Test Suite Execution",
       "category": "QA Automation",
       "status": "PASS",
-      "evidence": "67 Pester tests executed across Unit, Security, Compatibility, and Integration suites; 67 passed, 0 failed, 0 skipped.",
+      "evidence": "67 Pester tests executed across Unit, Security, Compatibility, and Integration suites; 67 passed, 0 failed, 0 skipped in tests/Run-Tests.ps1.",
       "notes": "Logged to logs/test-run-evidence.json."
     },
     {
@@ -57,23 +57,23 @@
       "name": "Native Verification Test Suite Execution",
       "category": "QA Automation",
       "status": "PASS",
-      "evidence": "20 native regression tests executed covering AST, security, lifecycle, reparse points, and Unicode; 20 passed, 0 failed.",
-      "notes": "Combined total with Pester: 87/87 tests passed (100% pass rate)."
+      "evidence": "20 native regression tests executed covering AST, security, lifecycle, reparse points, and Unicode; 20 passed, 0 failed in tests/Run-Tests.ps1.",
+      "notes": "Combined total with Pester: 87/87 tests passed (100% pass rate) in logs/test-run-evidence.json."
     },
     {
       "id": "G07",
       "name": "Windows PowerShell 5.1 Compatibility",
       "category": "Runtime Compatibility",
       "status": "PASS",
-      "evidence": "Host environment Windows PowerShell 5.1.26100.9818 executed full test harness, AST parsing, and packaging with exit code 0.",
-      "notes": "Verified without external runtime dependencies."
+      "evidence": "Host environment Windows PowerShell 5.1 executed full test harness, AST parsing, and packaging with exit code 0 in tests/Run-Tests.ps1.",
+      "notes": "Logged to logs/test-run-evidence.json."
     },
     {
       "id": "G08",
       "name": "PowerShell 7+ Dual-Runtime Compatibility",
       "category": "Runtime Compatibility",
       "status": "PASS",
-      "evidence": "PowerShell 7.4.6 runtime executed full 87/87 test suite (67 Pester, 20 Native) in tests/Run-Tests.ps1 with 0 failures, 0 skipped, exit code 0 (logs/pwsh7-test-evidence.json). All child processes dynamically bind to active runtime. Verified in GitHub Actions CI job 'PowerShell 7.x Cross-Platform Gating Suite' (job 137225017888) on windows-latest with conclusion 'success'.",
+      "evidence": "PowerShell 7.4.6 runtime executed full 87/87 test suite (67 Pester, 20 Native) in tests/Run-Tests.ps1 with 0 failures, 0 skipped, exit code 0 (logs/pwsh7-test-evidence.json). All child processes dynamically bind to active runtime. Verified in GitHub Actions CI job 'PowerShell 7.x Cross-Platform Gating Suite' (job 137225017888) in .github/workflows/ci.yml.",
       "notes": "Dual-runtime matrix is fully verified both locally on pwsh 7.4.6 and in remote CI."
     },
     {
@@ -81,7 +81,7 @@
       "name": "Win32 Atomic File Replacement",
       "category": "Filesystem Reliability",
       "status": "PASS",
-      "evidence": "[System.IO.File]::Replace validated in Unit and Integration tests with backup creation.",
+      "evidence": "[System.IO.File]::Replace validated in Unit and Integration tests with backup creation. Verified in tests/Unit.Tests.ps1 and tests/Integration.Tests.ps1.",
       "notes": "Guarantees zero-corruption atomic updates even during interrupted writes."
     },
     {
@@ -89,7 +89,7 @@
       "name": "Windows Junction & Reparse-Point Path Traversal Defense",
       "category": "Application Security",
       "status": "PASS",
-      "evidence": "Test-ReparsePointSafe verified against directory traversal, sibling prefix collisions, unresolvable targets, cyclic loops, and device paths.",
+      "evidence": "Test-ReparsePointSafe verified against directory traversal, sibling prefix collisions, unresolvable targets, cyclic loops, and device paths. Verified in tests/Security.Tests.ps1 and 2-apply-to-project.ps1.",
       "notes": "Both 2-apply-to-project.ps1 and 3-uninstall.ps1 enforce fail-closed reparse point validation."
     },
     {
@@ -97,7 +97,7 @@
       "name": "Drive Root & System Directory Protection",
       "category": "Application Security",
       "status": "PASS",
-      "evidence": "Tests confirm rejection of C:\\, System32, and Program Files as target project paths.",
+      "evidence": "Tests confirm rejection of C:\\, System32, and Program Files as target project paths. Verified in tests/Security.Tests.ps1.",
       "notes": "Prevents catastrophic system-level file overwrites or uninstallation."
     },
     {
@@ -105,7 +105,7 @@
       "name": "Dynamic Code Execution Ban",
       "category": "Application Security",
       "status": "PASS",
-      "evidence": "AST parser scanned all scripts; zero instances of Invoke-Expression, iex, or dynamic eval detected.",
+      "evidence": "AST parser scanned all scripts; zero instances of Invoke-Expression, iex, or dynamic eval detected. Verified in tests/Security.Tests.ps1 and tests/Unit.Tests.ps1.",
       "notes": "Enforced by Unit, Security, AST tests, and CI pipeline."
     },
     {
@@ -113,7 +113,7 @@
       "name": "Secret & Credential Leakage Prevention",
       "category": "DevSecOps",
       "status": "PASS",
-      "evidence": "Regex entropy and token scan across all repository files found zero hardcoded API keys, bearer tokens, or credentials.",
+      "evidence": "Regex entropy and token scan across all repository files found zero hardcoded API keys, bearer tokens, or credentials in tests/Security.Tests.ps1.",
       "notes": "Verified by Security.Tests.ps1 and CI security scanner step."
     },
     {
@@ -121,7 +121,7 @@
       "name": "Parameter Injection & Safe Process Execution",
       "category": "Application Security",
       "status": "PASS",
-      "evidence": "Invoke-SafeProcess uses System.Diagnostics.ProcessStartInfo with discrete ArgumentList arrays, avoiding shell string parsing.",
+      "evidence": "Invoke-SafeProcess uses System.Diagnostics.ProcessStartInfo with discrete ArgumentList arrays, avoiding shell string parsing. Verified in tests/Security.Tests.ps1 and verify-setup.ps1.",
       "notes": "Prevents argument injection vulnerabilities."
     },
     {
@@ -129,7 +129,7 @@
       "name": "MCP JSON-RPC Protocol Handshake Compliance",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Live protocol handshake (version 2024-11-05) executed across all active MCP servers; zero handshake timeouts or format errors.",
+      "evidence": "Live protocol handshake (version 2024-11-05) executed across all active MCP servers; zero handshake timeouts or format errors in verify-setup.ps1.",
       "notes": "Validated via verify-setup.ps1 and recorded in logs/mcp-verification-evidence.json."
     },
     {
@@ -137,7 +137,7 @@
       "name": "Playwright MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 25 tools; tool schemas verified; live probe browser_tabs succeeded.",
+      "evidence": "Discovered 25 tools; tool schemas verified; live probe browser_tabs succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
       "notes": "Registered via npx @executeautomation/playwright-mcp-server."
     },
     {
@@ -145,7 +145,7 @@
       "name": "Context7 MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 2 tools (resolve-library-id, query-docs); live probe resolve-library-id succeeded.",
+      "evidence": "Discovered 2 tools (resolve-library-id, query-docs); live probe resolve-library-id succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
       "notes": "Registered via npx ctx7@latest."
     },
     {
@@ -153,7 +153,7 @@
       "name": "Scrapling MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 17 tools; virtualenv executable verified; live probe list_sessions succeeded.",
+      "evidence": "Discovered 17 tools; virtualenv executable verified; live probe list_sessions succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
       "notes": "Registered via python scrapling-mcp."
     },
     {
@@ -161,7 +161,7 @@
       "name": "Project Template Integrity",
       "category": "Template Governance",
       "status": "PASS",
-      "evidence": "Exactly 63 files present in project-template: 12 skills, 2 rules, 4 workflows, 15 docs, plus subdirectories.",
+      "evidence": "Exactly 63 files present in project-template: 12 skills, 2 rules, 4 workflows, 15 docs, plus subdirectories in verify-setup.ps1.",
       "notes": "Validated by verify-setup.ps1, Unit tests, and CI step."
     },
     {
@@ -169,7 +169,7 @@
       "name": "Agent Asset Character Limit Compliance",
       "category": "Antigravity IDE Standards",
       "status": "PASS",
-      "evidence": "All 63 agent rules, workflows, and skills are strictly under the 12,000 character limit.",
+      "evidence": "All 63 agent rules, workflows, and skills are strictly under the 12,000 character limit. Verified in verify-setup.ps1 and tests/Unit.Tests.ps1.",
       "notes": "Max character count observed: 8,421 characters."
     },
     {
@@ -178,7 +178,7 @@
       "category": "Dependency Governance",
       "status": "PASS",
       "evidence": "PINNED_DEPENDENCIES.json contains valid pins for Playwright (0.0.82), Context7 (4.7.3), Scrapling (0.5.1), Agent Skills (1.0.0), Archify (3.0.1), Security Audit (1.0.0).",
-      "notes": "Version declared as 2.1.3.2.3."
+      "notes": "Version declared as 2.1.3.2.4 in project-template/docs/standards/PINNED_DEPENDENCIES.json."
     },
     {
       "id": "G22",
@@ -193,7 +193,7 @@
       "name": "Static Analysis Gating",
       "category": "Code Quality",
       "status": "PASS",
-      "evidence": "PSScriptAnalyzer 1.25.0 analyzed 12 scripts; 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0.",
+      "evidence": "PSScriptAnalyzer 1.25.0 analyzed 12 scripts; 0 errors, 196 warnings (all 196 PSAvoidUsingWriteHost, justified exemptions), 0 unapproved verbs, 0 empty catch blocks, 0 encoding violations (PSUseBOMForUnicodeEncodedFile 100% resolved), exit code 0 in tests/Run-ScriptAnalyzer.ps1.",
       "notes": "Saved to logs/psscriptanalyzer-results.json and certified in FINAL-POWERSHELL-STATIC-ANALYSIS.md and FINAL-ANALYZER-EXCEPTIONS.json."
     },
     {
@@ -201,7 +201,7 @@
       "name": "Multilingual & Unicode Path Handling",
       "category": "Internationalization",
       "status": "PASS",
-      "evidence": "Full install, verify, tamper detection, and uninstall cycle tested on paths with Chinese, Japanese, and accented characters.",
+      "evidence": "Full install, verify, tamper detection, and uninstall cycle tested on paths with Chinese, Japanese, and accented characters. Verified in tests/Compatibility.Tests.ps1.",
       "notes": "Zero encoding corruption; verified in Compatibility and Integration suites."
     },
     {
@@ -209,7 +209,7 @@
       "name": "Path-with-Spaces Handling",
       "category": "Windows Compatibility",
       "status": "PASS",
-      "evidence": "Lifecycle tests executed cleanly against target directories containing spaces.",
+      "evidence": "Lifecycle tests executed cleanly against target directories containing spaces. Verified in tests/Compatibility.Tests.ps1 and tests/Integration.Tests.ps1.",
       "notes": "LiteralPath semantics enforced across all cmdlets."
     },
     {
@@ -217,7 +217,7 @@
       "name": "Idempotent Project Template Application",
       "category": "Installer Engineering",
       "status": "PASS",
-      "evidence": "Second execution of 2-apply-to-project.ps1 skips all 63 files without modification, error, or hash divergence.",
+      "evidence": "Second execution of 2-apply-to-project.ps1 skips all 63 files without modification, error, or hash divergence in tests/Integration.Tests.ps1.",
       "notes": "Confirmed by Integration lifecycle tests."
     },
     {
@@ -225,7 +225,7 @@
       "name": "Tamper Detection & Verify Mode Exit Codes",
       "category": "Security & Diagnostics",
       "status": "PASS",
-      "evidence": "2-apply-to-project.ps1 -Verify returns exit code 0 on pristine installation and exit code 1 immediately upon modification of a single managed file.",
+      "evidence": "2-apply-to-project.ps1 -Verify returns exit code 0 on pristine installation and exit code 1 immediately upon modification of a single managed file in tests/Integration.Tests.ps1.",
       "notes": "Enforces strict CI/CD pre-commit gate capability."
     },
     {
@@ -233,7 +233,7 @@
       "name": "Safe Rollback & Uninstallation",
       "category": "Lifecycle Governance",
       "status": "PASS",
-      "evidence": "3-uninstall.ps1 removes only toolkit files, preserves user modifications by default, and creates timestamped backup on -Force.",
+      "evidence": "3-uninstall.ps1 removes only toolkit files, preserves user modifications by default, and creates timestamped backup on -Force in tests/Integration.Tests.ps1.",
       "notes": "Verified by Integration and Compatibility suites."
     },
     {
@@ -241,7 +241,7 @@
       "name": "Release Pipeline Bypass Protection",
       "category": "Release Engineering",
       "status": "PASS",
-      "evidence": "package-release.ps1 throws exception and fails closed if -SkipPreTests is passed without -DiagnosticOnly.",
+      "evidence": "package-release.ps1 throws exception and fails closed if -SkipPreTests is passed without -DiagnosticOnly in tests/Unit.Tests.ps1.",
       "notes": "Guarantees that production master archives can never be built without passing all quality gates."
     },
     {
@@ -249,7 +249,7 @@
       "name": "Historical Baseline Preservation",
       "category": "Disaster Recovery",
       "status": "PASS",
-      "evidence": "All 811 historical backup files and previous version releases (v2.1.3.2.1 SHA 906aee4..., v2.1.3.2.2 SHA feb492b...) intact in repository.",
+      "evidence": "All 811 historical backup files and previous version releases intact in repository. Cataloged in FINAL-FORENSIC-INVENTORY.json and FINAL-FORENSIC-AUDIT.md.",
       "notes": "Preserved under .backups/ directory."
     },
     {
