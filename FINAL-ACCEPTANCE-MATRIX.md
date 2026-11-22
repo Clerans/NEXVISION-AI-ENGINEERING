@@ -49,7 +49,7 @@
 | **G19** | **Project Template Integrity** | Template Governance | **PASS** | Exactly 63 template files present across `.agents/rules/`, `.agents/workflows/`, `.agents/skills/`, and `docs/`. |
 | **G20** | **Agent Asset Character Limit Compliance** | IDE Architecture | **PASS** | All agent rules, workflows, and skills are strictly under the 12,000 character limit (max observed: 8,421 chars). |
 | **G21** | **Pinned Dependencies Catalog Integrity** | Dependency Governance | **PASS** | `PINNED_DEPENDENCIES.json` valid for version 2.1.3.2.3 with explicit versions for all tools. |
-| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38` (Run ID: `45003586455`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by baseline run `44995703481`). |
+| **G22** | **GitHub Actions CI/CD Remote Execution** | CI/CD Infrastructure | **PASS** | Workflow `ci.yml` executed against commit `97e3b9f3896b639d53c9cac67f8170121fe89f7d` (Run ID: `45008520199`). All 5 jobs completed with `conclusion: success`. Artifacts uploaded. (Preceded by runs `45003586455` and `44995703481`). |
 | **G23** | **Static Analysis Gating (`PSScriptAnalyzer`)** | Code Quality | **PASS** | 12 PowerShell scripts analyzed: 0 errors, 0 unapproved verbs, 0 empty catch blocks, exit code 0. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`. |
 | **G24** | **Multilingual & Unicode Path Handling** | Internationalization | **PASS** | Complete installation, status verification, and uninstallation tested on paths with Unicode characters. |
 | **G25** | **Path-with-Spaces Handling** | Windows Compatibility | **PASS** | All scripts strictly employ `-LiteralPath` parameter binding; paths with spaces operate seamlessly. |
@@ -66,14 +66,14 @@
 
 | Job Name | Job ID | Runner / Shell | Status | Conclusion | Started At | Completed At |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Static Analysis, AST & Security Scan** | `137150176129` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:16Z | 2026-11-22T08:36:51Z |
-| **Lifecycle, Dry-Run & Project Isolation** | `137150321752` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:53Z | 2026-11-22T08:37:51Z |
-| **PowerShell 7.x Cross-Platform Gating Suite** | `137150321781` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T08:36:52Z | 2026-11-22T08:38:48Z |
-| **Windows PowerShell 5.1 Gating Suite** | `137150321810` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:36:52Z | 2026-11-22T08:38:48Z |
-| **Release Packaging & Clean Extraction Verification** | `137150770987` | `windows-latest` / powershell | completed | **success** | 2026-11-22T08:38:49Z | 2026-11-22T08:41:12Z |
+| **Static Analysis, AST & Security Scan** | `137165390857` | `windows-latest` / powershell | completed | **success** | 2026-11-22T09:38:24Z | 2026-11-22T09:38:46Z |
+| **Lifecycle, Dry-Run & Project Isolation** | `137165487511` | `windows-latest` / powershell | completed | **success** | 2026-11-22T09:38:48Z | 2026-11-22T09:39:27Z |
+| **PowerShell 7.x Cross-Platform Gating Suite** | `137165487503` | `windows-latest` / pwsh | completed | **success** | 2026-11-22T09:38:48Z | 2026-11-22T09:40:01Z |
+| **Windows PowerShell 5.1 Gating Suite** | `137165487522` | `windows-latest` / powershell | completed | **success** | 2026-11-22T09:38:48Z | 2026-11-22T09:41:23Z |
+| **Release Packaging & Clean Extraction Verification** | `137166125334` | `windows-latest` / powershell | completed | **success** | 2026-11-22T09:41:25Z | 2026-11-22T09:43:50Z |
 
-- **Certified Workflow Run ID:** `45003586455`
-- **Certified Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45003586455
-- **Certified Commit SHA:** `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38`
-- **Historical Baseline Predecessor:** Run `44995703481` (Commit `e2b78a2c098658b1478897db5c382a092fbfc1b2`)
+- **Certified Workflow Run ID:** `45008520199`
+- **Certified Workflow Run URL:** https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45008520199
+- **Certified Commit SHA:** `97e3b9f3896b639d53c9cac67f8170121fe89f7d`
+- **Historical Predecessor Runs:** Run `45003586455` (Commit `f201f1d...`), Run `44995703481` (Commit `e2b78a2...`)
 - **Overall Result:** **100% GATED & PASSED**

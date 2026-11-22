@@ -35,13 +35,13 @@ This release successfully completes all engineering remediation requirements, el
    - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors across all 12 scripts.
 
 3. **Remote CI/CD Pipeline Clearance:**
-   - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `f201f1d2ed1ad7cf9fafe8213c12b767b9039f38` (Run ID: `45003586455`; preceded by baseline run `44995703481`).
+   - GitHub Actions workflow `Antigravity Setup V2.1.3.2.3 Master CI/CD Quality Gates` executed against commit `97e3b9f3896b639d53c9cac67f8170121fe89f7d` (Run ID: `45008520199`; preceded by runs `45003586455` and `44995703481`).
    - All 5 jobs completed with `conclusion: success`:
-     - Static Analysis, AST & Security Scan (`137150176129`)
-     - Lifecycle, Dry-Run & Project Isolation (`137150321752`)
-     - PowerShell 7.x Cross-Platform Gating Suite (`137150321781`)
-     - Windows PowerShell 5.1 Gating Suite (`137150321810`)
-     - Release Packaging & Clean Extraction Verification (`137150770987`)
+     - Static Analysis, AST & Security Scan (`137165390857`)
+     - Lifecycle, Dry-Run & Project Isolation (`137165487511`)
+     - PowerShell 7.x Cross-Platform Gating Suite (`137165487503`)
+     - Windows PowerShell 5.1 Gating Suite (`137165487522`)
+     - Release Packaging & Clean Extraction Verification (`137166125334`)
 
 4. **Enterprise Security & Path Defense:**
    - Zero dynamic code execution (`Invoke-Expression` ban enforced by AST parser).
