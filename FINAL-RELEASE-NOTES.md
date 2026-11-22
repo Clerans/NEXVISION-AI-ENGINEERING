@@ -4,8 +4,8 @@
 - **Release Version:** `2.1.3.2.3`
 - **Release Date:** 2026-11-22
 - **Distribution Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `497,294 bytes`
-- **Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
+- **Archive Size:** `497,196 bytes`
+- **Archive SHA-256:** `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 - **Manifest File:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 - **Target OS:** Windows 10 & Windows 11 (64-bit)

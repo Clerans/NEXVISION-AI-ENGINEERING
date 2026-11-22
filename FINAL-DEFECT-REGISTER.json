@@ -1,0 +1,187 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.3",
+  "edition": "Master Engineering Edition",
+  "date": "2026-11-22",
+  "leadAuditor": "Independent Technical Auditor & Quality Assurance Lead",
+  "summary": {
+    "totalDefects": 17,
+    "closedDefects": 17,
+    "openDefects": 0,
+    "criticalDefects": 0,
+    "highDefects": 0,
+    "resolutionRate": "100.0%"
+  },
+  "defects": [
+    {
+      "id": "F-01",
+      "title": "Test Runner Manifest Mismatches in tests/Run-Tests.ps1 and tests/Integration.Tests.ps1",
+      "severity": "HIGH",
+      "category": "Cryptographic Integrity",
+      "rootCause": "Commit dba2eca stripped the 3-byte UTF-8 Byte Order Mark (0xEF, 0xBB, 0xBF), changing disk hashes while SHA256SUMS.txt retained BOM-encoded hashes.",
+      "remediation": "Standardized all scripts and manifests on UTF-8 without BOM; locked deterministic manifest regeneration into package-release.ps1.",
+      "testProof": "Gate G02 passed; tests/Test-ReleaseIntegrity.ps1 verified 240/240 matched with 0 mismatches.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-02",
+      "title": "Release Archive Entry Accounting & Historical Size Discrepancies",
+      "severity": "HIGH",
+      "category": "Release Engineering",
+      "rootCause": "Documentation cited conflicting entry counts (236, 239, 240, 243, 244) due to untracked addition of 3 final audit files and Compress-Archive directory markers.",
+      "remediation": "Established rigorous accounting: 240 payload files + 1 manifest file + 3 directory markers = 244 zip entries; documented byte size progression.",
+      "testProof": "Gate G01 passed; Stage 8/9 sandboxed clean extraction verified 244 zip entries and 240 payload files.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-03",
+      "title": "Remote CI Workflow Trigger Filter & Private Repo Authentication",
+      "severity": "HIGH",
+      "category": "CI/CD Infrastructure",
+      "rootCause": ".github/workflows/ci.yml lacked branch pattern 'fix/**' and remote execution required push authentication.",
+      "remediation": "Updated workflow branch filter to include 'fix/**'; pushed authenticated commit to remote repository.",
+      "testProof": "Gate G22 passed; GitHub Actions Run ID 45027907902 completed with 5/5 jobs green (conclusion: success).",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-04",
+      "title": "Pester 5/6 Deprecated Syntax and Discovery Scoping Incompatibilities",
+      "severity": "HIGH",
+      "category": "Quality Assurance",
+      "rootCause": "Pester 5/6 deprecated un-hyphenated assertions ('Should Be') and evaluates It blocks in isolated scopes where Discovery-time loop variables are unbound under strict mode.",
+      "remediation": "Normalized all assertions to 'Should -Be' and unrolled parameterized loop blocks into explicit individual It blocks across all 4 test suites.",
+      "testProof": "Gate G05 passed; 87/87 tests passed across Pester 6.2.0 and Native test runners.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-05",
+      "title": "Child Process Execution Runtime Fallback to Windows PowerShell 5.1",
+      "severity": "HIGH",
+      "category": "PowerShell Compatibility",
+      "rootCause": "Test suites and packaging scripts spawned child processes via hardcoded 'powershell.exe', causing silent fallback to Windows PowerShell 5.1 when invoked from PowerShell 7.",
+      "remediation": "Dynamically resolved active runtime executable: $currentPsExe = (Get-Process -Id $PID).Path across all test suites, native runners, and packaging scripts.",
+      "testProof": "Gate G08 passed; tests executed natively under both PowerShell 5.1 and modern PowerShell 7.4.6 with correct process binding.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-06",
+      "title": "Null Execution Metrics in Machine-Readable Test Results JSON",
+      "severity": "MEDIUM",
+      "category": "Evidence Generation",
+      "rootCause": "Run-Tests.ps1 only serialized output when -OutputFile was explicitly provided; Pester 5/6 result object property differences caused null values in early outputs.",
+      "remediation": "Normalized result object mapping across Pester versions and updated execution pipeline to pass explicit output paths.",
+      "testProof": "Gate G05 passed; FINAL-TEST-RESULTS.json contains zero null execution metrics.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-07",
+      "title": "Avoidable PSScriptAnalyzer Warnings Across Root and Test Scripts",
+      "severity": "MEDIUM",
+      "category": "Static Code Quality",
+      "rootCause": "Unused variables ($testArg, $stdOutBuilder), unreferenced script parameters ($Install, $CleanProject, $DiagnosticMode), and trailing whitespace.",
+      "remediation": "Referenced all declared parameters in script headers, removed dead assignments, consumed AST variables in assertions, and stripped trailing whitespace.",
+      "testProof": "Gate G23 passed; 0 errors, 0 parameter/variable warnings, 196 justified Write-Host UI warnings across all 12 scripts.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-08",
+      "title": "Self-Modifying Verification Log Invalidation during Integrity Checks",
+      "severity": "MEDIUM",
+      "category": "Pipeline Safety",
+      "rootCause": "Test-ReleaseIntegrity.ps1 rewrote logs/release-integrity-evidence.json during test execution, invalidating its own SHA-256 hash in SHA256SUMS.txt.",
+      "remediation": "Added -NoWriteEvidence switch to Test-ReleaseIntegrity.ps1 and excluded dynamic local runtime logs from manifest.",
+      "testProof": "Gate G02 & G27 passed; manifest verification runs non-destructively with 100% bit-for-bit stability.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-09",
+      "title": "Absence of Formalized Release Inventory Policy Contract",
+      "severity": "MEDIUM",
+      "category": "Supply Chain Governance",
+      "rootCause": "Repository lacked an explicit governance document separating release-track assets from local execution telemetry (64 logs) and backups (811 files).",
+      "remediation": "Authored RELEASE-INVENTORY-POLICY.md formalizing Categories A through H and enforcing Stage 5 staging allowlists.",
+      "testProof": "Gate G31 passed; Test-ReleaseIntegrity.ps1 -StrictInventory passes with 0 unexpected files.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-10",
+      "title": "Absence of Modern PowerShell 7 Binary on Local Developer Workstation",
+      "severity": "MEDIUM",
+      "category": "Environment Setup",
+      "rootCause": "Local Windows host environment lacked modern 'pwsh.exe' in system PATH, preventing local dual-runtime verification.",
+      "remediation": "Provisioned standalone PowerShell 7.4.6 Core (.pwsh7\\pwsh.exe) on local workstation for authoritative local execution.",
+      "testProof": "Gate G08 passed; 87/87 tests passed under native pwsh.exe (.NET 8.0.10) recorded in logs/pwsh7-test-evidence.json.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-11",
+      "title": "Undocumented MCP Server Pagination and Sampling Protocol Boundaries",
+      "severity": "LOW",
+      "category": "MCP Protocol",
+      "rootCause": "MCP audit reports did not explicitly evaluate JSON-RPC pagination capabilities or client-side prompt sampling architecture.",
+      "remediation": "Audited JSON-RPC capabilities across all 3 servers; documented single-page catalog delivery and client-managed sampling in FINAL-MCP-AUDIT.md.",
+      "testProof": "Gate G17 passed; live protocol handshakes and tool discovery verified on protocol 2024-11-05.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-12",
+      "title": "Ad-Hoc Scripts in scratch/ Causing ScriptAnalyzer Finding Inflation",
+      "severity": "LOW",
+      "category": "Static Analysis Governance",
+      "rootCause": "Run-ScriptAnalyzer.ps1 recursively searched *.ps1, discovering transient scratch scripts and inflating analyzed script count from 12 to 16.",
+      "remediation": "Purged temporary scratch scripts and enforced cleanup protocol before static analysis runs.",
+      "testProof": "Gate G23 passed; exactly 12 production scripts analyzed cleanly.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-13",
+      "title": "Ambiguous Security Evaluation Scope & Methodological Boundaries",
+      "severity": "LOW",
+      "category": "Security Governance",
+      "rootCause": "Early security reports did not explicitly distinguish automated white-box test suites from external manual black-box penetration testing.",
+      "remediation": "Structured FINAL-SECURITY-AUDIT.md into five distinct security pillars with explicit threat models and documented scope limitations.",
+      "testProof": "Gates G10-G14 passed; 0 AST violations, 0 leaked credentials, robust filesystem boundaries.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-14",
+      "title": "NTFS Junction Sibling Directory Prefix Traversal Vulnerability",
+      "severity": "HIGH",
+      "category": "Filesystem Security",
+      "rootCause": "Path prefix matching without trailing backslash normalization allowed sibling paths like 'C:\\Project-evil' to falsely match 'C:\\Project'.",
+      "remediation": "Implemented Test-ReparsePointSafe with strict trailing separator normalization, Win32 handle resolution, and fail-closed cyclic link detection.",
+      "testProof": "Gate G11 passed; unit and security test suites verify traversal rejection and cyclic link termination.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-15",
+      "title": "Stale CI Run IDs and Release Checksum Discrepancies in Historical Reports",
+      "severity": "MEDIUM",
+      "category": "Audit Provenance",
+      "rootCause": "Reports retained references to predecessor CI runs (44995703481, 45003586455, 45008520199) and pre-BOM release hash d443a5c6.",
+      "remediation": "Systematically reconciled all FINAL-* documents to certified CI Run 45027907902, source commit 326e07f, archive size 497,196 bytes, and hash e0b64a7.",
+      "testProof": "Gate G01 & G22 passed; all documentation cryptographically aligned.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-16",
+      "title": "Multilingual Unicode Literal Mojibake Risk in Windows PowerShell 5.1",
+      "severity": "MEDIUM",
+      "category": "Encoding & Compatibility",
+      "rootCause": "tests/Compatibility.Tests.ps1 contained multilingual string 'agy-compat-測試-한국어-🚀-' encoded in UTF-8 without BOM, risking ANSI codepage corruption on Windows PowerShell 5.1.",
+      "remediation": "Converted tests/Compatibility.Tests.ps1 to UTF-8 with BOM (0xEF, 0xBB, 0xBF); verified AST string integrity across PS 5.1 and PS 7+.",
+      "testProof": "Gate G07 & G24 passed; PSUseBOMForUnicodeEncodedFile warning dropped from 1 to 0; zero parser errors.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-17",
+      "title": "Automated Packaging Pipeline Bypass Risk via -SkipPreTests Flag",
+      "severity": "MEDIUM",
+      "category": "Release Engineering",
+      "rootCause": "package-release.ps1 accepted -SkipPreTests without requiring explicit diagnostic intent, risking accidental production release of unverified code.",
+      "remediation": "Implemented fail-closed guard requiring -DiagnosticOnly whenever -SkipPreTests is specified.",
+      "testProof": "Gate G29 passed; package-release.ps1 throws terminating error if -SkipPreTests is passed without -DiagnosticOnly.",
+      "status": "CLOSED"
+    }
+  ]
+}

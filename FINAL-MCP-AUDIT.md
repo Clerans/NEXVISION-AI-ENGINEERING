@@ -27,6 +27,15 @@ All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol v
 | **ScraplingServer** | `stdio` | `scrapling-mcp.exe` (Python venv) | **PASS** | `2024-11-05` | 17 | `list_sessions` | **PASS** (Session List Emitted) |
 | **TOTALS** | — | — | **100% OK** | — | **44 Tools** | — | **3/3 Passed** |
 
+### 2.1 Coverage Matrix
+
+| Server | Discovered | Schema Validated | Functionally Tested | Blocked | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **playwright** | 25 | 25 | 1 | 0 | Probed `browser_tabs`; 24 tools schema validated (non-destructive policy) |
+| **context7** | 2 | 2 | 1 | 0 | Probed `resolve-library-id`; 1 tool schema validated (`query-docs`) |
+| **ScraplingServer** | 17 | 17 | 1 | 0 | Probed `list_sessions`; 16 tools schema validated (non-destructive policy) |
+| **TOTAL** | **44** | **44** | **3** | **0** | **100% schema validated; 3 live functional probes passed** |
+
 ---
 
 ## 3. Discovered Tool Inventory

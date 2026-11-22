@@ -7,7 +7,7 @@
 - **Lead Auditor:** Principal DevSecOps & QA Automation Architect
 - **Operating Environment:** Windows 11 Enterprise (PowerShell 5.1.26100.9818 & PowerShell 7.4.6 Core)
 - **Cryptographic Release Artifact:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Release Archive SHA-256:** `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`
+- **Release Archive SHA-256:** `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`
 
 ---
 

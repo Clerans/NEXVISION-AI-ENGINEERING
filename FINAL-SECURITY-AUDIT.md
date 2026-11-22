@@ -115,3 +115,49 @@ Static analysis via PSScriptAnalyzer 1.25.0 verified:
 - `PSAvoidUsingWriteHost`: 196 (Justified for interactive CLI terminal UX)
 - Overall Errors: 0 across all 12 scripts (196 total justified warnings, 0 errors, 0 encoding findings).
 
+---
+
+## 6. Threat Model (STRIDE / Architectural Threat Analysis)
+
+### 6.1 Protected Assets
+1. **User Workstation Filesystem:** System directories (`C:\Windows`, `System32`, `Program Files`), user home directories, non-project repositories.
+2. **Antigravity Configuration State:** `~/.gemini/config/mcp_config.json`, active tool registry, IDE plugin configurations.
+3. **Project Integrity:** Target project repositories where `.agents/` rules, workflows, and skills are deployed.
+4. **Process Execution Environment:** PowerShell runspaces, external process invocation arguments, and environment variables.
+5. **Supply Chain & Release Assets:** Git commit history, SHA-256 manifests (`SHA256SUMS.txt`), and zipped distribution archives.
+
+### 6.2 Threat Actors
+1. **Adversarial / Compromised Agent Prompting:** An LLM or autonomous subagent induced via prompt injection to emit malicious command sequences or file paths.
+2. **Malicious Web Content / Untrusted Repositories:** Untrusted cloned projects containing crafted NTFS directory junctions, symlinks, or poisoned configuration files.
+3. **Unauthorized Local Process / Malicious Non-Admin User:** Local unprivileged software attempting privilege escalation or arbitrary file deletion/overwrite via setup scripts.
+4. **Supply Chain Adversary:** An attacker attempting to inject altered binaries or tamper with package manifests.
+
+### 6.3 Attack Surfaces
+1. **CLI Parameters & Process Arguments:** Inputs passed to `1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`, and `package-release.ps1`.
+2. **Filesystem Interactions:** Directory creation, file deployment, file deletion, and link resolution in user and project directories.
+3. **External Process Runner:** `Invoke-SafeProcess` delegating commands to `git`, `npm`, `npx`, `python`, `powershell`, and `pwsh`.
+4. **MCP Communication Channel:** Standard I/O (`stdio`) JSON-RPC messaging between Antigravity and MCP servers (`playwright`, `context7`, `scrapling`).
+5. **Browser Automation Sandbox:** `browser_run_code_unsafe` exposed by Playwright MCP server.
+
+### 6.4 Trust Boundaries
+- **Boundary 1 (User / CLI <-> PowerShell Scripts):** Untrusted CLI input is validated, normalized, and bound to strongly typed parameters before execution.
+- **Boundary 2 (PowerShell <-> External OS Processes):** Untrusted strings are never passed through shell interpolation; discrete string arrays via `ProcessStartInfo.ArgumentList` isolate execution.
+- **Boundary 3 (Toolkit <-> Project Filesystem):** NTFS reparse points, junctions, and relative path traversal (`..`) are strictly resolved and constrained within the validated project root.
+- **Boundary 4 (Host System <-> MCP Subprocesses / Browser):** MCP servers run as independent child processes; Playwright operates inside sandboxed Chromium instances.
+
+### 6.5 Threat Mitigations (STRIDE Matrix)
+
+| STRIDE Category | Threat Description | Architectural Mitigation | Verification Evidence |
+| :--- | :--- | :--- | :--- |
+| **Spoofing** | Masquerading as trusted manifest or script | Cryptographic SHA-256 manifest verification (`Test-ReleaseIntegrity.ps1`) and Git commit provenance. | 240/240 manifest match; CI commit verification. |
+| **Tampering** | Modifying deployed project templates or configuration | `2-apply-to-project.ps1 -Verify` computes SHA-256 state and detects tampering; Win32 atomic file replacement. | G27 test passed; atomic replace verified. |
+| **Repudiation** | Untracked modifications or unverified test runs | Machine-readable JSON logs (`test-run-evidence.json`, `FINAL-RELEASE-PROVENANCE.json`) with timestamps and runtimes. | Provenance JSON and CI logs complete. |
+| **Information Disclosure** | API key, token, or private data leakage in templates/logs | Shannon entropy analysis, regex pattern auditing, and strict exclusion of local execution telemetry (`logs/install-global-*.json`). | G14 secret scanning test passed (0 secrets). |
+| **Denial of Service** | Infinite loops in cyclic junctions or resource exhaustion | Win32 kernel handle resolution in `Test-ReparsePointSafe` fails closed on cyclic reparse links. | G11 junction loop test passed. |
+| **Elevation of Privilege** | Arbitrary code execution or system file overwrite | Strict ban on `Invoke-Expression`; system root protection (`C:\`, `C:\Windows`); junction traversal defense. | G10, G12, G13 verified; 0 AST violations. |
+
+### 6.6 Residual Risks & Operational Governance
+1. **`browser_run_code_unsafe` Exploitation:** Residual risk exists if an autonomous agent navigates to an untrusted web page and evaluates attacker-controlled DOM scripts. Mitigated by OS process sandboxing; enterprise admins may disable this tool via `mcp_config.json`.
+2. **Third-Party Upstream Dependencies:** Relies on upstream npm packages (`@executeautomation/playwright-mcp-server`) and Python packages (`scrapling`). Mitigated by explicit version pinning in `PINNED_DEPENDENCIES.json` and isolated virtual environments.
+
+
