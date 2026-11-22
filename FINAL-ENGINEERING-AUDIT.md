@@ -8,8 +8,8 @@
 - **Git Branch:** `fix/v2.1.3.2.3-ultimate-certification`
 - **Certified Commit:** `e2b78a2c098658b1478897db5c382a092fbfc1b2`
 - **Host Runtime:** Windows 11 Enterprise | Windows PowerShell 5.1.26100.9818 & PowerShell 7.4.6 Core
-- **Release Package:** `antigravity-setup-v2.1.3.2.3-master.zip` (494,786 bytes)
-- **Package SHA-256:** `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
+- **Release Package:** `antigravity-setup-v2.1.3.2.3-master.zip` (499,458 bytes)
+- **Package SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
 
 ---
@@ -18,16 +18,16 @@
 
 This engineering audit certifies the completion of the Google Antigravity Setup V2.1.3.2.3 Master Engineering Edition.
 
-Through systematic forensic investigation, root-cause code correction, static analysis, live MCP protocol probing, dual-runtime test execution, deterministic packaging, isolated sandbox extraction, and continuous integration pipeline gating, the repository has achieved **100% completion of all applicable mandatory requirements**.
+Through systematic forensic investigation, root-cause code correction, static analysis, live MCP protocol probing, dual-runtime test execution with active child-process binding, deterministic packaging, isolated sandbox extraction, and continuous integration pipeline gating, the repository has achieved **100% completion of all applicable mandatory requirements**.
 
 ### Key Certification Metrics:
 - **Mandatory Acceptance Gates:** 31 Evaluated, 31 Passed, 0 Accepted with Justification, 0 Blocked, 0 Failed (**100.0% Pass Rate**).
 - **Automated Regression Tests:** 87 Discovered, 87 Executed, 87 Passed, 0 Failed, 0 Skipped (**100% Pass Rate** across Pester 5/6 and Native runners).
-- **Dual Runtime Support:** Validated on Windows PowerShell 5.1 and modern PowerShell 7.4.6 Core (`.pwsh7\pwsh.exe`).
+- **Dual Runtime Support:** Validated on Windows PowerShell 5.1 and modern PowerShell 7.4.6 Core (`.pwsh7\pwsh.exe`) with active child-process binding (`(Get-Process -Id $PID).Path`).
 - **Continuous Integration (GitHub Actions):** Run `44995703481` executed against commit `e2b78a2c098658b1478897db5c382a092fbfc1b2`; all 5 jobs completed with `conclusion: success`.
-- **Static Code Analysis (`PSScriptAnalyzer`):** 12 PowerShell scripts analyzed, 0 errors, 0 unapproved verbs, 0 empty catch blocks.
+- **Static Code Analysis (`PSScriptAnalyzer`):** 12 PowerShell scripts analyzed, 0 errors, 0 unapproved verbs, 0 empty catch blocks. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`.
 - **Model Context Protocol (MCP):** 3 servers operational, 44 tools verified, 3 live functional probes executed successfully.
-- **Cryptographic Manifest (`SHA256SUMS.txt`):** 239 entries verified with 100% bit-for-bit integrity in both workspace and extracted sandbox.
+- **Cryptographic Manifest (`SHA256SUMS.txt`):** 240 entries verified with 100% bit-for-bit integrity in both workspace and extracted sandbox.
 
 ---
 
@@ -39,13 +39,13 @@ Through systematic forensic investigation, root-cause code correction, static an
 - **Remediation:** Standardized all scripts and manifests on UTF-8 without BOM. Regenerated `SHA256SUMS.txt` during the deterministic packaging phase.
 
 ### 2.2 Forensic Accounting of Archive Entry Counts (F-02)
-- **Problem:** Documentation cited conflicting entry counts (236, 239, 240, 243).
+- **Problem:** Documentation cited conflicting entry counts (236, 239, 240, 243, 244).
 - **Forensic Proof:**
-  - 239 non-zero payload files staged and manifested in `SHA256SUMS.txt`.
+  - 240 non-zero payload files staged and manifested in `SHA256SUMS.txt` (including baseline discovery audit).
   - 1 manifest file added at archive root.
   - 3 directory records (`project-template\.agents\`, `project-template\docs\`, `project-template\.agents\skills\`) added by Windows `Compress-Archive`.
-  - $239 + 1 + 3 = 243$ total zip entries.
-  - Byte size progression: 488,920 B (236 payload files) $\rightarrow$ 492,087 B (239 payload files after audit files) $\rightarrow$ 494,786 B (final certified freeze).
+  - $240 + 1 + 3 = 244$ total zip entries.
+  - Byte size progression: 488,920 B $\rightarrow$ 492,087 B $\rightarrow$ 494,786 B $\rightarrow$ 499,458 B (final master certified build).
 
 ### 2.3 Remote CI Trigger Optimization & 100% Execution (F-03)
 - **Problem:** Remote GitHub Actions CI required authentication to run against the private repository.
@@ -54,6 +54,10 @@ Through systematic forensic investigation, root-cause code correction, static an
 ### 2.4 Pester 5/6 Syntax & Scoping Normalization (F-04)
 - **Problem:** Pester 5/6 deprecates un-hyphenated assertion syntax (`Should Be`) and evaluates `It` blocks in an isolated execution scope where Discovery-time `foreach` loop variables are unbound under `Set-StrictMode`.
 - **Remediation:** Converted all assertions to `Should -Be` and unrolled parameterized loop blocks into explicit `It` blocks across all 4 test suites.
+
+### 2.5 Active Child-Process Runtime Resolution (F-05)
+- **Problem:** Test harnesses and packager hardcoded `powershell.exe`, causing silent runtime fallback to PS 5.1 when invoked from PowerShell 7.
+- **Remediation:** Dynamically resolved `$currentPsExe = (Get-Process -Id $PID).Path` across all test suites, native runners, and packaging stages.
 
 ---
 

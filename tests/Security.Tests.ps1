@@ -15,6 +15,10 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
         $script:Uninstaller     = Join-Path $script:RepoRoot '3-uninstall.ps1'
         $script:GlobalInstaller = Join-Path $script:RepoRoot '1-install-global.ps1'
         $script:Verifier        = Join-Path $script:RepoRoot 'verify-setup.ps1'
+        $script:currentPsExe    = (Get-Process -Id $PID).Path
+        if (-not $script:currentPsExe -or -not (Test-Path -LiteralPath $script:currentPsExe)) {
+            $script:currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
+        }
     }
 
     Context "1. Zero Dynamic Command Execution Compliance" {
@@ -97,7 +101,7 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
         }
 
         It "2-apply-to-project.ps1 should detect and block writing through an escaping junction" {
-            $output = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:fakeProject 2>&1 | Out-String
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:fakeProject 2>&1 | Out-String
             $output | Should -Match "Security violation"
         }
 
@@ -121,7 +125,7 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             }
             $dummyManifest | ConvertTo-Json -Depth 5 | Set-Content -Path $manifestPath -Encoding utf8
 
-            $output = powershell -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:fakeProject 2>&1 | Out-String
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:fakeProject 2>&1 | Out-String
             $output | Should -Match "Security violation"
         }
 
@@ -210,19 +214,19 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
     Context "3. System Boundary & Drive Root Protection" {
         It "Should reject System32 as target directory" {
             $sys32 = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::System)
-            $res = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $sys32 -DryRun 2>&1 | Out-String
+            $res = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $sys32 -DryRun 2>&1 | Out-String
             $res | Should -Match "Security violation"
         }
 
         It "Should reject Program Files as target directory" {
             $progFiles = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::ProgramFiles)
-            $res = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $progFiles -DryRun 2>&1 | Out-String
+            $res = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $progFiles -DryRun 2>&1 | Out-String
             $res | Should -Match "Security violation"
         }
 
         It "Should reject System Drive root (C:\) as target directory" {
             $driveRoot = "$($env:SystemDrive)\"
-            $res = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $driveRoot -DryRun 2>&1 | Out-String
+            $res = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $driveRoot -DryRun 2>&1 | Out-String
             $res | Should -Match "Security violation"
         }
     }

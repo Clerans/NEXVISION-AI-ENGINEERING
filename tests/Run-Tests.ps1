@@ -44,6 +44,11 @@ if ($ReleaseMode -and -not $hasPester) {
     exit 1
 }
 
+$currentPsExe = (Get-Process -Id $PID).Path
+if (-not $currentPsExe -or -not (Test-Path -LiteralPath $currentPsExe)) {
+    $currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
+}
+
 $IndividualResults = [System.Collections.Generic.List[PSCustomObject]]::new()
 $testIdCounter = 1
 
@@ -217,7 +222,7 @@ if (-not $SkipIntegration) {
     try {
         # Test A: Fresh Install
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $null = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder
         $manifestPath = Join-Path $testFolder '.agents\manifest.json'
         if (Test-Path $manifestPath) {
             $NativeStats.Passed++
@@ -229,7 +234,7 @@ if (-not $SkipIntegration) {
 
         # Test B: Idempotency
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $resB = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder | Out-String
+        $resB = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder | Out-String
         if ($resB -match '63 skipped') {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Idempotent re-application skips all files" -Status 'PASS' -Details "Zero duplicate writes"
@@ -240,7 +245,7 @@ if (-not $SkipIntegration) {
 
         # Test C: Status Hash Integrity
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $resC = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Status | Out-String
+        $resC = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Status | Out-String
         if ($resC -match '63 verified, 0 user-modified, 0 missing') {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Status integrity hash validation" -Status 'PASS' -Details "SHA-256 match confirmed"
@@ -251,7 +256,7 @@ if (-not $SkipIntegration) {
 
         # Test D: Strict Verify Mode (Pass on pristine)
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $null = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Verify
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Verify
         if ($LASTEXITCODE -eq 0) {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Verify mode returns code 0 on pristine installation" -Status 'PASS' -Details "100% integrity confirmed"
@@ -264,7 +269,7 @@ if (-not $SkipIntegration) {
         $NativeStats.Discovered++; $NativeStats.Executed++
         $targetFile = Join-Path $testFolder '.agents\rules\seo-website-rules.md'
         Add-Content -Path $targetFile -Value "`n# Modified by tester"
-        $resD = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Status | Out-String
+        $resD = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Status | Out-String
         if ($resD -match '1 user-modified') {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Tamper detection identifies modified file" -Status 'PASS' -Details "Hash mismatch caught"
@@ -275,7 +280,7 @@ if (-not $SkipIntegration) {
 
         # Test F: Strict Verify Mode (Fails on tampered)
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $null = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Verify 2>&1
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Verify 2>&1
         if ($LASTEXITCODE -eq 1) {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Verify mode returns code 1 on tampered file" -Status 'PASS' -Details "Strict quality gate verified"
@@ -286,8 +291,8 @@ if (-not $SkipIntegration) {
 
         # Test G: Restore Mode
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $null = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Force
-        $resRestoreFinal = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Restore | Out-String
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Force
+        $resRestoreFinal = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $testFolder -Restore | Out-String
         if ($resRestoreFinal -match 'Restore complete') {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Restore mode safely recovers backed up file" -Status 'PASS' -Details "Restore verified"
@@ -299,7 +304,7 @@ if (-not $SkipIntegration) {
         # Test H: Default Uninstall Preserves User Modification
         $NativeStats.Discovered++; $NativeStats.Executed++
         Add-Content -Path $targetFile -Value "`n# Modified again"
-        $null = powershell -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $testFolder
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $testFolder
         if (Test-Path $targetFile) {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Lifecycle' -Name "Default uninstall preserves user-modified file" -Status 'PASS' -Details "Data loss prevented"
@@ -310,7 +315,7 @@ if (-not $SkipIntegration) {
 
         # Test I: Force Uninstall
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $null = powershell -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $testFolder -Force
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $testFolder -Force
         $backups = @(Get-ChildItem -Path (Join-Path $testFolder '.agents\.backups') -Recurse -File -ErrorAction SilentlyContinue)
         if (@($backups).Count -gt 0) {
             $NativeStats.Passed++
@@ -336,7 +341,7 @@ if (-not $SkipIntegration) {
 
     try {
         $NativeStats.Discovered++; $NativeStats.Executed++
-        $resJunc = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $fakeProj 2>&1 | Out-String
+        $resJunc = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $fakeProj 2>&1 | Out-String
         if ($resJunc -match 'Security violation') {
             $NativeStats.Passed++
             Add-TestRecord -Type 'Native' -Suite 'Security' -Name "Project applier blocks write through escaping junction" -Status 'PASS' -Details "Reparse point traversal prevented"
@@ -354,7 +359,7 @@ if (-not $SkipIntegration) {
     $unicodeDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-space-unicode 🚀 " + [System.Guid]::NewGuid().ToString('N'))
     try {
         $NativeStats.Discovered += 2; $NativeStats.Executed += 2
-        $null = powershell -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $unicodeDir
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $projectApplier -ProjectPath $unicodeDir
         $mExists = Test-Path (Join-Path $unicodeDir '.agents\manifest.json')
         if ($mExists) {
             $NativeStats.Passed++
@@ -364,7 +369,7 @@ if (-not $SkipIntegration) {
             Add-TestRecord -Type 'Native' -Suite 'Unicode' -Name "Install into path containing spaces and Unicode" -Status 'FAIL' -FailureReason "Manifest missing"
         }
 
-        $null = powershell -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $unicodeDir
+        $null = & $currentPsExe -NoProfile -ExecutionPolicy Bypass -File $uninstaller -ProjectPath $unicodeDir
         $cleaned = -not (Test-Path (Join-Path $unicodeDir '.agents\manifest.json'))
         if ($cleaned) {
             $NativeStats.Passed++

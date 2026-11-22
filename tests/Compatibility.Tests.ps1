@@ -15,6 +15,10 @@ Describe "Antigravity Setup - Compatibility Tests" {
         $script:Uninstaller     = Join-Path $script:RepoRoot '3-uninstall.ps1'
         $script:GlobalInstaller = Join-Path $script:RepoRoot '1-install-global.ps1'
         $script:Verifier        = Join-Path $script:RepoRoot 'verify-setup.ps1'
+        $script:currentPsExe    = (Get-Process -Id $PID).Path
+        if (-not $script:currentPsExe -or -not (Test-Path -LiteralPath $script:currentPsExe)) {
+            $script:currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
+        }
     }
 
     Context "1. Windows & PowerShell Runtime Compatibility" {
@@ -50,7 +54,7 @@ Describe "Antigravity Setup - Compatibility Tests" {
         }
 
         It "Should apply project template to complex multilingual path" {
-            $output = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeTestDir | Out-String
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeTestDir | Out-String
             $LASTEXITCODE | Should -Be 0
 
             $manifestPath = Join-Path $script:unicodeTestDir '.agents\manifest.json'
@@ -61,13 +65,13 @@ Describe "Antigravity Setup - Compatibility Tests" {
         }
 
         It "Status check should succeed on complex multilingual path" {
-            $output = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeTestDir -Status | Out-String
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $script:unicodeTestDir -Status | Out-String
             $output | Should -Match "63 verified"
             $LASTEXITCODE | Should -Be 0
         }
 
         It "Uninstaller should cleanly remove files from complex multilingual path" {
-            $output = powershell -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:unicodeTestDir -Force | Out-String
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:Uninstaller -ProjectPath $script:unicodeTestDir -Force | Out-String
             $LASTEXITCODE | Should -Be 0
 
             (Test-Path (Join-Path $script:unicodeTestDir '.agents\manifest.json')) | Should -Be $false

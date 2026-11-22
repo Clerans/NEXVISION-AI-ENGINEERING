@@ -94,11 +94,18 @@
 - **Disposition:** Gate G22 and Gate G08 transitioned to 100% **PASS**.
 
 ### Phase 13: Final Master Release Packaging & Cryptographic Manifest Synchronization (Priorities 5 & 6)
+- **Action:** Executed `package-release.ps1` to produce the interim certified master archive (494,786 bytes, 239 entries).
+
+### Phase 14: Dynamic Runtime Child Process Resolution & Master Certification Freeze
+- **Action:** Resolved hardcoded `powershell.exe` in `tests/Run-Tests.ps1`, `package-release.ps1`, `tests/Integration.Tests.ps1`, `tests/Compatibility.Tests.ps1`, `tests/Unit.Tests.ps1`, and `tests/Security.Tests.ps1` by binding to `$currentPsExe = (Get-Process -Id $PID).Path`.
+- **Action:** Generated `FINAL-POWERSHELL-STATIC-ANALYSIS.md` (PSScriptAnalyzer 1.25.0, 12 scripts, 0 errors, 0 unapproved verbs).
+- **Action:** Authored `audit-reports/BASELINE-ENGINEERING-AUDIT.md` (Phase Zero discovery report).
+- **Action:** Generated `FINAL-RELEASE-PROVENANCE.json` (Phase Nine deliverable 17) linking git commit, GitHub Actions run, archive hash, and extraction verification.
 - **Action:** Executed `package-release.ps1` to produce the final certified master archive:
   - Archive: `antigravity-setup-v2.1.3.2.3-master.zip`
-  - Size: 494,786 bytes
-  - SHA-256: `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
+  - Size: 499,458 bytes
+  - SHA-256: `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
   - Checksum file: `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
-  - Cryptographic manifest: `SHA256SUMS.txt` (239 entries)
+  - Cryptographic manifest: `SHA256SUMS.txt` (240 entries)
 - **Result:** 100% bit-for-bit clean sandbox extraction verified; zero unmanifested files; all certification artifacts synchronized.
 

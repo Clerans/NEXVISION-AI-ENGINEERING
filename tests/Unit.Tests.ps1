@@ -17,6 +17,10 @@ Describe "Antigravity Setup - Unit Tests" {
         $script:Uninstaller     = Join-Path $script:RepoRoot '3-uninstall.ps1'
         $script:Verifier        = Join-Path $script:RepoRoot 'verify-setup.ps1'
         $script:TemplateDir     = Join-Path $script:RepoRoot 'project-template'
+        $script:currentPsExe    = (Get-Process -Id $PID).Path
+        if (-not $script:currentPsExe -or -not (Test-Path -LiteralPath $script:currentPsExe)) {
+            $script:currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
+        }
     }
 
     Context "1. Static Analysis & PowerShell AST Syntax Parsing" {
@@ -177,14 +181,14 @@ Describe "Antigravity Setup - Unit Tests" {
     Context "4. Security & Path Boundary Validation" {
         It "Should reject drive root as a target path in 2-apply-to-project.ps1" {
             $rootPath = "$($env:SystemDrive)\"
-            $res = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $rootPath -DryRun 2>&1
+            $res = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $rootPath -DryRun 2>&1
             $resString = ($res | Out-String)
             $resString | Should -Match "Security violation"
         }
 
         It "Should reject Windows system directory as a target path in 2-apply-to-project.ps1" {
             $winPath = [System.Environment]::GetFolderPath([System.Environment+SpecialFolder]::Windows)
-            $res = powershell -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $winPath -DryRun 2>&1
+            $res = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:ProjectApplier -ProjectPath $winPath -DryRun 2>&1
             $resString = ($res | Out-String)
             $resString | Should -Match "Security violation"
         }
@@ -211,58 +215,58 @@ Describe "Antigravity Setup - Unit Tests" {
 
         It "All valid files pass verification" {
             Set-Content -Path $script:manifestPath -Value "$($script:sampleHash)  sample.txt" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
             $LASTEXITCODE | Should -Be 0
         }
 
         It "Modified file fails verification" {
             Set-Content -Path $script:sampleFile -Value 'tampered content' -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
             Set-Content -Path $script:sampleFile -Value 'hello world' -Encoding utf8
         }
 
         It "Missing file fails verification" {
             Set-Content -Path $script:manifestPath -Value "$($script:sampleHash)  nonexistent.txt" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
         }
 
         It "Malformed hash fails verification" {
             Set-Content -Path $script:manifestPath -Value "123notahash  sample.txt" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
         }
 
         It "Duplicate manifest entry fails verification" {
             Set-Content -Path $script:manifestPath -Value "$($script:sampleHash)  sample.txt`n$($script:sampleHash)  sample.txt" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
         }
 
         It "Path traversal entry fails verification" {
             Set-Content -Path $script:manifestPath -Value "$($script:sampleHash)  ..\sample.txt" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
         }
 
         It "Empty manifest fails verification" {
             Set-Content -Path $script:manifestPath -Value "" -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath 2>&1
             $LASTEXITCODE | Should -Be 1
         }
 
         It "Manifest encoded in UTF-8 WITH BOM passes verification" {
             $utf8Bom = New-Object System.Text.UTF8Encoding($true)
             [System.IO.File]::WriteAllLines($script:manifestPath, [string[]]@("$($script:sampleHash)  sample.txt"), $utf8Bom)
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
             $LASTEXITCODE | Should -Be 0
         }
 
         It "Manifest encoded in UTF-8 WITHOUT BOM passes verification" {
             $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
             [System.IO.File]::WriteAllLines($script:manifestPath, [string[]]@("$($script:sampleHash)  sample.txt"), $utf8NoBom)
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
             $LASTEXITCODE | Should -Be 0
         }
 
@@ -274,14 +278,14 @@ Describe "Antigravity Setup - Unit Tests" {
             $nestedHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $nestedFile).Hash.ToLowerInvariant()
             $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
             [System.IO.File]::WriteAllLines($script:manifestPath, [string[]]@("$($script:sampleHash)  sample.txt", "$nestedHash  nested subfolder/file with spaces.txt"), $utf8NoBom)
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath
             $LASTEXITCODE | Should -Be 0
         }
 
         It "Strict inventory detects unexpected unmanifested files" {
             $unmanifested = Join-Path $script:testEnvDir 'extra-untracked.txt'
             Set-Content -Path $unmanifested -Value 'extra' -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath -StrictInventory 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath -StrictInventory 2>&1
             $LASTEXITCODE | Should -Be 1
             Remove-Item -Path $unmanifested -Force -ErrorAction SilentlyContinue
         }
@@ -291,7 +295,7 @@ Describe "Antigravity Setup - Unit Tests" {
             New-Item -ItemType Directory -Path $testLogsDir -Force | Out-Null
             $unmanifestedLog = Join-Path $testLogsDir 'unmanifested-audit.json'
             Set-Content -Path $unmanifestedLog -Value '{"tampered":true}' -Encoding utf8
-            $null = powershell -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath -StrictInventory 2>&1
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $script:integrityScript -TargetDirectory $script:testEnvDir -ManifestPath $script:manifestPath -StrictInventory 2>&1
             $LASTEXITCODE | Should -Be 1
             Remove-Item -Path $testLogsDir -Recurse -Force -ErrorAction SilentlyContinue
         }
@@ -300,8 +304,8 @@ Describe "Antigravity Setup - Unit Tests" {
     Context "6. Release Pipeline Bypass Protection" {
         It "package-release.ps1 should throw and fail closed when -SkipPreTests is passed without -DiagnosticOnly" {
             $packagerScript = Join-Path $script:RepoRoot 'package-release.ps1'
-            $output = powershell -ExecutionPolicy Bypass -Command "& '$packagerScript' -SkipPreTests" 2>&1 | Out-String
-            $output | Should -Match "Release policy violation: -SkipPreTests is permitted only when -DiagnosticOnly is explicitly specified"
+            $output = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $packagerScript -SkipPreTests 2>&1 | Out-String
+            ($output -replace '\s+', ' ') | Should -Match "Release policy violation: -SkipPreTests is permitted only when -DiagnosticOnly is explicitly specified"
         }
     }
 
@@ -309,7 +313,7 @@ Describe "Antigravity Setup - Unit Tests" {
         It "Run-ScriptAnalyzer.ps1 should pass with exit code 0 and zero mandatory errors" {
             $testsDir = if ($PSScriptRoot) { $PSScriptRoot } else { Join-Path (Get-Location).Path 'tests' }
             $analyzerScript = Join-Path $testsDir 'Run-ScriptAnalyzer.ps1'
-            $null = powershell -ExecutionPolicy Bypass -File $analyzerScript
+            $null = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $analyzerScript
             $LASTEXITCODE | Should -Be 0
         }
     }

@@ -35,6 +35,11 @@ if ($SkipPreTests -and -not $DiagnosticOnly) {
 $rootDir = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Definition)).FullName
 if (-not $OutputDir) { $OutputDir = $rootDir }
 
+$currentPsExe = (Get-Process -Id $PID).Path
+if (-not $currentPsExe -or -not (Test-Path -LiteralPath $currentPsExe)) {
+    $currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' }
+}
+
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host " ANTIGRAVITY SETUP V2.1.3.2.3 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
 Write-Host " Repository Root: $rootDir" -ForegroundColor Cyan
@@ -62,7 +67,7 @@ if (-not $SkipPreTests) {
     Write-Host "[*] Stage 3: Running master regression test runner in ReleaseMode..." -ForegroundColor Cyan
     $testRunner = Join-Path $rootDir 'tests\Run-Tests.ps1'
     $testEvidence = Join-Path $rootDir 'logs\test-run-evidence.json'
-    $proc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$testRunner`"", '-ReleaseMode', '-OutputFile', "`"$testEvidence`"") -Wait -PassThru -NoNewWindow
+    $proc = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$testRunner`"", '-ReleaseMode', '-OutputFile', "`"$testEvidence`"") -Wait -PassThru -NoNewWindow
     if ($proc.ExitCode -ne 0) {
         throw "Master regression test runner failed with exit code $($proc.ExitCode)!"
     }
@@ -70,7 +75,7 @@ if (-not $SkipPreTests) {
     Write-Host "[*] Stage 3b: Running PSScriptAnalyzer static analysis audit..." -ForegroundColor Cyan
     $analyzerRunner = Join-Path $rootDir 'tests\Run-ScriptAnalyzer.ps1'
     $analyzerEvidence = Join-Path $rootDir 'logs\psscriptanalyzer-results.json'
-    $procAnalyzer = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$analyzerRunner`"", '-TargetRoot', "`"$rootDir`"", '-OutputJson', "`"$analyzerEvidence`"") -Wait -PassThru -NoNewWindow
+    $procAnalyzer = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$analyzerRunner`"", '-TargetRoot', "`"$rootDir`"", '-OutputJson', "`"$analyzerEvidence`"") -Wait -PassThru -NoNewWindow
     if ($procAnalyzer.ExitCode -ne 0) {
         throw "PSScriptAnalyzer static analysis failed with exit code $($procAnalyzer.ExitCode)!"
     }
@@ -91,7 +96,7 @@ if (-not $SkipPreTests) {
         } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
     }
     $verifier = Join-Path $rootDir 'verify-setup.ps1'
-    $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$verifier`"") -Wait -PassThru -NoNewWindow
+    $vProc = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$verifier`"") -Wait -PassThru -NoNewWindow
     if ($vProc.ExitCode -ne 0) {
         throw "General verifier verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
     }
@@ -202,7 +207,7 @@ try {
     Write-Host "[*] Stage 9: Executing strict SHA-256 integrity verification on extracted sandbox..." -ForegroundColor Cyan
     $testIntegrityScript = Join-Path $rootDir 'tests\Test-ReleaseIntegrity.ps1'
     $extractedManifest = Join-Path $extractDir 'SHA256SUMS.txt'
-    $integProc = Start-Process -FilePath "powershell.exe" -ArgumentList @(
+    $integProc = Start-Process -FilePath $currentPsExe -ArgumentList @(
         '-NoProfile', '-ExecutionPolicy', 'Bypass',
         '-File', "`"$testIntegrityScript`"",
         '-TargetDirectory', "`"$extractDir`"",
@@ -219,7 +224,7 @@ try {
     # Stage 10: Sandbox Diagnostic Verification
     Write-Host "[*] Stage 10: Executing verify-setup.ps1 inside extracted sandbox..." -ForegroundColor Cyan
     $sandboxVerifier = Join-Path $extractDir 'verify-setup.ps1'
-    $sbProc = Start-Process -FilePath "powershell.exe" -ArgumentList @(
+    $sbProc = Start-Process -FilePath $currentPsExe -ArgumentList @(
         '-NoProfile', '-ExecutionPolicy', 'Bypass',
         '-File', "`"$sandboxVerifier`""
     ) -Wait -PassThru -NoNewWindow

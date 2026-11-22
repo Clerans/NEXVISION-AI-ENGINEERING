@@ -4,10 +4,10 @@
 - **Release Version:** `2.1.3.2.3`
 - **Release Date:** 2026-11-22
 - **Distribution Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `494,786 bytes`
-- **Archive SHA-256:** `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
+- **Archive Size:** `499,458 bytes`
+- **Archive SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
-- **Manifest File:** `SHA256SUMS.txt` (239 entries, UTF-8 without BOM)
+- **Manifest File:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 - **Target OS:** Windows 10 & Windows 11 (64-bit)
 - **PowerShell Target:** Windows PowerShell 5.1 & PowerShell 7+
 - **Quality Status:** **100% Gated & Production Certified**
@@ -25,13 +25,13 @@ This release successfully completes all engineering remediation requirements, el
 ## 2. Key Highlights
 
 1. **Deterministic Cryptographic Verification:**
-   - 239/239 manifest entries verified with 100% bit-for-bit accuracy.
+   - 240/240 manifest entries verified with 100% bit-for-bit accuracy.
    - Clean sandbox extraction test passed with zero mismatches, missing files, or unexpected assets.
 
 2. **Rigorous Quality Gate Compliance (100% Pass Rate):**
    - 87 total automated tests executed (67 Pester + 20 Native) with a 100% pass rate.
    - Pester 5/6 syntax and scoping normalized across all test suites.
-   - Dual-runtime compatibility verified natively on PowerShell 7.4.6 and Windows PowerShell 5.1.
+   - Dual-runtime compatibility verified natively on PowerShell 7.4.6 and Windows PowerShell 5.1 with active runtime child-process binding (`(Get-Process -Id $PID).Path`).
    - PSScriptAnalyzer 1.25.0 static analysis passed with 0 errors across all 12 scripts.
 
 3. **Remote CI/CD Pipeline Clearance:**

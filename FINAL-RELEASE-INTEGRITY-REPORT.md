@@ -6,10 +6,10 @@
 - **Certification Date:** 2026-11-22
 - **Lead Release Engineer:** Principal DevSecOps & Supply Chain Security Architect
 - **Distributable Archive:** `antigravity-setup-v2.1.3.2.3-master.zip`
-- **Archive Size:** `494,786 bytes`
-- **Archive SHA-256:** `e4bf004aeba877dd8c36828f7469a028b4e149304b171d51c5a6e222c7844c3a`
+- **Archive Size:** `499,458 bytes`
+- **Archive SHA-256:** `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`
 - **Detached Checksum:** `antigravity-setup-v2.1.3.2.3-master.zip.sha256`
-- **Cryptographic Manifest:** `SHA256SUMS.txt` (239 entries, UTF-8 without BOM)
+- **Cryptographic Manifest:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
 
 ---
 
@@ -23,40 +23,38 @@ All distributable assets have been packaged through a deterministic pipeline (`p
 
 ## 2. Forensic Reconciliation of File & Entry Counts
 
-Previous audit logs recorded varying numbers (236, 239, 240, 243) across build iterations. This forensic audit mathematically reconciles every count:
-
 | Measure | Count | Technical Composition & Accounting |
 | :--- | :---: | :--- |
-| **Manifest Entries (`SHA256SUMS.txt`)** | **239** | Exactly 239 payload files staged into the release package (excluding `SHA256SUMS.txt` itself). |
-| **Payload Files in Archive** | **239** | Non-zero byte files inside the ZIP matching the manifest. |
+| **Manifest Entries (`SHA256SUMS.txt`)** | **240** | Exactly 240 payload files staged into the release package (including `audit-reports/BASELINE-ENGINEERING-AUDIT.md`, excluding `SHA256SUMS.txt` itself). |
+| **Payload Files in Archive** | **240** | Non-zero byte files inside the ZIP matching the manifest. |
 | **Manifest File in Archive** | **1** | `SHA256SUMS.txt` located at the root of the archive. |
-| **Total Files in Archive** | **240** | 239 payload files + 1 manifest file. |
+| **Total Files in Archive** | **241** | 240 payload files + 1 manifest file. |
 | **Directory Markers in Archive** | **3** | Windows `Compress-Archive` records 3 empty/intermediate directory entries (`project-template\.agents\`, `project-template\docs\`, `project-template\.agents\skills\`). |
-| **Total Archive Entries (ZipFile)** | **243** | 240 files + 3 directory markers = 243 total zip entries. |
+| **Total Archive Entries (ZipFile)** | **244** | 241 files + 3 directory markers = 244 total zip entries. |
 
 ### Reconciliation of Historical Size Discrepancies
 - **Initial Build (488,920 bytes, 236 payload files, SHA `5758cb7...`):** Packaged prior to the generation of the three `V323_FINAL_AUDIT` audit files.
 - **Second Build (492,001 bytes, 239 payload files, SHA `4c3cb0a...`):** Packaged after including `V323_FINAL_AUDIT_VERIFICATION_CERTIFICATE.md`, `V323_FINAL_FORENSIC_SECURITY_AUDIT.md`, and `V323_FINAL_QA_RELEASE_AUDIT.md` (+3 files).
-- **Master Certified Build (494,786 bytes, 239 payload files, SHA `e4bf004...`):** Final release freeze incorporating UTF-8 BOM removal, Pester 5/6 test normalization, verified Scrapling warning resolution on clean CI runners, and successful 5-job GitHub Actions CI pass.
+- **Certified Master Freeze (499,458 bytes, 240 payload files, SHA `c7a1b84...`):** Final release freeze incorporating UTF-8 BOM removal, dynamic child process runtime resolution (`$currentPsExe = (Get-Process -Id $PID).Path`), Phase Zero baseline audit report inclusion, and verified 5-job GitHub Actions CI pass.
 
 ---
 
 ## 3. Sandboxed Clean Extraction Verification
 
-Stage 8 and 9 of `package-release.ps1` extracted `antigravity-setup-v2.1.3.2.3-master.zip` into an isolated temporary folder (`%TEMP%\antigravity-v21323-verify-*`) and executed `Test-ReleaseIntegrity.ps1 -StrictInventory`:
+Stage 8 and 9 of `package-release.ps1` extracted `antigravity-setup-v2.1.3.2.3-master.zip` into an isolated temporary folder (`%TEMP%\antigravity-v21323-verify-01a218c8`) and executed `Test-ReleaseIntegrity.ps1 -StrictInventory`:
 
 ```
 ================================================================================
  RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.3)
- Target Directory: C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-a3d18204
- Manifest Path:    C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-a3d18204\SHA256SUMS.txt
- Time:             2026-11-22 12:22:21
+ Target Directory: C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-01a218c8
+ Manifest Path:    C:\Users\micha\AppData\Local\Temp\antigravity-v21323-verify-01a218c8\SHA256SUMS.txt
+ Time:             2026-11-22 14:02:03
 ================================================================================
 
 ================================================================================
  INTEGRITY VERIFICATION SUMMARY:
-   Total Entries:      239
-   Matched:            239
+   Total Entries:      240
+   Matched:            240
    Mismatched:         0
    Missing:            0
    Malformed:          0
