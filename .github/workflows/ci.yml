@@ -116,6 +116,16 @@ jobs:
           if ($secretsFound) { exit 1 }
           Write-Host "[+] Zero hardcoded credentials or private keys detected."
 
+      - name: Run PSScriptAnalyzer Static Analysis Quality Gate
+        shell: powershell
+        run: |
+          $analyzer = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\tests\Run-ScriptAnalyzer.ps1') -Wait -PassThru -NoNewWindow
+          if ($analyzer.ExitCode -ne 0) {
+            Write-Error "PSScriptAnalyzer static analysis failed with exit code $($analyzer.ExitCode)!"
+            exit $analyzer.ExitCode
+          }
+          Write-Host "[+] PSScriptAnalyzer static analysis PASSED (0 mandatory errors)."
+
   powershell-51-tests:
     name: Windows PowerShell 5.1 Gating Suite
     runs-on: windows-latest
@@ -256,3 +266,13 @@ jobs:
             Write-Error "Master release packaging pipeline failed with exit code $($pkgProc.ExitCode)!"
             exit $pkgProc.ExitCode
           }
+
+      - name: Upload Master Distributable Release Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: antigravity-setup-v2.1.3.2.3-master
+          path: |
+            antigravity-setup-v2.1.3.2.3-master.zip
+            antigravity-setup-v2.1.3.2.3-master.zip.sha256
+            SHA256SUMS.txt
+          retention-days: 30

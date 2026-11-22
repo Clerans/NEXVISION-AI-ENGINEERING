@@ -99,7 +99,14 @@ if ($hasPester) {
     }
 
     try {
-        $pResult = Invoke-Pester -Script $pesterFiles -PassThru -ErrorAction SilentlyContinue
+        $pesterCmd = Get-Command Invoke-Pester -ErrorAction Stop
+        $invParams = @{ PassThru = $true }
+        if ($pesterCmd.Parameters.ContainsKey('Path')) {
+            $invParams['Path'] = $pesterFiles
+        } else {
+            $invParams['Script'] = $pesterFiles
+        }
+        $pResult = Invoke-Pester @invParams
         if ($pResult) {
             # Normalize Pester 3/4 (TestResult) vs Pester 5 (Tests)
             $pesterTests = if ($pResult.TestResult) { $pResult.TestResult } elseif ($pResult.Tests) { $pResult.Tests } else { @() }
@@ -107,11 +114,27 @@ if ($hasPester) {
             foreach ($pt in $pesterTests) {
                 $PesterStats.Discovered++
                 $pName = $pt.Name
-                $pSuite = if ($pt.PSObject.Properties['Describe'] -and $pt.Describe) { $pt.Describe } elseif ($pt.PSObject.Properties['Parent'] -and $pt.Parent) { $pt.Parent.ToString() } else { "PesterSuite" }
+                $pSuite = if ($pt.PSObject.Properties['Describe'] -and $pt.Describe) { 
+                    $pt.Describe 
+                } elseif ($pt.PSObject.Properties['Block'] -and $pt.Block) {
+                    $pt.Block.ToString()
+                } elseif ($pt.PSObject.Properties['Parent'] -and $pt.Parent) { 
+                    $pt.Parent.ToString() 
+                } else { 
+                    "PesterSuite" 
+                }
                 $pPassed = ($pt.PSObject.Properties['Passed'] -and $pt.Passed -eq $true) -or ($pt.PSObject.Properties['Result'] -and $pt.Result -eq 'Passed')
                 $pSkipped = ($pt.PSObject.Properties['Result'] -and ($pt.Result -match 'Skipped|Pending|Inconclusive'))
-                $pFailMsg = if ($pt.PSObject.Properties['FailureMessage'] -and $pt.FailureMessage) { $pt.FailureMessage } elseif ($pt.PSObject.Properties['ErrorRecord'] -and $pt.ErrorRecord) { $pt.ErrorRecord.ToString() } else { '' }
-                $pDuration = if ($pt.PSObject.Properties['Time'] -and $pt.Time) { "$([math]::Round($pt.Time.TotalMilliseconds))ms" } else { '' }
+                $pFailMsg = if ($pt.PSObject.Properties['FailureMessage'] -and $pt.FailureMessage) { 
+                    $pt.FailureMessage 
+                } elseif ($pt.PSObject.Properties['ErrorRecord'] -and $pt.ErrorRecord) { 
+                    $pt.ErrorRecord.ToString() 
+                } else { '' }
+                $pDuration = if ($pt.PSObject.Properties['Time'] -and $pt.Time) { 
+                    "$([math]::Round($pt.Time.TotalMilliseconds))ms" 
+                } elseif ($pt.PSObject.Properties['Duration'] -and $pt.Duration) { 
+                    "$([math]::Round($pt.Duration.TotalMilliseconds))ms" 
+                } else { '' }
 
                 if ($pSkipped) {
                     $PesterStats.Skipped++
@@ -378,27 +401,56 @@ if (-not [string]::IsNullOrWhiteSpace($OutputFile)) {
     $outDir = Split-Path $OutputFile -Parent
     if ($outDir -and -not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
 
+    $clrVer = if ($PSVersionTable.ContainsKey('CLRVersion')) { $PSVersionTable['CLRVersion'].ToString() } else { [System.Environment]::Version.ToString() }
+    $isReconciled = ($GrandTotalDiscovered -eq $GrandTotalExecuted) -and ($GrandTotalExecuted -eq ($GrandTotalPassed + $GrandTotalFailed + $GrandTotalSkipped))
+    $calculatedExitCode = if ($GrandTotalFailed -gt 0) { 1 } else { 0 }
+
     $reportObj = [PSCustomObject]@{
+        ReportVersion        = "2.1.3.2.3"
         Timestamp            = (Get-Date).ToString('o')
         ExecutionMode        = $modeName
+        ExitCode             = $calculatedExitCode
+        IsReconciled         = $isReconciled
         Environment          = [PSCustomObject]@{
             OS              = [System.Environment]::OSVersion.VersionString
             PowerShellVer   = $PSVersionTable.PSVersion.ToString()
-            CLRVersion      = $PSVersionTable.CLRVersion.ToString()
+            CLRVersion      = $clrVer
             PesterAvailable = $hasPester
             PesterVersion   = if ($pesterModule) { $pesterModule.Version.ToString() } else { 'None' }
         }
         Summary              = [PSCustomObject]@{
-            Discovered = $GrandTotalDiscovered
-            Executed   = $GrandTotalExecuted
-            Passed     = $GrandTotalPassed
-            Failed     = $GrandTotalFailed
-            Skipped    = $GrandTotalSkipped
-            PassRate   = "$passRate%"
+            Discovered      = $GrandTotalDiscovered
+            Executed        = $GrandTotalExecuted
+            Passed          = $GrandTotalPassed
+            Failed          = $GrandTotalFailed
+            Skipped         = $GrandTotalSkipped
+            PassRate        = "$passRate%"
+            TotalDiscovered = $GrandTotalDiscovered
+            TotalExecuted   = $GrandTotalExecuted
+            TotalPassed     = $GrandTotalPassed
+            TotalFailed     = $GrandTotalFailed
+            TotalSkipped    = $GrandTotalSkipped
+            ExitCode        = $calculatedExitCode
         }
-        PesterSummary        = $PesterStats
-        NativeSummary        = $NativeStats
+        PesterSummary        = [PSCustomObject]@{
+            Discovered = $PesterStats.Discovered
+            Executed   = $PesterStats.Executed
+            Passed     = $PesterStats.Passed
+            Failed     = $PesterStats.Failed
+            Skipped    = $PesterStats.Skipped
+        }
+        NativeSummary        = [PSCustomObject]@{
+            Discovered = $NativeStats.Discovered
+            Executed   = $NativeStats.Executed
+            Passed     = $NativeStats.Passed
+            Failed     = $NativeStats.Failed
+        }
         Tests                = $IndividualResults
+    }
+
+    if (-not $isReconciled) {
+        Write-Error "Reconciliation failure: Discovered ($GrandTotalDiscovered) != Passed ($GrandTotalPassed) + Failed ($GrandTotalFailed) + Skipped ($GrandTotalSkipped)"
+        exit 1
     }
 
     $json = $reportObj | ConvertTo-Json -Depth 5
