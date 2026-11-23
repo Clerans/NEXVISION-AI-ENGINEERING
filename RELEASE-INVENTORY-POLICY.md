@@ -25,8 +25,9 @@ All files residing within the repository workspace belong to exactly one of the 
 | **Category B: Approved Project Templates** | The 63 agent rules, workflows, skills, architecture standards, and templates. | **Yes** | **Yes** | **Yes** |
 | **Category C: Approved Automated Test Suites** | Unit, integration, security, compatibility tests, and test orchestration runners. | **Yes** | **Yes** | **Yes** |
 | **Category D: Approved CI/CD Workflows** | GitHub Actions quality gate workflows under `.github/workflows/`. | **Yes** | **Yes** | **Yes** |
-| **Category E: Approved Audit Reports & Logs** | Formal baseline, security, MCP, and release certification reports under `audit-reports/` and `logs/`. | **Yes** | **Yes** | **Yes** |
-| **Category F: Local Runtime Logs (Excluded)** | Ephemeral installer execution records (`logs/install-global-*.json`) generated during manual or test runs. | **No** (Ignored) | **No** | **No** |
+| **Category E.1: Approved Formal Audit Reports** | Formal baseline, security, MCP, and release certification reports under `audit-reports/`. | **Yes** | **Yes** | **Yes** |
+| **Category E.2: Approved Frozen Release Evidence Logs** | 7 frozen JSON execution evidence logs staged under `logs/` at release freeze. | **No** (Git-ignored) | **Yes** | **Yes** |
+| **Category F: Local Ephemeral Runtime Logs (Excluded)** | Ephemeral installer and development run telemetry (`logs/install-global-*.json`, ad-hoc test output) generated during manual runs. | **No** (Ignored) | **No** | **No** |
 | **Category G: Historical Backup Archives (Excluded)** | Version baseline archives and migration records under `.backups/`. | **No** (Ignored) | **No** | **No** |
 | **Category H: Distributable Release Packages** | The final zipped distributable (`antigravity-setup-v*.zip`) and detached hash (`.sha256`). | **No** (Release Artifact) | **No** (Parent of manifest) | **Output Payload** |
 
@@ -57,13 +58,14 @@ Only the following files and directories are permitted into the clean staging en
 - `tests/`: Automated test suites (`Unit.Tests.ps1`, `Integration.Tests.ps1`, `Security.Tests.ps1`, `Compatibility.Tests.ps1`), test runner (`Run-Tests.ps1`), static analysis runner (`Run-ScriptAnalyzer.ps1`), and integrity verifier (`Test-ReleaseIntegrity.ps1`).
 - `.github/workflows/`: Master CI quality gate workflow (`ci.yml`).
 - `audit-reports/`: Authoritative architectural, security, MCP, and release audit certifications.
-- `logs/` (Release Evidence Only):
+- `logs/` (Approved Frozen Release Evidence Logs — Exactly 7 Files):
   - `logs/test-run-evidence.json`
   - `logs/psscriptanalyzer-results.json`
   - `logs/mcp-verification-evidence.json`
   - `logs/release-integrity-evidence.json`
   - `logs/V2321_RELEASE_INTEGRITY_EVIDENCE.json`
   - `logs/V2322_RELEASE_INTEGRITY_EVIDENCE.json`
+  - `logs/V323_RELEASE_EVIDENCE.json`
 
 ---
 
@@ -74,6 +76,10 @@ Only the following files and directories are permitted into the clean staging en
 - **Nature:** Ephemeral telemetry emitted when `1-install-global.ps1` runs on a machine.
 - **Exclusion Rationale:** These logs contain local system timestamps, host file paths, and transient execution state unique to individual runs. Including them in distributable releases would leak workstation telemetry, cause non-deterministic package hashing, and violate supply chain hygiene.
 - **Handling:** Governed by root `.gitignore` pattern `logs/install-global-*.json`. Filtered out of release staging and strictly excluded from `SHA256SUMS.txt`.
+
+### 4.1.1 Dynamic Test Execution Logs vs. Release Manifest Concordance
+- **Nature:** When automated test harnesses (such as `Run-ScriptAnalyzer.ps1` or `Run-AdversarialTests.ps1`) are executed in the local development workspace, they emit real-time execution telemetry with dynamic UTC timestamps (e.g., in `logs/psscriptanalyzer-results.json` or `logs/pwsh7-adversarial-test-evidence.json`).
+- **Policy Contract:** The authoritative, immutable baseline for release verification is the frozen evidence captured inside `antigravity-setup-v2.1.3.2.4-master.zip` and hashed in `SHA256SUMS.txt`. Standalone development test runs in the local workspace must not be confused with release freeze artifacts. To restore bit-for-bit concordance between the workspace and the release manifest, workspace files must be validated against or restored from the certified release package.
 
 ### 4.2 Historical Backup Directories (`.backups/`)
 - **Count Identified in Forensic Audit:** Exactly 811 files across 6 baseline snapshots (`v2.0`, `v2.1`, `v2.1.1`, `v2.1.2`, `v2.1.3`, `v2.1.3.1`).

@@ -13,21 +13,23 @@
 
 ## 1. Executive Summary
 
-To guarantee that the dynamic consistency validator [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) operates as an unforgeable, fail-closed production quality gate, a rigorous suite of **30 discrete adversarial mutation tests** was developed and executed.
+To guarantee that the dynamic consistency validator [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) operates as an unforgeable, fail-closed production quality gate, a rigorous suite of **32 discrete adversarial mutation tests** was developed and executed.
 
-The mutation tests systematically tamper with release archives, manifests, telemetry logs, git provenance metadata, gate matrices, and defect registers in isolated temporary mock environments. Every injected corruption was successfully detected by the validator without false negatives.
+The mutation tests systematically tamper with release archives, manifests, packaging reports, static analysis logs, telemetry logs, git provenance metadata, gate matrices, and defect registers in isolated temporary mock environments. Every injected corruption was successfully detected by the validator without false negatives.
 
 **Key Metrics:**
-- **Total Mutation Tests:** `30`
-- **Passed Assertions:** `30 / 30` (100.0%)
+- **Total Mutation Tests:** `32`
+- **Passed Assertions:** `32 / 32` (100.0%)
 - **Failed Tests:** `0`
 - **Skipped Tests:** `0`
 - **Detection Rate:** `100.0%`
-- **Execution Time:** `84.0 seconds` on Windows PowerShell 5.1
+- **Dual Runtime Verification:**
+  - Windows PowerShell 5.1: `32 / 32 Passed` (`logs/ps51-adversarial-test-evidence.json`, 97.5s, exit code 0)
+  - PowerShell 7.4.6 Core: `32 / 32 Passed` (`logs/pwsh7-adversarial-test-evidence.json`, 65.9s, exit code 0)
 
 ---
 
-## 2. Attack Vector Coverage (Categories D1–D6)
+## 2. Attack Vector Coverage (Categories D1–D8)
 
 ### Category D1: Archive & Manifest Structural Mutations (11 Tests)
 1. **D1-01 (CRC32 Corruption):** Truncates and injects random bytes into release ZIP; detected via `ZipFile` stream CRC32 validation.
@@ -70,6 +72,12 @@ The mutation tests systematically tamper with release archives, manifests, telem
 
 ### Category D6: Version Synchronization (1 Test)
 1. **D6-01 (Version Divergence):** Sets VERSION to `3.0.0.0` while provenance has `2.1.3.2.4`; caught by equality check.
+
+### Category D7: Packaging Verification Report Defense (1 Test)
+1. **D7-01 (Stale Packaging Verification Report Tampering):** Modifies `FINAL-PACKAGING-VERIFICATION.json` with stale archive hash or incorrect byte size; caught by Pillar 8 Packaging Report validation.
+
+### Category D8: Static Analysis Error Tampering Defense (1 Test)
+1. **D8-01 (Non-Zero Static Analysis Error Injection):** Modifies `logs/psscriptanalyzer-results.json` to have `Summary.Errors = 1`; caught by Pillar 6 PSScriptAnalyzer zero mandatory errors assertion.
 
 ---
 

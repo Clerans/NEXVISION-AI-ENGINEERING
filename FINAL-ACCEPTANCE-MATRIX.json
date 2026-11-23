@@ -137,7 +137,7 @@
       "name": "Playwright MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 25 tools; tool schemas verified; live probe browser_tabs succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
+      "evidence": "Discovered 25 tools; 25/25 schemas verified (L4); 9 live functional probes passed (L5: browser_tabs, browser_snapshot, browser_evaluate, browser_resize, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_navigate, browser_close); 16 technical exemptions documented. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
       "notes": "Registered via npx @executeautomation/playwright-mcp-server."
     },
     {
@@ -145,7 +145,7 @@
       "name": "Context7 MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 2 tools (resolve-library-id, query-docs); live probe resolve-library-id succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
+      "evidence": "Discovered 2 tools (resolve-library-id, query-docs); 2/2 schemas verified (L4); 2/2 live functional probes passed (L5: resolve-library-id, query-docs). Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
       "notes": "Registered via npx ctx7@latest."
     },
     {
@@ -153,7 +153,7 @@
       "name": "Scrapling MCP Server Verification",
       "category": "MCP Protocol",
       "status": "PASS",
-      "evidence": "Discovered 17 tools; virtualenv executable verified; live probe list_sessions succeeded. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-AUDIT.md.",
+      "evidence": "Discovered 17 tools; virtualenv executable verified; 17/17 schemas verified (L4); 2 live functional probes passed (L5: list_sessions, close_session); 15 technical exemptions documented. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
       "notes": "Registered via python scrapling-mcp."
     },
     {

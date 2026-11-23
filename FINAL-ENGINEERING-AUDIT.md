@@ -23,12 +23,12 @@ Through systematic forensic reconciliation, packaging pipeline normalization, AS
 ### Key Certification Metrics:
 - **Mandatory Acceptance Gates:** 31 Evaluated: 30 Passed, 0 Accepted with Justification, 1 Blocked (Gate G22 pending owner PAT), 0 Failed (**96.8% Pass Rate** locally verified).
 - **Automated Regression Tests:** 87 Discovered, 87 Executed, 87 Passed, 0 Failed, 0 Skipped (**100% Pass Rate** across Pester 5/6 and Native runners).
-- **Adversarial Mutation Tests:** 30 Discovered, 30 Executed, 30 Passed, 0 Failed, 0 Skipped (**100% Pass Rate** across vectors D1–D7 in `tests/ConsistencyValidator.Tests.ps1`).
-- **Dynamic Cross-Document Consistency:** 52 Checks Discovered, 52 Executed, 52 Passed, 0 Failed (**100% Pass Rate** across both PS 5.1 and PS 7.4.6).
+- **Adversarial Mutation Tests:** 32 Discovered, 32 Executed, 32 Passed, 0 Failed, 0 Skipped (**100% Pass Rate** across vectors D1–D8 in `tests/ConsistencyValidator.Tests.ps1`).
+- **Dynamic Cross-Document Consistency:** 57 Checks Discovered, 57 Executed, 57 Passed, 0 Failed (**100% Pass Rate** across both PS 5.1 and PS 7.4.6).
 - **Dual Runtime Support:** Validated on Windows PowerShell 5.1 and modern PowerShell 7.4.6 Core (`pwsh.exe`) with active child-process binding (`(Get-Process -Id $PID).Path`).
 - **Continuous Integration (GitHub Actions):** Run `45027907902` recorded against baseline commit `326e07f345e4abcadb24d1923c4cf822f4a6b231`; all 5 matrix jobs completed with `conclusion: success`. Gate G22 is transparently marked BLOCKED for independent local validation due to private repository access constraints; manual owner verification script provided in `FINAL-CI-VERIFICATION.json`.
 - **Static Code Analysis (`PSScriptAnalyzer`):** 12 PowerShell scripts analyzed, 0 errors, 196 warnings (all 196 `PSAvoidUsingWriteHost`, justified UI presentation exemptions), 0 encoding violations (`PSUseBOMForUnicodeEncodedFile` 100% resolved), 0 unapproved verbs, 0 empty catch blocks. Certified in `FINAL-POWERSHELL-STATIC-ANALYSIS.md`.
-- **Model Context Protocol (MCP):** 3 servers operational, 44 tools cataloged across 6 verification levels, 3 live functional probes executed successfully (`browser_tabs`, `resolve-library-id`, `list_sessions`).
+- **Model Context Protocol (MCP):** 3 servers operational, 44 tools cataloged across 6 verification levels, 13 live functional probes executed successfully (Context7: 2/2, Playwright: 9/25, Scrapling: 2/17), 31 tools documented with explicit technical limitation rationales.
 - **Cryptographic Manifest (`SHA256SUMS.txt`):** 240 entries verified with 100% bit-for-bit integrity in both workspace and extracted sandbox.
 
 ---
@@ -45,10 +45,13 @@ Both Windows PowerShell 5.1 and PowerShell 7.4.6 Core execute the entire 87-test
 Child processes dynamically bind to the executing runtime using `(Get-Process -Id $PID).Path`, eliminating silent runtime switching.
 
 ### 2.3 Adversarial Mutation & Self-Healing Consistency Validation
-The dynamic consistency verifier (`tests/Test-DocumentConsistency.ps1`) verifies 52 empirical invariants spanning physical release archives, manifest entries, test evidence files, static analysis outputs, provenance records, and markdown documentation. The adversarial test suite (`tests/ConsistencyValidator.Tests.ps1`) executes 30 mutation attacks (D1–D7) against mock repositories, proving that any corruption, hash mismatch, missing file, duplicate gate ID, or version divergence fails closed with exit code 1.
+The dynamic consistency verifier (`tests/Test-DocumentConsistency.ps1`) verifies 57 empirical invariants spanning physical release archives, manifest entries, test evidence files, static analysis outputs, provenance records, packaging reports, and markdown documentation. The adversarial test suite (`tests/ConsistencyValidator.Tests.ps1`) executes 32 mutation attacks (D1–D8) against mock repositories, proving that any corruption, hash mismatch, missing file, duplicate gate ID, stale packaging report, or static analysis error fails closed with exit code 1.
 
 ### 2.4 Application Security & Filesystem Boundary Controls
 The toolkit strictly bans `Invoke-Expression` and alias `iex`, enforces discrete argument arrays for process invocations (`Invoke-SafeProcess`), implements NTFS directory junction defense (`Test-ReparsePointSafe`), protects drive roots and system directories, and guarantees atomic file writes via `[System.IO.File]::Replace`.
+
+### 2.5 Architectural Decision: Release Evidence Governance & Concordance
+Investigation into `logs/psscriptanalyzer-results.json` demonstrated that when automated static analysis or regression tests are run standalone in the working directory, real-time UTC timestamps update the file on disk. The frozen baseline in `antigravity-setup-v2.1.3.2.4-master.zip` represents the immutable certification artifact with exact manifest concordance (`472a3136658ee6ad1b53ae42649c2cdbd7a998f6622cb5497c313ec8483c732f`). Standalone test runs do not invalidate the certified release package. To restore local bit-for-bit parity, the workspace copy must remain identical to the frozen release package.
 
 ---
 

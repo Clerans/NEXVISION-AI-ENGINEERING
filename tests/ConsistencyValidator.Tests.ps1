@@ -144,7 +144,21 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             } | ConvertTo-Json -Depth 5
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-DEFECT-REGISTER.json') -Value $defectObj -Encoding utf8
 
-            # 11. Markdown docs
+            # 11. Packaging verification
+            $packObj = [ordered]@{
+                version = "2.1.3.2.4"
+                releaseArchive = [ordered]@{
+                    fileName = "antigravity-setup-v2.1.3.2.4-master.zip"
+                    sizeBytes = $zipSize
+                    sha256 = $zipHash
+                }
+                manifest = [ordered]@{
+                    entriesCount = 1
+                }
+            } | ConvertTo-Json -Depth 5
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-PACKAGING-VERIFICATION.json') -Value $packObj -Encoding utf8
+
+            # 12. Markdown docs
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-NOTES.md') -Value "# Release Notes`nHash: $zipHash" -Encoding utf8
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-INTEGRITY-REPORT.md') -Value "# Integrity Report`nHash: $zipHash" -Encoding utf8
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-CERTIFICATION-SIGNOFF.md') -Value "# Signoff`nVersion: 2.1.3.2.4`nHash: $zipHash" -Encoding utf8
@@ -663,6 +677,41 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
                 $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'declared version matches VERSION' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+
+    Context "Adversarial Packaging & Static Analysis Attacks (D6, D7)" {
+        It "Detects stale packaging verification report (size/hash mismatch)" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $pPath = Join-Path $mockDir 'FINAL-PACKAGING-VERIFICATION.json'
+                $data = Get-Content -LiteralPath $pPath -Raw | ConvertFrom-Json
+                $data.releaseArchive.sizeBytes = 497196
+                $data.releaseArchive.sha256 = "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93"
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $pPath -Encoding utf8
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Category -eq 'Packaging' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "Detects static analysis error count greater than zero" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $psaPath = Join-Path $mockDir 'logs\psscriptanalyzer-results.json'
+                $data = Get-Content -LiteralPath $psaPath -Raw | ConvertFrom-Json
+                $data.Summary.Errors = 1
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $psaPath -Encoding utf8
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'zero mandatory errors' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue

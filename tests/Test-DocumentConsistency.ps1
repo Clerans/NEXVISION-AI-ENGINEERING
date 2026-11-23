@@ -355,6 +355,23 @@ if (Test-Path -LiteralPath $provPath) {
     Assert-Check -Category "Provenance" -Name "FINAL-RELEASE-PROVENANCE.json exists" -Condition $false -FailureMessage "Missing $provPath"
 }
 
+# Validate Packaging Provenance (FINAL-PACKAGING-VERIFICATION.json)
+$packPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-PACKAGING-VERIFICATION.json"
+if (Test-Path -LiteralPath $packPath) {
+    $pack = Get-Content -LiteralPath $packPath -Raw | ConvertFrom-Json
+    Assert-Check -Category "Packaging" -Name "Packaging report version matches VERSION" -Condition ($pack.version -eq $versionDeclared) -FailureMessage "Packaging report version mismatch: $($pack.version) vs $versionDeclared"
+    $packArchiveCondition = if ($PreStage) { $true } else { $pack.releaseArchive.fileName -eq $archiveName }
+    Assert-Check -Category "Packaging" -Name "Packaging report archive filename matches physical archive" -Condition $packArchiveCondition -FailureMessage "Packaging report archive filename mismatch: $($pack.releaseArchive.fileName) vs $archiveName"
+    $packSizeCondition = if ($PreStage) { $true } else { $pack.releaseArchive.sizeBytes -eq $computedArchiveSize }
+    Assert-Check -Category "Packaging" -Name "Packaging report archive size matches physical computed size" -Condition $packSizeCondition -FailureMessage "Packaging report size mismatch: $($pack.releaseArchive.sizeBytes) vs $computedArchiveSize"
+    $packHashCondition = if ($PreStage) { $true } else { $pack.releaseArchive.sha256.ToLowerInvariant() -eq $computedArchiveHash }
+    Assert-Check -Category "Packaging" -Name "Packaging report archive hash matches physical computed hash" -Condition $packHashCondition -FailureMessage "Packaging report hash mismatch: $($pack.releaseArchive.sha256) vs $computedArchiveHash"
+    $packManifestCondition = if ($PreStage) { $true } else { $pack.manifest.entriesCount -eq $manifestEntries.Count }
+    Assert-Check -Category "Packaging" -Name "Packaging report manifest count matches manifest count" -Condition $packManifestCondition -FailureMessage "Packaging report manifest count mismatch: $($pack.manifest.entriesCount) vs $($manifestEntries.Count)"
+} else {
+    Assert-Check -Category "Packaging" -Name "FINAL-PACKAGING-VERIFICATION.json exists" -Condition $false -FailureMessage "Missing $packPath"
+}
+
 # Validate Acceptance Matrix, Individual Gate Statuses & Gate Evidences (Defects C1, C3)
 $matrixPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-ACCEPTANCE-MATRIX.json"
 if (Test-Path -LiteralPath $matrixPath) {

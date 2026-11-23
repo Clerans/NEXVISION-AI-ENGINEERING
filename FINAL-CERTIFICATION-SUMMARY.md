@@ -18,10 +18,10 @@
 | **Mandatory Acceptance Gates** | 31 Mandatory Gates | 30 Passed, 0 Failed, 1 Blocked (G22 pending owner PAT) | **30/31 PASS** |
 | **Regression Test Suite** | 87 Discovered Tests | 87 Executed, 87 Passed, 0 Failed, 0 Skipped | **100% PASS** |
 | **PowerShell Dual Runtime** | PS 5.1 & PS 7.4.6 Core | 87/87 Passed on both engines with active child process binding | **100% PASS** |
-| **Adversarial Mutation Tests** | 30 Mutation Vectors (D1–D7) | 30 Passed, 0 Failed, 0 Skipped against corrupted mock repos | **100% PASS** |
-| **Cross-Document Consistency** | 52 Dynamic Invariants | 52 Passed, 0 Failed across both PS 5.1 and PS 7.4.6 | **100% PASS** |
+| **Adversarial Mutation Tests** | 32 Mutation Vectors (D1–D8) | 32 Passed, 0 Failed, 0 Skipped against corrupted mock repos | **100% PASS** |
+| **Cross-Document Consistency** | 57 Dynamic Invariants | 57 Passed, 0 Failed across both PS 5.1 and PS 7.4.6 | **100% PASS** |
 | **Static Code Analysis** | PSScriptAnalyzer 1.25.0 | 12 Scripts: 0 Errors, 0 Rule Violations, 196 Justified UI Warnings | **PASS** |
-| **Model Context Protocol** | 3 MCP Servers | 44 Tools Discovered, 44 Schema Validated, 3 Live Probes Passed | **PASS** |
+| **Model Context Protocol** | 3 MCP Servers | 44 Tools Discovered, 44 Schema Validated (L4), 13 Live Probes Passed (L5), 31 Documented | **PASS** |
 | **Security & Path Hardening** | AST & Filesystem Defense | 0 AST Violations (`iex` ban), 0 Secrets Leaked, Traversal Blocked | **PASS** |
 | **Release Determinism** | Sandboxed Extraction | 240/240 Payload Files Matched (100% bit-for-bit, 0 unmanifested) | **PASS** |
 | **Continuous Integration** | GitHub Actions Run 45027907902 | 5/5 Matrix Jobs Recorded (G22 Blocked pending private repo auth) | **BLOCKED (G22)** |
@@ -90,12 +90,12 @@ Static analysis via `PSScriptAnalyzer 1.25.0` was executed across all 12 PowerSh
 
 ## 5. Model Context Protocol (MCP) Multi-Server Audit
 
-| Server Name | Transport | Discovered | Schema Validated | Live Probed | Blocked | Probe Tool & Result |
+| Server Name | Transport | Discovered | Schema Validated | Live Probed | Exemptions Documented | Probe Highlights |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **playwright** | `stdio` | 25 | 25 | 1 | 0 | `browser_tabs` — **PASS** (HTTP 200 / Valid Tab List) |
-| **context7** | `stdio` | 2 | 2 | 1 | 0 | `resolve-library-id` — **PASS** (Resolved ID / Valid Output) |
-| **ScraplingServer** | `stdio` | 17 | 17 | 1 | 0 | `list_sessions` — **PASS** (Session Array Emitted) |
-| **TOTAL** | — | **44** | **44** | **3** | **0** | **100% Schema Validated, 3/3 Probes Passed** |
+| **playwright** | `stdio` | 25 | 25 | 9 | 16 | `browser_tabs`, `browser_snapshot`, `browser_evaluate`, etc. — **PASS** |
+| **context7** | `stdio` | 2 | 2 | 2 | 0 | `resolve-library-id`, `query-docs` — **PASS** (100% live verified) |
+| **ScraplingServer** | `stdio` | 17 | 17 | 2 | 15 | `list_sessions`, `close_session` — **PASS** (Session lifecycle verified) |
+| **TOTAL** | — | **44** | **44** | **13** | **31** | **100% Schema Validated, 13 Live Probes Passed** |
 
 - **Security Governance:** Chromium sub-process sandboxing protects host OS against `browser_run_code_unsafe`.
 - **Protocol Handshake:** Validated against JSON-RPC 2.0 protocol version `2024-11-05`.
@@ -123,9 +123,10 @@ All authoritative certification deliverables have been produced, synchronized, a
 3. [`FINAL-ACCEPTANCE-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ACCEPTANCE-MATRIX.json) — Machine-readable acceptance matrix
 4. [`FINAL-ENGINEERING-AUDIT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ENGINEERING-AUDIT.md) — Forensic audit and architectural review
 5. [`FINAL-LIFECYCLE-VERIFICATION.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-LIFECYCLE-VERIFICATION.md) — Project application, idempotency, and rollback audit
-6. [`FINAL-ADVERSARIAL-TEST-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ADVERSARIAL-TEST-REPORT.md) — 30 adversarial mutation tests audit
-7. [`FINAL-ADVERSARIAL-TEST-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ADVERSARIAL-TEST-MATRIX.json) — Structured D1–D7 mutation matrix
-8. [`FINAL-RELEASE-DECISION.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-DECISION.md) — Formal version progression decision record
+6. [`FINAL-ADVERSARIAL-TEST-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ADVERSARIAL-TEST-REPORT.md) — 32 adversarial mutation tests audit
+7. [`FINAL-ADVERSARIAL-TEST-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ADVERSARIAL-TEST-MATRIX.json) — Structured D1–D8 mutation matrix
+8. [`FINAL-PACKAGING-VERIFICATION.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-PACKAGING-VERIFICATION.json) — 13-stage deterministic packaging verification report
+9. [`FINAL-RELEASE-DECISION.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-RELEASE-DECISION.md) — Formal version progression decision record
 9. [`FINAL-TEST-REPORT.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-REPORT.md) — Dual-runtime regression test report (87/87 tests passed)
 10. [`FINAL-TEST-RESULTS.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-TEST-RESULTS.json) — Non-null test execution telemetry
 11. [`FINAL-POWERSHELL-STATIC-ANALYSIS.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-POWERSHELL-STATIC-ANALYSIS.md) — Static analysis certification (0 errors, 196 warnings)

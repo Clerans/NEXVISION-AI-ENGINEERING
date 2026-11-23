@@ -2,8 +2,8 @@
   "testHarness": "tests/ConsistencyValidator.Tests.ps1",
   "validatorUnderInspection": "tests/Test-DocumentConsistency.ps1",
   "timestamp": "2026-11-22T23:55:00+05:30",
-  "totalAdversarialTests": 30,
-  "passed": 30,
+  "totalAdversarialTests": 32,
+  "passed": 32,
   "failed": 0,
   "skipped": 0,
   "detectionRate": "100.0%",
@@ -72,6 +72,20 @@
       "testCount": 1,
       "tests": [
         { "id": "D6-01", "name": "Declared Version Divergence", "target": "VERSION vs FINAL-RELEASE-PROVENANCE.json", "detectionVector": "Version equality assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D7: Packaging Verification Report Defense",
+      "testCount": 1,
+      "tests": [
+        { "id": "D7-01", "name": "Stale Packaging Verification Report Tampering", "target": "FINAL-PACKAGING-VERIFICATION.json", "detectionVector": "Pillar 8 Packaging report size and hash concordance", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D8: Static Analysis Error Tampering Defense",
+      "testCount": 1,
+      "tests": [
+        { "id": "D8-01", "name": "Non-Zero Static Analysis Error Injection", "target": "logs/psscriptanalyzer-results.json", "detectionVector": "Pillar 6 PSScriptAnalyzer Errors == 0 assertion", "result": "PASS" }
       ]
     }
   ]
