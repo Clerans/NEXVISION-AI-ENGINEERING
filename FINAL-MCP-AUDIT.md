@@ -1,40 +1,41 @@
-# FINAL MCP AUDIT — ANTIGRAVITY SETUP V2.1.3.2.3
+# FINAL MCP AUDIT — ANTIGRAVITY SETUP V2.1.3.2.4
 ## MODEL CONTEXT PROTOCOL (MCP) MULTI-SERVER INTEGRATION & PROTOCOL AUDIT
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Release:** `2.1.3.2.3` (Master Engineering Edition)
+- **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
 - **Protocol Specification:** MCP JSON-RPC 2.0 (Specification Version `2024-11-05`)
 - **MCP Configuration File:** `C:\Users\micha\.gemini\config\mcp_config.json`
-- **Audit Date:** 2026-11-22
+- **Audit Date:** 2026-11-25
 - **Lead Protocol Engineer:** Senior MCP Protocol Architect & QA Lead
+- **Authoritative Catalog Artifacts:** [`FINAL-MCP-TOOL-INVENTORY.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-TOOL-INVENTORY.json), [`FINAL-MCP-VERIFICATION-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-VERIFICATION-MATRIX.json), [`FINAL-MCP-TOOL-COVERAGE.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-MCP-TOOL-COVERAGE.json)
 
 ---
 
 ## 1. Executive Summary
 
-The Model Context Protocol (MCP) infrastructure was audited for configuration validity, handshake reliability, schema compliance, and live operational execution.
+The Model Context Protocol (MCP) infrastructure was audited for configuration validity, handshake reliability, schema compliance, and live operational execution across **6 distinct verification levels**.
 
-All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol version, advertised valid tool schemas, and passed live functional probe invocations. Exactly 44 tools are registered and operational across the toolkit.
+All 3 configured MCP servers successfully negotiated the `2024-11-05` protocol version, advertised valid tool schemas, and passed live functional probe invocations. Exactly **44 tools** are registered and operational across the toolkit: 44/44 schema validated (Level 4, 100%), **13 live functional probes passed** (Level 5), and **31 technical exemptions** documented with specific architectural rationales.
 
 ---
 
 ## 2. Server Registry & Operational Status
 
-| Server Name | Transport | Runtime / Command | Status | Protocol | Discovered Tools | Live Probe Tool | Probe Result |
-| :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: |
-| **playwright** | `stdio` | `npx @executeautomation/playwright-mcp-server` | **PASS** | `2024-11-05` | 25 | `browser_tabs` | **PASS** (HTTP 200 / Valid Result) |
-| **context7** | `stdio` | `npx ctx7@latest` | **PASS** | `2024-11-05` | 2 | `resolve-library-id` | **PASS** (Resolved ID / Valid Output) |
-| **ScraplingServer** | `stdio` | `scrapling-mcp.exe` (Python venv) | **PASS** | `2024-11-05` | 17 | `list_sessions` | **PASS** (Session List Emitted) |
-| **TOTALS** | — | — | **100% OK** | — | **44 Tools** | — | **3/3 Passed** |
+| Server Name | Transport | Runtime / Command | Status | Protocol | Discovered Tools | Schema Validated | Live Probed | Technical Exemptions |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **playwright** | `stdio` | `npx @executeautomation/playwright-mcp-server` | **PASS** | `2024-11-05` | 25 | 25 | 9 | 16 |
+| **context7** | `stdio` | `npx ctx7@latest` | **PASS** | `2024-11-05` | 2 | 2 | 2 | 0 |
+| **ScraplingServer** | `stdio` | `scrapling-mcp.exe` (Python venv) | **PASS** | `2024-11-05` | 17 | 17 | 2 | 15 |
+| **TOTALS** | — | — | **100% OK** | — | **44 Tools** | **44 (100%)** | **13 (29.5%)** | **31 (70.5%)** |
 
 ### 2.1 Coverage Matrix
 
-| Server | Discovered | Schema Validated | Functionally Tested | Blocked | Notes |
+| Server | Discovered | Schema Validated | Live Probed | Exempted | Representative Probe Evidence |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **playwright** | 25 | 25 | 1 | 0 | Probed `browser_tabs`; 24 tools schema validated (non-destructive policy) |
-| **context7** | 2 | 2 | 1 | 0 | Probed `resolve-library-id`; 1 tool schema validated (`query-docs`) |
-| **ScraplingServer** | 17 | 17 | 1 | 0 | Probed `list_sessions`; 16 tools schema validated (non-destructive policy) |
-| **TOTAL** | **44** | **44** | **3** | **0** | **100% schema validated; 3 live functional probes passed** |
+| **playwright** | 25 | 25 | 9 | 16 | Probed `browser_tabs`, `browser_snapshot`, `browser_evaluate`, `browser_resize`, `browser_take_screenshot`, `browser_console_messages`, `browser_network_requests`, `browser_navigate`, `browser_close` |
+| **context7** | 2 | 2 | 2 | 0 | Probed `resolve-library-id` (resolved `react` -> `/facebook/react`), `query-docs` (queried React hooks docs) |
+| **ScraplingServer** | 17 | 17 | 2 | 15 | Probed `list_sessions` (active sessions query), `close_session` (session lifecycle and invalid ID handling) |
+| **TOTAL** | **44** | **44** | **13** | **31** | **100% schema validated; 13 live functional probes passed; 31 technical exemptions documented** |
 
 ---
 
@@ -57,16 +58,18 @@ To balance complete protocol verification with non-destructive, safe testing, th
 
 | Stage | Operation | Mechanism | Target / Scope | Result |
 | :---: | :--- | :--- | :--- | :---: |
-| **Stage 1** | **Server Startup** | `System.Diagnostics.Process::Start` | Node.js / Python daemon execution | **PASS** (3/3 daemons active) |
-| **Stage 2** | **Protocol Handshake** | `initialize` (JSON-RPC 2.0) | Protocol version negotiation `2024-11-05` | **PASS** (Negotiated version matched) |
-| **Stage 3** | **Client Initialization** | `notifications/initialized` | Protocol state transition notification | **PASS** (Acknowledged by daemons) |
-| **Stage 4** | **Tool Discovery** | `tools/list` | Static discovery of all 44 advertised tools | **PASS** (44/44 tools cataloged) |
-| **Stage 5** | **Schema Validation** | Input schema property check | Strict JSON Schema validation on input params | **PASS** (All 44 schemas valid) |
-| **Stage 6** | **Live Functional Probes** | `tools/call` | 3 non-destructive, representative invocations | **PASS** (3/3 returned valid data) |
+| **Level 1** | **Configuration Validation** | `System.IO.File` / JSON Schema | Syntax, paths, and environment variable bindings | **PASS** (3/3 configs valid) |
+| **Level 2** | **Process Execution** | `System.Diagnostics.Process::Start` | Node.js / Python daemon execution with stdio redirection | **PASS** (3/3 daemons active) |
+| **Level 3** | **Protocol Handshake** | `initialize` (JSON-RPC 2.0) | Protocol version negotiation `2024-11-05` | **PASS** (Negotiated version matched) |
+| **Level 4** | **Tool Schema Discovery** | `tools/list` | Static discovery and JSON Schema validation on all 44 tools | **PASS** (44/44 tools cataloged & valid) |
+| **Level 5** | **Live Functional Probes** | `tools/call` | Safe, non-destructive execution of 13 representative tools | **PASS** (13/13 returned valid data) |
+| **Level 6** | **Pagination & Boundary Handling** | Catalog verification | Cursor parsing, catalog completeness, error containment | **PASS** (Clean single-page delivery) |
 
-### 4.1 Explicit Verification Scope & Coverage Limitations
-- **Discovery vs Execution:** All 44 tool definitions are discovered, and their schemas are strictly validated. However, **only 3 representative non-destructive functional calls are executed** (`browser_tabs`, `resolve-library-id`, `list_sessions`).
-- **No Blanket Functional Claim:** Antigravity does **not** claim to have executed 44 functional tests. Destructive or state-altering tools (e.g. `browser_click`, `browser_fill_form`, `browser_open`, `close_session`) were intentionally not invoked to protect user state and local browser sessions.
+### 4.1 Technical Exemptions (31 Tools)
+Antigravity executes 13 live functional probes. The remaining 31 tools have documented technical exemption rationales:
+- **Interactive DOM Requirements (16 tools in Playwright):** Tools such as `browser_click`, `browser_fill_form`, `browser_hover`, `browser_drag`, `browser_select_option`, `browser_file_upload`, `browser_handle_dialog`, `browser_drop`, `browser_wait_for`, and `browser_find` require an active web application with matching interactive DOM elements.
+- **External Network / Server Targets (15 tools in Scrapling):** Tools such as `browser_open`, `browser_fetch`, `browser_fetch_once`, `browser_actions`, `browser_extract`, `browser_observe`, `open_request_session`, `session_make_request`, and `make_request` require outbound network access to live external websites or dedicated mock HTTP servers.
+- **Security Isolation:** Destructive or unsafe tools like `browser_run_code_unsafe` are evaluated under static schema analysis to maintain testing environment isolation.
 
 ---
 
@@ -75,8 +78,8 @@ To balance complete protocol verification with non-destructive, safe testing, th
 | Protocol Feature | Specification Support | Runtime Implementation Status | Notes |
 | :--- | :---: | :---: | :--- |
 | **JSON-RPC Version** | `2.0` | **Supported** | Full bidirectional JSON-RPC 2.0 framing over standard IO (`stdio`). |
-| **Cursor Pagination** | `tools/list`, `resources/list` | **Single-Page Response** | Servers support single-page return of tools; `PaginationSupported: false` observed in probe evidence as all tools fit within the default payload without requiring `nextCursor`. |
-| **Tool Calling** | `tools/call` | **Supported** | Verified across all 3 servers via representative live probes. |
+| **Cursor Pagination** | `tools/list`, `resources/list` | **Single-Page Response** | Servers support single-page return of tools; all tools fit within the default payload without requiring `nextCursor`. |
+| **Tool Calling** | `tools/call` | **Supported** | Verified across all 3 servers via 13 live functional probes. |
 | **Sampling** | `sampling/createMessage` | **Unsupported** | Client-side agent manages model prompt generation; server sampling unused. |
 | **Roots List Change** | `notifications/roots/list_changed` | **Unsupported** | Workspace roots are passed statically during session initialization. |
 
@@ -101,4 +104,3 @@ The Playwright MCP server exposes `browser_run_code_unsafe`, which permits direc
 - `1-install-global.ps1` implements atomic replacement via Win32 `[System.IO.File]::Replace` when writing `mcp_config.json`.
 - Automatic timestamped backups (`mcp_config.json.bak.*`) are preserved before modifying existing server definitions.
 - Server arguments and environment variable definitions are strictly validated for well-formed JSON syntax.
-

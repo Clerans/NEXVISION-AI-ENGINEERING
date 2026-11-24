@@ -18,14 +18,14 @@
 | **Mandatory Acceptance Gates** | 31 Mandatory Gates | 30 Passed, 0 Failed, 1 Blocked (G22 pending owner PAT) | **30/31 PASS** |
 | **Regression Test Suite** | 87 Discovered Tests | 87 Executed, 87 Passed, 0 Failed, 0 Skipped | **100% PASS** |
 | **PowerShell Dual Runtime** | PS 5.1 & PS 7.4.6 Core | 87/87 Passed on both engines with active child process binding | **100% PASS** |
-| **Adversarial Mutation Tests** | 32 Mutation Vectors (D1–D8) | 32 Passed, 0 Failed, 0 Skipped against corrupted mock repos | **100% PASS** |
-| **Cross-Document Consistency** | 57 Dynamic Invariants | 57 Passed, 0 Failed across both PS 5.1 and PS 7.4.6 | **100% PASS** |
+| **Adversarial Mutation Tests** | 36 Mutation Vectors (D1–D8) | 36 Passed, 0 Failed, 0 Skipped against corrupted mock repos | **100% PASS** |
+| **Cross-Document Consistency** | 74 Dynamic Invariants | 74 Passed, 0 Failed across both PS 5.1 and PS 7.4.6 | **100% PASS** |
 | **Static Code Analysis** | PSScriptAnalyzer 1.25.0 | 12 Scripts: 0 Errors, 0 Rule Violations, 196 Justified UI Warnings | **PASS** |
 | **Model Context Protocol** | 3 MCP Servers | 44 Tools Discovered, 44 Schema Validated (L4), 13 Live Probes Passed (L5), 31 Documented | **PASS** |
 | **Security & Path Hardening** | AST & Filesystem Defense | 0 AST Violations (`iex` ban), 0 Secrets Leaked, Traversal Blocked | **PASS** |
 | **Release Determinism** | Sandboxed Extraction | 240/240 Payload Files Matched (100% bit-for-bit, 0 unmanifested) | **PASS** |
 | **Continuous Integration** | GitHub Actions (Gate G22) | Historical run 45027907902 recorded on 326e07f; Gate G22 BLOCKED for 4945134 pending owner PAT | **BLOCKED (G22)** |
-| **Defect Remediation** | Defects F-01 to F-17, C1–C7, D1–D7 | 100% Identified Defects Remediated & Closed | **100% CLOSED** |
+| **Defect Remediation** | 36 Defects (F-01 to F-21, C-01 to C-07, D-01 to D-08) | 100% Identified Defects Remediated & Closed | **100% CLOSED** |
 
 ---
 

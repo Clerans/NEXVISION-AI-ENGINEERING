@@ -539,6 +539,91 @@ if (Test-Path -LiteralPath $signoffPath) {
     Assert-Check -Category "Markdown" -Name "Signoff references declared version and archive hash" -Condition $signoffCondition -FailureMessage "Missing version or hash in signoff"
 }
 
+# --- Pillar 11: Defect Register Governance (Extended) ---
+if (Test-Path -LiteralPath $defectPath) {
+    $dr = Get-Content -LiteralPath $defectPath -Raw | ConvertFrom-Json
+    $drVersion = if ($dr.PSObject.Properties['version']) { $dr.version } else { '' }
+    Assert-Check -Category "DefectGov" -Name "Defect register version matches VERSION" -Condition ($drVersion -eq $versionDeclared) -FailureMessage "Defect register version '$drVersion' != VERSION '$versionDeclared'"
+
+    $drArrayCount = if ($dr.PSObject.Properties['defects'] -and $dr.defects) { @($dr.defects).Count } else { 0 }
+    $drSummaryTotal = if ($dr.summary.totalDefects) { $dr.summary.totalDefects } else { 0 }
+    Assert-Check -Category "DefectGov" -Name "Defect register array count matches summary totalDefects" -Condition ($drArrayCount -eq $drSummaryTotal -and $drArrayCount -gt 0) -FailureMessage "Array count $drArrayCount != summary totalDefects $drSummaryTotal"
+}
+
+# --- Pillar 12: MCP 3-Document Parity ---
+$mcpInvPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-MCP-TOOL-INVENTORY.json"
+$mcpMatPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-MCP-VERIFICATION-MATRIX.json"
+$mcpCovPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-MCP-TOOL-COVERAGE.json"
+
+$mcpInvExists = Test-Path -LiteralPath $mcpInvPath
+$mcpMatExists = Test-Path -LiteralPath $mcpMatPath
+$mcpCovExists = Test-Path -LiteralPath $mcpCovPath
+
+Assert-Check -Category "MCPParity" -Name "MCP TOOL-INVENTORY.json exists" -Condition $mcpInvExists -FailureMessage "Missing $mcpInvPath"
+Assert-Check -Category "MCPParity" -Name "MCP VERIFICATION-MATRIX.json exists" -Condition $mcpMatExists -FailureMessage "Missing $mcpMatPath"
+Assert-Check -Category "MCPParity" -Name "MCP TOOL-COVERAGE.json exists" -Condition $mcpCovExists -FailureMessage "Missing $mcpCovPath"
+
+if ($mcpInvExists -and $mcpMatExists -and $mcpCovExists) {
+    $mcpInv = Get-Content -LiteralPath $mcpInvPath -Raw | ConvertFrom-Json
+    $mcpMat = Get-Content -LiteralPath $mcpMatPath -Raw | ConvertFrom-Json
+    $mcpCov = Get-Content -LiteralPath $mcpCovPath -Raw | ConvertFrom-Json
+
+    $invTotal = if ($mcpInv.PSObject.Properties['totalTools']) { $mcpInv.totalTools } else { 0 }
+    $matTotal = if ($mcpMat.summary.PSObject.Properties['totalTools']) { $mcpMat.summary.totalTools } else { 0 }
+    $covDiscovered = if ($mcpCov.AuditSummary.PSObject.Properties['TotalToolsDiscovered']) { $mcpCov.AuditSummary.TotalToolsDiscovered } else { 0 }
+
+    Assert-Check -Category "MCPParity" -Name "MCP totalTools consistent across INVENTORY ($invTotal), MATRIX ($matTotal), COVERAGE ($covDiscovered)" -Condition ($invTotal -eq $matTotal -and $matTotal -eq $covDiscovered -and $invTotal -gt 0) -FailureMessage "MCP totalTools mismatch: INV=$invTotal, MAT=$matTotal, COV=$covDiscovered"
+
+    $matLiveProbed = if ($mcpMat.summary.PSObject.Properties['liveFunctionalProbesPassed']) { $mcpMat.summary.liveFunctionalProbesPassed } else { 0 }
+    $covLiveProbed = if ($mcpCov.AuditSummary.PSObject.Properties['TotalToolsLiveProbed']) { $mcpCov.AuditSummary.TotalToolsLiveProbed } else { 0 }
+    Assert-Check -Category "MCPParity" -Name "MCP liveProbed count consistent: MATRIX ($matLiveProbed) == COVERAGE ($covLiveProbed)" -Condition ($matLiveProbed -eq $covLiveProbed -and $matLiveProbed -gt 0) -FailureMessage "MCP liveProbed mismatch: MAT=$matLiveProbed, COV=$covLiveProbed"
+
+    $matExemptions = if ($mcpMat.summary.PSObject.Properties['technicalExemptionCount']) { $mcpMat.summary.technicalExemptionCount } else { 0 }
+    $covSchemaOnly = if ($mcpCov.AuditSummary.PSObject.Properties['TotalToolsSchemaOnly']) { $mcpCov.AuditSummary.TotalToolsSchemaOnly } else { 0 }
+    Assert-Check -Category "MCPParity" -Name "MCP exemptions consistent: MATRIX ($matExemptions) == COVERAGE ($covSchemaOnly)" -Condition ($matExemptions -eq $covSchemaOnly) -FailureMessage "MCP exemptions mismatch: MAT=$matExemptions, COV=$covSchemaOnly"
+
+    Assert-Check -Category "MCPParity" -Name "MCP liveProbed + exemptions == totalTools" -Condition ($matLiveProbed + $matExemptions -eq $matTotal) -FailureMessage "MCP arithmetic: $matLiveProbed + $matExemptions != $matTotal"
+}
+
+# --- Pillar 13: Secondary Deliverable Version Governance ---
+$secondaryFiles = @(
+    @{ Path = "FINAL-POWERSHELL-STATIC-ANALYSIS.json"; VersionField = "ReportVersion" },
+    @{ Path = "FINAL-DEPENDENCY-INVENTORY.json"; VersionField = "version" },
+    @{ Path = "FINAL-RELEASE-INVENTORY.json"; VersionField = "version" },
+    @{ Path = "FINAL-TEST-REPORT.json"; VersionField = "ReportVersion" },
+    @{ Path = "FINAL-FILE-INVENTORY.json"; VersionField = "version" },
+    @{ Path = "FINAL-DEFECT-REGISTER.json"; VersionField = "version" }
+)
+
+foreach ($sf in $secondaryFiles) {
+    $sfPath = Join-Path -Path $WorkspaceRoot -ChildPath $sf.Path
+    $sfName = $sf.Path
+    if (Test-Path -LiteralPath $sfPath) {
+        $sfData = Get-Content -LiteralPath $sfPath -Raw | ConvertFrom-Json
+        $sfVersion = ''
+        if ($sfData.PSObject.Properties[$sf.VersionField]) {
+            $sfVersion = $sfData.($sf.VersionField)
+        }
+        Assert-Check -Category "SecondaryVer" -Name "$sfName version ($($sf.VersionField)) matches VERSION" -Condition ($sfVersion -eq $versionDeclared) -FailureMessage "$sfName version '$sfVersion' != '$versionDeclared'"
+    } else {
+        Assert-Check -Category "SecondaryVer" -Name "$sfName exists" -Condition $false -FailureMessage "Missing $sfPath"
+    }
+}
+
+# --- Pillar 14: Release Inventory Archive Concordance ---
+$relInvPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-RELEASE-INVENTORY.json"
+if ((Test-Path -LiteralPath $relInvPath) -and -not $PreStage) {
+    $relInv = Get-Content -LiteralPath $relInvPath -Raw | ConvertFrom-Json
+    $relInvArchiveHash = ''
+    $relInvArchiveSize = 0
+    if ($relInv.PSObject.Properties['releaseArchive']) {
+        if ($relInv.releaseArchive.PSObject.Properties['sha256']) { $relInvArchiveHash = $relInv.releaseArchive.sha256.ToLowerInvariant() }
+        if ($relInv.releaseArchive.PSObject.Properties['sizeBytes']) { $relInvArchiveSize = $relInv.releaseArchive.sizeBytes }
+    }
+    Assert-Check -Category "ReleaseInv" -Name "RELEASE-INVENTORY archive hash matches physical archive" -Condition ($relInvArchiveHash -eq $computedArchiveHash) -FailureMessage "RELEASE-INVENTORY hash '$relInvArchiveHash' != computed '$computedArchiveHash'"
+    Assert-Check -Category "ReleaseInv" -Name "RELEASE-INVENTORY archive size matches physical archive" -Condition ($relInvArchiveSize -eq $computedArchiveSize) -FailureMessage "RELEASE-INVENTORY size $relInvArchiveSize != computed $computedArchiveSize"
+}
+
 # --- Output Machine-Readable Telemetry ---
 $outputReport = [ordered]@{
     Harness = "Test-DocumentConsistency.ps1"

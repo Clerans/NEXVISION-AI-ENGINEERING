@@ -1,9 +1,9 @@
-﻿# FINAL FILE INVENTORY — ANTIGRAVITY SETUP V2.1.3.2.3
+# FINAL FILE INVENTORY — ANTIGRAVITY SETUP V2.1.3.2.4
 ## COMPLETE FORENSIC FILE INVENTORY & CLASSIFICATION REGISTRY
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Version:** 2.1.3.2.3 (Master Engineering Edition)
-- **Audit Date:** 2026-11-22
+- **Target Version:** 2.1.3.2.4 (Master Engineering Edition)
+- **Audit Date:** 2026-11-25
 - **Lead Auditor:** Independent Technical Auditor & Release Engineer
 - **Total Files Inventoried:** 1507
 - **Release Manifest (SHA256SUMS.txt) Status:** 240/240 Matched (100% Bit-for-Bit Concordance)
@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary & Inventory Classification
 
-Every file in the repository workspace has been inventoried, SHA-256 hashed, classified into Categories A through H in accordance with RELEASE-INVENTORY-POLICY.md, and reconciled against the release package ntigravity-setup-v2.1.3.2.3-master.zip.
+Every file in the repository workspace has been inventoried, SHA-256 hashed, classified into Categories A through H in accordance with RELEASE-INVENTORY-POLICY.md, and reconciled against the release package antigravity-setup-v2.1.3.2.4-master.zip.
 
 | Category | Classification Description | Tracked in Git | In SHA256SUMS.txt | In Release ZIP | Count |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -33,7 +33,7 @@ Every file in the repository workspace has been inventoried, SHA-256 hashed, cla
 
 ## 2. Release-Track Allowlist Inventory (The 240 Distributable Payload Files)
 
-These 240 files constitute the exact distributable payload packaged into ntigravity-setup-v2.1.3.2.3-master.zip and verified by SHA256SUMS.txt.
+These 240 files constitute the exact distributable payload packaged into antigravity-setup-v2.1.3.2.4-master.zip and verified by SHA256SUMS.txt.
 
 ### 2.1 Category A: Core Root Files (14 Files)
 

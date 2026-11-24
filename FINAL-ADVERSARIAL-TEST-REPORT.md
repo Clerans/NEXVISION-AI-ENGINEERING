@@ -5,7 +5,7 @@
 - **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
 - **Harness:** [`tests/ConsistencyValidator.Tests.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/ConsistencyValidator.Tests.ps1)
 - **Target Validator:** [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1)
-- **Date:** 2026-11-22
+- **Date:** 2026-11-25
 - **Lead QA Engineer:** QA Automation Architect & Application Security Engineer
 - **Test Evidence:** [`FINAL-ADVERSARIAL-TEST-MATRIX.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-ADVERSARIAL-TEST-MATRIX.json)
 
@@ -13,19 +13,19 @@
 
 ## 1. Executive Summary
 
-To guarantee that the dynamic consistency validator [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) operates as an unforgeable, fail-closed production quality gate, a rigorous suite of **32 discrete adversarial mutation tests** was developed and executed.
+To guarantee that the dynamic consistency validator [`tests/Test-DocumentConsistency.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Test-DocumentConsistency.ps1) operates as an unforgeable, fail-closed production quality gate, a rigorous suite of **36 discrete adversarial mutation tests** was developed and executed.
 
-The mutation tests systematically tamper with release archives, manifests, packaging reports, static analysis logs, telemetry logs, git provenance metadata, gate matrices, and defect registers in isolated temporary mock environments. Every injected corruption was successfully detected by the validator without false negatives.
+The mutation tests systematically tamper with release archives, manifests, packaging reports, static analysis logs, telemetry logs, git provenance metadata, gate matrices, MCP parity registries, release inventories, and defect registers in isolated temporary mock environments. Every injected corruption was successfully detected by the validator without false negatives.
 
 **Key Metrics:**
-- **Total Mutation Tests:** `32`
-- **Passed Assertions:** `32 / 32` (100.0%)
+- **Total Mutation Tests:** `36`
+- **Passed Assertions:** `36 / 36` (100.0%)
 - **Failed Tests:** `0`
 - **Skipped Tests:** `0`
 - **Detection Rate:** `100.0%`
 - **Dual Runtime Verification:**
-  - Windows PowerShell 5.1: `32 / 32 Passed` (`logs/ps51-adversarial-test-evidence.json`, 97.5s, exit code 0)
-  - PowerShell 7.4.6 Core: `32 / 32 Passed` (`logs/pwsh7-adversarial-test-evidence.json`, 91.52s, exit code 0)
+  - Windows PowerShell 5.1: `36 / 36 Passed` (`logs/ps51-adversarial-test-evidence.json`, 127.56s, exit code 0)
+  - PowerShell 7.4.6 Core: `36 / 36 Passed` (`logs/pwsh7-adversarial-test-evidence.json`, 121.18s, exit code 0)
 
 ---
 
@@ -76,8 +76,12 @@ The mutation tests systematically tamper with release archives, manifests, packa
 ### Category D7: Packaging Verification Report Defense (1 Test)
 1. **D7-01 (Stale Packaging Verification Report Tampering):** Modifies `FINAL-PACKAGING-VERIFICATION.json` with stale archive hash or incorrect byte size; caught by Pillar 8 Packaging Report validation.
 
-### Category D8: Static Analysis Error Tampering Defense (1 Test)
-1. **D8-01 (Non-Zero Static Analysis Error Injection):** Modifies `logs/psscriptanalyzer-results.json` to have `Summary.Errors = 1`; caught by Pillar 6 PSScriptAnalyzer zero mandatory errors assertion.
+### Category D8: Static Analysis, MCP Parity, Defect Governance & Inventory Defenses (5 Tests)
+1. **D8-01 (Non-Zero Static Analysis Error Injection):** Modifies `logs/psscriptanalyzer-results.json` to have `Summary.Errors = 1`; caught by Pillar 7 PSScriptAnalyzer zero mandatory errors assertion.
+2. **ADV-33 (MCP `liveProbed` Count Tampering):** Alters `TotalToolsLiveProbed` in `FINAL-MCP-TOOL-COVERAGE.json` from `13` to `5`; caught by Pillar 12 MCP parity check.
+3. **ADV-34 (Defect Register Version Divergence):** Sets `FINAL-DEFECT-REGISTER.json` version to `3.0.0`; caught by Pillar 11 version governance check.
+4. **ADV-35 (Defect Register Array vs Summary Mismatch):** Sets `summary.totalDefects = 99` while array has 1 entry; caught by Pillar 11 array count check.
+5. **ADV-36 (Stale Release Archive Hash in Inventory):** Injects V2.1.3.2.3 hash/size into `FINAL-RELEASE-INVENTORY.json`; caught by Pillar 14 release inventory concordance check.
 
 ---
 

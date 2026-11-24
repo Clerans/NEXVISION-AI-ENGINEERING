@@ -147,7 +147,7 @@ Write-Host "   Saved To:   $OutputFile" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
 
 if ($exitCode -eq 0) {
-    Write-Host ">>> ALL 30 ADVERSARIAL MUTATION TESTS PASSED <<<`n" -ForegroundColor Green
+    Write-Host ">>> ALL $discoveredCount ADVERSARIAL MUTATION TESTS PASSED <<<`n" -ForegroundColor Green
 } else {
     Write-Host ">>> ADVERSARIAL MUTATION TESTS FAILED <<<`n" -ForegroundColor Red
 }

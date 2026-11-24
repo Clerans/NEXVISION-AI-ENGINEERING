@@ -1,9 +1,9 @@
 {
   "testHarness": "tests/ConsistencyValidator.Tests.ps1",
   "validatorUnderInspection": "tests/Test-DocumentConsistency.ps1",
-  "timestamp": "2026-11-22T23:55:00+05:30",
-  "totalAdversarialTests": 32,
-  "passed": 32,
+  "timestamp": "2026-11-25T01:38:30+05:30",
+  "totalAdversarialTests": 36,
+  "passed": 36,
   "failed": 0,
   "skipped": 0,
   "detectionRate": "100.0%",
@@ -82,10 +82,14 @@
       ]
     },
     {
-      "category": "D8: Static Analysis Error Tampering Defense",
-      "testCount": 1,
+      "category": "D8: Static Analysis, MCP Parity, Defect Governance & Inventory Defenses",
+      "testCount": 5,
       "tests": [
-        { "id": "D8-01", "name": "Non-Zero Static Analysis Error Injection", "target": "logs/psscriptanalyzer-results.json", "detectionVector": "Pillar 6 PSScriptAnalyzer Errors == 0 assertion", "result": "PASS" }
+        { "id": "D8-01", "name": "Non-Zero Static Analysis Error Injection", "target": "logs/psscriptanalyzer-results.json", "detectionVector": "Pillar 7 PSScriptAnalyzer Errors == 0 assertion", "result": "PASS" },
+        { "id": "ADV-33", "name": "MCP liveProbed Count Tampering in TOOL-COVERAGE", "target": "FINAL-MCP-TOOL-COVERAGE.json", "detectionVector": "Pillar 12 MCP liveProbed parity assertion (MATRIX == COVERAGE)", "result": "PASS" },
+        { "id": "ADV-34", "name": "Defect Register Version Divergence from VERSION", "target": "FINAL-DEFECT-REGISTER.json", "detectionVector": "Pillar 11 Defect register version matches VERSION", "result": "PASS" },
+        { "id": "ADV-35", "name": "Defect Register Array Count vs Summary Mismatch", "target": "FINAL-DEFECT-REGISTER.json", "detectionVector": "Pillar 11 Defect array count == summary.totalDefects", "result": "PASS" },
+        { "id": "ADV-36", "name": "Stale Release Archive Hash in RELEASE-INVENTORY", "target": "FINAL-RELEASE-INVENTORY.json", "detectionVector": "Pillar 14 RELEASE-INVENTORY archive hash matches physical archive", "result": "PASS" }
       ]
     }
   ]

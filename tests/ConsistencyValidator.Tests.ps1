@@ -133,6 +133,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
 
             # 10. Defect register
             $defectObj = [ordered]@{
+                version = "2.1.3.2.4"
                 summary = [ordered]@{
                     totalDefects = 1
                     closedDefects = 1
@@ -162,6 +163,38 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-NOTES.md') -Value "# Release Notes`nHash: $zipHash" -Encoding utf8
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-INTEGRITY-REPORT.md') -Value "# Integrity Report`nHash: $zipHash" -Encoding utf8
             Set-Content -LiteralPath (Join-Path $dir 'FINAL-CERTIFICATION-SIGNOFF.md') -Value "# Signoff`nVersion: 2.1.3.2.4`nHash: $zipHash" -Encoding utf8
+
+            # 13. MCP & Secondary Deliverables (Pillars 12-14)
+            $mcpInv = @{ version = "2.1.3.2.4"; totalTools = 44; tools = @() } | ConvertTo-Json -Depth 3
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-MCP-TOOL-INVENTORY.json') -Value $mcpInv -Encoding utf8
+
+            $mcpMat = @{ version = "2.1.3.2.4"; summary = @{ totalTools = 44; liveFunctionalProbesPassed = 13; technicalExemptionCount = 31; status = "PASS" } } | ConvertTo-Json -Depth 3
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-MCP-VERIFICATION-MATRIX.json') -Value $mcpMat -Encoding utf8
+
+            $mcpCov = @{ Version = "2.1.3.2.4"; AuditSummary = @{ TotalToolsDiscovered = 44; TotalToolsLiveProbed = 13; TotalToolsSchemaOnly = 31 } } | ConvertTo-Json -Depth 3
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-MCP-TOOL-COVERAGE.json') -Value $mcpCov -Encoding utf8
+
+            $psaSec = @{ ReportVersion = "2.1.3.2.4" } | ConvertTo-Json
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-POWERSHELL-STATIC-ANALYSIS.json') -Value $psaSec -Encoding utf8
+
+            $depInv = @{ version = "2.1.3.2.4" } | ConvertTo-Json
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-DEPENDENCY-INVENTORY.json') -Value $depInv -Encoding utf8
+
+            $relInv = @{
+                version = "2.1.3.2.4"
+                releaseArchive = @{
+                    fileName = "antigravity-setup-v2.1.3.2.4-master.zip"
+                    sizeBytes = $zipSize
+                    sha256 = $zipHash
+                }
+            } | ConvertTo-Json -Depth 3
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-RELEASE-INVENTORY.json') -Value $relInv -Encoding utf8
+
+            $trSec = @{ ReportVersion = "2.1.3.2.4"; Summary = @{ TotalPassed = 2; Failed = 0 } } | ConvertTo-Json -Depth 3
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-TEST-REPORT.json') -Value $trSec -Encoding utf8
+
+            $fileInv = @{ version = "2.1.3.2.4" } | ConvertTo-Json
+            Set-Content -LiteralPath (Join-Path $dir 'FINAL-FILE-INVENTORY.json') -Value $fileInv -Encoding utf8
 
             return $dir
         }
@@ -712,6 +745,85 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
                 $res = script:Invoke-Validator -TargetDir $mockDir
                 $res.ExitCode | Should -Be 1
                 $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'zero mandatory errors' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+
+    Context "Adversarial MCP, Defect & Inventory Attacks (D8)" {
+        It "ADV-33: Detects MCP liveProbed count tampering in TOOL-COVERAGE" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $mcpInv = @{ totalTools = 44; version = "2.1.3.2.4"; tools = @() } | ConvertTo-Json -Depth 3
+                Set-Content -LiteralPath (Join-Path $mockDir 'FINAL-MCP-TOOL-INVENTORY.json') -Value $mcpInv -Encoding utf8
+
+                $mcpMat = @{ version = "2.1.3.2.4"; summary = @{ totalTools = 44; liveFunctionalProbesPassed = 13; technicalExemptionCount = 31; status = "PASS" } } | ConvertTo-Json -Depth 3
+                Set-Content -LiteralPath (Join-Path $mockDir 'FINAL-MCP-VERIFICATION-MATRIX.json') -Value $mcpMat -Encoding utf8
+
+                $mcpCov = @{ Version = "2.1.3.2.4"; AuditSummary = @{ TotalToolsDiscovered = 44; TotalToolsLiveProbed = 5; TotalToolsSchemaOnly = 31 } } | ConvertTo-Json -Depth 3
+                Set-Content -LiteralPath (Join-Path $mockDir 'FINAL-MCP-TOOL-COVERAGE.json') -Value $mcpCov -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'liveProbed count consistent' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "ADV-34: Detects defect register version divergence from VERSION" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $dPath = Join-Path $mockDir 'FINAL-DEFECT-REGISTER.json'
+                $data = Get-Content -LiteralPath $dPath -Raw | ConvertFrom-Json
+                $data | Add-Member -NotePropertyName 'version' -NotePropertyValue '3.0.0' -Force
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $dPath -Encoding utf8
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'Defect register version matches VERSION' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "ADV-35: Detects defect register array count vs summary mismatch" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $dPath = Join-Path $mockDir 'FINAL-DEFECT-REGISTER.json'
+                $data = Get-Content -LiteralPath $dPath -Raw | ConvertFrom-Json
+                $data | Add-Member -NotePropertyName 'version' -NotePropertyValue '2.1.3.2.4' -Force
+                $data.summary.totalDefects = 99
+                $data.summary.closedDefects = 99
+                $data | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $dPath -Encoding utf8
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'array count matches summary' -and $_.Status -eq 'FAIL' })
+                $failedChecks.Count | Should -BeGreaterThan 0
+            } finally {
+                Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "ADV-36: Detects stale release archive hash in RELEASE-INVENTORY" {
+            $mockDir = script:New-ValidMockRepo
+            try {
+                $riObj = @{
+                    version = "2.1.3.2.4"
+                    releaseArchive = @{
+                        fileName = "antigravity-setup-v2.1.3.2.4-master.zip"
+                        sizeBytes = 497196
+                        sha256 = "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93"
+                    }
+                } | ConvertTo-Json -Depth 3
+                Set-Content -LiteralPath (Join-Path $mockDir 'FINAL-RELEASE-INVENTORY.json') -Value $riObj -Encoding utf8
+
+                $res = script:Invoke-Validator -TargetDir $mockDir
+                $res.ExitCode | Should -Be 1
+                $failedChecks = @($res.Report.Checks | Where-Object { $_.Name -match 'RELEASE-INVENTORY archive hash matches' -and $_.Status -eq 'FAIL' })
                 $failedChecks.Count | Should -BeGreaterThan 0
             } finally {
                 Remove-Item -Path $mockDir -Recurse -Force -ErrorAction SilentlyContinue
