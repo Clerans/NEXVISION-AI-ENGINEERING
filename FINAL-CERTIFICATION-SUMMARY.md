@@ -24,7 +24,7 @@
 | **Model Context Protocol** | 3 MCP Servers | 44 Tools Discovered, 44 Schema Validated (L4), 13 Live Probes Passed (L5), 31 Documented | **PASS** |
 | **Security & Path Hardening** | AST & Filesystem Defense | 0 AST Violations (`iex` ban), 0 Secrets Leaked, Traversal Blocked | **PASS** |
 | **Release Determinism** | Sandboxed Extraction | 240/240 Payload Files Matched (100% bit-for-bit, 0 unmanifested) | **PASS** |
-| **Continuous Integration** | GitHub Actions Run 45027907902 | 5/5 Matrix Jobs Recorded (G22 Blocked pending private repo auth) | **BLOCKED (G22)** |
+| **Continuous Integration** | GitHub Actions (Gate G22) | Historical run 45027907902 recorded on 326e07f; Gate G22 BLOCKED for 4945134 pending owner PAT | **BLOCKED (G22)** |
 | **Defect Remediation** | Defects F-01 to F-17, C1–C7, D1–D7 | 100% Identified Defects Remediated & Closed | **100% CLOSED** |
 
 ---
@@ -39,7 +39,7 @@
 - **Total Archive Entries:** 244 entries (240 payload files + 1 manifest file + 3 directory markers)
 - **Source Code Freeze Commit:** `494513481aa05695a94a4c7598eb1e1b65840a60`
 - **Historical Baseline Release:** `antigravity-setup-v2.1.3.2.3-master.zip` (497,196 bytes, SHA-256 `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`) preserved intact as an immutable baseline.
-- **Certified CI Execution:** GitHub Actions Run ID `45027907902` on branch `fix/v2.1.3.2.3-ultimate-certification`
+- **Historical Predecessor CI Execution:** GitHub Actions Run ID `45027907902` on baseline commit `326e07f345e4abcadb24d1923c4cf822f4a6b231` (V2.1.3.2.3). Gate G22 for V2.1.3.2.4 release freeze commit `4945134` is BLOCKED pending owner PAT.
 - **CI Conclusion:** `success` across all 5 jobs:
   1. `Static Analysis, AST & Security Scan` (id `137224858018`) — **success**
   2. `Lifecycle, Dry-Run & Project Isolation` (id `137225017987`) — **success**

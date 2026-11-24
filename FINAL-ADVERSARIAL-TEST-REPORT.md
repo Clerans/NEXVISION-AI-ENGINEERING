@@ -25,7 +25,7 @@ The mutation tests systematically tamper with release archives, manifests, packa
 - **Detection Rate:** `100.0%`
 - **Dual Runtime Verification:**
   - Windows PowerShell 5.1: `32 / 32 Passed` (`logs/ps51-adversarial-test-evidence.json`, 97.5s, exit code 0)
-  - PowerShell 7.4.6 Core: `32 / 32 Passed` (`logs/pwsh7-adversarial-test-evidence.json`, 65.9s, exit code 0)
+  - PowerShell 7.4.6 Core: `32 / 32 Passed` (`logs/pwsh7-adversarial-test-evidence.json`, 91.52s, exit code 0)
 
 ---
 

@@ -17,8 +17,10 @@ This document establishes the definitive Git commit lineage, source-to-release m
 
 A rigorous forensic audit established the following milestone lineage:
 1. **Historical Baseline Release V2.1.3.2.3 (`326e07f`):** The Git commit at which the baseline release archive `antigravity-setup-v2.1.3.2.3-master.zip` (497,196 bytes, SHA-256 `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`) was packaged and verified by GitHub Actions CI run `45027907902`. Preserved intact as an immutable historical artifact.
-2. **Post-Freeze Packaging Divergence Commit (`1744cd3`):** Commit `1744cd3` introduced Stage 3c (`Test-DocumentConsistency.ps1`) and explicit test file staging into `package-release.ps1`, altering its file hash from `d9364b1...` to `0fb532a...`.
-3. **Certified Master Release V2.1.3.2.4 (`1744cd3` Baseline):** Rather than mutating historical release archives in place or rewriting Git history, the project advanced semantically to V2.1.3.2.4. Under V2.1.3.2.4, the packaging pipeline was executed cleanly, producing `antigravity-setup-v2.1.3.2.4-master.zip` (498,627 bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`), with 100% bit-for-bit manifest integrity across all 240 payload files.
+2. **Intermediate Packaging Commit (`1744cd3`):** Commit `1744cd3` introduced Stage 3c (`Test-DocumentConsistency.ps1 -PreStage`) into `package-release.ps1` and introduced expanded consistency verification tests.
+3. **Certified Master Release Freeze & Build Commit (`4945134`):** Rather than mutating historical release archives in place or rewriting Git history, the project advanced semantically to V2.1.3.2.4. Under commit `494513481aa05695a94a4c7598eb1e1b65840a60`, the clean packaging pipeline was executed, freezing all 240 payload assets, generating `SHA256SUMS.txt`, and building `antigravity-setup-v2.1.3.2.4-master.zip` (498,627 bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`).
+4. **Post-Freeze Documentation Commit (`b8c364e`):** Synchronized 6 formal audit files without modifying any release payload files.
+5. **Adversarial Runner Update Commit (`676e2e4`):** Added `Run-AdversarialTests.ps1` and test matrices. Inadvertent working-tree edit to `RELEASE-INVENTORY-POLICY.md` was reverted to restore 100% bit-for-bit payload identity with commit `4945134`.
 
 ---
 
@@ -42,8 +44,11 @@ A rigorous forensic audit established the following milestone lineage:
 | `3e3e9b4` | Docs | Whitespace formatting adjustment | Docs only |
 | `a1b733a` | Docs | Finalize master 100% deliverables, architecture, threat model | Audit docs only |
 | `4af1fb2` | Docs | Trailing whitespace and newline normalization | Docs only |
-| `1744cd3` | Architecture | Integrate Stage 3c into `package-release.ps1` and stage test files | Payload staging updated |
-| **V2.1.3.2.4** | **Master Release** | **Remediate C1–C7, expand D1–D7 to 30 tests, resolve BOM warnings, package V2.1.3.2.4 (498,627 B, SHA `f402ba3...`)** | **FINAL V2.1.3.2.4 CERTIFIED RELEASE** |
+| `1744cd3` | Packaging Stage 3c | Integrate Stage 3c into `package-release.ps1` and stage test files | Intermediate packaging commit |
+| `4945134` | Master Freeze | **Certified V2.1.3.2.4 Release Code Freeze & Archive Build Commit (498,627 B, SHA `f402ba...`)** | **240 PAYLOAD ASSETS FROZEN** |
+| `b8c364e` | Docs Sync | Post-freeze synchronization of 6 formal audit files | Docs only (0 payload files) |
+| `676e2e4` | Test Tooling | Added `Run-AdversarialTests.ps1` and test matrices | Test tooling / Docs |
+| **Remediation** | **Final Certification** | **Restore `RELEASE-INVENTORY-POLICY.md` to `4945134`, verify PS 7.4.6 runtime, reconcile CI Gate G22** | **ZERO PAYLOAD DIFF VS `4945134`** |
 
 ---
 
@@ -56,13 +61,12 @@ The dynamic consistency validator (`tests/Test-DocumentConsistency.ps1`) enforce
 
 ---
 
-## 4. Remote CI/CD Alignment
+## 4. Remote CI/CD Alignment & Gate G22 Gating
 
 - **GitHub Actions Workflow:** `.github/workflows/ci.yml`
-- **Certified Remote Run ID:** `45027907902`
-- **Source Baseline Tested:** `326e07f345e4abcadb24d1923c4cf822f4a6b231`
-- **Workflow Conclusion:** `success` (All 5 matrix jobs completed green)
-- **Gate G22 Disposition:** Transparently declared as `BLOCKED (Pending Owner Token)` because repository is private and local agent operates without personal access token credentials.
+- **Historical Predecessor Run ID:** `45027907902` (Verified baseline commit `326e07f345e4abcadb24d1923c4cf822f4a6b231` for V2.1.3.2.3; preserved as historical predecessor evidence only)
+- **V2.1.3.2.4 Source Freeze Commit:** `494513481aa05695a94a4c7598eb1e1b65840a60`
+- **Gate G22 Disposition:** Explicitly marked as **`BLOCKED (Pending Owner Token)`**. The target repository `Clerans/NEXVISION-AI-ENGINEERING` is private; external unauthenticated GitHub API queries return HTTP 404. Standalone owner verification script targeting commit `4945134` is provided in [`FINAL-CI-VERIFICATION.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-CI-VERIFICATION.json).
 
 ---
 
