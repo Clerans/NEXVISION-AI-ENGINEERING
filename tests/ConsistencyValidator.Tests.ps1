@@ -225,14 +225,14 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Baseline Positive Execution" {
-        It "Validator parses cleanly without AST errors" {
+        It "ADV-01: Validator parses cleanly without AST errors" {
             $tokens = $null
             $errors = $null
             $null = [System.Management.Automation.Language.Parser]::ParseFile($script:validatorPath, [ref]$tokens, [ref]$errors)
             $errors.Count | Should -Be 0
         }
 
-        It "Executes successfully with exit code 0 against a valid mock repository" {
+        It "ADV-02: Executes successfully with exit code 0 against a valid mock repository" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $res = script:Invoke-Validator -TargetDir $mockDir
@@ -246,7 +246,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Adversarial Archive & Checksum Attacks (D1)" {
-        It "Detects corrupted archive bytes / hash mismatch" {
+        It "ADV-03: Detects corrupted archive bytes / hash mismatch" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $zPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip'
@@ -263,7 +263,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects tampered detached .sha256 checksum file" {
+        It "ADV-04: Detects tampered detached .sha256 checksum file" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $shaPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip.sha256'
@@ -278,7 +278,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects tampered FINAL-RELEASE-CHECKSUM.txt" {
+        It "ADV-05: Detects tampered FINAL-RELEASE-CHECKSUM.txt" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $fcPath = Join-Path $mockDir 'FINAL-RELEASE-CHECKSUM.txt'
@@ -293,7 +293,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects manifest containing forbidden UTF-8 Byte Order Mark (BOM)" {
+        It "ADV-06: Detects manifest containing forbidden UTF-8 Byte Order Mark (BOM)" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
@@ -310,7 +310,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects duplicate manifest entries in SHA256SUMS.txt" {
+        It "ADV-07: Detects duplicate manifest entries in SHA256SUMS.txt" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
@@ -328,7 +328,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects extra unexpected payload file in ZIP not in manifest" {
+        It "ADV-08: Detects extra unexpected payload file in ZIP not in manifest" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $zPath = Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip'
@@ -348,7 +348,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects physical workspace file hash mismatch against SHA256SUMS.txt" {
+        It "ADV-09: Detects physical workspace file hash mismatch against SHA256SUMS.txt" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $pfile = Join-Path $mockDir 'project-template\test.txt'
@@ -363,7 +363,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects missing physical workspace file that is listed in manifest" {
+        It "ADV-10: Detects missing physical workspace file that is listed in manifest" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $pfile = Join-Path $mockDir 'project-template\test.txt'
@@ -378,7 +378,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects missing release archive file" {
+        It "ADV-11: Detects missing release archive file" {
             $mockDir = script:New-ValidMockRepo
             try {
                 Remove-Item -LiteralPath (Join-Path $mockDir 'antigravity-setup-v2.1.3.2.4-master.zip') -Force
@@ -391,7 +391,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects path traversal sequence in manifest entries" {
+        It "ADV-12: Detects path traversal sequence in manifest entries" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'SHA256SUMS.txt'
@@ -407,7 +407,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Adversarial Test Telemetry Attacks (D3)" {
-        It "Detects non-zero failed test count in PS 5.1 evidence" {
+        It "ADV-13: Detects non-zero failed test count in PS 5.1 evidence" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
@@ -423,7 +423,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects non-zero skipped test count in PS 5.1 evidence" {
+        It "ADV-14: Detects non-zero skipped test count in PS 5.1 evidence" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
@@ -439,7 +439,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects non-zero exit code in test execution log" {
+        It "ADV-15: Detects non-zero exit code in test execution log" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
@@ -455,7 +455,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects missing PowerShell 7 test evidence log" {
+        It "ADV-16: Detects missing PowerShell 7 test evidence log" {
             $mockDir = script:New-ValidMockRepo
             try {
                 Remove-Item -LiteralPath (Join-Path $mockDir 'logs\pwsh7-test-evidence.json') -Force
@@ -468,7 +468,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects dual-runtime pass count disagreement (PS 5.1 passed 2, PS 7 passed 1)" {
+        It "ADV-17: Detects dual-runtime pass count disagreement (PS 5.1 passed 2, PS 7 passed 1)" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\pwsh7-test-evidence.json'
@@ -488,7 +488,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects duplicate test identities in test telemetry array" {
+        It "ADV-18: Detects duplicate test identities in test telemetry array" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
@@ -507,7 +507,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects dual-runtime test identity set divergence between PS 5.1 and PS 7" {
+        It "ADV-19: Detects dual-runtime test identity set divergence between PS 5.1 and PS 7" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\pwsh7-test-evidence.json'
@@ -524,7 +524,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects unreconciled test counts (Discovered != Passed)" {
+        It "ADV-20: Detects unreconciled test counts (Discovered != Passed)" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $tPath = Join-Path $mockDir 'logs\test-run-evidence.json'
@@ -542,7 +542,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Adversarial Acceptance Matrix & Evidence Attacks (D2, D4)" {
-        It "Detects failed gate in acceptance matrix summary" {
+        It "ADV-21: Detects failed gate in acceptance matrix summary" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -558,7 +558,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects unreconciled gate counts in matrix summary" {
+        It "ADV-22: Detects unreconciled gate counts in matrix summary" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -574,7 +574,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects acceptance matrix summary mismatch against recalculated gate status counts" {
+        It "ADV-23: Detects acceptance matrix summary mismatch against recalculated gate status counts" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -593,7 +593,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects duplicate gate ID in acceptance matrix" {
+        It "ADV-24: Detects duplicate gate ID in acceptance matrix" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -615,7 +615,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects PASS acceptance gate citing non-existent evidence file" {
+        It "ADV-25: Detects PASS acceptance gate citing non-existent evidence file" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -632,7 +632,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects PASS acceptance gate citing zero-byte empty evidence file" {
+        It "ADV-26: Detects PASS acceptance gate citing zero-byte empty evidence file" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $emptyFile = Join-Path $mockDir 'empty-evidence.json'
@@ -651,7 +651,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects PASS acceptance gate with empty evidence string" {
+        It "ADV-27: Detects PASS acceptance gate with empty evidence string" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $mPath = Join-Path $mockDir 'FINAL-ACCEPTANCE-MATRIX.json'
@@ -669,7 +669,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects open defect in defect register" {
+        It "ADV-28: Detects open defect in defect register" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $dPath = Join-Path $mockDir 'FINAL-DEFECT-REGISTER.json'
@@ -687,7 +687,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Adversarial Provenance Attacks (D5)" {
-        It "Detects invalid sourceCommit format (non-40 character hex)" {
+        It "ADV-29: Detects invalid sourceCommit format (non-40 character hex)" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $pPath = Join-Path $mockDir 'FINAL-RELEASE-PROVENANCE.json'
@@ -703,7 +703,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects version divergence between VERSION file and provenance" {
+        It "ADV-30: Detects version divergence between VERSION file and provenance" {
             $mockDir = script:New-ValidMockRepo
             try {
                 Set-Content -LiteralPath (Join-Path $mockDir 'VERSION') -Value "3.0.0.0`n" -Encoding utf8
@@ -718,7 +718,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
     }
 
     Context "Adversarial Packaging & Static Analysis Attacks (D6, D7)" {
-        It "Detects stale packaging verification report (size/hash mismatch)" {
+        It "ADV-31: Detects stale packaging verification report (size/hash mismatch)" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $pPath = Join-Path $mockDir 'FINAL-PACKAGING-VERIFICATION.json'
@@ -735,7 +735,7 @@ Describe "Master Document Consistency & Adversarial Mutation Testing" {
             }
         }
 
-        It "Detects static analysis error count greater than zero" {
+        It "ADV-32: Detects static analysis error count greater than zero" {
             $mockDir = script:New-ValidMockRepo
             try {
                 $psaPath = Join-Path $mockDir 'logs\psscriptanalyzer-results.json'

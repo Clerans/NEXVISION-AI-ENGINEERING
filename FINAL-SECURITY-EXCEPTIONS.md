@@ -1,60 +1,49 @@
-# FINAL SECURITY EXCEPTIONS — ANTIGRAVITY SETUP V2.1.3.2.3
-## FORMAL SECURITY EXCEPTIONS & RISK ACCEPTANCE REGISTER
+# FINAL SECURITY EXCEPTIONS — ANTIGRAVITY SETUP V2.1.3.2.4
+## FORMAL SECURITY EXCEPTIONS, RESIDUAL RISK & GOVERNANCE REGISTER
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Release:** `2.1.3.2.3` (Master Engineering Edition)
-- **Effective Date:** 2026-11-22
+- **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
+- **Effective Date:** `2026-11-29`
 - **Lead Security Architect:** DevSecOps Architect & Application Security Engineer
-- **Status:** **APPROVED WITH DOCUMENTED MITIGATIONS**
+- **Status:** **DOCUMENTED WITH COMPENSATING GOVERNANCE & OWNER DISCLOSURE**
 
 ---
 
-## 1. Exception Governance Policy
+## 1. Exception & Residual Risk Governance Policy
 
-In accordance with enterprise DevSecOps principles, zero security vulnerabilities or unmanaged risks are permitted into production. Where operational requirements mandate specific capabilities that deviate from strict baseline security heuristics, those capabilities are formally evaluated, documented, bounded by defense-in-depth controls, and tracked in this exceptions register.
+Any capability that introduces elevated privilege, deviates from strict linter baselines, or narrows verification coverage is documented transparently with exact source attribution, factual technical behavior, compensating controls, and explicit scope limits.
 
 ---
 
-## 2. Approved Security Exceptions Register
+## 2. Registered Exceptions
 
-| Exception ID | Target Component | Threat Category | Classification | Status | Approver |
+| Exception ID | Target Component | Threat / Governance Category | Severity | Current Status | Owner / Approver |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **SEC-EXC-01** | `browser_run_code_unsafe` (Playwright MCP) | Code Execution | MEDIUM | **APPROVED** | Lead DevSecOps Architect |
-| **SEC-EXC-02** | `PSAvoidUsingWriteHost` (196 occurrences) | Console Output | LOW | **APPROVED** | Senior PowerShell Architect |
-| **SEC-EXC-03** | Representative MCP Probing Policy | Protocol Coverage | LOW | **APPROVED** | QA Automation Architect |
-| **SEC-EXC-04** | Synthetic Automated Pen-Testing Scope | Audit Methodology | INFORMATIONAL | **APPROVED** | Lead Security Auditor |
+| **SEC-EXC-01** | `browser_run_code_unsafe` (`@playwright/mcp@0.0.82`) | Host Node.js Server RCE-Equivalent Tool Exposure | **HIGH** | **RESIDUAL EXPOSURE DOCUMENTED (Requires Explicit User Auth)** | Lead DevSecOps Architect / User Approval Gate |
+| **SEC-EXC-02** | `PSAvoidUsingWriteHost` (`196` occurrences across 8 scripts) | Console Stream Output | INFORMATIONAL | **APPROVED** (`FINAL-ANALYZER-EXCEPTIONS.json`) | Lead PowerShell Architect |
+| **SEC-EXC-03** | Representative MCP Live Probing (`13/44` probed; `31/44` schema-only) | Protocol Test Coverage Scope | LOW | **APPROVED** (`FINAL-MCP-VERIFICATION-MATRIX.json`) | QA Automation Architect |
+| **SEC-EXC-04** | White-Box Security Verification Scope (No External Black-Box Pen Test) | Audit Methodology Boundary | INFORMATIONAL | **DOCUMENTED** (`FINAL-SECURITY-AUDIT.md`) | Independent Certification Reviewer |
 
 ---
 
-## 3. Detailed Exception Rationale & Compensating Controls
+## 3. Detailed Exception & Residual Risk Rationales
 
-### 3.1 SEC-EXC-01: Direct DOM Script Execution via `browser_run_code_unsafe`
-- **Component:** `@executeautomation/playwright-mcp-server` tool `browser_run_code_unsafe`.
-- **Operational Need:** Autonomous agents require dynamic JavaScript evaluation in single-page applications (SPAs) where standard CSS selectors cannot reach shadow DOM, canvas contexts, or complex client-side state.
-- **Compensating Controls:**
-  1. Sandboxed inside Chromium renderer process running at `Low Integrity Level`.
-  2. Zero access to host filesystem, registry, or local process execution.
-  3. No Node.js integration inside browser execution context.
-  4. Enterprise administrators can disable this tool in `mcp_config.json` when browsing untrusted external websites.
+### 3.1 SEC-EXC-01: Playwright `browser_run_code_unsafe` (`@playwright/mcp@0.0.82`)
+- **Actual Execution Boundary (Corrected):** Upstream schema (`browser_run_code_unsafe.json`) specifies: *"Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent."* Execution occurs directly inside the **host Node.js Playwright MCP server process** (not merely inside the Chromium browser renderer DOM), and accepts a workspace-relative `filename` parameter.
+- **Requirement Necessity:** **Not required** for standard UI interactions (`browser_click`, `browser_snapshot`, `browser_type`, `browser_evaluate` suffice for ordinary page actions and in-page JS). Retained upstream in `@playwright/mcp@0.0.82` strictly as an optional escape hatch.
+- **Default Exposure Observation:** Frozen installer `1-install-global.ps1` (line 644) writes `args = @('-y', '@playwright/mcp@0.0.82')` into `mcp_config.json` without tool-filtering flags, exposing this tool by default. Because V2.1.3.2.4 payload scripts are frozen in `SHA256SUMS.txt`, removing it by default is deferred to post-V2.1.3.2.4 maintenance.
+- **Compensating Controls Required:**
+  1. Never invoked in automated toolkit tests or MCP verification probes (`FINAL-MCP-VERIFICATION-MATRIX.json` exempts it).
+  2. Must only be invoked after **explicit host IDE user authorization** in trusted local sessions.
+  3. Security-conscious administrators can restrict Playwright capabilities or disallow `browser_run_code_unsafe` at the IDE/client tool policy level.
 
-### 3.2 SEC-EXC-02: Interactive Console Output via `PSAvoidUsingWriteHost`
-- **Component:** 6 administrative PowerShell scripts and test runners (196 occurrences).
-- **Operational Need:** Interactive developer CLI requires colored status lines (`-ForegroundColor Cyan/Green/Red/Yellow`), progress banners, and interactive prompts.
-- **Compensating Controls:**
-  1. In PowerShell 5.1 and 7+, `Write-Host` writes to the Information Stream (Stream 6), preserving stdout (Stream 1) purity for automation.
-  2. Scripts never use `Write-Host` for programmatic function return values.
+### 3.2 SEC-EXC-02: `PSAvoidUsingWriteHost` (`196` Instances)
+- **Component:** 8 approved PowerShell scripts (`1-install-global.ps1`: 10, `2-apply-to-project.ps1`: 36, `3-uninstall.ps1`: 30, `package-release.ps1`: 37, `verify-setup.ps1`: 16, `tests/Run-ScriptAnalyzer.ps1`: 19, `tests/Run-Tests.ps1`: 21, `tests/Test-ReleaseIntegrity.ps1`: 27).
+- **Rationale & Verification:** Verified 196/196 against `FINAL-ANALYZER-EXCEPTIONS.json` in `logs/final-psscriptanalyzer-evidence.json` (`0` errors, `0` new/unexcused warnings). Used strictly for ANSI terminal UI logging (Stream 6), keeping stdout pipelines clean.
 
-### 3.3 SEC-EXC-03: Representative Live Probing for MCP Servers
-- **Component:** 44 discovered tools across 3 servers.
-- **Operational Need:** Release testing must not destroy user browser sessions or execute unwanted network requests.
-- **Compensating Controls:**
-  1. 100% of tool schemas (44/44) are strictly validated against JSON Schema definitions.
-  2. Exactly 3 safe, read-only representative tools (`browser_tabs`, `resolve-library-id`, `list_sessions`) are invoked live to verify end-to-end JSON-RPC protocol health.
+### 3.3 SEC-EXC-03: Representative MCP Probing (`13` Live Probes / `31` Schema-Only)
+- **Scope:** Out of `44` discovered tools across 3 MCP servers, **13** non-destructive representative tools were executed live (Playwright `9`, Context7 `2`, ScraplingServer `2`) and verified in `FINAL-MCP-VERIFICATION-MATRIX.json`.
+- **Rationale:** Remaining `31` tools require live third-party websites, active interactive DOM forms/dialogs, or involve high-privilege execution (`browser_run_code_unsafe`). All `44` passed Level 4 JSON Schema validation, while `31` are explicitly recorded as **schema-validated only (not live-tested)**.
 
-### 3.4 SEC-EXC-04: Automated White-Box Penetration Testing Scope
-- **Component:** Security verification suite (`tests/Security.Tests.ps1`).
-- **Operational Need:** Clarify boundary between synthetic regression tests and external third-party red-teaming.
-- **Compensating Controls:**
-  1. Automated test suite explicitly exercises junction traversal, path escapes, argument injection, and entropy scanning.
-  2. Documentation explicitly disclaims manual external red-team testing to maintain honest audit integrity.
-
+### 3.4 SEC-EXC-04: Security Verification Methodology Boundary
+- **Scope:** Security verification comprises PowerShell AST parsing, PSScriptAnalyzer `1.25.0`, regex credential scanning, and the `16` Pester assertions in `tests/Security.Tests.ps1` (run on PS 5.1 and PS 7.4.6). Independent external penetration testing was not executed and is never claimed.

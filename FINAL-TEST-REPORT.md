@@ -5,8 +5,8 @@
 - **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
 - **Test Harness:** `tests/Run-Tests.ps1`
 - **Execution Mode:** ReleaseMode (Strict Production Quality Gating)
-- **Execution Timestamp:** 2026-11-24 22:41:44+05:30 (PS 7.4.6) / 2026-11-23 00:30:03+05:30 (PS 5.1)
-- **Consolidation Date:** 2026-11-25 01:15:00+05:30
+- **Latest Re-Execution Timestamps:** `2026-11-29T15:49:43+05:30`–`15:51:27+05:30` (PS 5.1) / `2026-11-29T15:51:27+05:30`–`15:53:33+05:30` (PS 7.4.6 Core)
+- **Frozen / Baseline Consolidation Date:** `2026-11-23` / `2026-11-25`
 - **Lead QA Architect:** Principal Software Test Engineer
 - **Host Runtimes Verified:**
   - Windows PowerShell 5.1.26100.9818 (.NET CLR 4.0.30319.42000)
@@ -51,8 +51,8 @@
 - **Dynamic Invocation Ban:** Confirmed zero dynamic string evaluation in all 4 root scripts.
 - **Windows Reparse Point Defenses:** Tested junction blocking in `2-apply-to-project.ps1` and `3-uninstall.ps1`. Tested `Test-ReparsePointSafe` against sibling prefix collisions, device paths, cyclic loops, and dangling junctions.
 - **System Boundary Protections:** Confirmed rejection of `System32`, `Program Files`, and system root directory.
-- **Credential Leakage Prevention:** Scanned all scripts and templates for high-entropy tokens, API keys, and bearer tokens.
-- **Argument Injection Defense:** Validated `Invoke-SafeProcess` correctly constructs argument lists without shell interpretation.
+- **Credential Leakage Prevention:** Regex pattern scan (`sk-`, `ghp_`, `AIza`) found zero hardcoded tokens in non-backup/non-log files (`tests/Security.Tests.ps1`).
+- **Argument Injection Defense:** Validated `Format-SafeArgumentString` in `1-install-global.ps1`.
 
 ### 2.3 Compatibility Tests (`tests/Compatibility.Tests.ps1`) — 7 Tests
 - **Runtime Environment:** Confirmed Windows OS and PowerShell version $\ge$ 5.1.
@@ -76,9 +76,8 @@
 ---
 
 ## 3. Test Evidence Artifacts
-- **Primary Machine-Readable Evidence (PS 5.1):** `logs/test-run-evidence.json`
-- **Dual-Runtime Evidence (PS 7.4 Core):** `logs/pwsh7-test-evidence.json`
-- **Certified Master Results:** `FINAL-TEST-RESULTS.json`
-- **Static Analysis Evidence:** `logs/psscriptanalyzer-results.json`
-- **Release Gating Validation:** Stage 3 and Stage 8 of `package-release.ps1` execute all tests in an isolated sandbox, confirming 100% pass rate.
+- **Fresh Independent Execution (PS 5.1, 2026-11-29):** [`logs/final-ps51-regression-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/final-ps51-regression-evidence.json)
+- **Fresh Independent Execution (PS 7.4.6 Core, 2026-11-29):** [`logs/final-pwsh746-regression-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/final-pwsh746-regression-evidence.json)
+- **Frozen / Prior Baseline Evidence:** `logs/test-run-evidence.json` (PS 5.1, in manifest), `logs/pwsh7-test-evidence.json` (PS 7.4.6), `FINAL-TEST-RESULTS.json`
+- **Static Analysis Evidence:** `logs/psscriptanalyzer-results.json` (preserved frozen) & [`logs/final-psscriptanalyzer-evidence.json`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/logs/final-psscriptanalyzer-evidence.json) (fresh post-freeze)
 

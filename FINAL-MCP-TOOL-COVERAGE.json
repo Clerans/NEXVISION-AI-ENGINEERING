@@ -277,17 +277,17 @@
                   {
                       "Server":  "playwright",
                       "ToolName":  "browser_run_code_unsafe",
-                      "Description":  "Direct JavaScript execution in browser page",
-                      "SafetyCategory":  "BROWSER_UNSAFE_CODE_EXECUTION",
+                      "Description":  "Executes arbitrary Playwright JavaScript in Node.js MCP server process (RCE-equivalent)",
+                      "SafetyCategory":  "SERVER_PROCESS_RCE_EQUIVALENT",
                       "IsSafeReadOnly":  false,
                       "LiveProbed":  false,
                       "VerificationLevels":  [
                                                  "A. Schema Validated",
-                                                 "F. Security Boundaries Validated"
+                                                 "F. Security Boundaries Documented (SEC-EXC-01)"
                                              ],
-                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
-                      "NonInvocationRationale":  "Arbitrary JavaScript execution in browser context; governed by strict security boundaries",
-                      "RequiredTestEnvironment":  "Dedicated sandboxed browser sub-process"
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Excluded from automated tests; requires explicit host IDE user authorization)",
+                      "NonInvocationRationale":  "Executes arbitrary JavaScript in Playwright server process (RCE-equivalent); excluded from automated probes per SEC-EXC-01",
+                      "RequiredTestEnvironment":  "Explicit user-authorized isolated workstation only"
                   },
                   {
                       "Server":  "playwright",

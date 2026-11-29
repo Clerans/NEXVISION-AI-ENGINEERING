@@ -4,7 +4,7 @@
 - **Project:** Google Antigravity Setup Toolkit
 - **Baseline Version:** `V2.1.3.2.3` (Master Engineering Edition — Frozen Baseline)
 - **New Release Version:** `V2.1.3.2.4` (Master Engineering Edition — Certified Release)
-- **Date:** 2026-11-22
+- **Date:** 2026-11-29
 - **Authority:** Lead Software Architect, DevSecOps Engineer & Independent Release QA Auditor
 - **Repository:** `Clerans/NEXVISION-AI-ENGINEERING`
 - **Branch:** `fix/v2.1.3.2.3-ultimate-certification`
@@ -37,9 +37,9 @@ During final forensic verification of the Antigravity Setup Toolkit, an architec
 | **Detached Checksum** | `antigravity-setup-v2.1.3.2.3-master.zip.sha256` | `antigravity-setup-v2.1.3.2.4-master.zip.sha256` | **VERIFIED** |
 | **Manifest Entries** | 240 files | 240 files | **100% MATCH** |
 | **Total ZIP Entries** | 244 entries (240 files + 1 manifest + 3 dir markers) | 244 entries (240 files + 1 manifest + 3 dir markers) | **100% MATCH** |
-| **Source Commit** | `326e07f345e4abcadb24d1923c4cf822f4a6b231` | `1744cd3619095006e1f0b8fd13bffe5d04e2e43a` | **TRACKED** |
-| **Dynamic Consistency** | 44 checks | 52 checks (C1–C7 remediated) | **EXPANDED** |
-| **Mutation Tests** | 21 mutation tests | 30 mutation tests (D1–D7) | **EXPANDED** |
+| **Source Commit** | `326e07f345e4abcadb24d1923c4cf822f4a6b231` | `494513481aa05695a94a4c7598eb1e1b65840a60` (Freeze) | **TRACKED** |
+| **Dynamic Consistency** | 44 checks | 74 checks (`CHK-01`..`CHK-74`, PS 5.1 & PS 7.4.6) | **EXPANDED** |
+| **Adversarial Tests** | 21 mutation tests | 36 unique tests (`ADV-01`..`ADV-36`, PS 5.1 & PS 7.4.6) | **EXPANDED** |
 | **PSScriptAnalyzer** | 196 Write-Host, 1 BOM warning | 196 Write-Host, 0 BOM warnings | **REMEDIATED** |
 
 ---
@@ -47,6 +47,6 @@ During final forensic verification of the Antigravity Setup Toolkit, an architec
 ## 3. Formal Release Disposition
 
 1. `antigravity-setup-v2.1.3.2.3-master.zip` remains preserved in the repository root as the immutable historical baseline for audit traceability.
-2. `antigravity-setup-v2.1.3.2.4-master.zip` is designated as the **Authoritative Production Release**.
-3. All 30 local acceptance gates are verified passed; Gate G22 is documented as BLOCKED pending owner token.
+2. `antigravity-setup-v2.1.3.2.4-master.zip` is the immutable V2.1.3.2.4 release package (`498,627` bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`, `240/240` payload intact).
+3. All `30/30` locally verifiable acceptance gates pass; Gate `G22` remains `BLOCKED` pending owner authentication (`logs/final-g22-github-actions-evidence.json`). Disposition remains **Provisional** until `G22` is resolved.
 

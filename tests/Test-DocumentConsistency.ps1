@@ -67,13 +67,15 @@ function Assert-Check {
         [Parameter(Mandatory = $true)][bool]$Condition,
         [Parameter(Mandatory = $false)][AllowEmptyString()][string]$FailureMessage = ''
     )
+    $checkId = ("CHK-{0:D2}" -f ($script:checkResults.Count + 1))
     $status = if ($Condition) { "PASS" } else { "FAIL" }
     $msg = if ($Condition) { "Verified" } else { if ([string]::IsNullOrWhiteSpace($FailureMessage)) { "Condition failed" } else { $FailureMessage } }
     $script:checkResults.Add([PSCustomObject]@{
+        CheckId  = $checkId
         Category = $Category
-        Name = $Name
-        Status = $status
-        Message = $msg
+        Name     = $Name
+        Status   = $status
+        Message  = $msg
     })
     if ($Condition) {
         Write-Host "  [PASS] [$Category] $Name" -ForegroundColor Green
@@ -625,16 +627,31 @@ if ((Test-Path -LiteralPath $relInvPath) -and -not $PreStage) {
 }
 
 # --- Output Machine-Readable Telemetry ---
+$currentPsExe = (Get-Process -Id $PID).Path
+if (-not $currentPsExe) { $currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' } }
+$headShaForReport = ''
+if ((Test-Path -LiteralPath (Join-Path $WorkspaceRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+    $headShaForReport = (& git -C $WorkspaceRoot rev-parse HEAD 2>$null | Out-String).Trim()
+}
+$calcExitCode = if ($script:failures.Count -eq 0) { 0 } else { 1 }
+
 $outputReport = [ordered]@{
     Harness = "Test-DocumentConsistency.ps1"
     Version = $versionDeclared
     Timestamp = (Get-Date -Format "yyyy-MM-ddTHH:mm:sszzz")
+    ExecutablePath = $currentPsExe
+    RuntimeVersion = $PSVersionTable.PSVersion.ToString()
+    PSEdition = $PSVersionTable.PSEdition
+    SourceHeadSha = $headShaForReport
+    ExitCode = $calcExitCode
     Summary = [ordered]@{
         TotalChecks = $checkResults.Count
         Passed = $script:passedCount
         Failed = $script:failures.Count
+        ExitCode = $calcExitCode
         Status = if ($script:failures.Count -eq 0) { "PASS" } else { "FAIL" }
     }
+    FailureMessages = @($script:failures)
     DerivedTruth = [ordered]@{
         Version = $versionDeclared
         ArchiveName = $archiveName

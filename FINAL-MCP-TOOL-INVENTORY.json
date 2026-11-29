@@ -6,7 +6,8 @@
   "servers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "args": ["-y", "@playwright/mcp@0.0.82"],
+      "serverInfo": "Playwright 1.64.0-alpha-1789764292000",
       "toolCount": 25,
       "tools": [
         "browser_close", "browser_resize", "browser_console_messages", "browser_handle_dialog",
@@ -20,7 +21,9 @@
     },
     "context7": {
       "command": "npx",
-      "args": ["-y", "ctx7@latest"],
+      "args": ["-y", "@upstash/context7-mcp@4.7.3"],
+      "companionCli": "npx ctx7@latest",
+      "serverInfo": "Context7 4.7.3",
       "toolCount": 2,
       "tools": [
         "resolve-library-id", "query-docs"
@@ -29,6 +32,7 @@
     "ScraplingServer": {
       "command": "scrapling-mcp.exe",
       "args": [],
+      "serverInfo": "Scrapling 0.5.1 (Python venv ~/scrapling-mcp/.venv)",
       "toolCount": 17,
       "tools": [
         "browser_open", "browser_save_state", "browser_load_state", "open_request_session",
@@ -40,4 +44,3 @@
     }
   }
 }
-

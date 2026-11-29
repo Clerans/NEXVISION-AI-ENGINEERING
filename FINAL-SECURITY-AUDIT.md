@@ -1,90 +1,89 @@
 # FINAL SECURITY AUDIT — ANTIGRAVITY SETUP V2.1.3.2.4
-## APPLICATION SECURITY, REVERSE-ENGINEERING DEFENSE & HARDENING AUDIT
+## APPLICATION SECURITY ASSESSMENT, CONTROL VERIFICATION & HONEST SCOPE DISCLOSURE
 
 - **Project:** Google Antigravity Setup Toolkit
 - **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
-- **Security Assessment Date:** 2026-11-23
+- **Security Assessment Date:** `2026-11-29`
 - **Lead Security Architect:** Principal DevSecOps & Application Security Engineer
-- **Security Scope:** Core PowerShell scripts, template files, process runners, and manifest verifiers
+- **Security Scope:** Core PowerShell scripts (`1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`, `package-release.ps1`), project templates, manifest verifier, and MCP server configuration
 
 ---
 
-## 1. Executive Summary
+## 1. Executive Summary & Honest Scope Statement
 
-A comprehensive application security, static analysis, and threat modeling audit was performed against the Antigravity Setup V2.1.3.2.4 codebase.
+A white-box source review, PowerShell AST inspection, PSScriptAnalyzer scan, and automated security regression execution were performed across the V2.1.3.2.4 codebase.
 
-**Key Findings:**
-- **Zero Critical, High, or Medium Security Vulnerabilities** in toolkit scripts and templates.
-- **100% Compliance with the Zero Dynamic Code Execution policy** (`Invoke-Expression` / `iex` ban).
-- **Robust Defense Against Windows Reparse Point / Directory Junction Traversal Attacks** (`Test-ReparsePointSafe`).
-- **Zero Credential or Secret Leakage** across all repositories, templates, and scripts.
-- **Atomic Win32 File Operations** utilizing `[System.IO.File]::Replace` to prevent race conditions and partial file corruptions.
-
----
-
-## 2. Security Controls & Defensive Mechanisms
-
-### 2.1 Dynamic Code Execution Ban (Zero `Invoke-Expression`)
-- **Vulnerability Mitigated:** Arbitrary Code Execution / Command Injection via string interpolation into shell evaluation.
-- **Implementation:** Strict ban on `Invoke-Expression` and alias `iex`. All external process executions run via `Invoke-SafeProcess` utilizing .NET `System.Diagnostics.ProcessStartInfo` with strongly-typed `ArgumentList` string arrays.
-- **Verification:** AST parser checks embedded in Unit tests, Security tests, Native tests, and GitHub Actions CI. Zero violations detected across all 12 scripts.
-
-### 2.2 Windows Reparse Point & Junction Path Traversal Defense
-- **Vulnerability Mitigated:** Malicious NTFS Directory Junctions (`mklink /J`) or symbolic links pointing outside project boundaries to overwrite or delete sensitive host files during install or uninstall.
-- **Defensive Function:** `Test-ReparsePointSafe` implemented in both `2-apply-to-project.ps1` and `3-uninstall.ps1`.
-- **Mitigation Features:**
-  1. **Strict Trailing Backslash Normalization:** Prevents sibling prefix collision bypasses where `C:\ProjectBackup` falsely matches prefix `C:\Project`.
-  2. **Device Path Rejection:** Rejects `\\.\`, `\\?\`, and non-filesystem namespaces.
-  3. **Cyclic Loop & Dangling Target Defense:** Resolves link targets using Win32 API handles; fails closed on broken, dangling, or circular reparse links.
-  4. **Fail-Closed Architecture:** Any unresolvable target throws an immediate terminating security exception.
-
-### 2.3 Drive Root & System Directory Protection
-- **Vulnerability Mitigated:** Accidental or hostile deletion of critical operating system roots.
-- **Implementation:** Explicit blacklist validation against `C:\`, `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, and system environment roots in `2-apply-to-project.ps1` and `3-uninstall.ps1`.
-- **Verification:** Verified in `tests/Security.Tests.ps1` with test assertions proving that targeting system roots throws terminating exceptions.
-
-### 2.4 Secret & Credential Leakage Defense
-- **Vulnerability Mitigated:** Accidental committal or distribution of API tokens, bearer keys, private keys, or passwords.
-- **Implementation:** Automated Shannon entropy analysis and regex pattern scanning for Google API keys, GitHub PATs, AWS secrets, and private key headers.
-- **Verification:** AST and regex scan across all 240 payload files and project templates confirmed zero credential leaks.
-
-### 2.5 Win32 Atomic File Replacement
-- **Vulnerability Mitigated:** Inconsistent configuration states caused by power loss, process termination, or concurrent reads during file write operations.
-- **Implementation:** Safe write-to-temp followed by `[System.IO.File]::Replace` with automated backup file rotation.
+**Key Verified Facts:**
+- **Zero `Invoke-Expression` / `iex` Dynamic Execution:** Verified via PowerShell Language Parser AST scanning across all scripts (`tests/Unit.Tests.ps1`, `tests/Security.Tests.ps1`, `tests/Run-Tests.ps1`).
+- **Automated Security Regression Suite (`tests/Security.Tests.ps1`):** Executed **16 / 16 Pester security tests** (`0` failed, `0` skipped) on both **Windows PowerShell 5.1** and **PowerShell 7.4.6 Core** (`logs/final-ps51-regression-evidence.json` & `logs/final-pwsh746-regression-evidence.json`). Note: previous audit versions mistakenly cited `12/12` — the actual discovered and passed count in `tests/Security.Tests.ps1` is `16/16`.
+- **Filesystem & Junction Traversal Defenses:** `Test-ReparsePointSafe` enforces trailing path separator checks (blocking sibling prefix bypasses), rejects device namespaces (`\\.\`, `\\?\`), guards against path loops, and fails closed on escaping or dangling junctions.
+- **Residual Exposure Documented (`SEC-EXC-01`):** Frozen `1-install-global.ps1` registers `@playwright/mcp@0.0.82` with default arguments, exposing Playwright `browser_run_code_unsafe` (**Node.js server-process RCE-equivalent**). This is explicitly documented as a residual configuration risk requiring host IDE explicit user authorization (`FINAL-MCP-SECURITY-REVIEW.md`).
+- **Scope Boundary Disclaimer:** This assessment is **not** a third-party red-team or full black-box penetration test. Phrases such as "100% secure" or "zero vulnerabilities" are intentionally rejected; all findings reflect only the automated checks and code inspections actually executed.
 
 ---
 
-## 3. Audited Security Test Suite (tests/Security.Tests.ps1)
+## 2. Verified Security Controls (Source-Backed)
 
-The automated security regression test suite executes 12 discrete test assertions validating:
-1. Complete absence of `Invoke-Expression` and `iex` across AST token trees.
-2. Complete absence of plaintext password variables.
-3. Reparse-point traversal rejection (NTFS junction escape).
-4. Sibling directory prefix collision rejection (`C:\Path-malicious` vs `C:\Path`).
-5. Dangling and broken junction target rejection.
-6. Path traversal via relative dot-dot notation (`..\..\Windows`).
-7. System root target rejection (`C:\`, `C:\Windows`, `C:\Program Files`).
-8. Argument injection prevention in external process calls.
-9. Discrete parameter array safety in `Invoke-SafeProcess`.
-10. Shannon entropy token scanning across templates.
-11. Secure file permissions and temporary directory isolation.
-12. Strict mode compliance (`Set-StrictMode -Version 2.0`) across all scripts.
+### 2.1 Dynamic Code Execution Ban (`Zero Invoke-Expression`)
+- **Implementation:** `Invoke-SafeProcess` (`1-install-global.ps1` lines 184–285) resolves commands via `Get-Command -CommandType Application` and invokes external executables with `System.Diagnostics.ProcessStartInfo` (`UseShellExecute = $false`, `$psi.Arguments = Format-SafeArgumentString $ArgumentList`). Passing `[string[]]$ArgumentList` avoids `cmd.exe /c` shell interpolation while maintaining Windows PowerShell 5.1 / .NET 4.x compatibility.
+- **Verification:** AST scans in `tests/Unit.Tests.ps1` (4 checks), `tests/Security.Tests.ps1` (4 checks), and `tests/Run-Tests.ps1` Native AST Stage (4 checks), plus `PSScriptAnalyzer 1.25.0` (`logs/final-psscriptanalyzer-evidence.json`: `0` errors).
 
-**Security Suite Result:** **12/12 PASSED (0 Failed, 0 Skipped)**.
+### 2.2 Reparse-Point, Junction & System Root Protections (`2-apply-to-project.ps1`, `3-uninstall.ps1`)
+- **Reparse-Point Guard (`Test-ReparsePointSafe`):**
+  - Enforces trailing `DirectorySeparatorChar` prefix comparison (`$canonicalBoundary + '\'`), rejecting sibling directories (e.g., `projectBackup` vs `project`).
+  - Blocks `\\.\` and `\\?\` device namespaces.
+  - Iterates parent components with a `HashSet[string]` visited guard to fail closed on cycles.
+  - Inspects `(Get-Item -LiteralPath $current -Force).Attributes` for `ReparsePoint`, resolves `$item.Target` via `[System.IO.Path]::GetFullPath`, and fails closed if target is null/empty, unresolvable (dangling), or outside `$RootBoundary`. *(Correction: earlier docs inaccurately cited P/Invoke `GetFinalPathNameByHandle`; actual implementation inspects managed `FileSystemInfo.Attributes` and `.Target`.)*
+- **Drive Root & OS System Path Protection:** Explicitly blocks `C:\` (drive root), `Windows`, `System32`, and `Program Files` in both `2-apply-to-project.ps1` and `3-uninstall.ps1`.
+- **Verification:** 7 reparse/junction tests + 3 system-boundary tests in `tests/Security.Tests.ps1` (`16/16 PASS`), plus `tests/Run-Tests.ps1` Native Section 4. *(Note: circular path assertion in `Security.Tests.ps1` line 192 validates boolean return rather than asserting `$false` on OS symlink cycles, which is documented cleanly in test review.)*
+
+### 2.3 Secret & Credential Scanning & Installer Redaction
+- **Regex Token Scanning (`tests/Security.Tests.ps1` line 244 & `.github/workflows/ci.yml` lines 94–115):** Scans repository files (excluding `.git`, `.backups`, `logs`) against hardcoded token patterns (`sk-...`, `ghp_...`, `github_pat_...`, `AIza...`, `AKIA...`, `BEGIN ... PRIVATE KEY`, `api_key=...`). Zero matches observed. *(Correction: does NOT use mathematical Shannon entropy calculation — regex pattern scanning only.)*
+- **Log Redaction Support (`1-install-global.ps1` line 213):** `Invoke-SafeProcess -RedactArgs` masks command arguments as `<REDACTED>` in `Write-StructuredLog` entries.
+- **Supply Chain Log Exclusion:** Local installer logs (`logs/install-global-*.json`, `146` files) and historical backups (`.backups/`, `1,537` files) are excluded from the 240-file distributable payload (`RELEASE-INVENTORY-POLICY.md` & `SHA256SUMS.txt`).
+
+### 2.4 Atomic Configuration & Manifest Writes
+- Both `1-install-global.ps1` (`mcp_config.json`, lines 494–504) and `2-apply-to-project.ps1` (`.agents/manifest.json`, line 476) write to a unique same-directory temp file (`*.tmp-...`), validate serialization (for JSON config), create backups, and perform atomic replacement via `[System.IO.File]::Replace`.
+
+### 2.5 Temp File Handling
+- Automated test suites generate GUID-suffixed sandbox folders under `[System.IO.Path]::GetTempPath()` and clean up in `finally` blocks (`tests/Integration.Tests.ps1`, `tests/Compatibility.Tests.ps1`, `tests/Run-Tests.ps1`, `tests/ConsistencyValidator.Tests.ps1`), avoiding predictable fixed filenames. Config mutations in production scripts write temp files into the same protected directory as the target file rather than world temp.
 
 ---
 
-## 4. Security Exception Register
+## 3. Audited Security Test Breakdown (`tests/Security.Tests.ps1` — 16 Tests)
 
-| Exception ID | Target Component | Declared Risk | Engineering Mitigation | Residual Risk |
-| :---: | :--- | :---: | :--- | :---: |
-| **SEC-EXC-01** | Playwright MCP `browser_run_code_unsafe` | MEDIUM | Tool is scoped strictly to headless Chromium browser page evaluation inside a sandboxed renderer process. It operates under a Windows restricted token without access to host processes or filesystem. | LOW / ACCEPTABLE |
-| **SEC-EXC-02** | PowerShell UI Output `Write-Host` (196 instances) | INFORMATIONAL | Scoped entirely to interactive terminal UI presentation. Zero impact on script data pipelines or standard output streams. Formally approved in `FINAL-ANALYZER-EXCEPTIONS.json`. | NEGLIGIBLE |
+1. `1-install-global.ps1` zero `Invoke-Expression`/`iex` AST check (1)
+2. `2-apply-to-project.ps1` zero `Invoke-Expression`/`iex` AST check (2)
+3. `3-uninstall.ps1` zero `Invoke-Expression`/`iex` AST check (3)
+4. `verify-setup.ps1` zero `Invoke-Expression`/`iex` AST check (4)
+5. `2-apply-to-project.ps1` blocks escaping NTFS junction write (5)
+6. `3-uninstall.ps1` blocks escaping NTFS junction deletion (6)
+7. `Test-ReparsePointSafe` blocks sibling directory prefix collision & parent `..` escape (7)
+8. `Test-ReparsePointSafe` blocks `\\.\PhysicalDrive0` and `\\?\C:\Windows` device paths (8)
+9. `Test-ReparsePointSafe` permits benign internal junction strictly within root boundary (9)
+10. `Test-ReparsePointSafe` handles nested parent/self `..` path navigation safely (10)
+11. `Test-ReparsePointSafe` fails closed on dangling reparse point target (11)
+12. Rejects `System32` as target directory (12)
+13. Rejects `Program Files` as target directory (13)
+14. Rejects system drive root (`C:\`) as target directory (14)
+15. Regex secret pattern scan finds zero matching API keys/tokens (15)
+16. Verifies `Format-SafeArgumentString` exists in `1-install-global.ps1` (16)
+
+**Dual-Runtime Result:** **16 / 16 PASSED (`0` Failed, `0` Skipped)** in both Windows PowerShell 5.1 (`5.1.26100.9818`) and PowerShell 7.4.6 Core.
 
 ---
 
-## 5. Certification Signoff
+## 4. Security Exception & Residual Exposure Register
 
-The Google Antigravity Setup Toolkit V2.1.3.2.4 meets all enterprise application security standards for on-premise and developer workstation automation on Windows 10/11 x64 systems.
+| Exception ID | Target Component | Severity | Finding & Boundary | Mitigation / Status |
+| :--- | :--- | :---: | :--- | :--- |
+| **SEC-EXC-01** | Playwright MCP `browser_run_code_unsafe` (`@playwright/mcp@0.0.82`) | **HIGH** (Residual Exposure) | Upstream schema confirms **RCE-equivalent arbitrary JS execution inside the host Playwright Node.js server process** (plus workspace `filename` reads). Frozen `1-install-global.ps1` installs `@playwright/mcp@0.0.82` with default args leaving it enabled. | **Not invoked** in automated verification; must require **explicit host IDE user authorization**; restrict or remove in `mcp_config.json` on hardened hosts. Cannot modify frozen `1-install-global.ps1` inside V2.1.3.2.4 payload. |
+| **SEC-EXC-02** | PowerShell UI `Write-Host` (`196` instances) | INFORMATIONAL | Interactive ANSI terminal feedback in 8 scripts; mapped 196/196 in `FINAL-ANALYZER-EXCEPTIONS.json`. | Writes to Stream 6 (`Information`), preserving Stream 1 object output purity. `0` unapproved warnings. |
+| **SEC-EXC-03** | Representative Live MCP Probing (`13 / 44` tools) | LOW | 31 tools validated at Level 4 schema only to prevent destructive session actions or unmocked outbound internet access. | Rationales documented per tool in `FINAL-MCP-VERIFICATION-MATRIX.json` and `FINAL-MCP-AUDIT.md`. |
+| **SEC-EXC-04** | White-Box vs. External Pen-Test Boundary | INFORMATIONAL | No independent external black-box penetration test was conducted. | Scope explicitly limited to AST inspection, PSScriptAnalyzer, `Security.Tests.ps1` (16/16), and manual code review. |
 
-**Security Certification Status:** **APPROVED & SECURE**
+---
+
+## 5. Security Assessment Verdict
+
+The V2.1.3.2.4 PowerShell scripts (`1-install-global.ps1`, `2-apply-to-project.ps1`, `3-uninstall.ps1`, `verify-setup.ps1`, `package-release.ps1`) demonstrate strong defensive coding controls (`0` `Invoke-Expression`, regex token hygiene, `Test-ReparsePointSafe`, `[System.IO.File]::Replace`), passing `16/16` automated security tests across PS 5.1 and PS 7.4.6 Core. One notable residual configuration risk (`SEC-EXC-01`: default exposure of Playwright `browser_run_code_unsafe` in frozen `1-install-global.ps1`) is transparently documented alongside mandatory user-approval governance and hardening guidance.

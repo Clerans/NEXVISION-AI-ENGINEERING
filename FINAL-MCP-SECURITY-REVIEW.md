@@ -1,88 +1,81 @@
-# FINAL MCP SECURITY REVIEW — ANTIGRAVITY SETUP V2.1.3.2.3
-## MODEL CONTEXT PROTOCOL (MCP) SECURITY, SANDBOXING & PROTOCOL GOVERNANCE
+# FINAL MCP SECURITY REVIEW — ANTIGRAVITY SETUP V2.1.3.2.4
+## MODEL CONTEXT PROTOCOL (MCP) SECURITY, ISOLATION & `browser_run_code_unsafe` GOVERNANCE
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Release:** `2.1.3.2.3` (Master Engineering Edition)
-- **Protocol Version:** MCP JSON-RPC 2.0 (Version `2024-11-05`)
-- **Review Date:** 2026-11-22
+- **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
+- **Protocol Version:** MCP JSON-RPC 2.0 (Specification `2024-11-05`)
+- **Review Date:** `2026-11-29`
 - **Lead Security Architect:** DevSecOps Architect & Senior MCP Protocol Engineer
 
 ---
 
 ## 1. Executive Security Summary
 
-The Model Context Protocol (MCP) subsystem within Google Antigravity Setup orchestrates three daemon servers:
-1. **playwright** (`npx @executeautomation/playwright-mcp-server`) — Browser automation engine (25 tools).
-2. **context7** (`npx ctx7@latest`) — Documentation and package resolution engine (2 tools).
-3. **ScraplingServer** (`scrapling-mcp.exe` in isolated Python virtual environment) — Web scraping engine (17 tools).
+The Model Context Protocol (MCP) subsystem integrated into the Google Antigravity Setup Toolkit configures three local `stdio` servers:
+1. **playwright** (`npx -y @playwright/mcp@0.0.82` — `PINNED_DEPENDENCIES.json`, server info `Playwright 1.64.0-alpha-1789764292000`) — 25 tools.
+2. **context7** (`@upstash/context7-mcp@4.7.3` / `npx ctx7@latest`) — 2 tools.
+3. **ScraplingServer** (`scrapling-mcp.exe` in isolated Python virtual environment `~/scrapling-mcp/.venv`, `scrapling[ai]==0.5.1`) — 17 tools.
 
-A comprehensive application security review evaluated process isolation, JSON-RPC transport framing, memory safety, input schema validation, dynamic browser evaluation risks, and protocol capability boundaries.
+This Phase 10 security review audited the installer implementation (`1-install-global.ps1`), setup verifier (`verify-setup.ps1`), MCP verification evidence (`logs/mcp-verification-evidence.json`), and upstream Playwright tool schema definitions (`browser_run_code_unsafe.json`).
 
-**Key Security Findings:**
-- **Zero Host Command Injection:** All server processes execute via strongly typed executable and argument arrays; no shell string interpolation is permitted.
-- **Process Boundary Isolation:** All three servers run as dedicated child processes communicating over standard I/O (`stdio`), isolated from the parent PowerShell runspace.
-- **Strict JSON Schema Validation:** All 44 tool definitions enforce strict parameter typing, rejecting malformed, unexpected, or oversized arguments before reaching backend handlers.
-- **`browser_run_code_unsafe` Risk Bound by Chromium Sandbox:** Direct JavaScript execution in the browser DOM cannot escape to the host Windows operating system.
+**Key Findings & Corrections from Earlier Audits:**
+- **Transport Isolation (`stdio`):** All 3 servers communicate solely over local OS standard input/output pipes (`stdio`), opening zero listening TCP/HTTP ports on localhost.
+- **Process Execution Hygiene (`1-install-global.ps1`):** Server invocations escape string arrays through `Format-SafeArgumentString` into `System.Diagnostics.ProcessStartInfo.Arguments` with `UseShellExecute = $false` (and support `-RedactArgs` in installer logging); `Invoke-Expression` / `iex` is strictly absent (`0` AST violations).
+- **Schema vs. Live Verification Separation:** All `44` tools passed Level 4 JSON Schema discovery; `13` safe tools (`9` Playwright, `2` Context7, `2` ScraplingServer) passed Level 5 live probes, while `31` remain schema-validated with explicit technical/security exemptions (`browser_run_code_unsafe` is never invoked in automated probes).
+- **Critical Correction on `browser_run_code_unsafe`:** Earlier V2.1.3.2.3 documentation inaccurately described `browser_run_code_unsafe` as running inside the Chromium browser DOM sandbox with zero host Node.js/OS access. Inspection of the upstream schema confirms `browser_run_code_unsafe` executes **arbitrary JavaScript inside the host Playwright Node.js MCP server process and is RCE-equivalent**. Moreover, frozen `1-install-global.ps1` installs `@playwright/mcp@0.0.82` without tool-filtering flags (`--caps`), leaving the tool present in default installations and requiring mandatory host IDE user authorization and optional `mcp_config.json` hardening.
 
 ---
 
 ## 2. Process Transport & Lifecycle Governance
 
 ### 2.1 Standard I/O (`stdio`) Framing
-- Communication is strictly mediated via bidirectional JSON-RPC 2.0 streams over standard input (`stdin`) and standard output (`stdout`).
-- No external network ports, HTTP listening sockets, or unauthenticated IPC pipes are opened on the local host.
-- Messages are delimited by newline characters (`\n`), parsed with native JSON serializers, and validated against protocol schemas.
+- Communication uses newline-delimited JSON-RPC 2.0 messages over local process `stdin`/`stdout` pipes; `verify-setup.ps1` verifies `protocolVersion: "2024-11-05"`.
+- No unauthenticated network daemon ports or shared HTTP endpoints are opened by the toolkit.
 
-### 2.2 Startup, Timeout & Resource Teardown
-- Server startup is mediated through .NET `System.Diagnostics.Process::Start` with explicit working directories and sanitized environment blocks.
-- **Handshake Timeout:** 10,000ms deadline enforced during `initialize` / `notifications/initialized` handshake.
-- **Tool Execution Timeout:** Default 30,000ms timeout per tool call prevents hanging subprocesses or resource exhaustion.
-- **Graceful Termination:** On session close or failure, termination signals are dispatched followed by `Process.Kill(entireProcessTree: true)` ensuring zero orphaned Node.js or Chromium processes.
+### 2.2 Startup, Timeout & Log Redaction (`1-install-global.ps1`, `verify-setup.ps1`)
+- Child process startup uses `System.Diagnostics.ProcessStartInfo` with `UseShellExecute = $false`, discrete working directories, `Format-SafeArgumentString` argument escaping, and explicit timeout bounds (`Invoke-SafeProcess` default `300s`; MCP JSON-RPC startup/read timeouts in `verify-setup.ps1`).
+- On probe completion or timeout in `verify-setup.ps1`, child processes are terminated to avoid orphaned background runtimes.
 
 ---
 
-## 3. Deep-Dive Security Review: `browser_run_code_unsafe`
+## 3. Specific Review of `browser_run_code_unsafe` (Playwright MCP)
 
-The Playwright MCP server publishes the tool `browser_run_code_unsafe`, which allows autonomous agents to evaluate raw JavaScript strings directly in the active browser page context.
+Per `FINAL-MCP-VERIFICATION-MATRIX.json` and the Playwright MCP tool definition (`browser_run_code_unsafe.json`), `browser_run_code_unsafe` accepts:
+- `code`: JavaScript function `async (page) => { ... }` executed with full Playwright `Page` object access.
+- `filename`: Path to a JavaScript file (resolved relative to workspace root; overrides `code` if both supplied).
 
-### 3.1 Threat Modeling & Exploitation Analysis
-- **Attacker Goal:** An adversary prompting an agent or serving malicious web content seeks to leverage `browser_run_code_unsafe` to compromise the host machine, steal authentication tokens, or pivot across internal networks.
-- **Attack Vector 1: Cross-Site Scripting (DOM-XSS):** If an agent evaluates unescaped strings derived from untrusted web pages, attacker-controlled scripts could execute within the DOM origin.
-- **Attack Vector 2: Credential Extraction:** Scripts could read `document.cookie`, `localStorage`, or session tokens stored in the browser execution context.
-- **Attack Vector 3: Host Operating System Escape:** An attacker attempts to break out of the browser engine to execute PowerShell, CMD, or native Win32 APIs on the user's workstation.
+Upstream tool description:
+> *"Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent."*
 
-### 3.2 Mitigation & Defense-in-Depth Controls
-1. **OS-Level Process Sandboxing:** Playwright runs inside Chromium's multi-process architecture. Renderer processes run under restricted Windows tokens (`Untrusted Integrity Level` or `Low Integrity Level`), blocking read/write access to user files, registry, and host process injection.
-2. **No Node.js Integration in Renderer:** The evaluated JavaScript runs inside the V8 JavaScript engine within the web page context. It possesses zero access to Node.js `child_process`, `fs`, or native bindings.
-3. **Origin Boundary Isolation:** Same-Origin Policy (SOP) strictly separates different origins visited by the browser.
-4. **Enterprise Disablement Option:** In enterprise environments where autonomous browsing of untrusted external sites is mandated, administrators can disable `browser_run_code_unsafe` in `mcp_config.json` without impacting selector-based browser tools (`browser_click`, `browser_find`, `browser_type`).
+### 3.1 Five-Point Security Evaluation
+
+| Evaluation Criterion | Finding | Evidence & Rationale |
+| :--- | :---: | :--- |
+| **1. Is it genuinely required?** | **NO (Optional Escape Hatch Only)** | Selector/action tools (`browser_click`, `browser_type`, `browser_snapshot`, `browser_find`, `browser_wait_for`) plus in-page DOM evaluation (`browser_evaluate`, which runs inside the browser `page.evaluate` sandbox rather than Node.js) satisfy standard browser workflows. `browser_run_code_unsafe` is only an optional escape hatch for bespoke multi-step Node.js Playwright API scripting on trusted targets. |
+| **2. Is its execution boundary documented?** | **REMEDIATED IN V2.1.3.2.4 DOCS** | Previous docs misstated the boundary as Chromium Low-Integrity renderer-only. Corrected across `FINAL-MCP-SECURITY-REVIEW.md`, `FINAL-THREAT-MODEL.md`, `FINAL-SECURITY-AUDIT.md`, `FINAL-SECURITY-EXCEPTIONS.md`, `FINAL-SECURITY-FINDINGS.json`, and `FINAL-MCP-AUDIT.md`: execution occurs in the **Playwright Node.js server process on the host under the user's OS account (RCE-equivalent, including filesystem access via Node/Playwright and `filename` loading)** — NOT solely inside the Chromium renderer sandbox. |
+| **3. Does it require explicit user authorisation?** | **YES (Host IDE Governance Required)** | `@playwright/mcp@0.0.82` itself does not prompt interactively before executing a received `tools/call`. Therefore, execution requires **explicit user authorization in the host IDE/agent approval prompt** before invocation, and the tool is strictly excluded from automated testing and unattended verification suites. |
+| **4. Is it exposed through an unsafe default?** | **YES (Open Configuration Finding)** | Frozen `1-install-global.ps1` (line 644, SHA-256 frozen in `SHA256SUMS.txt`) writes `args = @('-y', '@playwright/mcp@0.0.82')` to `mcp_config.json` without `--caps` restriction or tool exclusion, exposing `browser_run_code_unsafe` in default installs. Because `1-install-global.ps1` cannot be edited in V2.1.3.2.4 without altering the frozen payload, this default exposure is explicitly recorded as residual finding `SEC-EXC-01` (with documented `mcp_config.json` remediation for restricted environments). |
+| **5. Is its risk reflected in the threat model?** | **YES (Updated in `FINAL-THREAT-MODEL.md`)** | `FINAL-THREAT-MODEL.md` explicitly models `browser_run_code_unsafe` under Elevation of Privilege (server-process RCE-equivalent under user OS privileges) and Information Disclosure (workspace `filename` read / local credential reachability). |
 
 ---
 
 ## 4. Protocol Capabilities & Boundaries
 
-### 4.1 Cursor Pagination Analysis
-- **Protocol Feature:** `tools/list` cursor pagination (`nextCursor`).
-- **Audit Result:** `PaginationSupported: false`. All 3 configured servers emit their complete tool catalog within a single JSON-RPC response payload.
-- **Governance:** Antigravity verifies that total tool catalogs fit comfortably within the standard buffer limits without truncation.
-
-### 4.2 Model Sampling Analysis
-- **Protocol Feature:** Server-initiated LLM sampling (`sampling/createMessage`).
-- **Audit Result:** `SamplingSupported: false`.
-- **Governance:** Client-side Antigravity agents manage prompt construction and model inference directly. No MCP server is granted autonomous authority to invoke model generation without user/agent mediation.
+- **`tools/list` Cursor Pagination (`nextCursor`):** `PaginationSupported: false`, `HasMorePages: false` observed across all 3 servers in `logs/mcp-verification-evidence.json`; full 44-tool catalog is returned cleanly in single-page responses (`25` Playwright, `2` Context7, `17` ScraplingServer).
+- **Model Sampling (`sampling/createMessage`):** Not utilized by configured servers; client-side Antigravity agent runtime retains prompt/inference control.
+- **Verification Scope Distinction:** Level 4 verifies schema structure (`44/44`); Level 5 verifies live tool execution (`13/44` safe tools). The remaining `31` tools are **schema-validated only** and are **never claimed as live-tested**.
 
 ---
 
-## 5. Security Exceptions & Operational Limits
+## 5. Security Exceptions & Operational Controls
 
-| Exception ID | Target Component | Risk Classification | Approved Status | Operational Boundary |
+| Exception ID | Target Component | Risk Classification | Status | Compensating Controls & Owner Action |
 | :--- | :--- | :---: | :---: | :--- |
-| **EXC-MCP-01** | `browser_run_code_unsafe` | MEDIUM | **APPROVED** | Permitted strictly within Chromium sandbox for complex DOM traversal where selector APIs are insufficient. |
-| **EXC-MCP-02** | Representative Probing Policy | LOW | **APPROVED** | Only 3 safe, read-only tools are invoked during release testing; state-altering tools are verified via schema inspection to protect user session data. |
+| **SEC-EXC-01** | `browser_run_code_unsafe` (`@playwright/mcp@0.0.82`) | **HIGH** (Residual Exposure) | **DOCUMENTED / REQUIRES EXPLICIT USER AUTH** | Excluded from automated test suites; relies on host IDE user confirmation before invocation. Default installer `1-install-global.ps1` exposes it by default (frozen payload); administrators requiring strict isolation must restrict capabilities or remove tool in `mcp_config.json` and disallow untrusted prompts/sites. |
+| **SEC-EXC-02** | Representative Live MCP Probing Policy (`13/44`) | LOW | **APPROVED** | Schema validation covers 44/44 tools; 13 safe/non-destructive tools probed live (`browser_tabs`, etc. + Context7 + Scrapling `list_sessions`/`close_session`) to avoid destructive side effects or unmocked outbound internet mutations during offline CI/certification. |
 
 ---
 
-## 6. Security Conclusion
+## 6. Conclusion
 
-The MCP subsystem in Antigravity Setup V2.1.3.2.3 adheres to strict least-privilege principles, enforces process boundary sandboxing, and prevents host system compromise.
-
+Within the frozen V2.1.3.2.4 toolkit boundary, `stdio` transport containment, atomic `mcp_config.json` writes (`[System.IO.File]::Replace` + timestamped `.bak`), argument escaping, and zero `Invoke-Expression` controls are verified. However, default exposure of Playwright `browser_run_code_unsafe` (server-process RCE-equivalent) via frozen `1-install-global.ps1` constitutes a documented residual configuration risk requiring host IDE approval enforcement and user `mcp_config.json` hardening where untrusted web content is processed.

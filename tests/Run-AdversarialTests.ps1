@@ -41,6 +41,14 @@ if (-not (Get-Command Invoke-Pester -ErrorAction SilentlyContinue)) {
 
 $startTime = (Get-Date).ToUniversalTime()
 $pesterCmd = Get-Command Invoke-Pester -ErrorAction Stop
+$pesterMod = Get-Module Pester -ListAvailable | Select-Object -First 1
+$pesterVer = if ($pesterMod) { $pesterMod.Version.ToString() } else { 'Unknown' }
+$currentPsExe = (Get-Process -Id $PID).Path
+if (-not $currentPsExe) { $currentPsExe = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh.exe' } else { 'powershell.exe' } }
+$sourceHeadSha = ''
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    $sourceHeadSha = (& git -C $repoRoot rev-parse HEAD 2>$null | Out-String).Trim()
+}
 $invParams = @{ PassThru = $true }
 
 if ($pesterCmd.Parameters.ContainsKey('Path')) {
@@ -61,6 +69,8 @@ $rawTests = if ($pResult.PSObject.Properties['TestResult']) {
 }
 
 $testRecords = [System.Collections.Generic.List[PSCustomObject]]::new()
+$seenTestIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+$duplicateIds = [System.Collections.Generic.List[string]]::new()
 $passedCount = 0
 $failedCount = 0
 $skippedCount = 0
@@ -68,6 +78,8 @@ $idx = 1
 
 foreach ($t in $rawTests) {
     $tName = if ($t.PSObject.Properties['Name']) { $t.Name } else { "Test-$idx" }
+    $tId = if ($tName -match '(ADV-\d{2}):') { $matches[1] } else { ("TEST-{0:D2}" -f $idx) }
+    if (-not $seenTestIds.Add($tId)) { $duplicateIds.Add($tId) }
     $tResult = if ($t.PSObject.Properties['Result']) {
         $t.Result.ToString()
     } elseif ($t.PSObject.Properties['Passed'] -and $t.Passed) {
@@ -94,6 +106,7 @@ foreach ($t in $rawTests) {
 
     $testRecords.Add([PSCustomObject]@{
         Index         = $idx
+        TestId        = $tId
         Name          = $tName
         Result        = $tResult
         DurationMs    = [Math]::Round($tDuration, 2)
@@ -104,25 +117,31 @@ foreach ($t in $rawTests) {
 
 $discoveredCount = $testRecords.Count
 $executedCount = $passedCount + $failedCount + $skippedCount
-$exitCode = if ($failedCount -eq 0 -and $discoveredCount -gt 0) { 0 } else { 1 }
+$exitCode = if ($failedCount -eq 0 -and $discoveredCount -gt 0 -and $duplicateIds.Count -eq 0) { 0 } else { 1 }
 
 $evidence = [PSCustomObject]@{
     ReportVersion   = "2.1.3.2.4"
+    ExecutablePath  = $currentPsExe
     Runtime         = $PSVersionTable.PSVersion.ToString()
     PSEdition       = $PSVersionTable.PSEdition
     CLRVersion      = $clrVersion
+    PesterVersion   = $pesterVer
+    SourceHeadSha   = $sourceHeadSha
+    TestCommand     = "`"$currentPsExe`" -NoProfile -ExecutionPolicy Bypass -File `"$($MyInvocation.MyCommand.Path)`" -OutputFile `"$OutputFile`""
     StartTimeUtc    = $startTime.ToString('o')
     EndTimeUtc      = $endTime.ToString('o')
     DurationSeconds = [Math]::Round(($endTime - $startTime).TotalSeconds, 2)
     Summary         = [PSCustomObject]@{
-        Discovered = $discoveredCount
-        Executed   = $executedCount
-        Passed     = $passedCount
-        Failed     = $failedCount
-        Skipped    = $skippedCount
-        PassRate   = if ($executedCount -gt 0) { "{0:P1}" -f ($passedCount / $executedCount) } else { "0%" }
-        ExitCode   = $exitCode
-        Status     = if ($exitCode -eq 0) { "PASS" } else { "FAIL" }
+        Discovered         = $discoveredCount
+        Executed           = $executedCount
+        Passed             = $passedCount
+        Failed             = $failedCount
+        Skipped            = $skippedCount
+        UniqueTestIdsCount = $seenTestIds.Count
+        DuplicateTestIds   = @($duplicateIds)
+        PassRate           = if ($executedCount -gt 0) { "{0:P1}" -f ($passedCount / $executedCount) } else { "0%" }
+        ExitCode           = $exitCode
+        Status             = if ($exitCode -eq 0) { "PASS" } else { "FAIL" }
     }
     Tests           = $testRecords
 }
