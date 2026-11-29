@@ -5,6 +5,17 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2.5] - 2026-11-29
+
+### Security Hardening (`SEC-EXC-01`), CI Artifact Reliability & Provenance Reconciliation
+
+### Security
+- **Playwright MCP Explicit-Allowlist Stdio Proxy (`scripts/playwright-mcp-safe-proxy.js`)**: Mitigated host Node.js server-process RCE-equivalent risk (`browser_run_code_unsafe` in `@playwright/mcp@0.0.82` `core` capability). Default `1-install-global.ps1` installation now fails closed if the proxy is missing and routes Playwright MCP through an explicit 24-tool allowlist that strips `browser_run_code_unsafe` and unknown tools from `tools/list` and denies unallowlisted or malformed `tools/call` requests fail-closed (even in autonomous/auto-approve sessions). Added automated proxy tests in `tests/Security.Tests.ps1` and live proxy validation in `verify-setup.ps1`.
+
+### Fixed
+- **CI Workflow Release Artifact Defect (`.github/workflows/ci.yml`)**: Replaced stale `v2.1.3.2.3` artifact upload paths with dynamic `RELEASE_VERSION` resolution from `VERSION`, added `if-no-files-found: error` across artifact uploads, added pre-upload detached checksum verification and post-upload `download-artifact@v4` + `Test-ReleaseIntegrity.ps1` verification, and added PowerShell 7 runtime validation in `powershell-7-tests`.
+- **Immutable Baseline Preservation**: Preserved `antigravity-setup-v2.1.3.2.4-master.zip` (`498,627` B, `f402ba34...`) and `antigravity-setup-v2.1.3.2.3-master.zip` (`497,196` B, `e0b64a7b...`) unchanged.
+
 ## [2.1.3.2.4] - 2026-11-22
 
 ### Master Engineering Remediation, Document Consistency & Production Certification

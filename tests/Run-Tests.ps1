@@ -31,7 +31,7 @@ $CompatibilityTests = Join-Path $PSScriptRoot 'Compatibility.Tests.ps1'
 $modeName = if ($ReleaseMode) { "RELEASE GATING MODE" } elseif ($DiagnosticMode) { "DIAGNOSTIC MODE (Explicit)" } else { "DIAGNOSTIC MODE" }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP AUTOMATED REGRESSION TEST RUNNER (V2.1.3.2.4 Master Edition)" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP AUTOMATED REGRESSION TEST RUNNER (V2.1.3.2.5 Master Edition)" -ForegroundColor Cyan
 Write-Host " Mode: $modeName | Root: $RepoRoot" -ForegroundColor Cyan
 Write-Host " Time: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
@@ -411,7 +411,7 @@ if (-not [string]::IsNullOrWhiteSpace($OutputFile)) {
     $calculatedExitCode = if ($GrandTotalFailed -gt 0) { 1 } else { 0 }
 
     $reportObj = [PSCustomObject]@{
-        ReportVersion        = "2.1.3.2.4"
+        ReportVersion        = "2.1.3.2.5"
         Timestamp            = (Get-Date).ToString('o')
         ExecutionMode        = $modeName
         ExitCode             = $calculatedExitCode

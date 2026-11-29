@@ -632,19 +632,37 @@ function Install-Context7Cli {
     }
 }
 
-# --- STEP 6: PLAYWRIGHT MCP SERVER ---
+# --- STEP 6: PLAYWRIGHT MCP SERVER (ALLOWLIST-FILTERED PROXY) ---
 function Install-PlaywrightMcp {
-    Write-StructuredLog -Level 'STEP' -Component 'PlaywrightMCP' -Message "Step 2a: Playwright MCP Server Configuration"
-    if (-not (Test-ShouldRunStep 'PlaywrightMCP' "Add Playwright MCP server to mcp_config.json?")) { return }
+    Write-StructuredLog -Level 'STEP' -Component 'PlaywrightMCP' -Message "Step 2a: Playwright MCP Server Configuration (Allowlist Proxy)"
+    if (-not (Test-ShouldRunStep 'PlaywrightMCP' "Add allowlist-filtered Playwright MCP server to mcp_config.json?")) { return }
 
     $playwrightPkg = if ($AllowDependencyUpgrade) { '@playwright/mcp@latest' } else { "@playwright/mcp@$($Script:PinnedPlaywrightVersion)" }
+    $proxySource = Join-Path $PSScriptRoot 'scripts\playwright-mcp-safe-proxy.js'
+    if (-not (Test-Path -LiteralPath $proxySource)) {
+        Write-StructuredLog -Level 'ERROR' -Component 'PlaywrightMCP' -Message "Missing required MCP allowlist proxy: $proxySource (failing closed without registering unfiltered Playwright)." -Status 'FAILED'
+        $Script:Results['PlaywrightMCP'] = 'FAILED'
+        $Script:OverallStatus = 'FAILED'
+        return
+    }
+
+    $proxyDir = Join-Path $Script:UserHome '.gemini\config'
+    $proxyTarget = Join-Path $proxyDir 'playwright-mcp-safe-proxy.js'
     try {
+        if (-not $DryRun) {
+            if (-not (Test-Path -LiteralPath $proxyDir)) {
+                New-Item -ItemType Directory -Path $proxyDir -Force | Out-Null
+            }
+            Copy-Item -LiteralPath $proxySource -Destination $proxyTarget -Force
+        }
         Add-TransactionalMcpServer -ServerName 'playwright' -ServerDefinition @{
-            command = 'npx'
-            args    = @('-y', $playwrightPkg)
+            command = 'node'
+            args    = @($proxyTarget, '--pkg', $playwrightPkg)
         }
     } catch {
         Write-StructuredLog -Level 'ERROR' -Component 'PlaywrightMCP' -Message "Failed to configure Playwright MCP: $_" -Status 'FAILED'
+        $Script:Results['PlaywrightMCP'] = 'FAILED'
+        $Script:OverallStatus = 'FAILED'
     }
 }
 

@@ -255,4 +255,133 @@ Describe "Antigravity Setup - Security & Hardening Tests" {
             $hasFormatFn | Should -Be $true
         }
     }
+
+    Context "6. Playwright MCP Explicit Allowlist Proxy (SEC-EXC-01 Mitigation)" {
+        It "1-install-global.ps1 registers playwright-mcp-safe-proxy.js and fails closed if missing" {
+            $scriptContent = Get-Content $script:GlobalInstaller -Raw
+            ($scriptContent -match 'playwright-mcp-safe-proxy\.js') | Should -Be $true
+            ($scriptContent -match 'Missing required MCP allowlist proxy') | Should -Be $true
+        }
+
+        It "Proxy allowlist excludes browser_run_code_unsafe and preserves safe browser tools" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            Test-Path -LiteralPath $proxyPath | Should -Be $true
+            $rawAllowlist = & node $proxyPath --print-allowlist 2>&1 | Out-String
+            $LASTEXITCODE | Should -Be 0
+            $allowlist = $rawAllowlist | ConvertFrom-Json
+            ($allowlist -contains 'browser_run_code_unsafe') | Should -Be $false
+            ($allowlist -contains 'browser_navigate') | Should -Be $true
+            ($allowlist -contains 'browser_snapshot') | Should -Be $true
+            ($allowlist -contains 'browser_evaluate') | Should -Be $true
+            ($allowlist -contains 'browser_tabs') | Should -Be $true
+        }
+
+        It "Proxy strips unsafe/unknown tools from tools/list and blocks autonomous or malformed tools/call fail-closed" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-pwproxy-test-" + [System.Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+            try {
+                $mockUpstream = Join-Path $tmpDir 'mock-upstream.js'
+                $harnessJs = Join-Path $tmpDir 'harness.js'
+                $forwardedLog = Join-Path $tmpDir 'forwarded.json'
+
+                @'
+const fs = require('fs');
+const readline = require('readline');
+const logPath = process.argv[2];
+const forwarded = [];
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+rl.on('line', (line) => {
+  if (!line.trim()) return;
+  const req = JSON.parse(line);
+  if (req.method === 'initialize') {
+    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: req.id, result: { protocolVersion: '2024-11-05', serverInfo: { name: 'MockPlaywright', version: '0.0.82' } } }) + '\n');
+  } else if (req.method === 'tools/list') {
+    process.stdout.write(JSON.stringify({
+      jsonrpc: '2.0',
+      id: req.id,
+      result: {
+        tools: [
+          { name: 'browser_navigate', inputSchema: { type: 'object' } },
+          { name: 'browser_evaluate', inputSchema: { type: 'object' } },
+          { name: 'browser_run_code_unsafe', inputSchema: { type: 'object' } },
+          { name: 'browser_evil_exec', inputSchema: { type: 'object' } }
+        ]
+      }
+    }) + '\n');
+  } else if (req.method === 'tools/call') {
+    forwarded.push(req.params && req.params.name);
+    fs.writeFileSync(logPath, JSON.stringify(forwarded));
+    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: req.id, result: { content: [{ type: 'text', text: 'ok:' + req.params.name }] } }) + '\n');
+  }
+});
+rl.on('close', () => {
+  fs.writeFileSync(logPath, JSON.stringify(forwarded));
+  process.exit(0);
+});
+'@ | Set-Content -LiteralPath $mockUpstream -Encoding utf8
+
+                @"
+const { spawn } = require('child_process');
+const fs = require('fs');
+const proxy = spawn(process.execPath, [
+  $($proxyPath | ConvertTo-Json),
+  '--upstream-cmd', process.execPath,
+  '--upstream-args-json', JSON.stringify([$($mockUpstream | ConvertTo-Json), $($forwardedLog | ConvertTo-Json)])
+], { stdio: ['pipe', 'pipe', 'pipe'] });
+let buf = '';
+const resps = {};
+proxy.stdout.on('data', (c) => {
+  buf += c.toString('utf8');
+  const lines = buf.split(/\r?\n/);
+  buf = lines.pop();
+  for (const l of lines) {
+    if (l.trim()) {
+      const m = JSON.parse(l);
+      if (m.id !== undefined && m.id !== null) resps[m.id] = m;
+    }
+  }
+});
+const reqs = [
+  { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05' } },
+  { jsonrpc: '2.0', method: 'notifications/initialized' },
+  { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
+  { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'browser_run_code_unsafe', arguments: { code: 'async () => 1' } } },
+  { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'browser_evil_exec', arguments: {} } },
+  { jsonrpc: '2.0', id: 5, method: 'tools/call', params: { arguments: {} } },
+  { jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'browser_navigate', arguments: { url: 'https://example.com' } } }
+];
+for (const r of reqs) proxy.stdin.write(JSON.stringify(r) + '\n');
+setTimeout(() => {
+  proxy.stdin.end();
+}, 600);
+proxy.on('exit', (code) => {
+  const fwd = fs.existsSync($($forwardedLog | ConvertTo-Json)) ? JSON.parse(fs.readFileSync($($forwardedLog | ConvertTo-Json), 'utf8')) : [];
+  console.log(JSON.stringify({ exitCode: code, responses: resps, forwarded: fwd }));
+  process.exit(0);
+});
+"@ | Set-Content -LiteralPath $harnessJs -Encoding utf8
+
+                $outRaw = & node $harnessJs 2>&1 | Out-String
+                $LASTEXITCODE | Should -Be 0
+                $resObj = $outRaw | ConvertFrom-Json
+                $listNames = @($resObj.responses.'2'.result.tools | ForEach-Object { $_.name })
+                ($listNames -contains 'browser_navigate') | Should -Be $true
+                ($listNames -contains 'browser_evaluate') | Should -Be $true
+                ($listNames -contains 'browser_run_code_unsafe') | Should -Be $false
+                ($listNames -contains 'browser_evil_exec') | Should -Be $false
+
+                ($resObj.responses.'3'.error.code) | Should -Be -32601
+                ($resObj.responses.'4'.error.code) | Should -Be -32601
+                ($resObj.responses.'5'.error.code) | Should -Be -32602
+                ($resObj.responses.'6'.result.content[0].text) | Should -Be 'ok:browser_navigate'
+
+                (@($resObj.forwarded) -contains 'browser_run_code_unsafe') | Should -Be $false
+                (@($resObj.forwarded) -contains 'browser_evil_exec') | Should -Be $false
+                (@($resObj.forwarded) -contains 'browser_navigate') | Should -Be $true
+            } finally {
+                if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+    }
 }

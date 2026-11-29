@@ -1,4 +1,4 @@
-# Automated Test Report — Antigravity Setup V2.1.3.2.4 Master Edition
+# Automated Test Report — Antigravity Setup V2.1.3.2.5 Master Edition
 
 - **Test Runner:** [`tests/Run-Tests.ps1`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/tests/Run-Tests.ps1)
 - **Execution Mode:** `RELEASE_GATING_MODE` (Fail-Closed Enforcement)

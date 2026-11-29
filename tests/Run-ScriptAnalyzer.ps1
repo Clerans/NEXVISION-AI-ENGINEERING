@@ -27,7 +27,7 @@ if ([string]::IsNullOrWhiteSpace($OutputJson)) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2.4)" -ForegroundColor Cyan
+Write-Host " PSSCRIPTANALYZER STATIC ANALYSIS & AUDIT HARNESS (V2.1.3.2.5)" -ForegroundColor Cyan
 Write-Host " Target Root: $repoRoot" -ForegroundColor Cyan
 Write-Host " Time:        $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan

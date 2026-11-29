@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+const readline = require('readline');
+
+/**
+ * Explicit allowlist of safe Playwright MCP browser automation tools.
+ * Any tool not in this set (including browser_run_code_unsafe and any
+ * future/unknown tools) is stripped from tools/list and denied fail-closed
+ * on tools/call.
+ */
+const ALLOWED_TOOLS = new Set([
+  'browser_close',
+  'browser_resize',
+  'browser_console_messages',
+  'browser_handle_dialog',
+  'browser_emulate_media',
+  'browser_evaluate',
+  'browser_file_upload',
+  'browser_drop',
+  'browser_find',
+  'browser_fill_form',
+  'browser_press_key',
+  'browser_type',
+  'browser_navigate',
+  'browser_navigate_back',
+  'browser_network_requests',
+  'browser_network_request',
+  'browser_take_screenshot',
+  'browser_snapshot',
+  'browser_click',
+  'browser_drag',
+  'browser_hover',
+  'browser_select_option',
+  'browser_tabs',
+  'browser_wait_for'
+]);
+
+const PKG_SPEC_RE = /^@playwright\/mcp@[a-zA-Z0-9._-]+$/;
+
+function parseArgs(argv) {
+  const opts = {
+    pkg: '@playwright/mcp@0.0.82',
+    upstreamCmd: null,
+    upstreamArgs: null,
+    upstreamScript: null,
+    printAllowlist: false
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--pkg' && i + 1 < argv.length) {
+      opts.pkg = argv[++i];
+    } else if (a === '--upstream-script' && i + 1 < argv.length) {
+      opts.upstreamScript = argv[++i];
+    } else if (a === '--upstream-cmd' && i + 1 < argv.length) {
+      opts.upstreamCmd = argv[++i];
+    } else if (a === '--upstream-args-json' && i + 1 < argv.length) {
+      opts.upstreamArgs = JSON.parse(argv[++i]);
+      if (!Array.isArray(opts.upstreamArgs) || !opts.upstreamArgs.every((x) => typeof x === 'string')) {
+        throw new Error('--upstream-args-json must be a JSON array of strings');
+      }
+    } else if (a === '--print-allowlist') {
+      opts.printAllowlist = true;
+    } else {
+      throw new Error(`Unsupported proxy argument: ${a}`);
+    }
+  }
+  if (!PKG_SPEC_RE.test(opts.pkg)) {
+    throw new Error(`Invalid Playwright package specification: ${opts.pkg}`);
+  }
+  return opts;
+}
+
+function findCachedPlaywrightCli(expectedVersion) {
+  const localAppData = process.env.LOCALAPPDATA;
+  if (!localAppData) return null;
+  const npxCache = path.join(localAppData, 'npm-cache', '_npx');
+  if (!fs.existsSync(npxCache)) return null;
+  let dirs = [];
+  try {
+    dirs = fs.readdirSync(npxCache, { withFileTypes: true }).filter((d) => d.isDirectory());
+  } catch {
+    return null;
+  }
+  for (const d of dirs) {
+    const pkgJson = path.join(npxCache, d.name, 'node_modules', '@playwright', 'mcp', 'package.json');
+    const cliJs = path.join(npxCache, d.name, 'node_modules', '@playwright', 'mcp', 'cli.js');
+    if (fs.existsSync(pkgJson) && fs.existsSync(cliJs)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(pkgJson, 'utf8'));
+        if (expectedVersion === 'latest' || meta.version === expectedVersion) {
+          return cliJs;
+        }
+      } catch {
+        // Ignore corrupt cache metadata
+      }
+    }
+  }
+  return null;
+}
+
+function sendJsonRpc(obj) {
+  process.stdout.write(JSON.stringify(obj) + '\n');
+}
+
+function makeErrorResponse(id, code, message, data) {
+  const err = { code, message };
+  if (data !== undefined) err.data = data;
+  return { jsonrpc: '2.0', id: id !== undefined ? id : null, error: err };
+}
+
+function main() {
+  let opts;
+  try {
+    opts = parseArgs(process.argv.slice(2));
+  } catch (err) {
+    process.stderr.write(`[playwright-mcp-safe-proxy] Configuration error: ${err.message}\n`);
+    process.exit(2);
+  }
+
+  if (opts.printAllowlist) {
+    process.stdout.write(JSON.stringify(Array.from(ALLOWED_TOOLS).sort(), null, 2) + '\n');
+    process.exit(0);
+  }
+
+  let cmd;
+  let args;
+  let useShell = false;
+
+  if (opts.upstreamScript) {
+    cmd = process.execPath;
+    args = [opts.upstreamScript];
+  } else if (opts.upstreamCmd) {
+    cmd = opts.upstreamCmd;
+    args = opts.upstreamArgs || [];
+  } else {
+    const versionPart = opts.pkg.split('@').pop();
+    const cachedCli = findCachedPlaywrightCli(versionPart);
+    if (cachedCli) {
+      cmd = process.execPath;
+      args = [cachedCli];
+    } else if (process.platform === 'win32') {
+      cmd = 'npx.cmd';
+      args = ['-y', opts.pkg];
+      useShell = true;
+    } else {
+      cmd = 'npx';
+      args = ['-y', opts.pkg];
+    }
+  }
+
+  const child = spawn(cmd, args, {
+    stdio: ['pipe', 'pipe', 'pipe'],
+    shell: useShell,
+    windowsHide: true
+  });
+
+  const pendingMethods = new Map();
+
+  child.stderr.on('data', (chunk) => {
+    process.stderr.write(chunk);
+  });
+
+  child.on('error', (err) => {
+    process.stderr.write(`[playwright-mcp-safe-proxy] Upstream spawn error: ${err.message}\n`);
+    process.exit(1);
+  });
+
+  child.on('exit', (code, signal) => {
+    if (signal) {
+      process.stderr.write(`[playwright-mcp-safe-proxy] Upstream terminated by signal ${signal}\n`);
+      process.exit(1);
+    }
+    process.exit(code === null ? 0 : code);
+  });
+
+  const rlOut = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
+  rlOut.on('line', (line) => {
+    if (!line || !line.trim()) return;
+    let msg;
+    try {
+      msg = JSON.parse(line);
+    } catch {
+      // Fail closed on non-JSON upstream output: log to stderr, never emit corrupt JSON-RPC
+      process.stderr.write('[playwright-mcp-safe-proxy] Dropped invalid JSON line from upstream\n');
+      return;
+    }
+
+    const reqIdKey = msg.id !== undefined && msg.id !== null ? String(msg.id) : null;
+    const method = reqIdKey && pendingMethods.has(reqIdKey) ? pendingMethods.get(reqIdKey) : null;
+    if (reqIdKey) pendingMethods.delete(reqIdKey);
+
+    if (method === 'tools/list' && msg.result !== undefined) {
+      if (!msg.result || !Array.isArray(msg.result.tools)) {
+        sendJsonRpc(makeErrorResponse(msg.id, -32603, 'Upstream tools/list response failed fail-closed policy validation'));
+        return;
+      }
+      msg.result.tools = msg.result.tools.filter((t) => {
+        if (!t || typeof t !== 'object' || typeof t.name !== 'string') return false;
+        return ALLOWED_TOOLS.has(t.name);
+      });
+    }
+
+    sendJsonRpc(msg);
+  });
+
+  const rlIn = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+  rlIn.on('line', (line) => {
+    if (!line || !line.trim()) return;
+    let req;
+    try {
+      req = JSON.parse(line);
+    } catch {
+      sendJsonRpc(makeErrorResponse(null, -32700, 'Parse error'));
+      return;
+    }
+
+    if (!req || typeof req !== 'object' || req.jsonrpc !== '2.0' || typeof req.method !== 'string') {
+      sendJsonRpc(makeErrorResponse(req ? req.id : null, -32600, 'Invalid JSON-RPC request'));
+      return;
+    }
+
+    if (req.method === 'tools/call') {
+      const toolName = req.params && typeof req.params === 'object' ? req.params.name : null;
+      if (typeof toolName !== 'string' || !toolName.trim()) {
+        if (req.id !== undefined) {
+          sendJsonRpc(makeErrorResponse(req.id, -32602, 'Invalid params: tools/call requires string params.name (fail-closed)'));
+        }
+        return;
+      }
+      if (!ALLOWED_TOOLS.has(toolName)) {
+        if (req.id !== undefined) {
+          sendJsonRpc(makeErrorResponse(
+            req.id,
+            -32601,
+            `Tool '${toolName}' is denied by Antigravity MCP explicit allowlist policy (SEC-EXC-01 mitigation).`
+          ));
+        }
+        return;
+      }
+    }
+
+    if (req.id !== undefined && req.id !== null) {
+      pendingMethods.set(String(req.id), req.method);
+    }
+    child.stdin.write(JSON.stringify(req) + '\n');
+  });
+
+  rlIn.on('close', () => {
+    try {
+      child.stdin.end();
+    } catch {
+      // Ignore already-closed stdin
+    }
+  });
+}
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = { ALLOWED_TOOLS, parseArgs };
+

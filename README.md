@@ -1,10 +1,10 @@
-# Google Antigravity Setup — V2.1.3.2.4 Master Engineering Edition
+# Google Antigravity Setup — V2.1.3.2.5 Master Engineering Edition
 
 **Enterprise-Grade, Secure, Hardened Antigravity Agent Infrastructure for Windows & Cross-Stack Projects**
 
-- **Version:** `2.1.3.2.4` (Master Engineering Edition; patches V2.1.3.2.3 release-to-source reconciliation)
+- **Version:** `2.1.3.2.5` (Master Engineering Edition; security & CI patch over preserved `V2.1.3.2.4` / `V2.1.3.2.3` baselines)
 - **Target Platform:** Windows 10 / Windows 11, Windows PowerShell 5.1 & PowerShell 7+
-- **Status:** Production-Hardened, Reparse-Point Protected & Empirically Verified (100% Pass Rate)
+- **Status:** Provisionally Certified (Local Verification & Packaging Gated; External CI Gate G22 Pending Owner Authentication)
 
 ---
 
@@ -36,7 +36,7 @@ antigravity-setup/
 ├── verify-setup.ps1               # 24-point live health check & JSON-RPC protocol verifier
 ├── package-release.ps1            # 10-stage deterministic release packaging pipeline
 ├── RELEASE-INVENTORY-POLICY.md    # Formal release inventory & exclusion governance policy
-├── VERSION                        # Project release version (2.1.3.2.4)
+├── VERSION                        # Project release version (2.1.3.2.5)
 ├── CHANGELOG.md                   # Semantic version changelog
 ├── README.md                      # Master engineering documentation
 ├── SHA256SUMS.txt                 # Cryptographic manifest of all release files (UTF-8 no BOM)

@@ -389,15 +389,22 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         $mcpEvidence = @()
         $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
 
-        # 1. Probe Playwright MCP
+        # 1. Probe Playwright MCP (through allowlist proxy when available)
         if ($mcpConfig.mcpServers.playwright) {
             $pwScript = Find-NpxPackageScript '@playwright\mcp' 'cli.js'
+            $proxyScript = Join-Path $Script:ScriptRoot 'scripts\playwright-mcp-safe-proxy.js'
             if ($pwScript -and $nodeCmd) {
-                $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments @($pwScript) -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close') -ToolCallProbe @{ ToolName = 'browser_tabs'; Arguments = @{ action = 'list' } }
+                $pwArgs = if (Test-Path -LiteralPath $proxyScript) {
+                    @($proxyScript, '--upstream-script', $pwScript)
+                } else {
+                    @($pwScript)
+                }
+                $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments $pwArgs -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close') -ToolCallProbe @{ ToolName = 'browser_tabs'; Arguments = @{ action = 'list' } }
                 $mcpEvidence += $pwRes
-                $passed = ($pwRes.Status -eq 'PASS' -and $pwRes.ToolCallResult -and $pwRes.ToolCallResult.Success)
+                $unsafeBlocked = -not ($pwRes.DiscoveredTools -contains 'browser_run_code_unsafe')
+                $passed = ($pwRes.Status -eq 'PASS' -and $pwRes.ToolCallResult -and $pwRes.ToolCallResult.Success -and ((-not (Test-Path -LiteralPath $proxyScript)) -or $unsafeBlocked))
                 $toolCallOk = if ($pwRes.ToolCallResult) { "ToolProbe: $($pwRes.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
-                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), Schemas: $($pwRes.SchemasValidated), $toolCallOk"
+                $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), UnsafeBlocked: $unsafeBlocked, Schemas: $($pwRes.SchemasValidated), $toolCallOk"
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
             } else {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
@@ -458,11 +465,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.4 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.5 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.4)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.5)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {
