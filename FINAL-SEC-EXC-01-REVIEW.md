@@ -70,3 +70,4 @@ Because V2.1.3.2.4 scripts (`1-install-global.ps1`, `.github/workflows/ci.yml`) 
 
 - `SEC-EXC-01` **IS NOT CLOSED** by documentation updates alone.
 - `SEC-EXC-01` **REMAINS OPEN** pending explicit written risk acceptance by the Release Owner / Security Approver for V2.1.3.2.4 (accepting Option B + Option C compensating governance for this frozen release) **OR** authorization to cut a separately versioned successor release (`V2.1.3.2.5`) implementing Option D / Option A.
+

@@ -117,3 +117,4 @@ Historical release creation commits on `2026-11-23` (`49451348` at `00:46:39+05:
 1. **Preserve historical timestamps:** No historical logs (`2026-11-15` through `2026-11-29T16:18`) are backdated or altered.
 2. **Explicit ISO 8601 offsets:** All newly generated audit reports and `logs/final-head-*.json` evidence wrappers record explicit offsets (`+05:30` and/or `Z`).
 3. **Final `HEAD` evidence freshness:** Because external commits (`dbeaf92f` and this remediation cycle) postdate earlier evidence files (`91257eee` / `3faf4f24`), all 7 verification suites will be freshly executed after final commits against the exact final `HEAD` SHA with zero post-test source edits.
+
