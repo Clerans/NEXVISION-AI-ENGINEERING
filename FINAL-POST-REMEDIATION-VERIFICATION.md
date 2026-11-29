@@ -47,3 +47,4 @@ To guarantee that machine-readable verification evidence binds to the **exact fi
 4. **Layer 4 — Security Review (`SEC-EXC-01`):** PowerShell toolkit `16/16` white-box/AST PASS (no external pen test); Playwright `browser_run_code_unsafe` (`@playwright/mcp@0.0.82` capability `core`) unconditionally exposed by default in frozen `1-install-global.ps1` without code-enforced user confirmation.
 5. **Layer 5 — Residual Security-Risk Acceptance:** **PENDING OWNER SIGN-OFF** (`FINAL-SEC-EXC-01-REVIEW.md`).
 6. **Layer 6 — Production Release Authorisation:** **NOT YET AUTHORISED** (separate Release Owner decision required after clearing `G22` and `SEC-EXC-01`).
+
