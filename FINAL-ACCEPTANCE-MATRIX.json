@@ -1,15 +1,15 @@
 {
     "project":  "Antigravity Setup",
-    "version":  "2.1.3.2.4",
-    "timestamp":  "2026-11-29T18:32:33+05:30",
+    "version":  "2.1.3.2.6",
+    "timestamp":  "2026-11-30T00:07:37+05:30",
     "auditor":  "Independent Technical Auditor \u0026 Release Engineering Architect",
     "verdict":  "PROVISIONALLY CERTIFIED — NOT PRODUCTION AUTHORISED",
     "governanceLayers":  {
-                             "layer1LocalEngineeringVerification":  "PASS (30/30 locally verifiable gates, 90/90 regression, 36/36 adversarial, 74/74 consistency)",
-                             "layer2ReleaseArchiveIntegrity":  "PASS (241/241 manifest matched, antigravity-setup-v2.1.3.2.5-master.zip 505251 bytes)",
-                             "layer3ExternalCiVerification":  "BLOCKED (G22 HTTP 404 unauthenticated; .github/workflows/ci.yml fixed in V2.1.3.2.5)",
-                             "layer4SecurityReview":  "PASS (19/19 Security.Tests.ps1; SEC-EXC-01 mitigated via scripts/playwright-mcp-safe-proxy.js allowlist proxy)",
-                             "layer5ResidualSecurityRiskAcceptance":  "MITIGATED_IN_V21325 (browser_run_code_unsafe blocked fail-closed; remaining browser-DOM \u0026 client-override surface documented)",
+                             "layer1LocalEngineeringVerification":  "PASS (30/30 locally verifiable gates, 92/92 regression, 36/36 adversarial, 74/74 consistency)",
+                             "layer2ReleaseArchiveIntegrity":  "PASS (241/241 manifest matched, antigravity-setup-v2.1.3.2.6-master.zip 508041 bytes, 0 backslash ZIP entries)",
+                             "layer3ExternalCiVerification":  "BLOCKED (G22 HTTP 404 unauthenticated; .github/workflows/ci.yml remediated for V2.1.3.2.5/V2.1.3.2.6)",
+                             "layer4SecurityReview":  "PASS (21/21 Security.Tests.ps1; SEC-EXC-01 mitigated via scripts/playwright-mcp-safe-proxy.js + fail-closed verify-setup.ps1)",
+                             "layer5ResidualSecurityRiskAcceptance":  "MITIGATED_IN_V21326 (browser_run_code_unsafe blocked fail-closed; stdout drain \u0026 static config policy enforced)",
                              "layer6ProductionReleaseAuthorisation":  "NOT_YET_AUTHORISED (Pending Gate G22)"
                          },
     "summary":  {
@@ -18,7 +18,7 @@
                     "acceptedWithJustification":  0,
                     "blocked":  1,
                     "failed":  0,
-                    "effectivePassRate":  "PROVISIONALLY CERTIFIED â€” all local checks passed (30/30 local gates, 30/31 matrix total), but external acceptance remains blocked (G22 BLOCKED; SEC-EXC-01 open for owner risk acceptance; production release not yet authorised)"
+                    "effectivePassRate":  "PROVISIONALLY CERTIFIED - all local checks passed (30/30 local gates, 30/31 matrix total), but external acceptance remains blocked (G22 BLOCKED; production release not yet authorised)"
                 },
     "gates":  [
                   {
@@ -26,7 +26,7 @@
                       "name":  "Release Package Determinism",
                       "category":  "Release Engineering",
                       "status":  "PASS",
-                      "evidence":  "antigravity-setup-v2.1.3.2.5-master.zip produced via clean staging pipeline; size 505251 bytes, hash a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2 staged via package-release.ps1.",
+                      "evidence":  "antigravity-setup-v2.1.3.2.6-master.zip produced via clean ZipFile staging pipeline with strict forward-slash (/) POSIX paths; size 508041 bytes, SHA-256 e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4; verified via tar.exe and Python zipfile extraction.",
                       "notes":  "Staged exclusively from verified approved file and directory allowlists.",
                       "description":  "Release Package Determinism",
                       "requirement":  "Deterministic clean release archive matching expected size (498,627 B) and SHA-256",
@@ -40,7 +40,7 @@
                       "name":  "SHA-256 Manifest Bit-for-Bit Integrity",
                       "category":  "Cryptographic Integrity",
                       "status":  "PASS",
-                      "evidence":  "SHA256SUMS.txt contains 241 entries; Test-ReleaseIntegrity.ps1 verified 241/241 matched.",
+                      "evidence":  "SHA256SUMS.txt contains 241 entries; Test-ReleaseIntegrity.ps1 verified 241/241 matched on Windows ZipFile, tar.exe, and Python zipfile extractions.",
                       "notes":  "Encoded in UTF-8 without BOM; sorted alphabetically.",
                       "description":  "SHA-256 Manifest Bit-for-Bit Integrity",
                       "requirement":  "240/240 manifest entries match physical workspace and extracted archive bit-for-bit with 0 mismatches",
@@ -320,13 +320,13 @@
                       "name":  "GitHub Actions CI/CD Pipeline Remote Execution",
                       "category":  "CI/CD Infrastructure",
                       "status":  "BLOCKED",
-                      "evidence":  "Historical run 45027907902 verified baseline commit 326e07f (V2.1.3.2.3). Unauthenticated REST API query for V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 returned HTTP 404 (gh CLI absent; GITHUB_TOKEN unset). Recorded in logs/final-g22-github-actions-evidence.json.",
+                      "evidence":  "BLOCKED_PENDING_OWNER_GITHUB_AUTHENTICATION: Private repo Clerans/NEXVISION-AI-ENGINEERING returns HTTP 404 unauthenticated (gh CLI NotInstalled, GITHUB_TOKEN/GH_TOKEN unset). See logs/final-g22-github-actions-evidence.json.",
                       "notes":  "CI artifact paths and if-no-files-found: error fixed in .github/workflows/ci.yml for V2.1.3.2.5, but authenticated remote GitHub Actions evidence remains BLOCKED (HTTP 404 unauthenticated).",
                       "description":  "GitHub Actions CI/CD Pipeline Remote Execution",
                       "requirement":  "Authenticated GitHub Actions workflow confirmation proving freeze commit 4945134 passes all remote jobs",
                       "verificationProcedure":  "Query GitHub Actions REST API with owner PAT or inspect GitHub Actions UI for head_sha=494513481aa05695a94a4c7598eb1e1b65840a60",
                       "evidenceReference":  "logs/final-g22-github-actions-evidence.json, FINAL-CI-VERIFICATION.json, .github/workflows/ci.yml",
-                      "blockedOrFailReason":  "Repository Clerans/NEXVISION-AI-ENGINEERING is private; gh CLI not installed and GITHUB_TOKEN unset; unauthenticated API returned HTTP 404 for commit 494513481aa05695a94a4c7598eb1e1b65840a60.",
+                      "blockedOrFailReason":  "No authenticated GitHub Actions access in this environment for V2.1.3.2.6 freeze commit f25a6cb8a6c82a4d81bdbab811febef6e2585522.",
                       "ownerActionRequired":  "Owner must authenticate with GitHub PAT/gh CLI, inspect workflow runs for commit 494513481aa05695a94a4c7598eb1e1b65840a60, verify all 5 jobs pass (including checking frozen ci.yml artifact paths), and save API output to logs/final-g22-github-actions-evidence.json."
                   },
                   {

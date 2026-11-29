@@ -1,10 +1,10 @@
-# FINAL SECURITY REVIEW — ANTIGRAVITY SETUP V2.1.3.2.5
+# FINAL SECURITY REVIEW — ANTIGRAVITY SETUP V2.1.3.2.6
 
 - **Verification Timestamp:** `2026-11-29T18:35:00+05:30` (`Sri Lanka Standard Time`, `UTC+05:30`)
 - **Repository & Branch:** `Clerans/NEXVISION-AI-ENGINEERING` (`fix/v2.1.3.2.3-ultimate-certification`)
-- **Target Release Version:** `2.1.3.2.5` (mitigates `SEC-EXC-01` identified in preserved `V2.1.3.2.4` baseline)
+- **Target Release Version:** `2.1.3.2.6` (mitigates `SEC-EXC-01` identified in preserved `V2.1.3.2.4` baseline)
 - **Verification Scope:** AST/PSScriptAnalyzer static analysis, `19` Pester security tests (`tests/Security.Tests.ps1`), live stdio Playwright proxy JSON-RPC verification, and threat-model residual surface analysis. No external black-box penetration test was performed.
-- **Security Disposition:** **TECHNICAL MITIGATION IMPLEMENTED & TESTED IN `V2.1.3.2.5`** (unrestricted `V2.1.3.2.4` archive remains unpatched historical artifact).
+- **Security Disposition:** **TECHNICAL MITIGATION IMPLEMENTED & TESTED IN `V2.1.3.2.6`** (unrestricted `V2.1.3.2.4` archive remains unpatched historical artifact).
 
 ---
 
@@ -16,12 +16,12 @@
 
 ## 2. Evaluated Options & Implemented Architecture
 
-| Option | Assessment | Outcome in `V2.1.3.2.5` |
+| Option | Assessment | Outcome in `V2.1.3.2.6` |
 |---|---|---|
 | **A. Upstream / CLI Flag Disable** | `@playwright/mcp@0.0.82` lacks tool-exclusion flags for `capability: "core"`. | Not available upstream |
 | **B. Separately Versioned Patch with Explicit Allowlist Stdio Proxy** | Wraps Playwright behind `scripts/playwright-mcp-safe-proxy.js` enforcing a strict 24-tool allowlist, stripping `browser_run_code_unsafe` & unknown tools from `tools/list`, and rejecting disallowed/malformed `tools/call` fail-closed. | **IMPLEMENTED & TESTED** |
 | **C. Enforceable Host IDE Approval Policy** | Cannot be enforced programmatically by toolkit scripts when IDE runs in auto-approve/autonomous mode. | Supplemented by Option B |
-| **D. Owner Residual-Risk Acceptance** | Required for legacy `V2.1.3.2.4` if deployed directly; superseded in `V2.1.3.2.5` by technical mitigation. | Superseded in `V2.1.3.2.5` |
+| **D. Owner Residual-Risk Acceptance** | Required for legacy `V2.1.3.2.4` if deployed directly; superseded in `V2.1.3.2.6` by technical mitigation. | Superseded in `V2.1.3.2.6` |
 
 ## 3. Fail-Closed Guarantees & Automated Verification
 
@@ -32,7 +32,7 @@
   - Missing/non-string `params.name` fails closed (`-32602`).
   - `1-install-global.ps1` (`Install-PlaywrightMcp`) fails closed if `scripts/playwright-mcp-safe-proxy.js` is absent rather than falling back to unfiltered `@playwright/mcp`.
 - **Commands & Results:**
-  - `tests/Security.Tests.ps1` (via `tests/Run-Tests.ps1 -ReleaseMode`): **`19/19` PASS** on PS `5.1.26100.9818` and PowerShell `7.4.6` (including Context 6 allowlist, mock autonomous `tools/call`, unknown-tool passthrough prevention, and malformed param tests).
+  - `tests/Security.Tests.ps1` (via `tests/Run-Tests.ps1 -ReleaseMode`): **`21/21` PASS** on PS `5.1.26100.9818` and PowerShell `7.4.6` (including Context 6 allowlist, mock autonomous `tools/call`, unknown-tool passthrough prevention, and malformed param tests).
   - `verify-setup.ps1`: **`24/24` PASS**, reporting `Playwright MCP JSON-RPC Protocol Handshake (Protocol: 2024-11-05, Tools: 24, UnsafeBlocked: True, Schemas: True, ToolProbe: browser_tabs OK)`.
 
 ## 4. Remaining Attack Surface & Limitations

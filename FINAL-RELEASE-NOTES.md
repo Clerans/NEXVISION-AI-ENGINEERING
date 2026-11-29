@@ -1,12 +1,12 @@
-# FINAL RELEASE NOTES â€” ANTIGRAVITY SETUP V2.1.3.2.5
+# FINAL RELEASE NOTES â€” ANTIGRAVITY SETUP V2.1.3.2.6
 ## MASTER ENGINEERING EDITION â€” PRODUCTION RELEASE & CERTIFICATION LEDGER
 
-- **Release Version:** `2.1.3.2.5`
+- **Release Version:** `2.1.3.2.6`
 - **Release Date:** 2026-11-22
-- **Distribution Archive:** `antigravity-setup-v2.1.3.2.5-master.zip`
-- **Archive Size:** `505251 bytes`
-- **Archive SHA-256:** `a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2`
-- **Detached Checksum:** `antigravity-setup-v2.1.3.2.5-master.zip.sha256`
+- **Distribution Archive:** `antigravity-setup-v2.1.3.2.6-master.zip`
+- **Archive Size:** `508041 bytes`
+- **Archive SHA-256:** `e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4`
+- **Detached Checksum:** `antigravity-setup-v2.1.3.2.6-master.zip.sha256`
 - **Baseline Version:** `V2.1.3.2.3` (497,196 bytes, SHA-256: `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`)
 - **Manifest File:** `SHA256SUMS.txt` (241 entries, UTF-8 without BOM)
 - **Target OS:** Windows 10 & Windows 11 (64-bit)
