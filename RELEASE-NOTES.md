@@ -1,16 +1,21 @@
-# Release Notes — Google Antigravity Setup V2.1.3.2.4 Master Edition
+# Release Notes — Google Antigravity Setup V2.1.3.2.6 Master Edition
 
-- **Release Version:** `2.1.3.2.4`
-- **Release Date:** 2026-11-22
+- **Release Version:** `2.1.3.2.6`
+- **Release Date:** 2026-11-29
 - **Target OS:** Microsoft Windows 10 / Windows 11
 - **PowerShell Target:** Windows PowerShell 5.1 & PowerShell 7.4.6 Core
-- **Release Artifact:** `antigravity-setup-v2.1.3.2.4-master.zip`
-- **Baseline Version:** `V2.1.3.2.3` (Immutable historical baseline preserved)
-- **Release Status:** **PRODUCTION READY (Gated & Certified)**
+- **Release Artifact:** `antigravity-setup-v2.1.3.2.6-master.zip`
+- **Preserved Baselines:** `V2.1.3.2.3`, `V2.1.3.2.4`, `V2.1.3.2.5` (Immutable historical baselines preserved)
+- **Release Status:** **PROVISIONALLY CERTIFIED — NOT PRODUCTION AUTHORISED (G22 GitHub Actions Live CI BLOCKED)**
 
 ---
 
-## Highlights & Engineering Remediations
+## Highlights & Engineering Remediations (V2.1.3.2.6)
+
+### 0. Independent Audit Findings Correction (`V2.1.3.2.6`)
+- **ZIP Path Portability (Finding 3):** Replaced `Compress-Archive` with `[System.IO.Compression.ZipFile]::Open` in `package-release.ps1` using strict forward-slash (`/`) entry names for full POSIX & Windows compatibility.
+- **Playwright MCP Proxy & Verifier Hardening (Finding 4):** Updated `scripts/playwright-mcp-safe-proxy.js` to drain `child.stdout` completely before exiting, and hardened `verify-setup.ps1` (`Test-PlaywrightProxyConfig`) to fail closed (even with `-SkipMcpLiveProbe`) on direct `@playwright/mcp` invocations, missing config, disallowed flags, or proxy script SHA-256 mismatches.
+- **Certification & G22 Evidence Reconciliation (Findings 1, 2, 5):** Reconciled all `FINAL-*` certification/acceptance/provenance JSON & Markdown reports and `logs/final-g22-github-actions-evidence.json` for `V2.1.3.2.6` while preserving historical `V2.1.3.2.3`/`V2.1.3.2.4`/`V2.1.3.2.5` records and keeping `G22` `BLOCKED`.
 
 ### 1. Source-to-Release Reconciliation via Patch Release V2.1.3.2.4
 - Diagnosed hash mismatch between `package-release.ps1` in workspace and `antigravity-setup-v2.1.3.2.3-master.zip`.

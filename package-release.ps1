@@ -41,7 +41,7 @@ if (-not $currentPsExe -or -not (Test-Path -LiteralPath $currentPsExe)) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " ANTIGRAVITY SETUP V2.1.3.2.5 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
+Write-Host " ANTIGRAVITY SETUP V2.1.3.2.6 MASTER RELEASE PACKAGING PIPELINE" -ForegroundColor Cyan
 Write-Host " Repository Root: $rootDir" -ForegroundColor Cyan
 Write-Host " Output Directory: $OutputDir" -ForegroundColor Cyan
 Write-Host " Diagnostic Only: $($DiagnosticOnly.IsPresent)" -ForegroundColor Cyan
@@ -52,14 +52,14 @@ Write-Host "====================================================================
 $versionFile = Join-Path $rootDir 'VERSION'
 if (-not (Test-Path $versionFile)) { throw "VERSION file missing in repository root!" }
 $version = (Get-Content $versionFile -Raw).Trim()
-if ($version -ne '2.1.3.2.5') { throw "Expected VERSION '2.1.3.2.5', found '$version'!" }
+if ($version -ne '2.1.3.2.6') { throw "Expected VERSION '2.1.3.2.6', found '$version'!" }
 Write-Host "[+] Stage 1: Version validated as $version" -ForegroundColor Green
 
 # Stage 2: Validate Pinned Dependencies Catalog
 $pinnedJson = Join-Path $rootDir 'project-template\docs\standards\PINNED_DEPENDENCIES.json'
 if (-not (Test-Path $pinnedJson)) { throw "PINNED_DEPENDENCIES.json missing!" }
 $pinnedData = Get-Content $pinnedJson -Raw | ConvertFrom-Json
-if ($pinnedData.version -ne '2.1.3.2.5') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
+if ($pinnedData.version -ne '2.1.3.2.6') { throw "PINNED_DEPENDENCIES version mismatch: $($pinnedData.version)" }
 Write-Host "[+] Stage 2: Pinned dependencies catalog validated" -ForegroundColor Green
 
 # Stage 3: Pre-Release Quality Gates & Automated Tests
@@ -89,23 +89,27 @@ if (-not $SkipPreTests) {
     Write-Host "[+] Stage 3: Pre-release regression tests, static analysis & consistency verifier PASSED (100% Gating Verified)" -ForegroundColor Green
 
     Write-Host "[*] Stage 4: Running general diagnostic verifier..." -ForegroundColor Cyan
-    # Ensure baseline configuration directory and config exist for standalone CI/runner verification
-    $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
-    if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
-    $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
-    if (-not (Test-Path $mcpJson)) {
+    # Provision isolated sandbox MCP config routed through the allowlist proxy (never mutates user's personal mcp_config.json)
+    $stage4Tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-stage4-mcp-" + [System.Guid]::NewGuid().ToString('N').Substring(0, 8))
+    New-Item -ItemType Directory -Path $stage4Tmp -Force | Out-Null
+    try {
+        $stage4Proxy = Join-Path $stage4Tmp 'playwright-mcp-safe-proxy.js'
+        Copy-Item -LiteralPath (Join-Path $rootDir 'scripts\playwright-mcp-safe-proxy.js') -Destination $stage4Proxy -Force
+        $stage4McpJson = Join-Path $stage4Tmp 'mcp_config.json'
         @{
             mcpServers = @{
-                playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+                playwright      = @{ command = "node"; args = @($stage4Proxy, "--pkg", "@playwright/mcp@0.0.82") }
                 context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
                 ScraplingServer = @{ command = "scrapling-mcp" }
             }
-        } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
-    }
-    $verifier = Join-Path $rootDir 'verify-setup.ps1'
-    $vProc = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$verifier`"") -Wait -PassThru -NoNewWindow
-    if ($vProc.ExitCode -ne 0) {
-        throw "General verifier verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
+        } | ConvertTo-Json -Depth 5 | Set-Content -Path $stage4McpJson -Encoding utf8
+        $verifier = Join-Path $rootDir 'verify-setup.ps1'
+        $vProc = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$verifier`"", '-McpConfigPath', "`"$stage4McpJson`"") -Wait -PassThru -NoNewWindow
+        if ($vProc.ExitCode -ne 0) {
+            throw "General verifier verify-setup.ps1 failed with exit code $($vProc.ExitCode)!"
+        }
+    } finally {
+        if (Test-Path -LiteralPath $stage4Tmp) { Remove-Item -LiteralPath $stage4Tmp -Recurse -Force -ErrorAction SilentlyContinue }
     }
     Write-Host "[+] Stage 4: Diagnostic verifier PASSED" -ForegroundColor Green
 } else {
@@ -221,11 +225,23 @@ try {
     Copy-Item -LiteralPath $stagingManifest -Destination (Join-Path $OutputDir 'SHA256SUMS.txt') -Force
     Write-Host "[+] Stage 6: SHA-256 manifest generated ($($manifestLines.Count) entries, zero mismatches, UTF-8 no BOM)" -ForegroundColor Green
 
-    # Stage 7: Compress Archive
+    # Stage 7: Compress Archive with POSIX-portable forward-slash entry paths
     $zipName = if ($DiagnosticOnly) { "antigravity-setup-v$version-diagnostic-unapproved.zip" } else { "antigravity-setup-v$version-master.zip" }
     $zipPath = Join-Path $OutputDir $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
-    Compress-Archive -Path (Join-Path $stagingDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $allZipFiles = Get-ChildItem -Path $stagingDir -Recurse -File | Sort-Object FullName
+    $zipStream = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($zf in $allZipFiles) {
+            $entryRel = $zf.FullName.Substring($stagingDir.Length).TrimStart('\', '/').Replace('\', '/')
+            if ($entryRel.Contains('\')) { throw "Invalid non-POSIX entry path: $entryRel" }
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipStream, $zf.FullName, $entryRel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    } finally {
+        $zipStream.Dispose()
+    }
     $zipSize = (Get-Item -LiteralPath $zipPath).Length
     $zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
     Write-Host "[+] Stage 7: Compressed release archive: $zipName ($zipSize bytes, SHA-256: $zipHash)" -ForegroundColor Green
@@ -259,12 +275,23 @@ try {
     }
     Write-Host "[+] Stage 9: Extracted package SHA-256 integrity VERIFIED (100% Bit-for-Bit Match)" -ForegroundColor Green
 
-    # Stage 10: Sandbox Diagnostic Verification
+    # Stage 10: Sandbox Diagnostic Verification (with isolated proxy MCP config)
     Write-Host "[*] Stage 10: Executing verify-setup.ps1 inside extracted sandbox..." -ForegroundColor Cyan
     $sandboxVerifier = Join-Path $extractDir 'verify-setup.ps1'
+    $sbMcpDir = Join-Path $extractDir '.sandbox-mcp-test'
+    New-Item -ItemType Directory -Path $sbMcpDir -Force | Out-Null
+    $sbMcpJson = Join-Path $sbMcpDir 'mcp_config.json'
+    @{
+        mcpServers = @{
+            playwright      = @{ command = "node"; args = @((Join-Path $extractDir 'scripts\playwright-mcp-safe-proxy.js'), "--pkg", "@playwright/mcp@0.0.82") }
+            context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+            ScraplingServer = @{ command = "scrapling-mcp" }
+        }
+    } | ConvertTo-Json -Depth 5 | Set-Content -Path $sbMcpJson -Encoding utf8
     $sbProc = Start-Process -FilePath $currentPsExe -ArgumentList @(
         '-NoProfile', '-ExecutionPolicy', 'Bypass',
-        '-File', "`"$sandboxVerifier`""
+        '-File', "`"$sandboxVerifier`"",
+        '-McpConfigPath', "`"$sbMcpJson`""
     ) -Wait -PassThru -NoNewWindow
 
     if ($sbProc.ExitCode -ne 0) {

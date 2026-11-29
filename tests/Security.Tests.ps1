@@ -383,5 +383,91 @@ proxy.on('exit', (code) => {
                 if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
             }
         }
+
+        It "Proxy drains buffered stdout completely when upstream writes response and exits immediately" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-pwdrain-" + [System.Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+            try {
+                $fastExitUpstream = Join-Path $tmpDir 'fast-exit-upstream.js'
+                $drainHarness = Join-Path $tmpDir 'drain-harness.js'
+                @'
+const readline = require('readline');
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+rl.on('line', (line) => {
+  if (!line.trim()) return;
+  const req = JSON.parse(line);
+  if (req.method === 'tools/call') {
+    process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: req.id, result: { content: [{ type: 'text', text: 'drained-before-exit' }] } }) + '\n', () => {
+      process.exit(0);
+    });
+  }
+});
+'@ | Set-Content -LiteralPath $fastExitUpstream -Encoding utf8
+
+                @"
+const { spawn } = require('child_process');
+const proxy = spawn(process.execPath, [
+  $($proxyPath | ConvertTo-Json),
+  '--upstream-script', $($fastExitUpstream | ConvertTo-Json)
+], { stdio: ['pipe', 'pipe', 'pipe'] });
+let out = '';
+proxy.stdout.on('data', (c) => { out += c.toString('utf8'); });
+proxy.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 99, method: 'tools/call', params: { name: 'browser_tabs', arguments: { action: 'list' } } }) + '\n');
+proxy.on('exit', (code) => {
+  console.log(JSON.stringify({ code: code, stdout: out.trim() }));
+  process.exit(0);
+});
+"@ | Set-Content -LiteralPath $drainHarness -Encoding utf8
+
+                $raw = & node $drainHarness 2>&1 | Out-String
+                $LASTEXITCODE | Should -Be 0
+                $res = $raw | ConvertFrom-Json
+                $res.code | Should -Be 0
+                ($res.stdout -match 'drained-before-exit') | Should -Be $true
+            } finally {
+                if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+
+        It "verify-setup.ps1 fails closed on direct @playwright/mcp, missing config, invalid args, and tampered proxy" {
+            $verifierPath = Join-Path $script:RepoRoot 'verify-setup.ps1'
+            $proxyRefPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-pwcfg-" + [System.Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+            try {
+                # Case 1: Direct unproxied npx @playwright/mcp@latest
+                $cfgDirect = Join-Path $tmpDir 'direct.json'
+                @{ mcpServers = @{ playwright = @{ command = 'npx'; args = @('-y', '@playwright/mcp@latest') }; context7 = @{ command = 'npx'; args = @() }; ScraplingServer = @{ command = 'scrapling-mcp' } } } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $cfgDirect -Encoding utf8
+                $out1 = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $cfgDirect 2>&1 | Out-String
+                $LASTEXITCODE | Should -Not -Be 0
+                ($out1 -match 'Direct/unproxied command') | Should -Be $true
+
+                # Case 2: Missing playwright server entry
+                $cfgMissing = Join-Path $tmpDir 'missing.json'
+                @{ mcpServers = @{ context7 = @{ command = 'npx'; args = @() } } } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $cfgMissing -Encoding utf8
+                $out2 = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $cfgMissing 2>&1 | Out-String
+                $LASTEXITCODE | Should -Not -Be 0
+                ($out2 -match 'Missing mcpServers\.playwright') | Should -Be $true
+
+                # Case 3: Disallowed/unknown proxy argument (--upstream-cmd bypass)
+                $cfgBadArgs = Join-Path $tmpDir 'badargs.json'
+                @{ mcpServers = @{ playwright = @{ command = 'node'; args = @($proxyRefPath, '--upstream-cmd', 'powershell.exe') } } } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $cfgBadArgs -Encoding utf8
+                $out3 = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $cfgBadArgs 2>&1 | Out-String
+                $LASTEXITCODE | Should -Not -Be 0
+                ($out3 -match 'Disallowed or unrecognized proxy argument') | Should -Be $true
+
+                # Case 4: Tampered proxy script (hash mismatch)
+                $tamperedProxy = Join-Path $tmpDir 'playwright-mcp-safe-proxy.js'
+                Set-Content -LiteralPath $tamperedProxy -Value '// tampered proxy' -Encoding utf8
+                $cfgTamper = Join-Path $tmpDir 'tamper.json'
+                @{ mcpServers = @{ playwright = @{ command = 'node'; args = @($tamperedProxy, '--pkg', '@playwright/mcp@0.0.82') } } } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $cfgTamper -Encoding utf8
+                $out4 = & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $cfgTamper 2>&1 | Out-String
+                $LASTEXITCODE | Should -Not -Be 0
+                ($out4 -match 'Proxy script hash mismatch') | Should -Be $true
+            } finally {
+                if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
     }
 }

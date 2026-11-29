@@ -34,7 +34,7 @@ All files residing within the repository workspace belong to exactly one of the 
 
 ## 3. Explicit Inclusion Allowlist (The Distributable Payload)
 
-Only the following files and directories are permitted into the clean staging environment and the resulting `antigravity-setup-v2.1.3.2.5-master.zip` release archive:
+Only the following files and directories are permitted into the clean staging environment and the resulting `antigravity-setup-v2.1.3.2.6-master.zip` release archive:
 
 ### 3.1 Approved Root Files
 1. `1-install-global.ps1`: Global Antigravity installer and MCP orchestrator.
@@ -42,11 +42,11 @@ Only the following files and directories are permitted into the clean staging en
 3. `3-uninstall.ps1`: Safe rollback uninstaller with junction traversal defense.
 4. `verify-setup.ps1`: Comprehensive diagnostics and MCP JSON-RPC protocol verifier.
 5. `package-release.ps1`: Deterministic staging, packaging, and cryptographic certification runner.
-6. `VERSION`: Single source of truth version string (`2.1.3.2.5`).
+6. `VERSION`: Single source of truth version string (`2.1.3.2.6`).
 7. `START-HERE.md`: Rapid onboarding and execution guide.
 8. `README.md`: Master architectural overview and engineering reference.
 9. `CHANGELOG.md`: Structured semantic version change log.
-10. `RELEASE-NOTES.md`: Official V2.1.3.2.5 release notes and certification ledger.
+10. `RELEASE-NOTES.md`: Official V2.1.3.2.6 release notes and certification ledger.
 11. `RELEASE-CHECKLIST.md`: Pre-release verification checklist.
 12. `TEST-REPORT.md`: Master regression test metrics and exit code certification.
 13. `RELEASE-INVENTORY-POLICY.md`: This inventory governance policy document.

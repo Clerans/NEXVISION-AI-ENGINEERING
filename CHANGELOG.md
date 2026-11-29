@@ -5,6 +5,15 @@ All notable changes to the Google Antigravity Setup Toolkit will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3.2.6] - 2026-11-29
+
+### Independent Audit Corrections: POSIX ZIP Portability, Proxy Hardening & Evidence Reconciliation
+
+### Fixed
+- **POSIX-Portable Forward-Slash ZIP Entry Paths (`package-release.ps1`)**: Replaced Windows `Compress-Archive` backslash entry generation with deterministic .NET `[System.IO.Compression.ZipFile]` forward-slash (`/`) entry creation, preserving `V2.1.3.2.5`, `V2.1.3.2.4`, and `V2.1.3.2.3` intact and verifying extraction with both Windows and `tar.exe` / Python POSIX ZIP extractors.
+- **Playwright Proxy Lifecycle & Active Config Enforcement (`scripts/playwright-mcp-safe-proxy.js`, `verify-setup.ps1`, `tests/Security.Tests.ps1`)**: Fixed child-process exit handling to drain `child.stdout` completely before exiting; added strict fail-closed `Test-PlaywrightProxyConfig` validation in `verify-setup.ps1` detecting unproxied `@playwright/mcp`, missing config, invalid arguments, and tampered proxy hashes; added automated bypass and stdout-drain tests (`21/21` `Security.Tests.ps1`, `92/92` total suite).
+- **Certification, Provenance & G22 Evidence Reconciliation**: Reconciled `FINAL-CERTIFICATION-REPORT.json`, `logs/final-g22-github-actions-evidence.json` (with live `.github/workflows/ci.yml` SHA-256), `FINAL-ACCEPTANCE-MATRIX.json`/`.md`, `FINAL-RELEASE-PROVENANCE.json`, and `FINAL-INDEPENDENT-AUDIT-CORRECTIONS.md`.
+
 ## [2.1.3.2.5] - 2026-11-29
 
 ### Security Hardening (`SEC-EXC-01`), CI Artifact Reliability & Provenance Reconciliation

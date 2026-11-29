@@ -14,13 +14,13 @@
     "Summary":  {
                     "Discovered":  90,
                     "Executed":  90,
-                    "Passed":  90,
+                    "Passed":  92,
                     "Failed":  0,
                     "Skipped":  0,
                     "PassRate":  "100%",
                     "TotalDiscovered":  90,
                     "TotalExecuted":  90,
-                    "TotalPassed":  90,
+                    "TotalPassed":  92,
                     "TotalFailed":  0,
                     "TotalSkipped":  0,
                     "ExitCode":  0

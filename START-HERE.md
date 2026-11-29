@@ -1,10 +1,10 @@
 # Google Antigravity Setup Toolkit — Quickstart Guide
-**Version:** 2.1.3.2.5 (Master Engineering Edition)  
+**Version:** 2.1.3.2.6 (Master Engineering Edition)  
 **Target Platform:** Windows 10 / Windows 11 (Windows PowerShell 5.1 & PowerShell 7+)  
 
 ---
 
-## 1. Welcome to Antigravity Setup V2.1.3.2.5
+## 1. Welcome to Antigravity Setup V2.1.3.2.6
 
 The **Antigravity Setup Toolkit** is a hardened, cryptographically verified infrastructure suite designed to equip autonomous agents and developers with a deterministic, secure, and production-ready environment for Google Antigravity.
 

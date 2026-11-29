@@ -120,7 +120,7 @@ $executedCount = $passedCount + $failedCount + $skippedCount
 $exitCode = if ($failedCount -eq 0 -and $discoveredCount -gt 0 -and $duplicateIds.Count -eq 0) { 0 } else { 1 }
 
 $evidence = [PSCustomObject]@{
-    ReportVersion   = "2.1.3.2.5"
+    ReportVersion   = "2.1.3.2.6"
     ExecutablePath  = $currentPsExe
     Runtime         = $PSVersionTable.PSVersion.ToString()
     PSEdition       = $PSVersionTable.PSEdition

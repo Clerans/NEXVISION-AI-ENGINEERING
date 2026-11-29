@@ -1,6 +1,6 @@
-# Release Checklist — Antigravity Setup V2.1.3.2.5
+# Release Checklist — Antigravity Setup V2.1.3.2.6
 
-- **Version:** `2.1.3.2.5`
+- **Version:** `2.1.3.2.6`
 - **Release Engineer:** Independent Technical Auditor & Release Manager
 - **Date:** 2026-11-22
 - **Historical Baseline:** `V2.1.3.2.3`

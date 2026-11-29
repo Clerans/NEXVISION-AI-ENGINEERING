@@ -159,6 +159,19 @@ function main() {
   });
 
   const pendingMethods = new Map();
+  let childExited = false;
+  let childExitCode = 0;
+  let childExitSignal = null;
+  let stdoutClosed = false;
+
+  function maybeExit() {
+    if (!childExited || !stdoutClosed) return;
+    if (childExitSignal) {
+      process.stderr.write(`[playwright-mcp-safe-proxy] Upstream terminated by signal ${childExitSignal}\n`);
+      process.exit(1);
+    }
+    process.exit(childExitCode === null ? 0 : childExitCode);
+  }
 
   child.stderr.on('data', (chunk) => {
     process.stderr.write(chunk);
@@ -170,14 +183,17 @@ function main() {
   });
 
   child.on('exit', (code, signal) => {
-    if (signal) {
-      process.stderr.write(`[playwright-mcp-safe-proxy] Upstream terminated by signal ${signal}\n`);
-      process.exit(1);
-    }
-    process.exit(code === null ? 0 : code);
+    childExited = true;
+    childExitCode = code;
+    childExitSignal = signal;
+    maybeExit();
   });
 
   const rlOut = readline.createInterface({ input: child.stdout, crlfDelay: Infinity });
+  rlOut.on('close', () => {
+    stdoutClosed = true;
+    maybeExit();
+  });
   rlOut.on('line', (line) => {
     if (!line || !line.trim()) return;
     let msg;

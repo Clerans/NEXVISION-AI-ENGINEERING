@@ -36,7 +36,7 @@ if (-not $ManifestPath) {
 }
 
 Write-Host "================================================================================" -ForegroundColor Cyan
-Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.5)" -ForegroundColor Cyan
+Write-Host " RELEASE SHA-256 INTEGRITY & MANIFEST VERIFIER (V2.1.3.2.6)" -ForegroundColor Cyan
 Write-Host " Target Directory: $canonicalTarget" -ForegroundColor Cyan
 Write-Host " Manifest Path:    $ManifestPath" -ForegroundColor Cyan
 Write-Host " Time:             $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor Cyan

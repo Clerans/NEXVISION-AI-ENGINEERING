@@ -132,6 +132,57 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         Write-CheckResult -Name "Server Registered: $server" -Passed $registered
     }
 
+    function Test-PlaywrightProxyConfig {
+        param([Parameter(Mandatory)][object]$ServerConfig, [Parameter(Mandatory)][string]$ExpectedProxySource)
+        if (-not $ServerConfig -or -not $ServerConfig.PSObject.Properties['command'] -or -not $ServerConfig.PSObject.Properties['args']) {
+            return @{ Valid = $false; Reason = 'Missing command or args in mcpServers.playwright' }
+        }
+        $cmdName = [System.IO.Path]::GetFileName([string]$ServerConfig.command)
+        if ($cmdName -notin @('node', 'node.exe')) {
+            return @{ Valid = $false; Reason = "Direct/unproxied command '$($ServerConfig.command)' is forbidden; expected node + playwright-mcp-safe-proxy.js" }
+        }
+        $cfgArgs = @($ServerConfig.args)
+        if ($cfgArgs.Count -lt 1 -or [string]::IsNullOrWhiteSpace([string]$cfgArgs[0])) {
+            return @{ Valid = $false; Reason = 'Missing proxy script path in playwright args[0]' }
+        }
+        $cfgProxyPath = [string]$cfgArgs[0]
+        if ([System.IO.Path]::GetFileName($cfgProxyPath) -ne 'playwright-mcp-safe-proxy.js' -or -not (Test-Path -LiteralPath $cfgProxyPath)) {
+            return @{ Valid = $false; Reason = "Proxy script missing or invalid: $cfgProxyPath" }
+        }
+        if (-not (Test-Path -LiteralPath $ExpectedProxySource)) {
+            return @{ Valid = $false; Reason = "Packaged reference proxy missing: $ExpectedProxySource" }
+        }
+        $expHash = (Get-FileHash -LiteralPath $ExpectedProxySource -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actHash = (Get-FileHash -LiteralPath $cfgProxyPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($actHash -ne $expHash) {
+            return @{ Valid = $false; Reason = "Proxy script hash mismatch ($actHash != $expHash); possible tampering" }
+        }
+        # Validate arguments strictly: allow only [--pkg @playwright/mcp@<ver>]
+        $idx = 1
+        while ($idx -lt $cfgArgs.Count) {
+            $flag = [string]$cfgArgs[$idx]
+            if ($flag -eq '--pkg' -and ($idx + 1) -lt $cfgArgs.Count) {
+                $pkgVal = [string]$cfgArgs[$idx + 1]
+                if ($pkgVal -notmatch '^@playwright/mcp@[a-zA-Z0-9._-]+$') {
+                    return @{ Valid = $false; Reason = "Disallowed Playwright package spec: $pkgVal" }
+                }
+                $idx += 2
+            } else {
+                return @{ Valid = $false; Reason = "Disallowed or unrecognized proxy argument: $flag" }
+            }
+        }
+        return @{ Valid = $true; ProxyPath = $cfgProxyPath; Reason = 'Allowlist proxy verified' }
+    }
+
+    $proxyScript = Join-Path $Script:ScriptRoot 'scripts\playwright-mcp-safe-proxy.js'
+    $policyCheck = @{ Valid = $false; Reason = 'Missing mcpServers.playwright configuration (fail-closed)' }
+    if ($mcpConfig.mcpServers.PSObject.Properties['playwright'] -and $mcpConfig.mcpServers.playwright) {
+        $policyCheck = Test-PlaywrightProxyConfig -ServerConfig $mcpConfig.mcpServers.playwright -ExpectedProxySource $proxyScript
+        Write-CheckResult -Name "Playwright MCP Proxy Policy Enforcement" -Passed $policyCheck.Valid -Details $policyCheck.Reason
+    } else {
+        Write-CheckResult -Name "Playwright MCP Proxy Policy Enforcement" -Passed $false -Details $policyCheck.Reason
+    }
+
     if (-not $SkipMcpLiveProbe) {
         Write-Host "`n  --- Live MCP JSON-RPC Protocol Verification (2024-11-05) ---" -ForegroundColor DarkCyan
 
@@ -389,30 +440,27 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         $mcpEvidence = @()
         $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
 
-        # 1. Probe Playwright MCP (through allowlist proxy when available)
-        if ($mcpConfig.mcpServers.playwright) {
+        # 1. Probe Playwright MCP only when static allowlist proxy policy passed (fail closed)
+        if ($mcpConfig.mcpServers.PSObject.Properties['playwright'] -and $mcpConfig.mcpServers.playwright) {
             $pwScript = Find-NpxPackageScript '@playwright\mcp' 'cli.js'
-            $proxyScript = Join-Path $Script:ScriptRoot 'scripts\playwright-mcp-safe-proxy.js'
-            if ($pwScript -and $nodeCmd) {
-                $pwArgs = if (Test-Path -LiteralPath $proxyScript) {
-                    @($proxyScript, '--upstream-script', $pwScript)
-                } else {
-                    @($pwScript)
-                }
+            if ($policyCheck.Valid -and $pwScript -and $nodeCmd) {
+                $pwArgs = @($policyCheck.ProxyPath, '--upstream-script', $pwScript)
                 $pwRes = Test-McpServerJsonRpc -ServerName 'Playwright' -Executable $nodeCmd -Arguments $pwArgs -ExpectedTools @('browser_navigate', 'browser_click', 'browser_close') -ToolCallProbe @{ ToolName = 'browser_tabs'; Arguments = @{ action = 'list' } }
                 $mcpEvidence += $pwRes
                 $unsafeBlocked = -not ($pwRes.DiscoveredTools -contains 'browser_run_code_unsafe')
-                $passed = ($pwRes.Status -eq 'PASS' -and $pwRes.ToolCallResult -and $pwRes.ToolCallResult.Success -and ((-not (Test-Path -LiteralPath $proxyScript)) -or $unsafeBlocked))
+                $passed = ($pwRes.Status -eq 'PASS' -and $pwRes.ToolCallResult -and $pwRes.ToolCallResult.Success -and $unsafeBlocked)
                 $toolCallOk = if ($pwRes.ToolCallResult) { "ToolProbe: $($pwRes.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
                 $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), UnsafeBlocked: $unsafeBlocked, Schemas: $($pwRes.SchemasValidated), $toolCallOk"
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
+            } elseif (-not $policyCheck.Valid) {
+                Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Blocked fail-closed: $($policyCheck.Reason)"
             } else {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
             }
         }
 
         # 2. Probe Context7 MCP
-        if ($mcpConfig.mcpServers.context7) {
+        if ($mcpConfig.mcpServers.PSObject.Properties['context7'] -and $mcpConfig.mcpServers.context7) {
             $c7Script = Find-NpxPackageScript '@upstash\context7-mcp' 'dist\index.js'
             if ($c7Script -and $nodeCmd) {
                 $c7Res = Test-McpServerJsonRpc -ServerName 'Context7' -Executable $nodeCmd -Arguments @($c7Script) -ExpectedTools @('resolve-library-id', 'query-docs') -ToolCallProbe @{ ToolName = 'resolve-library-id'; Arguments = @{ libraryName = 'react' } }
@@ -427,7 +475,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         }
 
         # 3. Probe ScraplingServer if registered
-        if ($mcpConfig.mcpServers.ScraplingServer) {
+        if ($mcpConfig.mcpServers.PSObject.Properties['ScraplingServer'] -and $mcpConfig.mcpServers.ScraplingServer) {
             $configuredCmd = $mcpConfig.mcpServers.ScraplingServer.command
             $resolvedExe = Resolve-ScraplingExecutable $configuredCmd
             $exeExists = ($null -ne $resolvedExe -and (Test-Path $resolvedExe))
@@ -465,11 +513,11 @@ foreach ($root in $GlobalRoots) {
 }
 
 # --- 4. PROJECT TEMPLATE INTEGRITY ---
-Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.5 Master Edition):" -ForegroundColor Cyan
+Write-Host "`n4. Project Template & Standards Integrity (V2.1.3.2.6 Master Edition):" -ForegroundColor Cyan
 
 $templateDir = Join-Path $Script:ScriptRoot 'project-template'
 $templateFiles = Get-ChildItem -Path $templateDir -Recurse -File -ErrorAction SilentlyContinue
-Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.5)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
+Write-CheckResult -Name "Template Files Count (Expected 63 in V2.1.3.2.6)" -Passed ($templateFiles.Count -eq 63) -Details "$($templateFiles.Count) files"
 
 $charLimitExceeded = 0
 foreach ($f in $templateFiles) {
