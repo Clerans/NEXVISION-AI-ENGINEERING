@@ -1,51 +1,51 @@
 {
-  "project": "Antigravity Setup",
-  "version": "2.1.3.2.4",
-  "timestamp": "2026-11-25T01:15:00+05:30",
-  "releaseArchive": {
-    "fileName": "antigravity-setup-v2.1.3.2.4-master.zip",
-    "sizeBytes": 498627,
-    "sha256": "f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057",
-    "detachedChecksumFile": "antigravity-setup-v2.1.3.2.4-master.zip.sha256",
-    "totalZipEntries": 244,
-    "payloadFiles": 240,
-    "manifestFiles": 1,
-    "directoryMarkers": 3
-  },
-  "manifest": {
-    "fileName": "SHA256SUMS.txt",
-    "entryCount": 240,
-    "encoding": "UTF-8 without BOM",
-    "verificationStatus": "100% BIT-FOR-BIT MATCH (240 matched, 0 mismatched, 0 missing, 0 unexpected)"
-  },
-  "inventorySummary": {
-    "categoryA_RootApproved": 14,
-    "categoryB_ProjectTemplates": 63,
-    "categoryC_AutomatedTests": 7,
-    "categoryD_CICDWorkflows": 1,
-    "categoryE_AuditReportsAndLogs": 155,
-    "totalDistributablePayload": 240,
-    "categoryF_ExcludedLocalLogs": 64,
-    "categoryG_ExcludedHistoricalBackups": 811
-  },
-  "historicalBaselines": {
-    "v2.1.3.2.1": {
-      "fileName": "antigravity-setup-v2.1.3.2.1-master.zip",
-      "sha256": "906aee4f686c7104b281f6233d59659b85c1bfcb9e68cbe698f27cfcb782e35d"
-    },
-    "v2.1.3.2.2": {
-      "fileName": "antigravity-setup-v2.1.3.2.2-master.zip",
-      "sha256": "feb492be802f085b3bc9c26425c2ddf75608779919cf629e41416fb83df39867"
-    },
-    "v2.1.3.2.3": {
-      "fileName": "antigravity-setup-v2.1.3.2.3-master.zip",
-      "sizeBytes": 497196,
-      "sha256": "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93"
-    },
-    "v2.1.3.2.3-pre-bom": {
-      "fileName": "antigravity-setup-v2.1.3.2.3-master.zip",
-      "sizeBytes": 497294,
-      "sha256": "d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d"
-    }
-  }
+    "project":  "Antigravity Setup",
+    "version":  "2.1.3.2.5",
+    "timestamp":  "2026-11-25T01:15:00+05:30",
+    "releaseArchive":  {
+                           "fileName":  "antigravity-setup-v2.1.3.2.5-master.zip",
+                           "sizeBytes":  505251,
+                           "sha256":  "a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2",
+                           "detachedChecksumFile":  "antigravity-setup-v2.1.3.2.4-master.zip.sha256",
+                           "totalZipEntries":  244,
+                           "payloadFiles":  240,
+                           "manifestFiles":  1,
+                           "directoryMarkers":  3
+                       },
+    "manifest":  {
+                     "fileName":  "SHA256SUMS.txt",
+                     "entryCount":  240,
+                     "encoding":  "UTF-8 without BOM",
+                     "verificationStatus":  "100% BIT-FOR-BIT MATCH (240 matched, 0 mismatched, 0 missing, 0 unexpected)"
+                 },
+    "inventorySummary":  {
+                             "categoryA_RootApproved":  14,
+                             "categoryB_ProjectTemplates":  63,
+                             "categoryC_AutomatedTests":  7,
+                             "categoryD_CICDWorkflows":  1,
+                             "categoryE_AuditReportsAndLogs":  155,
+                             "totalDistributablePayload":  240,
+                             "categoryF_ExcludedLocalLogs":  64,
+                             "categoryG_ExcludedHistoricalBackups":  811
+                         },
+    "historicalBaselines":  {
+                                "v2.1.3.2.1":  {
+                                                   "fileName":  "antigravity-setup-v2.1.3.2.1-master.zip",
+                                                   "sha256":  "906aee4f686c7104b281f6233d59659b85c1bfcb9e68cbe698f27cfcb782e35d"
+                                               },
+                                "v2.1.3.2.2":  {
+                                                   "fileName":  "antigravity-setup-v2.1.3.2.2-master.zip",
+                                                   "sha256":  "feb492be802f085b3bc9c26425c2ddf75608779919cf629e41416fb83df39867"
+                                               },
+                                "v2.1.3.2.3":  {
+                                                   "fileName":  "antigravity-setup-v2.1.3.2.3-master.zip",
+                                                   "sizeBytes":  497196,
+                                                   "sha256":  "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93"
+                                               },
+                                "v2.1.3.2.3-pre-bom":  {
+                                                           "fileName":  "antigravity-setup-v2.1.3.2.3-master.zip",
+                                                           "sizeBytes":  497294,
+                                                           "sha256":  "d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d"
+                                                       }
+                            }
 }

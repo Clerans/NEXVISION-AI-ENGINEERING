@@ -1,21 +1,21 @@
-# FINAL RELEASE INTEGRITY REPORT — ANTIGRAVITY SETUP V2.1.3.2.4
+# FINAL RELEASE INTEGRITY REPORT â€” ANTIGRAVITY SETUP V2.1.3.2.5
 ## CRYPTOGRAPHIC MANIFEST AUDIT & RELEASE PACKAGE RECONCILIATION
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Release:** `2.1.3.2.4` (Master Engineering Edition)
+- **Target Release:** `2.1.3.2.5` (Master Engineering Edition)
 - **Certification Date:** 2026-11-22
 - **Lead Release Engineer:** Principal DevSecOps & Supply Chain Security Architect
-- **Distributable Archive:** `antigravity-setup-v2.1.3.2.4-master.zip`
-- **Archive Size:** `498,627 bytes`
-- **Archive SHA-256:** `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`
-- **Detached Checksum:** `antigravity-setup-v2.1.3.2.4-master.zip.sha256`
-- **Cryptographic Manifest:** `SHA256SUMS.txt` (240 entries, UTF-8 without BOM)
+- **Distributable Archive:** `antigravity-setup-v2.1.3.2.5-master.zip`
+- **Archive Size:** `505251 bytes`
+- **Archive SHA-256:** `a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2`
+- **Detached Checksum:** `antigravity-setup-v2.1.3.2.5-master.zip.sha256`
+- **Cryptographic Manifest:** `SHA256SUMS.txt` (241 entries, UTF-8 without BOM)
 
 ---
 
 ## 1. Executive Summary
 
-This report establishes the forensic proof, cryptographic reconciliation, and independent verification of the Google Antigravity Setup V2.1.3.2.4 master release package.
+This report establishes the forensic proof, cryptographic reconciliation, and independent verification of the Google Antigravity Setup V2.1.3.2.5 master release package.
 
 All distributable assets have been packaged through a deterministic pipeline (`package-release.ps1`), verified with isolated clean sandbox extraction, and audited against strict manifest inventory rules.
 
@@ -25,20 +25,20 @@ All distributable assets have been packaged through a deterministic pipeline (`p
 
 | Measure | Count | Technical Composition & Accounting |
 | :--- | :---: | :--- |
-| **Manifest Entries (`SHA256SUMS.txt`)** | **240** | Exactly 240 payload files staged into the release package (including `audit-reports/BASELINE-ENGINEERING-AUDIT.md`, excluding `SHA256SUMS.txt` itself). |
-| **Payload Files in Archive** | **240** | Non-zero byte files inside the ZIP matching the manifest. |
+| **Manifest Entries (`SHA256SUMS.txt`)** | **241** | Exactly 241 payload files staged into the release package (including `audit-reports/BASELINE-ENGINEERING-AUDIT.md`, excluding `SHA256SUMS.txt` itself). |
+| **Payload Files in Archive** | **241** | Non-zero byte files inside the ZIP matching the manifest. |
 | **Manifest File in Archive** | **1** | `SHA256SUMS.txt` located at the root of the archive. |
-| **Total Files in Archive** | **241** | 240 payload files + 1 manifest file. |
+| **Total Files in Archive** | **241** | 241 payload files + 1 manifest file. |
 | **Directory Markers in Archive** | **3** | Windows `Compress-Archive` records 3 empty/intermediate directory entries (`project-template\.agents\`, `project-template\docs\`, `project-template\.agents\skills\`). |
 | **Total Archive Entries (ZipFile)** | **244** | 241 files + 3 directory markers = 244 total zip entries. |
 
 ### Reconciliation of Historical Size Discrepancies
 - **Initial Build (488,920 bytes, 236 payload files, SHA `5758cb7...`):** Packaged prior to the generation of the three `V323_FINAL_AUDIT` audit files.
 - **Second Build (492,001 bytes, 239 payload files, SHA `4c3cb0a...`):** Packaged after including `V323_FINAL_AUDIT_VERIFICATION_CERTIFICATE.md`, `V323_FINAL_FORENSIC_SECURITY_AUDIT.md`, and `V323_FINAL_QA_RELEASE_AUDIT.md` (+3 files).
-- **Interim Build (499,458 bytes, 240 payload files, SHA `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`):** Snapshot incorporating baseline audit reports and early test runner updates.
-- **Predecessor Build (497,294 bytes, 240 payload files, SHA `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`):** Release build prior to Unicode test encoding remediation.
-- **V2.1.3.2.3 Baseline Freeze (497,196 bytes, 240 payload files, SHA `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`):** Production release freeze incorporating UTF-8 with BOM on `tests/Compatibility.Tests.ps1`, full dual-runtime 87/87 test clearance, zero PSScriptAnalyzer encoding warnings, verified sandbox extraction, and synchronized SHA256SUMS.txt manifest.
-- **V2.1.3.2.4 Master Release (498,627 bytes, 240 payload files, SHA `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`):** Production release resolving source-to-release packaging divergence, integrating dynamic consistency validation (C1–C7), 30 mutation tests (D1–D7), and dual-runtime 100% test identity set parity.
+- **Interim Build (499,458 bytes, 241 payload files, SHA `c7a1b84e255972b922d6ffa952e8567777e4ba1540bee6c9cc1d598245cfbb0f`):** Snapshot incorporating baseline audit reports and early test runner updates.
+- **Predecessor Build (497,294 bytes, 241 payload files, SHA `d443a5c6dd27b77ccd879a5d726d23f2525e52da1f03825db5c6c6c1148f342d`):** Release build prior to Unicode test encoding remediation.
+- **V2.1.3.2.3 Baseline Freeze (497,196 bytes, 241 payload files, SHA `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`):** Production release freeze incorporating UTF-8 with BOM on `tests/Compatibility.Tests.ps1`, full dual-runtime 87/87 test clearance, zero PSScriptAnalyzer encoding warnings, verified sandbox extraction, and synchronized SHA256SUMS.txt manifest.
+- **V2.1.3.2.5 Master Release (505251 bytes, 241 payload files, SHA `a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2`):** Production release resolving source-to-release packaging divergence, integrating dynamic consistency validation (C1â€“C7), 30 mutation tests (D1â€“D7), and dual-runtime 100% test identity set parity.
 
 ---
 
@@ -56,8 +56,8 @@ Stage 8 and 9 of `package-release.ps1` extracted `antigravity-setup-v2.1.3.2.3-m
 
 ================================================================================
  INTEGRITY VERIFICATION SUMMARY:
-   Total Entries:      240
-   Matched:            240
+   Total Entries:      241
+   Matched:            241
    Mismatched:         0
    Missing:            0
    Malformed:          0

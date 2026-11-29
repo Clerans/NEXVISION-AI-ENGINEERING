@@ -1,1 +1,1 @@
-f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057  antigravity-setup-v2.1.3.2.4-master.zip
+a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2  antigravity-setup-v2.1.3.2.5-master.zip

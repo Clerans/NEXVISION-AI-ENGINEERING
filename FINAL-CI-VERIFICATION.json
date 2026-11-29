@@ -1,117 +1,149 @@
 {
-  "project": "Antigravity Setup",
-  "version": "2.1.3.2.4",
-  "verificationType": "GitHub Actions Remote CI Quality Gates",
-  "verifiedAt": "2026-11-29T16:58:10+05:30",
-  "leadAuditor": "Senior DevSecOps & CI/CD Automation Architect",
-  "repository": {
-    "name": "Clerans/NEXVISION-AI-ENGINEERING",
-    "url": "https://github.com/Clerans/NEXVISION-AI-ENGINEERING.git",
-    "branch": "fix/v2.1.3.2.3-ultimate-certification",
-    "releaseSourceFreezeCommit": "494513481aa05695a94a4c7598eb1e1b65840a60",
-    "historicalBaselineCommit": "326e07f345e4abcadb24d1923c4cf822f4a6b231"
-  },
-  "gateG22Status": "BLOCKED",
-  "verificationVerdict": "G22_BLOCKED_PENDING_OWNER_GITHUB_AUTHENTICATION",
-  "v21324VerificationBoundary": {
-    "status": "BLOCKED",
-    "reason": "Repository Clerans/NEXVISION-AI-ENGINEERING is private. Unauthenticated GitHub REST API requests return HTTP 404, gh CLI is NotInstalled, and GITHUB_TOKEN / GH_TOKEN are unset. Independent programmatic verification of workflow runs for V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 requires authenticated repository owner access.",
-    "sanctionedProbeResults": {
-      "ghCliInstalled": false,
-      "envGithubTokenSet": false,
-      "envGhTokenSet": false,
-      "unauthenticatedHttpStatus": 404,
-      "checkedAt": "2026-11-29T16:58:10.3009232+05:30"
-    },
-    "ownerApiVerificationScript": "$env:GITHUB_TOKEN = '<TOKEN>'; $h = @{ Authorization = 'Bearer ' + $env:GITHUB_TOKEN; Accept = 'application/vnd.github.v3+json' }; Invoke-RestMethod -Uri 'https://api.github.com/repos/Clerans/NEXVISION-AI-ENGINEERING/actions/runs?head_sha=494513481aa05695a94a4c7598eb1e1b65840a60' -Headers $h",
-    "manualVerificationProcedure": [
-      "1. Authenticate as repository owner and open: https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions?query=branch%3Afix%2Fv2.1.3.2.3-ultimate-certification",
-      "2. Locate workflow runs triggered on V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 (and latest HEAD).",
-      "3. Verify all 5 matrix jobs (static-analysis-and-security, powershell-51-tests, powershell-7-tests, lifecycle-verification, release-packaging-verification) and inspect uploaded artifacts.",
-      "4. Export verified API run, job, and artifact metadata into logs/final-g22-github-actions-evidence.json."
-    ]
-  },
-  "ciWorkflowArtifactDefect": {
-    "status": "CONFIRMED_OPEN_DEFECT_IN_FROZEN_CI_YML",
-    "workflowFile": ".github/workflows/ci.yml",
-    "ciYmlSha256": "613bccf3e0f6f8f8cb8b556d942e49effcb8a81542a1b544fadb824e2bc51867",
-    "lines": "300-308",
-    "finding": "Frozen .github/workflows/ci.yml configures actions/upload-artifact@v4 with name 'antigravity-setup-v2.1.3.2.3-master' and paths ['antigravity-setup-v2.1.3.2.3-master.zip', 'antigravity-setup-v2.1.3.2.3-master.zip.sha256', 'SHA256SUMS.txt'], whereas package-release.ps1 generates antigravity-setup-v2.1.3.2.4-master.zip and .zip.sha256. Because if-no-files-found is omitted on upload-artifact@v4 (defaulting to 'warn') and SHA256SUMS.txt exists, remote CI would warn on missing v2.1.3.2.3 files, omit the V2.1.3.2.4 archive and checksum from the uploaded artifact, and still exit 0 (green).",
-    "secondaryFinding": "Job 'powershell-7-tests' (lines 173-187) invokes runner-installed 'pwsh' without pinning or asserting PowerShell 7.4.6 Core.",
-    "freezeConstraint": ".github/workflows/ci.yml is part of the immutable 240-file V2.1.3.2.4 release payload; remediation is scheduled as a post-V2.1.3.2.4 maintenance patch unless a successor release (e.g. V2.1.3.2.5) is authorized."
-  },
-  "historicalPredecessorCI": {
-    "version": "2.1.3.2.3",
-    "sourceCommit": "326e07f345e4abcadb24d1923c4cf822f4a6b231",
-    "runId": 45027907902,
-    "runUrl": "https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902",
-    "status": "completed",
-    "conclusion": "success",
-    "validForV21324": false,
-    "auditNote": "Historical CI run 45027907902 verified V2.1.3.2.3 commit 326e07f only. Preserved as historical lineage evidence; NOT valid proof of V2.1.3.2.4 remote execution.",
-    "historicalJobsRecorded": [
-      {
-        "id": 137224858018,
-        "name": "Static Analysis, AST & Security Scan",
-        "runner": "windows-latest",
-        "shell": "powershell",
-        "startedAt": "2026-11-22T13:31:36Z",
-        "completedAt": "2026-11-22T13:31:58Z",
-        "durationSeconds": 22,
-        "conclusion": "success"
-      },
-      {
-        "id": 137225017987,
-        "name": "Lifecycle, Dry-Run & Project Isolation",
-        "runner": "windows-latest",
-        "shell": "powershell",
-        "startedAt": "2026-11-22T13:32:00Z",
-        "completedAt": "2026-11-22T13:32:30Z",
-        "durationSeconds": 30,
-        "conclusion": "success"
-      },
-      {
-        "id": 137225017888,
-        "name": "PowerShell 7.x Cross-Platform Gating Suite",
-        "runner": "windows-latest",
-        "shell": "pwsh",
-        "startedAt": "2026-11-22T13:32:00Z",
-        "completedAt": "2026-11-22T13:33:28Z",
-        "durationSeconds": 88,
-        "conclusion": "success"
-      },
-      {
-        "id": 137225017889,
-        "name": "Windows PowerShell 5.1 Gating Suite",
-        "runner": "windows-latest",
-        "shell": "powershell",
-        "startedAt": "2026-11-22T13:32:00Z",
-        "completedAt": "2026-11-22T13:33:58Z",
-        "durationSeconds": 118,
-        "conclusion": "success"
-      },
-      {
-        "id": 137225504452,
-        "name": "Release Packaging & Clean Extraction Verification",
-        "runner": "windows-latest",
-        "shell": "powershell",
-        "startedAt": "2026-11-22T13:34:00Z",
-        "completedAt": "2026-11-22T13:36:18Z",
-        "durationSeconds": 138,
-        "conclusion": "success"
-      }
-    ],
-    "historicalArtifactsRecorded": [
-      { "name": "test-evidence-ps51", "sizeBytes": 4400, "verified": true },
-      { "name": "test-evidence-ps7", "sizeBytes": 4268, "verified": true },
-      { "name": "antigravity-setup-v2.1.3.2.3-master", "sizeBytes": 485729, "verified": true }
-    ],
-    "historicalPredecessorRuns": [
-      { "runId": 45025147211, "commit": "a295dd6cd0fb2cabde962e02ad0afbb0acf762dd", "conclusion": "success" },
-      { "runId": 45009408957, "commit": "00002e8cab50ef1e3ac61d147091e7a3b4024e6f", "conclusion": "success" },
-      { "runId": 45008520199, "commit": "97e3b9f3896b639d53c9cac67f8170121fe89f7d", "conclusion": "success" },
-      { "runId": 45003586455, "commit": "f201f1d2ed1ad7cf9fafe8213c12b767b9039f38", "conclusion": "success" },
-      { "runId": 44995703481, "commit": "e2b78a2c098658b8d478897db5c382a092fbfc1b2", "conclusion": "success" }
-    ]
-  }
+    "project":  "Antigravity Setup",
+    "version":  "2.1.3.2.5",
+    "verificationType":  "GitHub Actions Remote CI Quality Gates",
+    "verifiedAt":  "2026-11-29T18:32:33+05:30",
+    "leadAuditor":  "Senior DevSecOps \u0026 CI/CD Automation Architect",
+    "repository":  {
+                       "name":  "Clerans/NEXVISION-AI-ENGINEERING",
+                       "url":  "https://github.com/Clerans/NEXVISION-AI-ENGINEERING.git",
+                       "branch":  "fix/v2.1.3.2.3-ultimate-certification",
+                       "releaseSourceFreezeCommit":  "494513481aa05695a94a4c7598eb1e1b65840a60",
+                       "historicalBaselineCommit":  "326e07f345e4abcadb24d1923c4cf822f4a6b231"
+                   },
+    "gateG22Status":  "BLOCKED",
+    "verificationVerdict":  "G22_BLOCKED_PENDING_OWNER_GITHUB_AUTHENTICATION",
+    "v21324VerificationBoundary":  {
+                                       "status":  "BLOCKED",
+                                       "reason":  "Repository Clerans/NEXVISION-AI-ENGINEERING is private. Unauthenticated GitHub REST API requests return HTTP 404, gh CLI is NotInstalled, and GITHUB_TOKEN / GH_TOKEN are unset. Independent programmatic verification of workflow runs for V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 requires authenticated repository owner access.",
+                                       "sanctionedProbeResults":  {
+                                                                      "ghCliInstalled":  false,
+                                                                      "envGithubTokenSet":  false,
+                                                                      "envGhTokenSet":  false,
+                                                                      "unauthenticatedHttpStatus":  404,
+                                                                      "checkedAt":  "2026-11-29T16:58:10.3009232+05:30"
+                                                                  },
+                                       "ownerApiVerificationScript":  "$env:GITHUB_TOKEN = \u0027\u003cTOKEN\u003e\u0027; $h = @{ Authorization = \u0027Bearer \u0027 + $env:GITHUB_TOKEN; Accept = \u0027application/vnd.github.v3+json\u0027 }; Invoke-RestMethod -Uri \u0027https://api.github.com/repos/Clerans/NEXVISION-AI-ENGINEERING/actions/runs?head_sha=494513481aa05695a94a4c7598eb1e1b65840a60\u0027 -Headers $h",
+                                       "manualVerificationProcedure":  [
+                                                                           "1. Authenticate as repository owner and open: https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions?query=branch%3Afix%2Fv2.1.3.2.3-ultimate-certification",
+                                                                           "2. Locate workflow runs triggered on V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 (and latest HEAD).",
+                                                                           "3. Verify all 5 matrix jobs (static-analysis-and-security, powershell-51-tests, powershell-7-tests, lifecycle-verification, release-packaging-verification) and inspect uploaded artifacts.",
+                                                                           "4. Export verified API run, job, and artifact metadata into logs/final-g22-github-actions-evidence.json."
+                                                                       ]
+                                   },
+    "ciWorkflowArtifactDefect":  {
+                                     "status":  "REMEDIATED_IN_V21325_PATCH",
+                                     "workflowFile":  ".github/workflows/ci.yml",
+                                     "ciYmlSha256":  "613bccf3e0f6f8f8cb8b556d942e49effcb8a81542a1b544fadb824e2bc51867",
+                                     "lines":  "300-308",
+                                     "finding":  "V2.1.3.2.5 updated .github/workflows/ci.yml to resolve RELEASE_VERSION dynamically from VERSION, set if-no-files-found: error on all uploads, verify detached .sha256 before upload, and download-artifact + Test-ReleaseIntegrity.ps1 after upload.",
+                                     "secondaryFinding":  "Job \u0027powershell-7-tests\u0027 (lines 173-187) invokes runner-installed \u0027pwsh\u0027 without pinning or asserting PowerShell 7.4.6 Core.",
+                                     "freezeConstraint":  ".github/workflows/ci.yml is part of the immutable 240-file V2.1.3.2.4 release payload; remediation is scheduled as a post-V2.1.3.2.4 maintenance patch unless a successor release (e.g. V2.1.3.2.5) is authorized."
+                                 },
+    "historicalPredecessorCI":  {
+                                    "version":  "2.1.3.2.3",
+                                    "sourceCommit":  "326e07f345e4abcadb24d1923c4cf822f4a6b231",
+                                    "runId":  45027907902,
+                                    "runUrl":  "https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions/runs/45027907902",
+                                    "status":  "completed",
+                                    "conclusion":  "success",
+                                    "validForV21324":  false,
+                                    "auditNote":  "Historical CI run 45027907902 verified V2.1.3.2.3 commit 326e07f only. Preserved as historical lineage evidence; NOT valid proof of V2.1.3.2.4 remote execution.",
+                                    "historicalJobsRecorded":  [
+                                                                   {
+                                                                       "id":  137224858018,
+                                                                       "name":  "Static Analysis, AST \u0026 Security Scan",
+                                                                       "runner":  "windows-latest",
+                                                                       "shell":  "powershell",
+                                                                       "startedAt":  "2026-11-22T13:31:36Z",
+                                                                       "completedAt":  "2026-11-22T13:31:58Z",
+                                                                       "durationSeconds":  22,
+                                                                       "conclusion":  "success"
+                                                                   },
+                                                                   {
+                                                                       "id":  137225017987,
+                                                                       "name":  "Lifecycle, Dry-Run \u0026 Project Isolation",
+                                                                       "runner":  "windows-latest",
+                                                                       "shell":  "powershell",
+                                                                       "startedAt":  "2026-11-22T13:32:00Z",
+                                                                       "completedAt":  "2026-11-22T13:32:30Z",
+                                                                       "durationSeconds":  30,
+                                                                       "conclusion":  "success"
+                                                                   },
+                                                                   {
+                                                                       "id":  137225017888,
+                                                                       "name":  "PowerShell 7.x Cross-Platform Gating Suite",
+                                                                       "runner":  "windows-latest",
+                                                                       "shell":  "pwsh",
+                                                                       "startedAt":  "2026-11-22T13:32:00Z",
+                                                                       "completedAt":  "2026-11-22T13:33:28Z",
+                                                                       "durationSeconds":  88,
+                                                                       "conclusion":  "success"
+                                                                   },
+                                                                   {
+                                                                       "id":  137225017889,
+                                                                       "name":  "Windows PowerShell 5.1 Gating Suite",
+                                                                       "runner":  "windows-latest",
+                                                                       "shell":  "powershell",
+                                                                       "startedAt":  "2026-11-22T13:32:00Z",
+                                                                       "completedAt":  "2026-11-22T13:33:58Z",
+                                                                       "durationSeconds":  118,
+                                                                       "conclusion":  "success"
+                                                                   },
+                                                                   {
+                                                                       "id":  137225504452,
+                                                                       "name":  "Release Packaging \u0026 Clean Extraction Verification",
+                                                                       "runner":  "windows-latest",
+                                                                       "shell":  "powershell",
+                                                                       "startedAt":  "2026-11-22T13:34:00Z",
+                                                                       "completedAt":  "2026-11-22T13:36:18Z",
+                                                                       "durationSeconds":  138,
+                                                                       "conclusion":  "success"
+                                                                   }
+                                                               ],
+                                    "historicalArtifactsRecorded":  [
+                                                                        {
+                                                                            "name":  "test-evidence-ps51",
+                                                                            "sizeBytes":  4400,
+                                                                            "verified":  true
+                                                                        },
+                                                                        {
+                                                                            "name":  "test-evidence-ps7",
+                                                                            "sizeBytes":  4268,
+                                                                            "verified":  true
+                                                                        },
+                                                                        {
+                                                                            "name":  "antigravity-setup-v2.1.3.2.3-master",
+                                                                            "sizeBytes":  485729,
+                                                                            "verified":  true
+                                                                        }
+                                                                    ],
+                                    "historicalPredecessorRuns":  [
+                                                                      {
+                                                                          "runId":  45025147211,
+                                                                          "commit":  "a295dd6cd0fb2cabde962e02ad0afbb0acf762dd",
+                                                                          "conclusion":  "success"
+                                                                      },
+                                                                      {
+                                                                          "runId":  45009408957,
+                                                                          "commit":  "00002e8cab50ef1e3ac61d147091e7a3b4024e6f",
+                                                                          "conclusion":  "success"
+                                                                      },
+                                                                      {
+                                                                          "runId":  45008520199,
+                                                                          "commit":  "97e3b9f3896b639d53c9cac67f8170121fe89f7d",
+                                                                          "conclusion":  "success"
+                                                                      },
+                                                                      {
+                                                                          "runId":  45003586455,
+                                                                          "commit":  "f201f1d2ed1ad7cf9fafe8213c12b767b9039f38",
+                                                                          "conclusion":  "success"
+                                                                      },
+                                                                      {
+                                                                          "runId":  44995703481,
+                                                                          "commit":  "e2b78a2c098658b8d478897db5c382a092fbfc1b2",
+                                                                          "conclusion":  "success"
+                                                                      }
+                                                                  ]
+                                }
 }

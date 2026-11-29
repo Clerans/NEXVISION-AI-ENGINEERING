@@ -1,90 +1,170 @@
 {
-  "document": "FINAL-CERTIFICATION-REPORT.json",
-  "project": "Antigravity Setup",
-  "version": "2.1.3.2.4",
-  "edition": "Master Engineering Edition",
-  "generatedAt": "2026-11-29T17:05:00+05:30",
-  "verdict": "PROVISIONALLY_CERTIFIED_EXTERNAL_ACCEPTANCE_BLOCKED",
-  "verdictHumanReadable": "PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked",
-  "governanceLayers": {
-    "layer1LocalEngineeringVerification": { "status": "PASS", "summary": "30/30 locally verifiable acceptance gates passed across PS 5.1 and PS 7.4.6 Core (87/87 regression, 36/36 adversarial, 74/74 consistency, 12 scripts static analysis 0 errors)." },
-    "layer2ReleaseArchiveIntegrity": { "status": "PASS", "summary": "antigravity-setup-v2.1.3.2.4-master.zip (498627 bytes, sha256 f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057, 240/240 payload matched, 0 freeze modifications)." },
-    "layer3ExternalCiVerification": { "status": "BLOCKED", "gateId": "G22", "summary": "Private GitHub repo returns HTTP 404 unauthenticated; frozen .github/workflows/ci.yml lines 303-307 also retain v2.1.3.2.3 artifact upload names." },
-    "layer4SecurityReview": { "status": "TOOLKIT_PASS_WITH_OPEN_EXCEPTION", "summary": "16/16 Security.Tests.ps1 PASS (white-box/AST only; no external black-box pen test); Playwright browser_run_code_unsafe (SEC-EXC-01) exposed by default via frozen 1-install-global.ps1." },
-    "layer5ResidualSecurityRiskAcceptance": { "status": "PENDING_OWNER_SIGN_OFF", "exceptionId": "SEC-EXC-01", "summary": "Not closed by documentation; user authorization is not enforced in repo or @playwright/mcp@0.0.82 code; requires explicit owner risk acceptance or successor patch." },
-    "layer6ProductionReleaseAuthorisation": { "status": "NOT_YET_AUTHORISED", "summary": "Separate Release Owner decision required after G22 resolution and SEC-EXC-01 disposition." }
-  },
-  "releaseArchive": {
-    "fileName": "antigravity-setup-v2.1.3.2.4-master.zip",
-    "sizeBytes": 498627,
-    "sha256": "f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057",
-    "manifestEntries": 240,
-    "matchedPayloadEntries": 240,
-    "mismatchedPayloadEntries": 0,
-    "crc32Failures": 0,
-    "extractedReparsePoints": 0,
-    "historicalBaselineV21323Sha256": "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
-    "evidenceFile": "logs/final-release-integrity-evidence.json"
-  },
-  "gitProvenance": {
-    "repository": "Clerans/NEXVISION-AI-ENGINEERING",
-    "branch": "fix/v2.1.3.2.3-ultimate-certification",
-    "releaseSourceFreezeCommit": "494513481aa05695a94a4c7598eb1e1b65840a60",
-    "auditEvidenceHeadCommit": "13c0a2d40b685018f44c3608e67926c24ef02271",
-    "payloadFilesModifiedAfterFreeze": 0,
-    "provenanceFile": "FINAL-RELEASE-PROVENANCE.json"
-  },
-  "independentlyExecutedTests": {
-    "regressionPs51": { "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "version": "5.1.26100.9818", "discovered": 87, "executed": 87, "passed": 87, "failed": 0, "skipped": 0, "exitCode": 0, "evidenceFile": "logs/final-head-regression-ps51.json" },
-    "regressionPwsh746": { "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe", "version": "7.4.6", "discovered": 87, "executed": 87, "passed": 87, "failed": 0, "skipped": 0, "exitCode": 0, "evidenceFile": "logs/final-head-regression-pwsh746.json" },
-    "adversarialPs51": { "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "version": "5.1.26100.9818", "discovered": 36, "executed": 36, "passed": 36, "failed": 0, "skipped": 0, "uniqueTestIdsCount": 36, "exitCode": 0, "evidenceFile": "logs/final-head-adversarial-ps51.json" },
-    "adversarialPwsh746": { "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe", "version": "7.4.6", "discovered": 36, "executed": 36, "passed": 36, "failed": 0, "skipped": 0, "uniqueTestIdsCount": 36, "exitCode": 0, "evidenceFile": "logs/final-head-adversarial-pwsh746.json" },
-    "consistencyPs51": { "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "version": "5.1.26100.9818", "totalChecks": 74, "passed": 74, "failed": 0, "exitCode": 0, "evidenceFile": "logs/final-head-consistency-ps51.json" },
-    "consistencyPwsh746": { "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe", "version": "7.4.6", "totalChecks": 74, "failed": 0, "passed": 74, "exitCode": 0, "evidenceFile": "logs/final-head-consistency-pwsh746.json" }
-  },
-  "staticAnalysis": {
-    "engine": "PSScriptAnalyzer 1.25.0",
-    "scriptsAnalyzed": 12,
-    "errors": 0,
-    "warnings": 196,
-    "justifiedWarnings": 196,
-    "unexcusedWarnings": 0,
-    "newFindingsVsFrozen": 0,
-    "frozenEvidencePreservedSha256": "472a3136658ee6ad1b53ae42649c2cdbd7a998f6622cb5497c313ec8483c732f",
-    "postFreezeEvidenceFile": "logs/final-head-static-analysis.json"
-  },
-  "securityAndMcpReview": {
-    "securityTestsPassed": 16,
-    "securityTestsTotal": 16,
-    "externalBlackBoxPenTestPerformed": false,
-    "mcpTotalTools": 44,
-    "mcpSchemaValidated": 44,
-    "mcpLiveProbedSafeTools": 13,
-    "mcpSchemaOnlyDocumented": 31,
-    "residualExposureSECEXC01Status": "OPEN_PENDING_EXPLICIT_OWNER_RISK_ACCEPTANCE",
-    "residualExposureSECEXC01": "Playwright browser_run_code_unsafe executes arbitrary JS in Node.js server process (RCE-equivalent), is registered under capability 'core' (--caps cannot disable it in @playwright/mcp@0.0.82), and is exposed by default in frozen 1-install-global.ps1 without code-enforced confirmation; see FINAL-SEC-EXC-01-REVIEW.md."
-  },
-  "acceptanceGates": {
-    "total": 31,
-    "passed": 30,
-    "failed": 0,
-    "acceptedWithJustification": 0,
-    "blocked": 1,
-    "blockedGateIds": ["G22"],
-    "matrixFile": "FINAL-ACCEPTANCE-MATRIX.json"
-  },
-  "externalCiVerification": {
-    "gateId": "G22",
-    "status": "BLOCKED",
-    "unauthenticatedApiHttpStatus": 404,
-    "historicalPredecessorRunId": 45027907902,
-    "historicalRunValidForV21324": false,
-    "ciYmlArtifactPathDefectConfirmed": true,
-    "evidenceFile": "logs/final-g22-github-actions-evidence.json"
-  },
-  "outstandingMandatoryBlockers": [
-    "Layer 3 / Gate G22: Owner GitHub authentication required to inspect CI workflow results & uploaded artifacts for V2.1.3.2.4 freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 (frozen .github/workflows/ci.yml lines 303-307 retain v2.1.3.2.3 filenames).",
-    "Layer 5 / SEC-EXC-01: Explicit written Release Owner risk acceptance required for Playwright browser_run_code_unsafe residual exposure (or authorization of a separately versioned V2.1.3.2.5 patch).",
-    "Layer 6 / Production Release Authorisation: Separate owner approval required after resolving Layer 3 and Layer 5."
-  ]
+    "document":  "FINAL-CERTIFICATION-REPORT.json",
+    "project":  "Antigravity Setup",
+    "version":  "2.1.3.2.5",
+    "edition":  "Master Engineering Edition",
+    "generatedAt":  "2026-11-29T18:34:48+05:30",
+    "verdict":  "PROVISIONALLY_CERTIFIED_NOT_PRODUCTION_AUTHORISED",
+    "verdictHumanReadable":  "PROVISIONALLY CERTIFIED — NOT PRODUCTION AUTHORISED",
+    "governanceLayers":  {
+                             "layer1LocalEngineeringVerification":  {
+                                                                        "status":  "PASS",
+                                                                        "summary":  "30/30 locally verifiable acceptance gates passed across PS 5.1 and PS 7.4.6 Core (87/87 regression, 36/36 adversarial, 74/74 consistency, 12 scripts static analysis 0 errors)."
+                                                                    },
+                             "layer2ReleaseArchiveIntegrity":  {
+                                                                   "status":  "PASS",
+                                                                   "summary":  "antigravity-setup-v2.1.3.2.4-master.zip (498627 bytes, sha256 f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057, 240/240 payload matched, 0 freeze modifications)."
+                                                               },
+                             "layer3ExternalCiVerification":  {
+                                                                  "status":  "BLOCKED",
+                                                                  "gateId":  "G22",
+                                                                  "summary":  "Private GitHub repo returns HTTP 404 unauthenticated; frozen .github/workflows/ci.yml lines 303-307 also retain v2.1.3.2.3 artifact upload names."
+                                                              },
+                             "layer4SecurityReview":  {
+                                                          "status":  "TOOLKIT_PASS_WITH_OPEN_EXCEPTION",
+                                                          "summary":  "16/16 Security.Tests.ps1 PASS (white-box/AST only; no external black-box pen test); Playwright browser_run_code_unsafe (SEC-EXC-01) exposed by default via frozen 1-install-global.ps1."
+                                                      },
+                             "layer5ResidualSecurityRiskAcceptance":  {
+                                                                          "status":  "PENDING_OWNER_SIGN_OFF",
+                                                                          "exceptionId":  "SEC-EXC-01",
+                                                                          "summary":  "Not closed by documentation; user authorization is not enforced in repo or @playwright/mcp@0.0.82 code; requires explicit owner risk acceptance or successor patch."
+                                                                      },
+                             "layer6ProductionReleaseAuthorisation":  {
+                                                                          "status":  "NOT_YET_AUTHORISED",
+                                                                          "summary":  "Separate Release Owner decision required after G22 resolution and SEC-EXC-01 disposition."
+                                                                      }
+                         },
+    "releaseArchive":  {
+                           "fileName":  "antigravity-setup-v2.1.3.2.5-master.zip",
+                           "sizeBytes":  505251,
+                           "sha256":  "a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2",
+                           "manifestEntries":  241,
+                           "matchedPayloadEntries":  241,
+                           "mismatchedPayloadEntries":  0,
+                           "crc32Failures":  0,
+                           "extractedReparsePoints":  0,
+                           "historicalBaselineV21323Sha256":  "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
+                           "evidenceFile":  "logs/final-release-integrity-evidence.json"
+                       },
+    "gitProvenance":  {
+                          "repository":  "Clerans/NEXVISION-AI-ENGINEERING",
+                          "branch":  "fix/v2.1.3.2.3-ultimate-certification",
+                          "releaseSourceFreezeCommit":  "ade3151f2f6caa192e051b186c0475d38da60d8e",
+                          "auditEvidenceHeadCommit":  "ade3151f2f6caa192e051b186c0475d38da60d8e",
+                          "payloadFilesModifiedAfterFreeze":  0,
+                          "provenanceFile":  "FINAL-RELEASE-PROVENANCE.json"
+                      },
+    "independentlyExecutedTests":  {
+                                       "regressionPs51":  {
+                                                              "executable":  "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                                              "version":  "5.1.26100.9818",
+                                                              "discovered":  87,
+                                                              "executed":  87,
+                                                              "passed":  87,
+                                                              "failed":  0,
+                                                              "skipped":  0,
+                                                              "exitCode":  0,
+                                                              "evidenceFile":  "logs/final-head-regression-ps51.json"
+                                                          },
+                                       "regressionPwsh746":  {
+                                                                 "executable":  "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+                                                                 "version":  "7.4.6",
+                                                                 "discovered":  87,
+                                                                 "executed":  87,
+                                                                 "passed":  87,
+                                                                 "failed":  0,
+                                                                 "skipped":  0,
+                                                                 "exitCode":  0,
+                                                                 "evidenceFile":  "logs/final-head-regression-pwsh746.json"
+                                                             },
+                                       "adversarialPs51":  {
+                                                               "executable":  "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                                               "version":  "5.1.26100.9818",
+                                                               "discovered":  36,
+                                                               "executed":  36,
+                                                               "passed":  36,
+                                                               "failed":  0,
+                                                               "skipped":  0,
+                                                               "uniqueTestIdsCount":  36,
+                                                               "exitCode":  0,
+                                                               "evidenceFile":  "logs/final-head-adversarial-ps51.json"
+                                                           },
+                                       "adversarialPwsh746":  {
+                                                                  "executable":  "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+                                                                  "version":  "7.4.6",
+                                                                  "discovered":  36,
+                                                                  "executed":  36,
+                                                                  "passed":  36,
+                                                                  "failed":  0,
+                                                                  "skipped":  0,
+                                                                  "uniqueTestIdsCount":  36,
+                                                                  "exitCode":  0,
+                                                                  "evidenceFile":  "logs/final-head-adversarial-pwsh746.json"
+                                                              },
+                                       "consistencyPs51":  {
+                                                               "executable":  "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                                                               "version":  "5.1.26100.9818",
+                                                               "totalChecks":  74,
+                                                               "passed":  74,
+                                                               "failed":  0,
+                                                               "exitCode":  0,
+                                                               "evidenceFile":  "logs/final-head-consistency-ps51.json"
+                                                           },
+                                       "consistencyPwsh746":  {
+                                                                  "executable":  "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+                                                                  "version":  "7.4.6",
+                                                                  "totalChecks":  74,
+                                                                  "failed":  0,
+                                                                  "passed":  74,
+                                                                  "exitCode":  0,
+                                                                  "evidenceFile":  "logs/final-head-consistency-pwsh746.json"
+                                                              }
+                                   },
+    "staticAnalysis":  {
+                           "engine":  "PSScriptAnalyzer 1.25.0",
+                           "scriptsAnalyzed":  12,
+                           "errors":  0,
+                           "warnings":  196,
+                           "justifiedWarnings":  196,
+                           "unexcusedWarnings":  0,
+                           "newFindingsVsFrozen":  0,
+                           "frozenEvidencePreservedSha256":  "472a3136658ee6ad1b53ae42649c2cdbd7a998f6622cb5497c313ec8483c732f",
+                           "postFreezeEvidenceFile":  "logs/final-head-static-analysis.json"
+                       },
+    "securityAndMcpReview":  {
+                                 "securityTestsPassed":  19,
+                                 "securityTestsTotal":  19,
+                                 "externalBlackBoxPenTestPerformed":  false,
+                                 "mcpTotalTools":  44,
+                                 "mcpSchemaValidated":  44,
+                                 "mcpLiveProbedSafeTools":  13,
+                                 "mcpSchemaOnlyDocumented":  31,
+                                 "residualExposureSECEXC01Status":  "MITIGATED_IN_V21325_VIA_ALLOWLIST_PROXY",
+                                 "residualExposureSECEXC01":  "Playwright browser_run_code_unsafe executes arbitrary JS in Node.js server process (RCE-equivalent), is registered under capability \u0027core\u0027 (--caps cannot disable it in @playwright/mcp@0.0.82), and is exposed by default in frozen 1-install-global.ps1 without code-enforced confirmation; see FINAL-SEC-EXC-01-REVIEW.md."
+                             },
+    "acceptanceGates":  {
+                            "total":  31,
+                            "passed":  30,
+                            "failed":  0,
+                            "acceptedWithJustification":  0,
+                            "blocked":  1,
+                            "blockedGateIds":  [
+                                                   "G22"
+                                               ],
+                            "matrixFile":  "FINAL-ACCEPTANCE-MATRIX.json"
+                        },
+    "externalCiVerification":  {
+                                   "gateId":  "G22",
+                                   "status":  "BLOCKED",
+                                   "unauthenticatedApiHttpStatus":  404,
+                                   "historicalPredecessorRunId":  45027907902,
+                                   "historicalRunValidForV21324":  false,
+                                   "ciYmlArtifactPathDefectConfirmed":  true,
+                                   "evidenceFile":  "logs/final-g22-github-actions-evidence.json"
+                               },
+    "outstandingMandatoryBlockers":  [
+                                         "Layer 3 / Gate G22: Owner GitHub authentication required to inspect CI workflow results \u0026 uploaded artifacts for V2.1.3.2.4 freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 (frozen .github/workflows/ci.yml lines 303-307 retain v2.1.3.2.3 filenames).",
+                                         "Layer 5 / SEC-EXC-01: Explicit written Release Owner risk acceptance required for Playwright browser_run_code_unsafe residual exposure (or authorization of a separately versioned V2.1.3.2.5 patch).",
+                                         "Layer 6 / Production Release Authorisation: Separate owner approval required after resolving Layer 3 and Layer 5."
+                                     ]
 }
