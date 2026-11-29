@@ -1,11 +1,11 @@
 {
     "project":  "Antigravity Setup",
-    "version":  "2.1.3.2.4",
+    "version":  "2.1.3.2.5",
     "edition":  "Master Engineering Edition",
     "rootPath":  "c:\\Users\\micha\\Music\\setup\\antigravity-setup 2",
-    "timestamp":  "2026-11-29T18:34:49+05:30",
+    "timestamp":  "2026-11-29T18:45:03+05:30",
     "auditor":  "Independent Technical Auditor \u0026 Release Engineer",
-    "totalFilesScanned":  2056,
+    "totalFilesScanned":  2060,
     "mutuallyExclusiveCategories":  {
                                         "categoryA_ApprovedRootFiles":  14,
                                         "categoryB_ProjectTemplates":  63,
@@ -21,13 +21,13 @@
                                                                                           "outsideReleasePayload_RootDeliverablesAndManifest":  66,
                                                                                           "outsideReleasePayload_TelemetryAndSnapshots":  25
                                                                                       },
-                                        "categoryF_LocalRuntimeLogs":  170,
+                                        "categoryF_LocalRuntimeLogs":  174,
                                         "categoryG_HistoricalBackups":  1537,
                                         "categoryH_ReleasePackagesAndChecksums":  13
                                     },
     "subtotalsNonAdditive":  {
                                  "releaseManifestPayloadSubtotal":  241,
-                                 "outsideReleasePayloadSubtotal":  1815,
+                                 "outsideReleasePayloadSubtotal":  1819,
                                  "note":  "The 240-file release payload is a subset of Categories A, B, C, D, and E (A=14, B=63, C_payload=7, D=1, E_payload=155) and is NOT double-counted in totalFilesScanned."
                              },
     "summaryByCategory":  {
@@ -40,13 +40,13 @@
                               "categoryC_AuditTestTooling_OutsidePayload":  4,
                               "categoryE_RootAuditDeliverables_OutsidePayload":  66,
                               "categoryE_VerificationLogs_OutsidePayload":  25,
-                              "categoryF_LocalRuntimeLogs":  170,
+                              "categoryF_LocalRuntimeLogs":  174,
                               "categoryG_HistoricalBackups":  1537,
                               "categoryH_ReleasePackages":  13
                           },
     "reconciliationCheck":  {
-                                "sumOfCategoriesAToH":  2056,
-                                "totalFilesScanned":  2056,
+                                "sumOfCategoriesAToH":  2060,
+                                "totalFilesScanned":  2060,
                                 "exactMatch":  true,
                                 "zeroNullCounts":  true,
                                 "zeroDoubleCounting":  true
@@ -54,10 +54,10 @@
     "manifestVerification":  {
                                  "manifestFile":  "SHA256SUMS.txt",
                                  "manifestEntries":  241,
-                                 "workspaceMatched":  241,
-                                 "mismatched":  0,
+                                 "workspaceMatched":  239,
+                                 "mismatched":  2,
                                  "missing":  0,
-                                 "status":  "100% BIT-FOR-BIT MATCH"
+                                 "status":  "MISMATCH"
                              },
     "files":  [
                   {
@@ -20234,7 +20234,7 @@
                       "category":  "Category H",
                       "categoryDescription":  "Distributable Release Packages \u0026 Detached Checksums",
                       "isGenerated":  false,
-                      "isHistorical":  false
+                      "isHistorical":  true
                   },
                   {
                       "path":  "antigravity-setup-v2.1.3.2.4-master.zip.sha256",
@@ -20247,7 +20247,7 @@
                       "category":  "Category H",
                       "categoryDescription":  "Distributable Release Packages \u0026 Detached Checksums",
                       "isGenerated":  false,
-                      "isHistorical":  false
+                      "isHistorical":  true
                   },
                   {
                       "path":  "antigravity-setup-v2.1.3.2.5-master.zip",
@@ -20260,7 +20260,7 @@
                       "category":  "Category H",
                       "categoryDescription":  "Distributable Release Packages \u0026 Detached Checksums",
                       "isGenerated":  false,
-                      "isHistorical":  true
+                      "isHistorical":  false
                   },
                   {
                       "path":  "antigravity-setup-v2.1.3.2.5-master.zip.sha256",
@@ -20273,7 +20273,7 @@
                       "category":  "Category H",
                       "categoryDescription":  "Distributable Release Packages \u0026 Detached Checksums",
                       "isGenerated":  false,
-                      "isHistorical":  true
+                      "isHistorical":  false
                   },
                   {
                       "path":  "antigravity-setup-v2.1.3.2-master.zip",
@@ -22580,8 +22580,8 @@
                       "path":  "FINAL-FILE-INVENTORY.json",
                       "relativePath":  "FINAL-FILE-INVENTORY.json",
                       "extension":  ".json",
-                      "sizeBytes":  1632185,
-                      "sha256":  "00cbe5ef8384089792be36e4e0dfdcbe0285011fbe95ee89cb2379c094273690",
+                      "sizeBytes":  1646343,
+                      "sha256":  "c5b9020e60dd5d87d7d44de4603c61fd5b44004bfb104b891b6e18da8c9519b8",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Root Audit Deliverables)",
@@ -22593,8 +22593,8 @@
                       "path":  "FINAL-FILE-INVENTORY.md",
                       "relativePath":  "FINAL-FILE-INVENTORY.md",
                       "extension":  ".md",
-                      "sizeBytes":  14596,
-                      "sha256":  "12db7600af4c1fcd38276a5e8de2672017a4a14bd8d1f2277a38c022e458cf1d",
+                      "sizeBytes":  15038,
+                      "sha256":  "3802ca05048e067ff2f89517fb034187098d0e6217d873544d1bb435bde218b4",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Root Audit Deliverables)",
@@ -23140,7 +23140,7 @@
                       "relativePath":  "logs/final-head-adversarial-ps51.json",
                       "extension":  ".json",
                       "sizeBytes":  14014,
-                      "sha256":  "612e81ef1042782c17f28982070731a2bfae26f3c43e67fcf48adfe29f7a077d",
+                      "sha256":  "5e476fb278f12016f58e153213e163ef60ac80f24d19e6066de7d8f18a9c2d8d",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -23153,7 +23153,7 @@
                       "relativePath":  "logs/final-head-adversarial-pwsh746.json",
                       "extension":  ".json",
                       "sizeBytes":  9052,
-                      "sha256":  "c90607e568fbf317f60d1bf6d45e058ea9037e8c2ef18ac1e987fc0f8dac5095",
+                      "sha256":  "49461451fb6b7be700442cb91cb7c525b02e91b7093a352da149d959794fe4ff",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -23165,8 +23165,8 @@
                       "path":  "logs/final-head-consistency-ps51.json",
                       "relativePath":  "logs/final-head-consistency-ps51.json",
                       "extension":  ".json",
-                      "sizeBytes":  24908,
-                      "sha256":  "0239b53015de5931cfa5f90e4ce843bfac2046035e9986bbeefe6dcc0b05bd32",
+                      "sizeBytes":  25369,
+                      "sha256":  "fee53a368174162cb1cf2ddb35326077fe3710b8b2f0ca2349cf6a4d6f08297e",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -23191,8 +23191,8 @@
                       "path":  "logs/final-head-regression-ps51.json",
                       "relativePath":  "logs/final-head-regression-ps51.json",
                       "extension":  ".json",
-                      "sizeBytes":  49984,
-                      "sha256":  "9fcef2758100b3353afa30649c0698f77bab93d2b436db4074dfaa64a46185ec",
+                      "sizeBytes":  51402,
+                      "sha256":  "f9816683d9c67b6516c01467c19ede1394c8440e6af8e82b86f307a1b19781bf",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -23204,8 +23204,8 @@
                       "path":  "logs/final-head-regression-pwsh746.json",
                       "relativePath":  "logs/final-head-regression-pwsh746.json",
                       "extension":  ".json",
-                      "sizeBytes":  49900,
-                      "sha256":  "7d87205ae3bd67c0fb14d13ce33bcee576d54959df88f291a429e7344c3916b4",
+                      "sizeBytes":  51341,
+                      "sha256":  "02fc0e02f2fa094161232ca9383262bfd04432713603aa0771e1375e77c6d0ae",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -23217,8 +23217,8 @@
                       "path":  "logs/final-head-static-analysis.json",
                       "relativePath":  "logs/final-head-static-analysis.json",
                       "extension":  ".json",
-                      "sizeBytes":  136864,
-                      "sha256":  "1bac6b535331099d37cee4eecadfc5880f6eb39e9243994b2248fd0d238713e8",
+                      "sizeBytes":  135512,
+                      "sha256":  "7e51a2f64c2e5c6cb2097038212f76b9825b53313b859c7144d2446963826e39",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -25580,6 +25580,58 @@
                       "isHistorical":  false
                   },
                   {
+                      "path":  "logs/install-global-20261129-183642.json",
+                      "relativePath":  "logs/install-global-20261129-183642.json",
+                      "extension":  ".json",
+                      "sizeBytes":  18751,
+                      "sha256":  "43e74df83f265d5d49a3946722e706ab0b98e2b1c1cc3d9eb9601637ba21ebd4",
+                      "isExecutable":  false,
+                      "inReleaseManifest":  false,
+                      "category":  "Category F",
+                      "categoryDescription":  "Local Runtime Execution Logs (Excluded by policy)",
+                      "isGenerated":  true,
+                      "isHistorical":  false
+                  },
+                  {
+                      "path":  "logs/install-global-20261129-183644.json",
+                      "relativePath":  "logs/install-global-20261129-183644.json",
+                      "extension":  ".json",
+                      "sizeBytes":  38012,
+                      "sha256":  "819a11148e73e708dbdc747778951c20f3c2d7493b39c3a86cb6544d5d6d5bf2",
+                      "isExecutable":  false,
+                      "inReleaseManifest":  false,
+                      "category":  "Category F",
+                      "categoryDescription":  "Local Runtime Execution Logs (Excluded by policy)",
+                      "isGenerated":  true,
+                      "isHistorical":  false
+                  },
+                  {
+                      "path":  "logs/install-global-20261129-183832.json",
+                      "relativePath":  "logs/install-global-20261129-183832.json",
+                      "extension":  ".json",
+                      "sizeBytes":  10454,
+                      "sha256":  "9326b8b5f21b8001a5f4a112388556953c2f05de94a58f812ece38dc05eee54e",
+                      "isExecutable":  false,
+                      "inReleaseManifest":  false,
+                      "category":  "Category F",
+                      "categoryDescription":  "Local Runtime Execution Logs (Excluded by policy)",
+                      "isGenerated":  true,
+                      "isHistorical":  false
+                  },
+                  {
+                      "path":  "logs/install-global-20261129-183835.json",
+                      "relativePath":  "logs/install-global-20261129-183835.json",
+                      "extension":  ".json",
+                      "sizeBytes":  22192,
+                      "sha256":  "4b7bf56eae24c69d8322131fd5de4f472279f7de38fe96c9ddae8576e2a3c026",
+                      "isExecutable":  false,
+                      "inReleaseManifest":  false,
+                      "category":  "Category F",
+                      "categoryDescription":  "Local Runtime Execution Logs (Excluded by policy)",
+                      "isGenerated":  true,
+                      "isHistorical":  false
+                  },
+                  {
                       "path":  "logs/mcp-verification-evidence.json",
                       "relativePath":  "logs/mcp-verification-evidence.json",
                       "extension":  ".json",
@@ -25609,8 +25661,8 @@
                       "path":  "logs/psscriptanalyzer-results.json",
                       "relativePath":  "logs/psscriptanalyzer-results.json",
                       "extension":  ".json",
-                      "sizeBytes":  135245,
-                      "sha256":  "8e3abd59fdb553f823d568746a7cd2f17fc655f9aac7935e605a124bb87a54b2",
+                      "sizeBytes":  98963,
+                      "sha256":  "a17d44bee0ac0efeac1207f62e49e59fd792ebbf67b7351ce3628c1d2e6cef4c",
                       "isExecutable":  false,
                       "inReleaseManifest":  true,
                       "category":  "Category E (Payload)",
@@ -25635,8 +25687,8 @@
                       "path":  "logs/pwsh7-test-evidence.json",
                       "relativePath":  "logs/pwsh7-test-evidence.json",
                       "extension":  ".json",
-                      "sizeBytes":  34026,
-                      "sha256":  "2bf92f55b9da0183751c6cdc59723edddfcb4f2ff2a700de844bc34562b4961d",
+                      "sizeBytes":  34021,
+                      "sha256":  "78ddc3195a664e0db5e5d7e77dd0e7fb3c7bb7be5cf6dc463334d4e4fa66a048",
                       "isExecutable":  false,
                       "inReleaseManifest":  false,
                       "category":  "Category E (Verification Logs)",
@@ -25661,8 +25713,8 @@
                       "path":  "logs/test-run-evidence.json",
                       "relativePath":  "logs/test-run-evidence.json",
                       "extension":  ".json",
-                      "sizeBytes":  51143,
-                      "sha256":  "4de2d7379bc4779798e04cec53fe2a00272d3624cd77f4871959b33525458848",
+                      "sizeBytes":  51139,
+                      "sha256":  "3a6bc247cf00636cd1a1e188c311e1fc79929d6f495e12100cc0b82274e93d99",
                       "isExecutable":  false,
                       "inReleaseManifest":  true,
                       "category":  "Category E (Payload)",

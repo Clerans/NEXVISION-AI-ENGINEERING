@@ -1,19 +1,19 @@
-# FINAL FILE INVENTORY — ANTIGRAVITY SETUP V2.1.3.2.4
+# FINAL FILE INVENTORY — ANTIGRAVITY SETUP V2.1.3.2.5
 ## COMPLETE FORENSIC FILE INVENTORY & CLASSIFICATION REGISTRY
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Target Version:** 2.1.3.2.4 (Master Engineering Edition)
+- **Target Version:** 2.1.3.2.5 (Master Engineering Edition)
 - **Root Path Enumerated:** `c:\Users\micha\Music\setup\antigravity-setup 2`
-- **Enumeration Timestamp:** `2026-11-29T18:34:49+05:30`
+- **Enumeration Timestamp:** `2026-11-29T18:45:03+05:30`
 - **Lead Auditor:** Independent Technical Auditor & Release Engineer
-- **Total Non-Git Files Scanned:** `2056`
-- **Release Manifest (SHA256SUMS.txt) Status:** `241/241` Matched (`0` mismatched, `0` missing)
+- **Total Non-Git Files Scanned:** `2060`
+- **Release Manifest (SHA256SUMS.txt) Status:** `239/241` Matched (`2` mismatched, `0` missing)
 
 ---
 
 ## 1. Mutually Exclusive Inventory Classification Summary (Categories A–H)
 
-Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and placed into **exactly one mutually exclusive category**. The 240-file distributable release payload is shown as a non-additive subset breakdown of Categories A–E and is **not double-counted** in `2056`.
+Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and placed into **exactly one mutually exclusive category**. The 240-file distributable release payload is shown as a non-additive subset breakdown of Categories A–E and is **not double-counted** in `2060`.
 
 | Category | Classification Description | In Release Payload | Outside Payload | Category Total |
 | :--- | :--- | :---: | :---: | :---: |
@@ -22,10 +22,10 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | **Category C** | Automated Tests (`tests/`) & Independent Tooling (`tests/Test-DocumentConsistency.ps1`, `scripts/`) | 8 | 4 | **12** |
 | **Category D** | Approved CI/CD Workflows (`.github/workflows/`) | 1 | 0 | **1** |
 | **Category E** | Audit Reports (`audit-reports/`, manifested `logs/`), Root Deliverables & Verification Logs | 155 | 91 | **246** |
-| **Category F** | Local Runtime Execution Logs (`logs/install-global-*.json`, excluded by policy) | 0 | 170 | **170** |
+| **Category F** | Local Runtime Execution Logs (`logs/install-global-*.json`, excluded by policy) | 0 | 174 | **174** |
 | **Category G** | Historical Backup Baselines (`.backups/`, excluded by policy) | 0 | 1537 | **1537** |
 | **Category H** | Distributable Release Packages & Detached Checksums (`antigravity-setup-v*.zip*`) | 0 | 13 | **13** |
-| **TOTAL** | **All Non-`.git` Files on Disk (Zero Nulls, Zero Double-Counting)** | **241** | **1815** | **2056** |
+| **TOTAL** | **All Non-`.git` Files on Disk (Zero Nulls, Zero Double-Counting)** | **241** | **1819** | **2060** |
 
 ---
 
@@ -114,8 +114,8 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `FINAL-DEPENDENCY-AUDIT.md` | 2586 | Root Audit / Certification Deliverable |
 | `FINAL-DEPENDENCY-INVENTORY.json` | 6526 | Root Audit / Certification Deliverable |
 | `FINAL-ENGINEERING-AUDIT.md` | 6994 | Root Audit / Certification Deliverable |
-| `FINAL-FILE-INVENTORY.json` | 1632185 | Root Audit / Certification Deliverable |
-| `FINAL-FILE-INVENTORY.md` | 14596 | Root Audit / Certification Deliverable |
+| `FINAL-FILE-INVENTORY.json` | 1646343 | Root Audit / Certification Deliverable |
+| `FINAL-FILE-INVENTORY.md` | 15038 | Root Audit / Certification Deliverable |
 | `FINAL-FORENSIC-AUDIT.md` | 4904 | Root Audit / Certification Deliverable |
 | `FINAL-FORENSIC-INVENTORY.json` | 263182 | Root Audit / Certification Deliverable |
 | `FINAL-GIT-PROVENANCE.md` | 9867 | Root Audit / Certification Deliverable |
@@ -167,11 +167,11 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `logs/final-g22-github-actions-evidence.json` | 5749 | Unmanifested Verification Log / Snapshot |
 | `logs/final-head-adversarial-ps51.json` | 14014 | Unmanifested Verification Log / Snapshot |
 | `logs/final-head-adversarial-pwsh746.json` | 9052 | Unmanifested Verification Log / Snapshot |
-| `logs/final-head-consistency-ps51.json` | 24908 | Unmanifested Verification Log / Snapshot |
+| `logs/final-head-consistency-ps51.json` | 25369 | Unmanifested Verification Log / Snapshot |
 | `logs/final-head-consistency-pwsh746.json` | 15529 | Unmanifested Verification Log / Snapshot |
-| `logs/final-head-regression-ps51.json` | 49984 | Unmanifested Verification Log / Snapshot |
-| `logs/final-head-regression-pwsh746.json` | 49900 | Unmanifested Verification Log / Snapshot |
-| `logs/final-head-static-analysis.json` | 136864 | Unmanifested Verification Log / Snapshot |
+| `logs/final-head-regression-ps51.json` | 51402 | Unmanifested Verification Log / Snapshot |
+| `logs/final-head-regression-pwsh746.json` | 51341 | Unmanifested Verification Log / Snapshot |
+| `logs/final-head-static-analysis.json` | 135512 | Unmanifested Verification Log / Snapshot |
 | `logs/final-post-remediation-evidence.json` | 12590 | Unmanifested Verification Log / Snapshot |
 | `logs/final-ps51-adversarial-evidence.json` | 14018 | Unmanifested Verification Log / Snapshot |
 | `logs/final-ps51-consistency-evidence.json` | 24908 | Unmanifested Verification Log / Snapshot |
@@ -185,13 +185,13 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `logs/final-timestamp-integrity-evidence.json` | 3597 | Unmanifested Verification Log / Snapshot |
 | `logs/ps51-adversarial-test-evidence.json` | 11517 | Unmanifested Verification Log / Snapshot |
 | `logs/pwsh7-adversarial-test-evidence.json` | 7310 | Unmanifested Verification Log / Snapshot |
-| `logs/pwsh7-test-evidence.json` | 34026 | Unmanifested Verification Log / Snapshot |
+| `logs/pwsh7-test-evidence.json` | 34021 | Unmanifested Verification Log / Snapshot |
 
 ---
 
-## 4. Excluded / Package Categories (Categories F–H: 1720 Files)
+## 4. Excluded / Package Categories (Categories F–H: 1724 Files)
 
-1. **Category F — Local Runtime Logs (170 Files):** Transient installer execution telemetry (`logs/install-global-*.json`), excluded per `RELEASE-INVENTORY-POLICY.md` Section 4.1.
+1. **Category F — Local Runtime Logs (174 Files):** Transient installer execution telemetry (`logs/install-global-*.json`), excluded per `RELEASE-INVENTORY-POLICY.md` Section 4.1.
 2. **Category G — Historical Backup Archives (1537 Files):** Local rollback snapshots under `.backups/`, excluded per `RELEASE-INVENTORY-POLICY.md` Section 4.2.
 3. **Category H — Distributable Release Packages & Checksums (13 Files):** Distribution archives and detached `.sha256` files at repository root (current V2.1.3.2.4 archive/checksum plus preserved historical V2.1.3.x artifacts).
 
@@ -199,7 +199,7 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 
 ## 5. Reconciliation Proof
 
-- **Sum of Categories A through H:** `14 + 63 + 12 + 1 + 246 + 170 + 1537 + 13 = 2056`
-- **Total Files Scanned on Disk (non-`.git`):** `2056`
-- **Release Payload Subset + Outside-Payload Subset:** `241 + 1815 = 2056`
+- **Sum of Categories A through H:** `14 + 63 + 12 + 1 + 246 + 174 + 1537 + 13 = 2060`
+- **Total Files Scanned on Disk (non-`.git`):** `2060`
+- **Release Payload Subset + Outside-Payload Subset:** `241 + 1819 = 2060`
 - **Classification Status:** `PASS` (Mutually exclusive, zero null counts, JSON and Markdown totals reconciled 100%, `2026-11-29`).
