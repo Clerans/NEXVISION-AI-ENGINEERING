@@ -3,7 +3,8 @@
 
 - **Project:** Google Antigravity Setup Toolkit
 - **Target Version:** `2.1.3.2.4` (Master Engineering Edition)
-- **Evaluation Timestamp:** `2026-11-29T16:05:14+05:30`
+- **Evaluation Timestamp:** `2026-11-29T17:05:00+05:30`
+- **Verdict:** **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`**
 - **Lead Auditor:** Principal DevSecOps & QA Automation Architect
 - **Operating Environment:** Windows 11 Enterprise (PowerShell 5.1.26100.9818 & PowerShell 7.4.6 Core)
 - **Cryptographic Release Artifact:** `antigravity-setup-v2.1.3.2.4-master.zip`
@@ -20,11 +21,11 @@
 | **Total Mandatory Gates Evaluated** | **31 Gates** | — |
 | **Directly Passed Gates** | **30 Gates** | **PASS (96.8%)** |
 | **Accepted with Justification** | **0 Gates** | **NONE** |
-| **Pending External User Action / Blocked** | **1 Gate (G22)** | **BLOCKED (Pending Owner Token)** |
+| **Pending External User Action / Blocked** | **1 Gate (`G22`) + Open Security Risk Acceptance (`SEC-EXC-01`) + Production Release Decision** | **BLOCKED (`G22`) / PENDING OWNER** |
 | **Failed Gates** | **0 Gates** | **NONE** |
-| **Final Certification Disposition** | **30/31 GATES PASSED (1 BLOCKED PENDING AUTH)** | **PROVISIONAL / BLOCKED G22** |
+| **Final Certification Disposition** | **30/30 local gates PASS (`30/31` matrix total); `G22` BLOCKED; `SEC-EXC-01` & Production Release pending owner** | **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`** |
 
-> **Audit Note on Gate G22 & Defect F-03:** Defect `F-03` closed the historical `.github/workflows/ci.yml` trigger filter defect verified on V2.1.3.2.3 run `45027907902` (commit `326e07f`), but closing `F-03` does **not** clear Gate `G22` for V2.1.3.2.4 release freeze commit `494513481aa05695a94a4c7598eb1e1b65840a60`. Unauthenticated API queries return HTTP 404 (`gh` CLI absent, `GITHUB_TOKEN` unset). Gate `G22` therefore remains **BLOCKED** pending owner authentication, and it is also noted that frozen `.github/workflows/ci.yml` lines 303–307 retain `v2.1.3.2.3` artifact paths.
+> **Governance Layer Separation Note:** `30/30` local engineering verification (`Layer 1`) and release archive integrity (`Layer 2`) pass, but do not confer full acceptance: External CI (`Layer 3` / `G22`) is **BLOCKED**, Security exception `SEC-EXC-01` (`Layer 4–5` / `G16` follow-up) remains **OPEN pending explicit owner risk acceptance** (`FINAL-SEC-EXC-01-REVIEW.md`), and Production Release Authorisation (`Layer 6`) requires a separate owner decision. Also frozen `.github/workflows/ci.yml` lines 303–307 retain `v2.1.3.2.3` artifact names (`F-03` closed historical trigger logic only).
 
 ---
 
@@ -68,5 +69,6 @@
 
 ## 3. Final Verdict
 
-- **Local Engineering Gate Pass Rate:** **30 / 30 locally verifiable gates PASSED (100.0%)**
-- **Overall Acceptance Disposition:** **PROVISIONALLY CERTIFIED — 30/31 PASS, 0 FAIL, 1 BLOCKED (G22 Pending Owner Authentication)**
+- **Layer 1 — Local Engineering Gate Pass Rate:** **`30 / 30` locally verifiable gates PASSED** (`30/31` matrix total, `0` Failed)
+- **Layers 3, 5, 6 (External CI / `SEC-EXC-01` Risk Acceptance / Production Authorisation):** `G22` **`BLOCKED`**; `SEC-EXC-01` **pending explicit owner acceptance**; production release **not yet authorized**
+- **Overall Acceptance Disposition:** **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`**

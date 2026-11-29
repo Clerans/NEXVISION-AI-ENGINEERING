@@ -2,9 +2,9 @@
 ## ANTIGRAVITY SETUP TOOLKIT — PATCH RELEASE V2.1.3.2.4
 
 - **Project:** Google Antigravity Setup Toolkit
-- **Baseline Version:** `V2.1.3.2.3` (Master Engineering Edition — Frozen Baseline)
-- **New Release Version:** `V2.1.3.2.4` (Master Engineering Edition — Certified Release)
-- **Date:** 2026-11-29
+- **Baseline Version:** `V2.1.3.2.3` (Master Engineering Edition — Historical Immutable Baseline)
+- **Candidate Release Version:** `V2.1.3.2.4` (Master Engineering Edition — Provisional Local Verification Complete; External Acceptance Blocked)
+- **Date:** `2026-11-29T17:05:00+05:30`
 - **Authority:** Lead Software Architect, DevSecOps Engineer & Independent Release QA Auditor
 - **Repository:** `Clerans/NEXVISION-AI-ENGINEERING`
 - **Branch:** `fix/v2.1.3.2.3-ultimate-certification`
@@ -44,9 +44,10 @@ During final forensic verification of the Antigravity Setup Toolkit, an architec
 
 ---
 
-## 3. Formal Release Disposition
+## 3. Formal Release Disposition & Governance Layer Separation
 
-1. `antigravity-setup-v2.1.3.2.3-master.zip` remains preserved in the repository root as the immutable historical baseline for audit traceability.
-2. `antigravity-setup-v2.1.3.2.4-master.zip` is the immutable V2.1.3.2.4 release package (`498,627` bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`, `240/240` payload intact).
-3. All `30/30` locally verifiable acceptance gates pass; Gate `G22` remains `BLOCKED` pending owner authentication (`logs/final-g22-github-actions-evidence.json`). Disposition remains **Provisional** until `G22` is resolved.
+1. **Archive Immutability (`Layer 2`):** `antigravity-setup-v2.1.3.2.3-master.zip` remains preserved untouched; `antigravity-setup-v2.1.3.2.4-master.zip` (`498,627` bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`, `240/240` payload intact) passes all local engineering checks (`Layer 1`: `30/30` locally verifiable gates, `87/87` regression, `36/36` adversarial, `74/74` consistency on PS 5.1 & PS 7.4.6).
+2. **External CI Verification (`Layer 3`):** Gate `G22` remains **`BLOCKED`** pending owner GitHub authentication (`logs/final-g22-github-actions-evidence.json`), with frozen `.github/workflows/ci.yml` lines 303–307 also retaining stale `v2.1.3.2.3` artifact filenames.
+3. **Security Review & Residual-Risk Acceptance (`Layers 4–5`):** PowerShell toolkit controls passed `16/16` white-box/AST tests (no external pen test), while Playwright `browser_run_code_unsafe` (`SEC-EXC-01`) remains **OPEN pending explicit owner residual-risk acceptance** (`FINAL-SEC-EXC-01-REVIEW.md`).
+4. **Production Release Authorisation (`Layer 6`):** **NOT YET AUTHORISED.** Release status is strictly **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`**. Owner sign-off on `G22`, `SEC-EXC-01`, and production release is required before promotion.
 

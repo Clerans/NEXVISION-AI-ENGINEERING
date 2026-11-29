@@ -1,15 +1,24 @@
 {
     "project":  "Antigravity Setup",
     "version":  "2.1.3.2.4",
-    "timestamp":  "2026-11-29T16:05:14+05:30",
+    "timestamp":  "2026-11-29T17:05:00+05:30",
     "auditor":  "Independent Technical Auditor \u0026 Release Engineering Architect",
+    "verdict":  "PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked",
+    "governanceLayers":  {
+                             "layer1LocalEngineeringVerification":  "PASS (30/30 locally verifiable gates)",
+                             "layer2ReleaseArchiveIntegrity":  "PASS (240/240 manifest matched, 0 freeze diff)",
+                             "layer3ExternalCiVerification":  "BLOCKED (G22 HTTP 404 unauthenticated; frozen ci.yml lines 303-307 v2.1.3.2.3 path mismatch)",
+                             "layer4SecurityReview":  "TOOLKIT_PASS_WITH_OPEN_EXCEPTION (16/16 white-box/AST PASS; no external pen test; SEC-EXC-01 open)",
+                             "layer5ResidualSecurityRiskAcceptance":  "PENDING_OWNER_SIGN_OFF (SEC-EXC-01)",
+                             "layer6ProductionReleaseAuthorisation":  "NOT_YET_AUTHORISED"
+                         },
     "summary":  {
                     "totalGates":  31,
                     "passed":  30,
                     "acceptedWithJustification":  0,
                     "blocked":  1,
                     "failed":  0,
-                    "effectivePassRate":  "96.8% Passed (30/31 gates PASS locally and independently verified on 2026-11-29; 1 gate [G22] BLOCKED pending owner GitHub token)"
+                    "effectivePassRate":  "PROVISIONALLY CERTIFIED — all local checks passed (30/30 local gates, 30/31 matrix total), but external acceptance remains blocked (G22 BLOCKED; SEC-EXC-01 open for owner risk acceptance; production release not yet authorised)"
                 },
     "gates":  [
                   {
@@ -227,8 +236,8 @@
                       "name":  "Playwright MCP Server Verification",
                       "category":  "MCP Protocol",
                       "status":  "PASS",
-                      "evidence":  "Discovered 25 tools; 25/25 schemas verified (L4); 9 live functional probes passed (L5: browser_tabs, browser_snapshot, browser_evaluate, browser_resize, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_navigate, browser_close); 16 technical exemptions documented. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
-                      "notes":  "Registered via npx @executeautomation/playwright-mcp-server.",
+                      "evidence":  "Discovered 25 tools; 25/25 schemas verified (L4); 9 live functional probes passed (L5: browser_tabs, browser_snapshot, browser_evaluate, browser_resize, browser_take_screenshot, browser_console_messages, browser_network_requests, browser_navigate, browser_close); 16 technical exemptions documented. Recorded in logs/mcp-verification-evidence.json, FINAL-MCP-ENGINEERING-REPORT.md, and FINAL-SEC-EXC-01-REVIEW.md.",
+                      "notes":  "Registered via npx -y @playwright/mcp@0.0.82 in frozen 1-install-global.ps1. SEC-EXC-01 (browser_run_code_unsafe host RCE-equivalent capability 'core') remains OPEN pending explicit owner residual-risk acceptance.",
                       "description":  "Playwright MCP Server Verification",
                       "requirement":  "Playwright MCP server exposes 25 schema-validated tools with documented probes \u0026 security review",
                       "verificationProcedure":  "Validate 25/25 schemas in logs/mcp-verification-evidence.json \u0026 9 live probes; review browser_run_code_unsafe in FINAL-MCP-SECURITY-REVIEW.md",
@@ -242,7 +251,7 @@
                       "category":  "MCP Protocol",
                       "status":  "PASS",
                       "evidence":  "Discovered 2 tools (resolve-library-id, query-docs); 2/2 schemas verified (L4); 2/2 live functional probes passed (L5: resolve-library-id, query-docs). Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
-                      "notes":  "Registered via npx ctx7@latest.",
+                      "notes":  "Registered via npx -y @upstash/context7-mcp in frozen 1-install-global.ps1 (pinned 4.7.3 in PINNED_DEPENDENCIES.json).",
                       "description":  "Context7 MCP Server Verification",
                       "requirement":  "Context7 MCP server exposes 2 schema-validated tools with 2/2 live functional probes",
                       "verificationProcedure":  "Verify resolve-library-id and query-docs schema \u0026 live probes",
@@ -256,7 +265,7 @@
                       "category":  "MCP Protocol",
                       "status":  "PASS",
                       "evidence":  "Discovered 17 tools; virtualenv executable verified; 17/17 schemas verified (L4); 2 live functional probes passed (L5: list_sessions, close_session); 15 technical exemptions documented. Recorded in logs/mcp-verification-evidence.json and FINAL-MCP-ENGINEERING-REPORT.md.",
-                      "notes":  "Registered via python scrapling-mcp.",
+                      "notes":  "Registered via scrapling-mcp python virtualenv executable in frozen 1-install-global.ps1.",
                       "description":  "Scrapling MCP Server Verification",
                       "requirement":  "Scrapling MCP server exposes 17 schema-validated tools with venv executable and 2 live probes",
                       "verificationProcedure":  "Verify 17/17 schemas, python venv executable, and list_sessions/close_session probes",
@@ -312,7 +321,7 @@
                       "category":  "CI/CD Infrastructure",
                       "status":  "BLOCKED",
                       "evidence":  "Historical run 45027907902 verified baseline commit 326e07f (V2.1.3.2.3). Unauthenticated REST API query for V2.1.3.2.4 release freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 returned HTTP 404 (gh CLI absent; GITHUB_TOKEN unset). Recorded in logs/final-g22-github-actions-evidence.json.",
-                      "notes":  "BLOCKED pending external owner PAT authentication. Note also frozen .github/workflows/ci.yml lines 303-307 retain v2.1.3.2.3 artifact upload names.",
+                      "notes":  "BLOCKED pending external owner PAT authentication. Note also frozen .github/workflows/ci.yml lines 300-308 retain v2.1.3.2.3 artifact upload names and default upload-artifact@v4 if-no-files-found: warn masking risk.",
                       "description":  "GitHub Actions CI/CD Pipeline Remote Execution",
                       "requirement":  "Authenticated GitHub Actions workflow confirmation proving freeze commit 4945134 passes all remote jobs",
                       "verificationProcedure":  "Query GitHub Actions REST API with owner PAT or inspect GitHub Actions UI for head_sha=494513481aa05695a94a4c7598eb1e1b65840a60",

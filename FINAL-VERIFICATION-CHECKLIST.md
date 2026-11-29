@@ -4,7 +4,8 @@
 - **Branch:** `fix/v2.1.3.2.3-ultimate-certification`
 - **Release Source Freeze Commit:** `494513481aa05695a94a4c7598eb1e1b65840a60`
 - **Release Archive:** `antigravity-setup-v2.1.3.2.4-master.zip` (`498,627` bytes, SHA-256 `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`)
-- **Checklist Date:** `2026-11-29`
+- **Checklist Date:** `2026-11-29T17:08:00+05:30`
+- **Overall Disposition:** **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`**
 
 ---
 
@@ -56,9 +57,10 @@
 
 ---
 
-## 3. Mandatory Owner Action Checklist to Unblock Final Certification
+## 3. Mandatory Owner Action Checklist & Governance Gate Separation
 
-- [ ] **Action 1 (GitHub Authentication & G22 Inspection):** Using repository owner credentials (`$env:GITHUB_TOKEN` or `gh auth login`), inspect workflow runs for freeze commit `494513481aa05695a94a4c7598eb1e1b65840a60` at `https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions?query=branch%3Afix%2Fv2.1.3.2.3-ultimate-certification`. Verify whether all 5 jobs passed cleanly (specifically checking `release-packaging-verification`, because frozen `.github/workflows/ci.yml` lines 303–307 retain `v2.1.3.2.3` upload filenames). Save verified JSON response to `logs/final-g22-github-actions-evidence.json`.
-- [ ] **Action 2 (Security Operational Review of `SEC-EXC-01`):** Decide whether workstation policy requires disabling or restricting Playwright `browser_run_code_unsafe` (`SEC-EXC-01`: Node.js server-process RCE-equivalent exposed by frozen `1-install-global.ps1` defaults) in user `mcp_config.json` / Antigravity IDE tool permissions.
-- [ ] **Action 3 (Remote Push if Publishing Audit Evidence):** Push branch `fix/v2.1.3.2.3-ultimate-certification` (`git push origin fix/v2.1.3.2.3-ultimate-certification`) when ready to sync local certification commits to `origin`.
+- [ ] **Action 1 (Layer 3 / Gate `G22` GitHub Actions Authentication & Artifact Audit):** Using repository owner credentials (`$env:GITHUB_TOKEN` or `gh auth login`), inspect workflow runs AND uploaded artifacts for freeze commit `494513481aa05695a94a4c7598eb1e1b65840a60` (plus branch `HEAD`) at `https://github.com/Clerans/NEXVISION-AI-ENGINEERING/actions?query=branch%3Afix%2Fv2.1.3.2.3-ultimate-certification`. Specifically inspect `release-packaging-verification` artifacts because frozen `.github/workflows/ci.yml` lines 300–308 specify `antigravity-setup-v2.1.3.2.3-master.zip` with `upload-artifact@v4` default `if-no-files-found: warn`. Save verified API output to `logs/final-g22-github-actions-evidence.json`.
+- [ ] **Action 2 (Layer 5 / `SEC-EXC-01` Residual Security-Risk Acceptance):** Release Owner / Security Approver must review [`FINAL-SEC-EXC-01-REVIEW.md`](file:///c:/Users/micha/Music/setup/antigravity-setup%202/FINAL-SEC-EXC-01-REVIEW.md) and either record formal written residual-risk acceptance for `browser_run_code_unsafe` (`@playwright/mcp@0.0.82` capability `core`, not enforced in code and not disableable via `--caps`) paired with workstation IDE tool-policy denial, OR authorize a separately versioned patch (`V2.1.3.2.5`) implementing Option D.
+- [ ] **Action 3 (Layer 6 / Production Release Authorisation):** After resolving `G22` and `SEC-EXC-01`, execute formal Release Owner production release authorisation (`NOT YET AUTHORISED`).
+- [ ] **Action 4 (Remote Git Synchronization):** Push finalized local certification commits (`git push origin fix/v2.1.3.2.3-ultimate-certification`) once approved for remote publication.
 

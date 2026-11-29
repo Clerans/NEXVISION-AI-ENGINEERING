@@ -1,5 +1,5 @@
 # FINAL CERTIFICATION SIGNOFF — ANTIGRAVITY SETUP V2.1.3.2.4
-## INDEPENDENT MULTI-DISCIPLINARY ENGINEERING CERTIFICATION & PRODUCTION RELEASE AUTHORIZATION
+## INDEPENDENT MULTI-DISCIPLINARY ENGINEERING VERIFICATION & PROVISIONAL DISPOSITION (PRODUCTION RELEASE NOT YET AUTHORISED)
 
 - **Product:** Google Antigravity Setup Toolkit
 - **Version:** `2.1.3.2.4`
@@ -11,16 +11,22 @@
 - **Archive Size:** `498,627 bytes`
 - **Archive SHA-256:** `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`
 - **Baseline Version:** `V2.1.3.2.3` (497,196 bytes, SHA-256: `e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93`)
-- **Certification Date:** 2026-11-29
-- **Certification Disposition:** **PROVISIONALLY CERTIFIED (30/31 GATES PASS LOCALLY; GATE G22 BLOCKED PENDING OWNER PAT)**
+- **Certification Date:** `2026-11-29T17:05:00+05:30`
+- **Certification Disposition:** **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`** (`30/31` gates `PASS`, `G22` `BLOCKED`; `SEC-EXC-01` pending owner risk acceptance; production release not yet authorized)
 
 ---
 
-## 1. Executive Certification Declaration
+## 1. Executive Verification Declaration & Six-Layer Separation
 
-We, the undersigned multidisciplinary engineering team, record that the Google Antigravity Setup Toolkit V2.1.3.2.4 Master Engineering Edition has undergone independent verification, static code analysis, white-box security review, MCP verification & `browser_run_code_unsafe` boundary review, dual-runtime testing (`PS 5.1` & `PS 7.4.6`), sandboxed extraction, and cross-document consistency checking.
+We, the undersigned multidisciplinary engineering team, record that the Google Antigravity Setup Toolkit `2.1.3.2.4` Master Engineering Edition has undergone independent local verification across static code analysis, white-box security review, MCP verification & `SEC-EXC-01` deep review, dual-runtime testing (`PS 5.1` & `PS 7.4.6`), sandboxed extraction, timestamp integrity auditing, and cross-document consistency checking.
 
-The repository passes 30 of 31 locally verifiable acceptance gates (`87/87` regression, `36/36` adversarial, `74/74` consistency on both runtimes; `0` frozen payload modifications). Residual MCP exposure `SEC-EXC-01` (`browser_run_code_unsafe`) is transparently documented for host IDE authorization, and external Gate `G22` remains explicitly **BLOCKED** pending owner GitHub authentication.
+Governance status is explicitly separated across six independent layers:
+1. **Local Engineering Verification:** `PASS` (`30/30` locally verifiable gates, `87/87` regression, `36/36` adversarial, `74/74` consistency on PS 5.1 & PS 7.4.6).
+2. **Release Archive Integrity:** `PASS` (`240/240` matched against `SHA256SUMS.txt`, `0` freeze payload changes, `0` CRC errors).
+3. **External CI Verification (`G22`):** `BLOCKED` (private repo HTTP `404` unauthenticated; frozen `.github/workflows/ci.yml` lines 303–307 retain `v2.1.3.2.3` artifact names).
+4. **Security Review (`SEC-EXC-01`):** Toolkit controls `PASS` (`16/16` white-box/AST tests; no external pen test), with open high-severity residual exposure `SEC-EXC-01` (`browser_run_code_unsafe` host RCE-equivalent exposed by default in frozen `1-install-global.ps1`).
+5. **Residual Security-Risk Acceptance:** **PENDING OWNER SIGN-OFF** (docs alone do not close `SEC-EXC-01`; user confirmation is not enforced in code).
+6. **Production Release Authorisation:** **NOT YET AUTHORISED** (separate Release Owner decision required after `G22` and `SEC-EXC-01` disposition).
 
 ---
 
@@ -28,14 +34,15 @@ The repository passes 30 of 31 locally verifiable acceptance gates (`87/87` regr
 
 | Engineering Role | Sign-Off Responsibility | Evaluation Status | Formal Disposition |
 | :--- | :--- | :---: | :---: |
-| **Principal Software Architect** | Overall architecture, component contracts, idempotency, lifecycle | **PASS** | **APPROVED** |
-| **Senior PowerShell Engineer** | Strict-mode compatibility, PS 5.1/7.x dual runtime, AST parsing | **PASS** | **APPROVED** |
-| **DevSecOps Architect** | CI/CD automation, supply chain governance, staging allowlists | **BLOCKED (G22)** | **PENDING OWNER PAT** |
-| **Application Security Engineer** | Reparse-point defense, iex ban, secret scanning, STRIDE threat model | **PASS** | **APPROVED** |
-| **QA Automation Architect** | 87/87 test suites, Pester 5/6 normalization, non-null metrics | **PASS** | **APPROVED** |
-| **MCP Integration Specialist** | Multi-server stdio JSON-RPC 2.0, 44 tools cataloged, live probes | **PASS** | **APPROVED** |
-| **Release Build Engineer** | Deterministic packaging, SHA256SUMS.txt, sandboxed extraction | **PASS** | **APPROVED** |
-| **Independent Technical Auditor** | Forensic evidence reconciliation, cross-document verification | **PASS** | **APPROVED** |
+| **Principal Software Architect** | Overall architecture, component contracts, idempotency, lifecycle | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **Senior PowerShell Engineer** | Strict-mode compatibility, PS 5.1/7.x dual runtime, AST parsing | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **DevSecOps Architect** | CI/CD automation, supply chain governance, `G22` & `ci.yml` audit | **BLOCKED (G22)** | **PENDING OWNER PAT** |
+| **Application Security Engineer** | Reparse-point defense, iex ban, secret scan, `SEC-EXC-01` review | **CONTROLS PASS / SEC-EXC-01 OPEN** | **PENDING OWNER RISK ACCEPTANCE** |
+| **QA Automation Architect** | 87/87 regression, 36/36 adversarial, 74/74 consistency on PS 5.1 & 7.4.6 | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **MCP Integration Specialist** | Multi-server stdio JSON-RPC 2.0, 44 schemas L4, 13 live probes L5 | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **Release Build Engineer** | Deterministic packaging, `SHA256SUMS.txt`, sandboxed extraction | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **Independent Technical Auditor** | Forensic evidence, timestamp integrity, final `HEAD` alignment | **LOCAL PASS** | **PROVISIONALLY SIGNED OFF** |
+| **Release Owner / Approver** | External CI acceptance (`G22`), `SEC-EXC-01` risk acceptance, Production Release | **NOT SIGNED** | **OPEN — OWNER DECISION REQUIRED** |
 
 ---
 
@@ -56,5 +63,5 @@ The repository passes 30 of 31 locally verifiable acceptance gates (`87/87` regr
 
 ## 4. Formal Verification Disposition
 
-The Google Antigravity Setup Toolkit V2.1.3.2.4 Master Engineering Edition is **PROVISIONALLY CERTIFIED — Local Verification Passed (`30/31` Gates PASS), External Gate `G22` BLOCKED Pending Owner Authentication** (`logs/final-g22-github-actions-evidence.json`). Full final certification requires owner-authenticated GitHub Actions verification for commit `494513481aa05695a94a4c7598eb1e1b65840a60`.
+The Google Antigravity Setup Toolkit `2.1.3.2.4` Master Engineering Edition (`f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`) is **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`**. Production release authorization is **not** granted by local verification alone and requires Release Owner action across `G22` (`logs/final-g22-github-actions-evidence.json`) and `SEC-EXC-01` (`FINAL-SEC-EXC-01-REVIEW.md`).
 

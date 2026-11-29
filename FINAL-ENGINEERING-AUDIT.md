@@ -57,6 +57,6 @@ Investigation into `logs/psscriptanalyzer-results.json` demonstrated that standa
 
 ## 3. Master Verification Verdict
 
-The Antigravity Setup V2.1.3.2.4 Master Engineering Edition passes all 30 locally verifiable acceptance gates (`87/87` regression, `36/36` adversarial, `74/74` consistency on both PS 5.1 and PS 7.4.6; `240/240` release payload intact). Gate `G22` remains `BLOCKED` pending owner GitHub authentication.
+The Antigravity Setup V2.1.3.2.4 Master Engineering Edition passes all 30 locally verifiable acceptance gates (`87/87` regression, `36/36` adversarial, `74/74` consistency on both PS 5.1 and PS 7.4.6; `240/240` release payload intact). Gate `G22` remains `BLOCKED` pending owner GitHub authentication, and `SEC-EXC-01` (`browser_run_code_unsafe`) remains open pending explicit owner residual-risk acceptance (`FINAL-SEC-EXC-01-REVIEW.md`).
 
-**Certification Decision:** **PROVISIONALLY CERTIFIED — Local Verification Passed (`30/31` Gates PASS), External Gate `G22` BLOCKED Pending Owner Token**
+**Certification Decision:** **`PROVISIONALLY CERTIFIED — all local checks passed, but external acceptance remains blocked`** (Production release not yet authorized.)

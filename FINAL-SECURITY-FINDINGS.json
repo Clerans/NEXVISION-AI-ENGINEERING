@@ -86,9 +86,11 @@
       "id": "SEC-EXC-01",
       "component": "Playwright browser_run_code_unsafe (@playwright/mcp@0.0.82)",
       "risk": "HIGH (Residual Exposure — Host Node.js Server Process RCE-Equivalent)",
+      "status": "OPEN_PENDING_EXPLICIT_OWNER_ACCEPTANCE",
       "exposedByDefault": true,
-      "defaultExposureSource": "Frozen 1-install-global.ps1 line 644 registers npx -y @playwright/mcp@0.0.82 without capability restrictions.",
-      "mitigation": "Not required for ordinary selector automation; excluded from all automated tests/probes; requires explicit host IDE user authorization before invocation; administrators may restrict/disable via mcp_config.json capabilities or client policy."
+      "enforcedInToolkitOrMcpServerCode": false,
+      "defaultExposureSource": "Frozen 1-install-global.ps1 line 644 registers npx -y @playwright/mcp@0.0.82 without filtering; @playwright/mcp@0.0.82 coreBundle.js line 69421 unconditionally exposes all capability:'core' tools and provides no CLI flag or --caps option to disable browser_run_code_unsafe.",
+      "mitigation": "Not required for ordinary selector automation; excluded from all automated tests/probes; host IDE/client policy blocking or removing Playwright from mcp_config.json is required locally, and V2.1.3.2.4 acceptance remains contingent on explicit owner risk acceptance (see FINAL-SEC-EXC-01-REVIEW.md)."
     },
     {
       "id": "SEC-EXC-02",
