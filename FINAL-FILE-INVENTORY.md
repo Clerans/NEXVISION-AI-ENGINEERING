@@ -4,7 +4,7 @@
 - **Project:** Google Antigravity Setup Toolkit
 - **Target Version:** 2.1.3.2.4 (Master Engineering Edition)
 - **Root Path Enumerated:** `c:\Users\micha\Music\setup\antigravity-setup 2`
-- **Enumeration Timestamp:** `2026-11-29T16:13:00+05:30`
+- **Enumeration Timestamp:** `2026-11-29T16:15:39+05:30`
 - **Lead Auditor:** Independent Technical Auditor & Release Engineer
 - **Total Non-Git Files Scanned:** `2016`
 - **Release Manifest (SHA256SUMS.txt) Status:** `240/240` Matched (`0` mismatched, `0` missing)
@@ -102,8 +102,8 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `FINAL-ADVERSARIAL-TEST-REPORT.md` | 7922 | Root Audit / Certification Deliverable |
 | `FINAL-ANALYZER-EXCEPTIONS.json` | 2534 | Root Audit / Certification Deliverable |
 | `FINAL-CERTIFICATION-BASELINE.json` | 50467 | Root Audit / Certification Deliverable |
-| `FINAL-CERTIFICATION-REPORT.json` | 4601 | Root Audit / Certification Deliverable |
-| `FINAL-CERTIFICATION-REPORT.md` | 10054 | Root Audit / Certification Deliverable |
+| `FINAL-CERTIFICATION-REPORT.json` | 4676 | Root Audit / Certification Deliverable |
+| `FINAL-CERTIFICATION-REPORT.md` | 10221 | Root Audit / Certification Deliverable |
 | `FINAL-CERTIFICATION-SIGNOFF.md` | 6059 | Root Audit / Certification Deliverable |
 | `FINAL-CERTIFICATION-SUMMARY.md` | 9784 | Root Audit / Certification Deliverable |
 | `FINAL-CHANGELOG.md` | 7021 | Root Audit / Certification Deliverable |
@@ -112,11 +112,11 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `FINAL-DEPENDENCY-AUDIT.md` | 2586 | Root Audit / Certification Deliverable |
 | `FINAL-DEPENDENCY-INVENTORY.json` | 3964 | Root Audit / Certification Deliverable |
 | `FINAL-ENGINEERING-AUDIT.md` | 6844 | Root Audit / Certification Deliverable |
-| `FINAL-FILE-INVENTORY.json` | 1603582 | Root Audit / Certification Deliverable |
-| `FINAL-FILE-INVENTORY.md` | 12185 | Root Audit / Certification Deliverable |
+| `FINAL-FILE-INVENTORY.json` | 1616046 | Root Audit / Certification Deliverable |
+| `FINAL-FILE-INVENTORY.md` | 13355 | Root Audit / Certification Deliverable |
 | `FINAL-FORENSIC-AUDIT.md` | 4904 | Root Audit / Certification Deliverable |
 | `FINAL-FORENSIC-INVENTORY.json` | 263182 | Root Audit / Certification Deliverable |
-| `FINAL-GIT-PROVENANCE.md` | 7941 | Root Audit / Certification Deliverable |
+| `FINAL-GIT-PROVENANCE.md` | 8862 | Root Audit / Certification Deliverable |
 | `FINAL-LIFECYCLE-VERIFICATION.md` | 11107 | Root Audit / Certification Deliverable |
 | `FINAL-MCP-AUDIT.md` | 6460 | Root Audit / Certification Deliverable |
 | `FINAL-MCP-ENGINEERING-REPORT.md` | 5322 | Root Audit / Certification Deliverable |
@@ -134,7 +134,7 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | `FINAL-RELEASE-INTEGRITY-REPORT.md` | 5716 | Root Audit / Certification Deliverable |
 | `FINAL-RELEASE-INVENTORY.json` | 1813 | Root Audit / Certification Deliverable |
 | `FINAL-RELEASE-NOTES.md` | 4162 | Root Audit / Certification Deliverable |
-| `FINAL-RELEASE-PROVENANCE.json` | 6757 | Root Audit / Certification Deliverable |
+| `FINAL-RELEASE-PROVENANCE.json` | 7215 | Root Audit / Certification Deliverable |
 | `FINAL-REMEDIATION-LOG.md` | 21729 | Root Audit / Certification Deliverable |
 | `FINAL-SECURITY-AUDIT.md` | 10116 | Root Audit / Certification Deliverable |
 | `FINAL-SECURITY-EXCEPTIONS.md` | 5010 | Root Audit / Certification Deliverable |
@@ -155,7 +155,7 @@ Every file on disk outside `.git/` has been enumerated, SHA-256 hashed, and plac
 | :--- | :---: | :--- |
 | `.playwright-mcp/page-2026-11-22T19-50-37-702Z.png` | 4254 | Unmanifested Verification Log / Snapshot |
 | `.playwright-mcp/page-2026-11-22T19-50-51-374Z.yml` | 0 | Unmanifested Verification Log / Snapshot |
-| `logs/document-consistency-results.json` | 13216 | Unmanifested Verification Log / Snapshot |
+| `logs/document-consistency-results.json` | 24908 | Unmanifested Verification Log / Snapshot |
 | `logs/final-g22-github-actions-evidence.json` | 3856 | Unmanifested Verification Log / Snapshot |
 | `logs/final-ps51-adversarial-evidence.json` | 14018 | Unmanifested Verification Log / Snapshot |
 | `logs/final-ps51-consistency-evidence.json` | 24908 | Unmanifested Verification Log / Snapshot |

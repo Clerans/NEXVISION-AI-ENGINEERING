@@ -22,6 +22,7 @@
     "repository": "Clerans/NEXVISION-AI-ENGINEERING",
     "branch": "fix/v2.1.3.2.3-ultimate-certification",
     "releaseSourceFreezeCommit": "494513481aa05695a94a4c7598eb1e1b65840a60",
+    "auditEvidenceHeadCommit": "13c0a2d40b685018f44c3608e67926c24ef02271",
     "payloadFilesModifiedAfterFreeze": 0,
     "provenanceFile": "FINAL-RELEASE-PROVENANCE.json"
   },

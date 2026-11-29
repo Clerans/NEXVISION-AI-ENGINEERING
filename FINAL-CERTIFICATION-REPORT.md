@@ -5,6 +5,7 @@
 - **Release Target:** `V2.1.3.2.4 — Master Engineering Edition`
 - **Repository / Branch:** `Clerans/NEXVISION-AI-ENGINEERING` (`fix/v2.1.3.2.3-ultimate-certification`)
 - **Release Source Freeze Commit (`releaseSourceFreezeCommit`):** `494513481aa05695a94a4c7598eb1e1b65840a60`
+- **Audit Evidence Snapshot Commit (`auditEvidenceHeadCommit`):** `13c0a2d40b685018f44c3608e67926c24ef02271` (with final provenance metadata linkage commit at `HEAD`)
 - **Release Archive (`antigravity-setup-v2.1.3.2.4-master.zip`):** `498,627` bytes | SHA-256: `f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057`
 - **Assessment Date:** `2026-11-29`
 - **Executive Verdict:** **`PROVISIONALLY CERTIFIED — Local Verification Passed (30/31 Gates PASS), External Gate G22 BLOCKED Pending Owner Authentication`**
