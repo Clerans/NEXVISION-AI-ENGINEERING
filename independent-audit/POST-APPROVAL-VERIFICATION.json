@@ -1,0 +1,91 @@
+{
+  "report": "POST-APPROVAL-VERIFICATION",
+  "release": "2.1.3.2.6",
+  "date": "2026-12-08",
+  "scope": "Read-only verification after owner approval of frozen verify-setup.ps1 source reconciliation",
+  "results": [
+    {
+      "check": "Frozen release archive SHA-256",
+      "status": "PASS",
+      "detail": "508041 bytes; e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4"
+    },
+    {
+      "check": "Frozen release ZIP CRC",
+      "status": "PASS",
+      "detail": "242 entries; no CRC errors"
+    },
+    {
+      "check": "Embedded SHA256SUMS manifest",
+      "status": "PASS",
+      "detail": "241/241 matched; zero missing, mismatched, duplicate, malformed, or unexpected entries"
+    },
+    {
+      "check": "Reconciled audit-copy verify-setup.ps1",
+      "status": "PASS",
+      "detail": "Byte-for-byte SHA-256 equality with frozen archive copy"
+    },
+    {
+      "check": "Divergent workspace variant retention",
+      "status": "PASS",
+      "detail": "Preserved as independent-audit/evidence/verify-setup.workspace-variant.ps1; hash differs from frozen copy"
+    },
+    {
+      "check": "Proxy JavaScript syntax",
+      "status": "PASS",
+      "detail": "node --check exit code 0"
+    },
+    {
+      "check": "Proxy allowlist",
+      "status": "PASS",
+      "detail": "24 unique entries; browser_run_code_unsafe absent"
+    },
+    {
+      "check": "Mock JSON-RPC tools/list filtering",
+      "status": "PASS",
+      "detail": "Only explicitly allowed tool returned"
+    },
+    {
+      "check": "Mock unsafe tools/call",
+      "status": "PASS",
+      "detail": "Denied locally with -32601"
+    },
+    {
+      "check": "Mock allowed tools/call",
+      "status": "PASS",
+      "detail": "browser_tabs forwarded to mock upstream"
+    },
+    {
+      "check": "Missing tools/call name",
+      "status": "PASS",
+      "detail": "Rejected with -32602"
+    },
+    {
+      "check": "Malformed upstream tools/list",
+      "status": "PASS",
+      "detail": "Rejected with -32603"
+    },
+    {
+      "check": "Invalid package argument",
+      "status": "PASS",
+      "detail": "Exit code 2"
+    }
+  ],
+  "notVerifiedOrBlocked": [
+    "Windows PowerShell 5.1 runtime tests",
+    "PowerShell 7.4.6 runtime tests",
+    "PSScriptAnalyzer",
+    "Live Windows Antigravity MCP configuration and Playwright integration",
+    "Git history, current branch, and clean working tree (uploaded archive has no .git metadata)",
+    "Authenticated GitHub Actions G22",
+    "Independent penetration test / live SEC-EXC-01 validation"
+  ],
+  "releaseControls": {
+    "frozenArchiveModified": false,
+    "sourcePayloadModified": false,
+    "workspaceVariantOverwritten": false,
+    "newReleaseCreated": false,
+    "productionAuthorized": false,
+    "ownerApprovalRecorded": true,
+    "approvalScope": "Source reconciliation only; frozen verify-setup.ps1 is authoritative for V2.1.3.2.6."
+  }
+}

@@ -231,9 +231,31 @@ $zipMatchCondition = if ($PreStage) { $true } else { $zipMissingFromManifest -eq
 Assert-Check -Category "Manifest" -Name "Zip payload matches SHA256SUMS.txt entries exactly" -Condition $zipMatchCondition -FailureMessage "Payload mismatch: $zipMissingFromManifest extra in zip, $manifestMissingFromZip missing from zip"
 
 # Reconcile Physical Workspace Files against Manifest (Defect C2)
+# On a remediation branch where REMEDIATION-WORKSPACE-SHA256SUMS.txt exists, verify
+# workspace files against REMEDIATION-WORKSPACE-SHA256SUMS.txt while keeping
+# SHA256SUMS.txt untouched as the frozen release manifest.
+$remediationManifestPath = Join-Path -Path $WorkspaceRoot -ChildPath "REMEDIATION-WORKSPACE-SHA256SUMS.txt"
+$activeWsManifestPath = if (Test-Path -LiteralPath $remediationManifestPath) { $remediationManifestPath } else { $manifestPath }
+$activeWsManifestLabel = [System.IO.Path]::GetFileName($activeWsManifestPath)
+$activeWsEntries = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+
+if ($activeWsManifestPath -eq $manifestPath) {
+    $activeWsEntries = $manifestEntries
+} else {
+    foreach ($line in @(Get-Content -LiteralPath $activeWsManifestPath -Encoding utf8)) {
+        $trimmed = $line.Trim()
+        if ([string]::IsNullOrWhiteSpace($trimmed) -or $trimmed.StartsWith('#')) { continue }
+        if ($trimmed -match '^([a-fA-F0-9]{64})[\s*]+(.+)$') {
+            $p = $matches[2].Trim().Replace('\', '/')
+            if ($p.StartsWith('./')) { $p = $p.Substring(2) }
+            $activeWsEntries[$p] = $matches[1].ToLowerInvariant()
+        }
+    }
+}
+
 $wsMissing = [System.Collections.Generic.List[string]]::new()
 $wsMismatches = [System.Collections.Generic.List[string]]::new()
-foreach ($kv in $manifestEntries.GetEnumerator()) {
+foreach ($kv in $activeWsEntries.GetEnumerator()) {
     $rel = $kv.Key
     $expHash = $kv.Value
     $localPath = Join-Path $WorkspaceRoot ($rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
@@ -246,8 +268,8 @@ foreach ($kv in $manifestEntries.GetEnumerator()) {
         }
     }
 }
-$wsMatchCondition = if ($PreStage) { $true } else { $wsMissing.Count -eq 0 -and $wsMismatches.Count -eq 0 }
-Assert-Check -Category "Manifest" -Name "Physical workspace files match SHA256SUMS.txt bit-for-bit" -Condition $wsMatchCondition -FailureMessage "Workspace files mismatch: $($wsMissing.Count) missing, $($wsMismatches.Count) hash mismatches"
+$wsMatchCondition = if ($PreStage) { $true } else { $activeWsEntries.Count -gt 0 -and $wsMissing.Count -eq 0 -and $wsMismatches.Count -eq 0 }
+Assert-Check -Category "Manifest" -Name "Physical workspace files match $activeWsManifestLabel bit-for-bit" -Condition $wsMatchCondition -FailureMessage "Workspace files mismatch ($activeWsManifestLabel): $($wsMissing.Count) missing, $($wsMismatches.Count) hash mismatches"
 
 # --- Pillar 5: Dual-Runtime Test Telemetry Reconciler (Defect C4) ---
 $ps51Path = Join-Path -Path $WorkspaceRoot -ChildPath "logs\test-run-evidence.json"
@@ -362,14 +384,44 @@ $packPath = Join-Path -Path $WorkspaceRoot -ChildPath "FINAL-PACKAGING-VERIFICAT
 if (Test-Path -LiteralPath $packPath) {
     $pack = Get-Content -LiteralPath $packPath -Raw | ConvertFrom-Json
     Assert-Check -Category "Packaging" -Name "Packaging report version matches VERSION" -Condition ($pack.version -eq $versionDeclared) -FailureMessage "Packaging report version mismatch: $($pack.version) vs $versionDeclared"
-    $packArchiveCondition = if ($PreStage) { $true } else { $pack.releaseArchive.fileName -eq $archiveName }
-    Assert-Check -Category "Packaging" -Name "Packaging report archive filename matches physical archive" -Condition $packArchiveCondition -FailureMessage "Packaging report archive filename mismatch: $($pack.releaseArchive.fileName) vs $archiveName"
-    $packSizeCondition = if ($PreStage) { $true } else { $pack.releaseArchive.sizeBytes -eq $computedArchiveSize }
-    Assert-Check -Category "Packaging" -Name "Packaging report archive size matches physical computed size" -Condition $packSizeCondition -FailureMessage "Packaging report size mismatch: $($pack.releaseArchive.sizeBytes) vs $computedArchiveSize"
-    $packHashCondition = if ($PreStage) { $true } else { $pack.releaseArchive.sha256.ToLowerInvariant() -eq $computedArchiveHash }
-    Assert-Check -Category "Packaging" -Name "Packaging report archive hash matches physical computed hash" -Condition $packHashCondition -FailureMessage "Packaging report hash mismatch: $($pack.releaseArchive.sha256) vs $computedArchiveHash"
-    $packManifestCondition = if ($PreStage) { $true } else { $pack.manifest.entriesCount -eq $manifestEntries.Count }
-    Assert-Check -Category "Packaging" -Name "Packaging report manifest count matches manifest count" -Condition $packManifestCondition -FailureMessage "Packaging report manifest count mismatch: $($pack.manifest.entriesCount) vs $($manifestEntries.Count)"
+
+    # Prefer current .frozenRelease schema; fall back to historical .releaseArchive only if present
+    $packReleaseObj = $null
+    $packSchemaName = "missing"
+    if ($pack.PSObject.Properties['frozenRelease'] -and $pack.frozenRelease) {
+        $packReleaseObj = $pack.frozenRelease
+        $packSchemaName = "frozenRelease"
+    } elseif ($pack.PSObject.Properties['releaseArchive'] -and $pack.releaseArchive) {
+        $packReleaseObj = $pack.releaseArchive
+        $packSchemaName = "releaseArchive"
+    }
+
+    $hasRequiredFields = ($null -ne $packReleaseObj -and
+        $packReleaseObj.PSObject.Properties['fileName'] -and -not [string]::IsNullOrWhiteSpace([string]$packReleaseObj.fileName) -and
+        $packReleaseObj.PSObject.Properties['sizeBytes'] -and $null -ne $packReleaseObj.sizeBytes -and
+        $packReleaseObj.PSObject.Properties['sha256'] -and -not [string]::IsNullOrWhiteSpace([string]$packReleaseObj.sha256))
+
+    Assert-Check -Category "Packaging" -Name "Packaging report contains valid release metadata ($packSchemaName)" -Condition $hasRequiredFields -FailureMessage "FINAL-PACKAGING-VERIFICATION.json missing required frozenRelease/releaseArchive metadata (fileName, sizeBytes, sha256)"
+
+    if ($hasRequiredFields) {
+        $packArchiveCondition = if ($PreStage) { $true } else { $packReleaseObj.fileName -eq $archiveName }
+        Assert-Check -Category "Packaging" -Name "Packaging report archive filename matches physical archive" -Condition $packArchiveCondition -FailureMessage "Packaging report archive filename mismatch: $($packReleaseObj.fileName) vs $archiveName"
+        $packSizeCondition = if ($PreStage) { $true } else { $packReleaseObj.sizeBytes -eq $computedArchiveSize }
+        Assert-Check -Category "Packaging" -Name "Packaging report archive size matches physical computed size" -Condition $packSizeCondition -FailureMessage "Packaging report size mismatch: $($packReleaseObj.sizeBytes) vs $computedArchiveSize"
+        $packHashCondition = if ($PreStage) { $true } else { $packReleaseObj.sha256.ToLowerInvariant() -eq $computedArchiveHash }
+        Assert-Check -Category "Packaging" -Name "Packaging report archive hash matches physical computed hash" -Condition $packHashCondition -FailureMessage "Packaging report hash mismatch: $($packReleaseObj.sha256) vs $computedArchiveHash"
+    }
+
+    $packManifestCount = $null
+    if ($pack.PSObject.Properties['manifest'] -and $pack.manifest) {
+        if ($pack.manifest.PSObject.Properties['rootManifestEntries']) {
+            $packManifestCount = $pack.manifest.rootManifestEntries
+        } elseif ($pack.manifest.PSObject.Properties['entriesCount']) {
+            $packManifestCount = $pack.manifest.entriesCount
+        }
+    }
+    $packManifestCondition = if ($PreStage) { $true } else { $null -ne $packManifestCount -and $packManifestCount -eq $manifestEntries.Count }
+    Assert-Check -Category "Packaging" -Name "Packaging report manifest count matches manifest count" -Condition $packManifestCondition -FailureMessage "Packaging report manifest count mismatch: $packManifestCount vs $($manifestEntries.Count)"
 } else {
     Assert-Check -Category "Packaging" -Name "FINAL-PACKAGING-VERIFICATION.json exists" -Condition $false -FailureMessage "Missing $packPath"
 }

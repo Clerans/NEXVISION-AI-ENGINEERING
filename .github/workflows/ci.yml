@@ -215,10 +215,12 @@ jobs:
         run: |
           $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
           if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
+          $proxyDest = [System.IO.Path]::Combine($cfgDir, "playwright-mcp-safe-proxy.js")
+          Copy-Item -LiteralPath ".\scripts\playwright-mcp-safe-proxy.js" -Destination $proxyDest -Force
           $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
           @{
             mcpServers = @{
-              playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+              playwright      = @{ command = "node"; args = @($proxyDest, "--pkg", "@playwright/mcp@0.0.82") }
               context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
               ScraplingServer = @{ command = "scrapling-mcp" }
             }
@@ -284,10 +286,12 @@ jobs:
         run: |
           $cfgDir = [System.IO.Path]::Combine($env:USERPROFILE, ".gemini", "config")
           if (-not (Test-Path $cfgDir)) { New-Item -ItemType Directory -Path $cfgDir -Force | Out-Null }
+          $proxyDest = [System.IO.Path]::Combine($cfgDir, "playwright-mcp-safe-proxy.js")
+          Copy-Item -LiteralPath ".\scripts\playwright-mcp-safe-proxy.js" -Destination $proxyDest -Force
           $mcpJson = [System.IO.Path]::Combine($cfgDir, "mcp_config.json")
           @{
             mcpServers = @{
-              playwright      = @{ command = "npx"; args = @("-y", "@playwright/mcp@0.0.82") }
+              playwright      = @{ command = "node"; args = @($proxyDest, "--pkg", "@playwright/mcp@0.0.82") }
               context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
               ScraplingServer = @{ command = "scrapling-mcp" }
             }

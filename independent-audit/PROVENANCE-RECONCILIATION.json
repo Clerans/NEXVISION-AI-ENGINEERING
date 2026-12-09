@@ -1,0 +1,14 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.6",
+  "auditDate": "2026-12-03",
+  "status": "PARTIALLY_VERIFIED",
+  "releaseSourceFreezeCommitReported": "f25a6cb8a6c82a4d81bdbab811febef6e2585522",
+  "finalAuditHeadCommitReportedInPriorExecutionEvidence": "db35f67932946603dea19c64e06faf67936c4916",
+  "auditEvidenceHeadCommitInUploadedProvenanceJson": "f25a6cb8a6c82a4d81bdbab811febef6e2585522",
+  "currentUploadedArchiveGitMetadata": "NOT_PRESENT",
+  "independentGitVerification": "NOT_POSSIBLE_FROM_UPLOADED_ZIP",
+  "conclusion": "The source-freeze and final-audit HEAD are distinct identifiers in the supplied records. The uploaded provenance JSON currently sets auditEvidenceHeadCommit equal to the freeze commit, while the supplied prior execution report identifies db35f67932946603dea19c64e06faf67936c4916 as final audit HEAD. Without .git metadata, neither commit ancestry nor the correct final audit HEAD can be independently confirmed.",
+  "requiredOwnerAction": "Provide a Git bundle or repository clone including .git metadata, or run git rev-parse HEAD, git merge-base --is-ancestor, git status --short, and git log locally and provide captured output.",
+  "doNotMark": "Do not mark Git provenance PASS until verified against actual Git metadata."
+}

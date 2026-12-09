@@ -1,0 +1,21 @@
+{
+  "record": "OWNER-APPROVAL-RECORD",
+  "release": "2.1.3.2.6",
+  "recordedDate": "2026-12-08",
+  "decision": "APPROVED",
+  "approvedScope": "Frozen archive verify-setup.ps1 is authoritative for V2.1.3.2.6; retain divergent workspace copy as audit evidence; continue non-destructive verification.",
+  "sourceOfApproval": "Explicit owner instruction in current conversation",
+  "frozenReleaseModified": false,
+  "workspaceVariantOverwritten": false,
+  "newReleaseCreated": false,
+  "productionAuthorized": false,
+  "outstandingGates": [
+    "Git-history provenance",
+    "Authenticated GitHub Actions G22",
+    "Windows PowerShell 5.1 verification",
+    "PowerShell 7.4.6 verification",
+    "PSScriptAnalyzer",
+    "Live Windows Antigravity MCP configuration",
+    "Independent penetration test"
+  ]
+}

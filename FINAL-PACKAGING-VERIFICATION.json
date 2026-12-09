@@ -1,137 +1,141 @@
 {
-    "project":  "Antigravity Setup",
-    "version":  "2.1.3.2.6",
-    "edition":  "Master Engineering Edition",
-    "timestamp":  "2026-11-30T00:10:26+05:30",
-    "packager":  "Principal DevSecOps Architect \u0026 Release Build Engineer",
-    "packagingScript":  "package-release.ps1",
-    "executionMode":  "DETERMINISTIC PRODUCTION FREEZE",
-    "historicalBaseline":  {
-                               "version":  "2.1.3.2.3",
-                               "archive":  "antigravity-setup-v2.1.3.2.3-master.zip",
-                               "sizeBytes":  497196,
-                               "sha256":  "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
-                               "status":  "PRESERVED_IMMUTABLE_BASELINE"
-                           },
-    "stages":  [
-                   {
-                       "stage":  1,
-                       "name":  "Version Validation",
-                       "target":  "VERSION (2.1.3.2.4)",
-                       "status":  "PASS",
-                       "details":  "SemVer syntax validated, matches across all release components"
-                   },
-                   {
-                       "stage":  2,
-                       "name":  "Pinned Dependencies Validation",
-                       "target":  "PINNED_DEPENDENCIES.json",
-                       "status":  "PASS",
-                       "details":  "All external dependencies strictly pinned with versions"
-                   },
-                   {
-                       "stage":  3,
-                       "name":  "Full Pre-Release Regression Suite",
-                       "target":  "87/87 Tests Passed",
-                       "status":  "PASS",
-                       "details":  "67 Pester + 20 Native tests passed in ReleaseMode (exit code 0)"
-                   },
-                   {
-                       "stage":  "3b",
-                       "name":  "Static Code Analysis Gate",
-                       "target":  "PSScriptAnalyzer 1.25.0 (0 Errors)",
-                       "status":  "PASS",
-                       "details":  "12 release scripts analyzed; 0 errors, 196 justified Write-Host warnings, 0 BOM warnings"
-                   },
-                   {
-                       "stage":  "3c",
-                       "name":  "Dynamic Cross-Document Consistency Verification",
-                       "target":  "Test-DocumentConsistency.ps1 -PreStage",
-                       "status":  "PASS",
-                       "details":  "Pre-packaging invariants verified (exit code 0)"
-                   },
-                   {
-                       "stage":  4,
-                       "name":  "Diagnostics \u0026 Tool Discovery",
-                       "target":  "verify-setup.ps1",
-                       "status":  "PASS",
-                       "details":  "24 diagnostic checks passed"
-                   },
-                   {
-                       "stage":  5,
-                       "name":  "Clean Staging Assembly",
-                       "target":  "240 Approved Allowlist Files",
-                       "status":  "PASS",
-                       "details":  "Isolated staging directory assembled per RELEASE-INVENTORY-POLICY.md"
-                   },
-                   {
-                       "stage":  6,
-                       "name":  "Cryptographic Manifest Generation",
-                       "target":  "SHA256SUMS.txt (240 Entries)",
-                       "status":  "PASS",
-                       "details":  "Deterministic UTF-8 without BOM SHA-256 manifest generated from staged files"
-                   },
-                   {
-                       "stage":  7,
-                       "name":  "Archive Compression",
-                       "target":  "antigravity-setup-v2.1.3.2.4-master.zip (498,627 bytes)",
-                       "status":  "PASS",
-                       "details":  "Deterministic ZIP compression applied with normalized headers"
-                   },
-                   {
-                       "stage":  "7b",
-                       "name":  "Detached Checksum Generation",
-                       "target":  ".sha256 \u0026 FINAL-RELEASE-CHECKSUM.txt",
-                       "status":  "PASS",
-                       "details":  "Detached SHA-256 checksum generated"
-                   },
-                   {
-                       "stage":  8,
-                       "name":  "Clean Sandbox Extraction",
-                       "target":  "Isolated Temporary Extraction Directory",
-                       "status":  "PASS",
-                       "details":  "Extracted to isolated temp directory without collision"
-                   },
-                   {
-                       "stage":  9,
-                       "name":  "Strict Manifest Integrity Verification",
-                       "target":  "240/240 Matched, 0 Unexpected Files",
-                       "status":  "PASS",
-                       "details":  "Bit-for-bit SHA-256 verification of all extracted files against SHA256SUMS.txt"
-                   },
-                   {
-                       "stage":  10,
-                       "name":  "In-Sandbox Diagnostics Verification",
-                       "target":  "24 Checks Passed in Extracted Payload",
-                       "status":  "PASS",
-                       "details":  "Ran verify-setup.ps1 inside extracted sandbox payload (exit code 0)"
-                   }
-               ],
-    "releaseArchive":  {
-                           "fileName":  "antigravity-setup-v2.1.3.2.6-master.zip",
-                           "sizeBytes":  508041,
-                           "sha256":  "e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4",
-                           "detachedChecksum":  "antigravity-setup-v2.1.3.2.6-master.zip.sha256",
-                           "totalZipEntries":  242,
-                           "payloadFiles":  241,
-                           "manifestFiles":  1,
-                           "directoryMarkers":  0
-                       },
-    "manifest":  {
-                     "fileName":  "SHA256SUMS.txt",
-                     "encoding":  "UTF-8 without BOM",
-                     "entriesCount":  241,
-                     "verificationResult":  {
-                                                "matched":  241,
-                                                "mismatched":  0,
-                                                "missing":  0,
-                                                "unexpected":  0,
-                                                "status":  "100% BIT-FOR-BIT REPRODUCIBLE CONCORDANCE"
-                                            }
-                 },
-    "bypassProtection":  {
-                             "feature":  "-SkipPreTests Gating Guard",
-                             "enforcement":  "Requires explicit -DiagnosticOnly switch; fails closed if omitted",
-                             "tested":  true,
-                             "status":  "PASS"
-                         }
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.6",
+  "edition": "Master Engineering Edition",
+  "auditDate": "2026-12-03",
+  "verificationType": "Independent read-only release artifact and source workspace audit",
+  "verificationScope": "Uploaded workspace ZIP, embedded V2.1.3.2.6 release archive, root/embedded manifests, documentation JSON, Playwright proxy JavaScript",
+  "frozenRelease": {
+    "fileName": "antigravity-setup-v2.1.3.2.6-master.zip",
+    "sizeBytes": 508041,
+    "sha256": "e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4",
+    "detachedChecksumFile": "antigravity-setup-v2.1.3.2.6-master.zip.sha256",
+    "detachedChecksumMatches": true,
+    "zipEntryCount": 242,
+    "payloadFileCount": 241,
+    "manifestFileCount": 1,
+    "crcTest": "PASS",
+    "backslashPathCount": 0,
+    "duplicateEntryCount": 0,
+    "pathTraversalEntryCount": 0
+  },
+  "manifest": {
+    "rootManifestEntries": 241,
+    "embeddedManifestEntries": 241,
+    "rootAndEmbeddedManifestByteIdentical": true,
+    "embeddedArchivePayloadMatched": 241,
+    "embeddedArchivePayloadMismatched": 0,
+    "workspacePayloadMatchedBeforeReconciliation": 240,
+    "workspacePayloadMismatchedBeforeReconciliation": 1,
+    "mismatchFile": "verify-setup.ps1",
+    "status": "PASS_FOR_FROZEN_ARCHIVE; WORKSPACE_MISMATCH_RECONCILED_IN_AUDIT_COPY"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Release version identity",
+      "status": "PASS",
+      "evidence": "VERSION file reports 2.1.3.2.6; archive filename matches."
+    },
+    {
+      "stage": 2,
+      "name": "Pinned dependency validation",
+      "status": "NOT_VERIFIED",
+      "evidence": "Dependency files exist, but the PowerShell packaging validation was not executed in this environment."
+    },
+    {
+      "stage": 3,
+      "name": "Regression suite",
+      "status": "REPORTED_PASS_NOT_INDEPENDENTLY_RERUN",
+      "evidence": "Historical reports claim 92/92 on Windows PowerShell 5.1 and 7.4.6; neither runtime is installed in this audit environment."
+    },
+    {
+      "stage": "3b",
+      "name": "Static analysis",
+      "status": "NOT_VERIFIED",
+      "evidence": "PSScriptAnalyzer could not be executed; historical report claims 0 errors and 196 approved warnings."
+    },
+    {
+      "stage": "3c",
+      "name": "Document consistency",
+      "status": "NOT_VERIFIED",
+      "evidence": "PowerShell consistency script could not be executed; JSON validity was checked independently."
+    },
+    {
+      "stage": 4,
+      "name": "verify-setup diagnostics",
+      "status": "NOT_VERIFIED",
+      "evidence": "PowerShell unavailable; source file comparison and static review performed."
+    },
+    {
+      "stage": 5,
+      "name": "Clean staging assembly",
+      "status": "NOT_VERIFIED",
+      "evidence": "Original staging process was not rerun."
+    },
+    {
+      "stage": 6,
+      "name": "Manifest generation",
+      "status": "PASS",
+      "evidence": "241-entry root manifest equals embedded manifest and every embedded payload hash matches."
+    },
+    {
+      "stage": 7,
+      "name": "Archive compression",
+      "status": "PASS",
+      "evidence": "Existing frozen archive SHA-256, size, CRC and ZIP structure independently verified; archive was not rebuilt."
+    },
+    {
+      "stage": "7b",
+      "name": "Detached checksum",
+      "status": "PASS",
+      "evidence": "Detached checksum matches archive SHA-256."
+    },
+    {
+      "stage": 8,
+      "name": "Archive extraction",
+      "status": "PASS",
+      "evidence": "All archive entries readable via Python zipfile; no CRC errors."
+    },
+    {
+      "stage": 9,
+      "name": "Strict manifest integrity",
+      "status": "PASS",
+      "evidence": "241/241 embedded payload files match SHA256SUMS.txt."
+    },
+    {
+      "stage": 10,
+      "name": "In-sandbox PowerShell diagnostics",
+      "status": "NOT_VERIFIED",
+      "evidence": "Requires Windows PowerShell environment; not run here."
+    }
+  ],
+  "workspaceReconciliation": {
+    "file": "verify-setup.ps1",
+    "manifestSha256": "1372cb72eab80ca6c3d7f9c5089043c5314be591ff2c14505ac8419b013b86fe",
+    "uploadedWorkspaceSha256": "1c62aaf78130c3523fa3e0a8a8efa4d619a3d18492e524c9dacc332dbaa7095b",
+    "authoritativeForFrozenRelease": "embedded archive version, because it matches the frozen manifest and archived payload",
+    "workspaceVariantPreserved": "independent-audit/evidence/verify-setup.workspace-variant.ps1",
+    "auditCopyAction": "restored verify-setup.ps1 from frozen V2.1.3.2.6 archive in the audit copy only",
+    "rootCause": "NOT DETERMINED: uploaded ZIP lacks .git metadata; diff shows formatting changes and six direct optional MCP property accesses replacing explicit PSObject.Properties existence checks."
+  },
+  "environment": {
+    "pythonZipAndHashChecks": "EXECUTED",
+    "nodeSyntaxCheck": "PASS",
+    "nodeProxyAllowlist": "PASS: 24 tools; browser_run_code_unsafe excluded",
+    "rootJsonFilesParsed": "24/24",
+    "embeddedReleaseJsonFilesParsed": "45/45",
+    "powershell51Available": false,
+    "powershell746Available": false,
+    "gitMetadataAvailable": false,
+    "authenticatedGithubActionsAvailable": false
+  },
+  "limitations": [
+    "No .git directory was present in the uploaded ZIP; commit ancestry, current branch, and working-tree cleanliness cannot be independently verified.",
+    "Windows PowerShell 5.1 and PowerShell 7.4.6 are unavailable in this execution environment; PowerShell test suites and PSScriptAnalyzer were not rerun.",
+    "The private GitHub repository could not be authenticated from this environment; G22 remains BLOCKED.",
+    "Historical test results are identified as reported evidence, not as tests executed during this independent audit."
+  ],
+  "releaseDecision": "PROVISIONALLY_CERTIFIED_NOT_PRODUCTION_AUTHORISED",
+  "productionAuthorisation": "NOT_GRANTED"
 }
