@@ -321,11 +321,14 @@ jobs:
           Write-Host "[+] Baseline MCP configuration provisioned at $mcpJson"
 
       - name: Warm NPX MCP Cache & Run Live MCP Verification
+        timeout-minutes: 5
         shell: powershell
         run: |
           $env:npm_config_cache = Join-Path $env:LOCALAPPDATA 'npm-cache'
           if (-not (Test-Path $env:npm_config_cache)) { New-Item -ItemType Directory -Path $env:npm_config_cache -Force | Out-Null }
+          Write-Host "[*] Provisioning @playwright/mcp@0.0.82 into $env:npm_config_cache..."
           npx -y --package=@playwright/mcp@0.0.82 node --version | Out-Null
+          Write-Host "[*] Provisioning @upstash/context7-mcp into $env:npm_config_cache..."
           npx -y --package=@upstash/context7-mcp node --version | Out-Null
 
           $npxBase = Join-Path $env:LOCALAPPDATA 'npm-cache\_npx'
@@ -334,10 +337,11 @@ jobs:
           if (-not $pwFound) { throw "Playwright MCP script not found in $npxBase after npx provisioning!" }
           if (-not $c7Found) { throw "Context7 MCP script not found in $npxBase after npx provisioning!" }
 
-          $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
-          if ($vProc.ExitCode -ne 0) {
-            Write-Error "Live verify-setup.ps1 MCP verification failed with exit code $($vProc.ExitCode)!"
-            exit $vProc.ExitCode
+          Write-Host "[*] Running live verify-setup.ps1..."
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify-setup.ps1
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Live verify-setup.ps1 MCP verification failed with exit code $LASTEXITCODE!"
+            exit $LASTEXITCODE
           }
 
           $mcpEvidencePath = '.\logs\mcp-verification-evidence.json'
