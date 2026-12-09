@@ -26,7 +26,8 @@ $ErrorActionPreference = 'Continue'
 $UserHome = $env:USERPROFILE
 $TargetMcpConfig = if (-not [string]::IsNullOrWhiteSpace($McpConfigPath)) {
     $McpConfigPath
-} else {
+}
+else {
     Join-Path $UserHome '.gemini\config\mcp_config.json'
 }
 
@@ -53,10 +54,12 @@ function Write-CheckResult {
     if ($Passed) {
         $Script:TestsPassed++
         Write-Host "  [+] PASS: $Name $(if ($Details) { "($Details)" })" -ForegroundColor Green
-    } elseif ($IsWarning) {
+    }
+    elseif ($IsWarning) {
         $Script:TestsWarned++
         Write-Host "  [!] WARN: $Name $(if ($Details) { "($Details)" })" -ForegroundColor Yellow
-    } else {
+    }
+    else {
         $Script:TestsFailed++
         Write-Host "  [-] FAIL: $Name $(if ($Details) { "($Details)" })" -ForegroundColor Red
     }
@@ -94,7 +97,8 @@ foreach ($tool in @('node', 'npm', 'npx')) {
             $p = [System.Diagnostics.Process]::Start($psi)
             $ver = ($p.StandardOutput.ReadToEnd()).Trim()
             $null = $p.WaitForExit(5000)
-        } catch {
+        }
+        catch {
             $ver = 'Unknown'
         }
     }
@@ -120,7 +124,8 @@ if ($mcpExists) {
         $raw = [System.IO.File]::ReadAllText($TargetMcpConfig, [System.Text.Encoding]::UTF8)
         $mcpConfig = $raw | ConvertFrom-Json
         Write-CheckResult -Name "MCP Config Valid JSON" -Passed $true
-    } catch {
+    }
+    catch {
         Write-CheckResult -Name "MCP Config Valid JSON" -Passed $false -Details $_.Exception.Message
     }
 }
@@ -167,7 +172,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                     return @{ Valid = $false; Reason = "Disallowed Playwright package spec: $pkgVal" }
                 }
                 $idx += 2
-            } else {
+            }
+            else {
                 return @{ Valid = $false; Reason = "Disallowed or unrecognized proxy argument: $flag" }
             }
         }
@@ -176,10 +182,11 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
 
     $proxyScript = Join-Path $Script:ScriptRoot 'scripts\playwright-mcp-safe-proxy.js'
     $policyCheck = @{ Valid = $false; Reason = 'Missing mcpServers.playwright configuration (fail-closed)' }
-    if ($mcpConfig.mcpServers.PSObject.Properties['playwright'] -and $mcpConfig.mcpServers.playwright) {
+    if ($mcpConfig.mcpServers.playwright) {
         $policyCheck = Test-PlaywrightProxyConfig -ServerConfig $mcpConfig.mcpServers.playwright -ExpectedProxySource $proxyScript
         Write-CheckResult -Name "Playwright MCP Proxy Policy Enforcement" -Passed $policyCheck.Valid -Details $policyCheck.Reason
-    } else {
+    }
+    else {
         Write-CheckResult -Name "Playwright MCP Proxy Policy Enforcement" -Passed $false -Details $policyCheck.Reason
     }
 
@@ -288,7 +295,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                                     if ($null -ne $parsed.PSObject.Properties['id'] -and $parsed.id -eq $expectedId) {
                                         return $l
                                     }
-                                } catch {
+                                }
+                                catch {
                                     # Non-JSON or malformed line, skip
                                     $null = $_
                                 }
@@ -313,7 +321,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $initJson = $null
                 try {
                     $initJson = $initRaw | ConvertFrom-Json
-                } catch {
+                }
+                catch {
                     $res.Errors += "JSON parse failed on initialize: $initRaw"
                     return $res
                 }
@@ -353,7 +362,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                             }
                             $res.SchemasValidated = $validSchemas
                         }
-                    } catch {
+                    }
+                    catch {
                         $res.Errors += "Failed to parse tools/list response: $toolsRaw"
                     }
                 }
@@ -388,7 +398,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                                     HasResult = $hasResProp
                                 }
                             }
-                        } catch {
+                        }
+                        catch {
                             $res.Errors += "Failed to parse tools/call response: $callRaw"
                         }
                     }
@@ -405,22 +416,27 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
 
                 if ($allExpected -and $res.ProtocolVersion -and $res.ToolsCount -gt 0 -and $res.SchemasValidated) {
                     $res.Status = 'PASS'
-                } elseif ($res.ProtocolVersion) {
+                }
+                elseif ($res.ProtocolVersion) {
                     $res.Status = 'PARTIAL'
-                } else {
+                }
+                else {
                     $res.Status = 'FAIL'
                 }
 
-            } catch {
+            }
+            catch {
                 $res.Errors += $_.Exception.Message
-            } finally {
+            }
+            finally {
                 if ($p -and -not $p.HasExited) {
                     try {
                         $p.StandardInput.Close()
                         if (-not $p.WaitForExit(1000)) {
                             $p.Kill()
                         }
-                    } catch { $null = $_ }
+                    }
+                    catch { $null = $_ }
                     try { $p.Dispose() } catch { $null = $_ }
                 }
                 if ($stderrTask) {
@@ -431,7 +447,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                                 $res.StandardErrorLogs = @($rawErr -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
                             }
                         }
-                    } catch { $null = $_ }
+                    }
+                    catch { $null = $_ }
                 }
             }
             return $res
@@ -441,7 +458,7 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
         $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
 
         # 1. Probe Playwright MCP only when static allowlist proxy policy passed (fail closed)
-        if ($mcpConfig.mcpServers.PSObject.Properties['playwright'] -and $mcpConfig.mcpServers.playwright) {
+        if ($mcpConfig.mcpServers.playwright) {
             $pwScript = Find-NpxPackageScript '@playwright\mcp' 'cli.js'
             if ($policyCheck.Valid -and $pwScript -and $nodeCmd) {
                 $pwArgs = @($policyCheck.ProxyPath, '--upstream-script', $pwScript)
@@ -452,15 +469,17 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $toolCallOk = if ($pwRes.ToolCallResult) { "ToolProbe: $($pwRes.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
                 $details = "Protocol: $($pwRes.ProtocolVersion), Tools: $($pwRes.ToolsCount), UnsafeBlocked: $unsafeBlocked, Schemas: $($pwRes.SchemasValidated), $toolCallOk"
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
-            } elseif (-not $policyCheck.Valid) {
+            }
+            elseif (-not $policyCheck.Valid) {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Blocked fail-closed: $($policyCheck.Reason)"
-            } else {
+            }
+            else {
                 Write-CheckResult -Name "Playwright MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
             }
         }
 
         # 2. Probe Context7 MCP
-        if ($mcpConfig.mcpServers.PSObject.Properties['context7'] -and $mcpConfig.mcpServers.context7) {
+        if ($mcpConfig.mcpServers.context7) {
             $c7Script = Find-NpxPackageScript '@upstash\context7-mcp' 'dist\index.js'
             if ($c7Script -and $nodeCmd) {
                 $c7Res = Test-McpServerJsonRpc -ServerName 'Context7' -Executable $nodeCmd -Arguments @($c7Script) -ExpectedTools @('resolve-library-id', 'query-docs') -ToolCallProbe @{ ToolName = 'resolve-library-id'; Arguments = @{ libraryName = 'react' } }
@@ -469,13 +488,14 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
                 $toolCallOk = if ($c7Res.ToolCallResult) { "ToolProbe: $($c7Res.ToolCallResult.Tool) OK" } else { "ToolProbe: N/A" }
                 $details = "Protocol: $($c7Res.ProtocolVersion), Tools: $($c7Res.ToolsCount), $toolCallOk"
                 Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $passed -Details $details
-            } else {
+            }
+            else {
                 Write-CheckResult -Name "Context7 MCP JSON-RPC Protocol Handshake" -Passed $false -Details "Package or node.exe not found" -IsWarning $true
             }
         }
 
         # 3. Probe ScraplingServer if registered
-        if ($mcpConfig.mcpServers.PSObject.Properties['ScraplingServer'] -and $mcpConfig.mcpServers.ScraplingServer) {
+        if ($mcpConfig.mcpServers.ScraplingServer) {
             $configuredCmd = $mcpConfig.mcpServers.ScraplingServer.command
             $resolvedExe = Resolve-ScraplingExecutable $configuredCmd
             $exeExists = ($null -ne $resolvedExe -and (Test-Path $resolvedExe))
@@ -496,7 +516,8 @@ if ($mcpConfig -and $mcpConfig.mcpServers) {
             if (-not (Test-Path $logsDir)) { New-Item -ItemType Directory -Path $logsDir -Force | Out-Null }
             $evidencePath = Join-Path $logsDir 'mcp-verification-evidence.json'
             $mcpEvidence | ConvertTo-Json -Depth 5 | Out-File -FilePath $evidencePath -Encoding utf8
-        } catch { $null = $_ }
+        }
+        catch { $null = $_ }
     }
 }
 
