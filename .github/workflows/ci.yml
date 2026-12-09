@@ -279,7 +279,29 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+
+      - name: Download PS 5.1 Test Evidence Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: test-evidence-ps51
+          path: ./logs
+
+      - name: Download PS 7 Test Evidence Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: test-evidence-ps7
+          path: ./logs
+
+      - name: Prepare Downloaded Test Evidence Paths
+        shell: powershell
+        run: |
+          if (Test-Path .\logs\ci-test-results-ps51.json) {
+            Copy-Item -LiteralPath .\logs\ci-test-results-ps51.json -Destination .\logs\test-run-evidence.json -Force
+          }
+          if (Test-Path .\logs\ci-test-results-ps7.json) {
+            Copy-Item -LiteralPath .\logs\ci-test-results-ps7.json -Destination .\logs\pwsh7-test-evidence.json -Force
+          }
 
       - name: Provision Baseline Global MCP Configuration
         shell: powershell
@@ -297,6 +319,17 @@ jobs:
             }
           } | ConvertTo-Json -Depth 5 | Set-Content -Path $mcpJson -Encoding utf8
           Write-Host "[+] Baseline MCP configuration provisioned at $mcpJson"
+
+      - name: Warm NPX MCP Cache & Run Live MCP Verification
+        shell: powershell
+        run: |
+          npx -y @playwright/mcp@0.0.82 --help | Out-Null
+          npx -y @upstash/context7-mcp --help | Out-Null
+          $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
+          if ($vProc.ExitCode -ne 0) {
+            Write-Error "Live verify-setup.ps1 MCP verification failed with exit code $($vProc.ExitCode)!"
+            exit $vProc.ExitCode
+          }
 
       - name: Run Release Packaging & Extraction Sandbox Verification
         shell: powershell
