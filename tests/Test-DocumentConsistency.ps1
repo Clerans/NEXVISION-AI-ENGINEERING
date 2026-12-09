@@ -549,24 +549,85 @@ if ($gitAvailable) {
         Assert-Check -Category "GitProvenance" -Name "Release source commit exists in Git repository" -Condition $commitExists -FailureMessage "Source commit $provSourceCommit not found in git"
 
         if ($commitExists) {
-            $diffFiles = @()
+            $isAncestor = $false
             try {
-                $diffFiles = & git -C $WorkspaceRoot diff --name-only "$provSourceCommit" HEAD 2>$null
+                & git -C $WorkspaceRoot merge-base --is-ancestor $provSourceCommit HEAD 2>$null
+                if ($LASTEXITCODE -eq 0) { $isAncestor = $true }
             } catch {
-                $diffFiles = @()
+                $isAncestor = $false
+            }
+            Assert-Check -Category "GitProvenance" -Name "Release source commit is an ancestor of HEAD" -Condition $isAncestor -FailureMessage "Source commit $provSourceCommit is not an ancestor of HEAD"
+
+            $diffCommitted = @()
+            $diffWorking = @()
+            try {
+                $diffCommitted = @(& git -C $WorkspaceRoot diff --name-only "$provSourceCommit" HEAD 2>$null)
+                $diffWorking = @(& git -C $WorkspaceRoot diff --name-only "$provSourceCommit" 2>$null)
+            } catch {
+                $diffCommitted = @()
+                $diffWorking = @()
             }
 
-            $modifiedPayloadList = [System.Collections.Generic.List[string]]::new()
-            if ($diffFiles) {
-                foreach ($df in $diffFiles) {
-                    $normDf = $df.Trim().Replace('\', '/')
-                    if ($manifestEntries.ContainsKey($normDf)) {
-                        $modifiedPayloadList.Add($normDf)
-                    }
+            $allChangedSet = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+            foreach ($df in @($diffCommitted + $diffWorking)) {
+                if (-not [string]::IsNullOrWhiteSpace($df)) {
+                    $null = $allChangedSet.Add($df.Trim().Replace('\', '/'))
                 }
             }
 
-            Assert-Check -Category "GitProvenance" -Name "Zero release payload files modified after release code freeze" -Condition ($modifiedPayloadList.Count -eq 0) -FailureMessage "Payload files modified after freeze: $($modifiedPayloadList -join ', ')"
+            $modifiedPayloadList = [System.Collections.Generic.List[string]]::new()
+            foreach ($normDf in $allChangedSet) {
+                if ($manifestEntries.ContainsKey($normDf)) {
+                    $modifiedPayloadList.Add($normDf)
+                }
+            }
+
+            $approvedChangesPath = Join-Path -Path $WorkspaceRoot -ChildPath "APPROVED-POST-FREEZE-CHANGES.json"
+            if (Test-Path -LiteralPath $approvedChangesPath) {
+                $approvedDoc = Get-Content -LiteralPath $approvedChangesPath -Raw | ConvertFrom-Json
+                $approvedSet = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+                $approvalErrors = [System.Collections.Generic.List[string]]::new()
+
+                if (-not $approvedDoc.PSObject.Properties['freezeCommit'] -or $approvedDoc.freezeCommit -ne $provSourceCommit) {
+                    $approvalErrors.Add("freezeCommit mismatch: $($approvedDoc.freezeCommit) vs $provSourceCommit")
+                }
+                if (-not $approvedDoc.PSObject.Properties['approvedChanges'] -or @($approvedDoc.approvedChanges).Count -eq 0) {
+                    $approvalErrors.Add("approvedChanges array is missing or empty")
+                } else {
+                    foreach ($ac in $approvedDoc.approvedChanges) {
+                        foreach ($reqProp in @('filePath', 'freezeVersion', 'originalHash', 'remediationHash', 'reason', 'commit', 'verificationEvidence')) {
+                            if (-not $ac.PSObject.Properties[$reqProp] -or [string]::IsNullOrWhiteSpace([string]$ac.$reqProp)) {
+                                $approvalErrors.Add("Approved change entry missing '$reqProp'")
+                            }
+                        }
+                        if ($ac.PSObject.Properties['filePath'] -and -not [string]::IsNullOrWhiteSpace([string]$ac.filePath)) {
+                            $normFp = ([string]$ac.filePath).Trim().Replace('\', '/')
+                            $null = $approvedSet.Add($normFp)
+                            $localFp = Join-Path $WorkspaceRoot ($normFp.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+                            if (-not (Test-Path -LiteralPath $localFp)) {
+                                $approvalErrors.Add("Approved file missing on disk: $normFp")
+                            } elseif ($ac.PSObject.Properties['remediationHash']) {
+                                $actualRemHash = (Get-FileHash -LiteralPath $localFp -Algorithm SHA256).Hash.ToLowerInvariant()
+                                if ($actualRemHash -ne ([string]$ac.remediationHash).ToLowerInvariant()) {
+                                    $approvalErrors.Add("Remediation hash mismatch for $normFp ($actualRemHash vs $($ac.remediationHash))")
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Assert-Check -Category "GitProvenance" -Name "Approved post-freeze changes manifest is valid and hashes match workspace" -Condition ($approvalErrors.Count -eq 0) -FailureMessage ($approvalErrors -join "; ")
+
+                $unapprovedList = [System.Collections.Generic.List[string]]::new()
+                foreach ($mp in $modifiedPayloadList) {
+                    if (-not $approvedSet.Contains($mp)) {
+                        $unapprovedList.Add($mp)
+                    }
+                }
+                Assert-Check -Category "GitProvenance" -Name "Zero unapproved release payload files modified after release code freeze" -Condition ($unapprovedList.Count -eq 0) -FailureMessage "Unapproved payload files modified after freeze: $($unapprovedList -join ', ')"
+            } else {
+                Assert-Check -Category "GitProvenance" -Name "Zero release payload files modified after release code freeze" -Condition ($modifiedPayloadList.Count -eq 0) -FailureMessage "Payload files modified after freeze: $($modifiedPayloadList -join ', ')"
+            }
         }
     }
 }
