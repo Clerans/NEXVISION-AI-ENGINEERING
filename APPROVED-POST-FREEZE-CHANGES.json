@@ -23,8 +23,8 @@
                                 "filePath":  ".github/workflows/ci.yml",
                                 "freezeVersion":  "2.1.3.2.6",
                                 "originalHash":  "7630a03d715218429ed0febb0d392e697b980539d1b73b6d83d326b35fcc64a1",
-                                "remediationHash":  "0009ecd8f4ce53857eb27333d95d5cfc93add0fc7ace510667318a25150448c8",
-                                "gitBlobSha":  "5b38cb8f3415d27f183cd91e6a75916216a13a20",
+                                "remediationHash":  "2ceafb8fdd3dd1ef21af0e5644abd4e6d7eff1bdfec63c91a27b8d541a8f36b7",
+                                "gitBlobSha":  "13e71e4401dad313adb43bea5162ac0d10311d00",
                                 "reason":  "Provision playwright via node + scripts/playwright-mcp-safe-proxy.js, set fetch-depth: 0 in release-packaging-verification, download PS 5.1/7 test artifacts, set explicit npm_config_cache, and run live verify-setup.ps1 MCP verification.",
                                 "commit":  "remediation/g22-ci-evidence-fix",
                                 "verificationEvidence":  "YAML syntax and live MCP verification validated locally and via GitHub Actions on remediation/g22-ci-evidence-fix."
