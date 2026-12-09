@@ -504,6 +504,23 @@ if (Test-Path -LiteralPath $matrixPath) {
                 } else {
                     if ((Get-Item -LiteralPath $resolved).Length -eq 0) {
                         $missingEvidenceList.Add("Gate $($g.id) evidence file is empty: $fname")
+                    } elseif ($fname -eq 'mcp-verification-evidence.json') {
+                        try {
+                            $mcpJsonData = @(Get-Content -LiteralPath $resolved -Raw | ConvertFrom-Json)
+                            if ($mcpJsonData.Count -eq 0) {
+                                $missingEvidenceList.Add("Gate $($g.id) MCP evidence contains zero probe entries: $fname")
+                            } else {
+                                foreach ($probe in $mcpJsonData) {
+                                    $pStatus = if ($probe.PSObject.Properties['Status']) { [string]$probe.Status } else { '' }
+                                    $pErrors = if ($probe.PSObject.Properties['Errors']) { @($probe.Errors).Count } else { 0 }
+                                    if ($pStatus -ne 'PASS' -or $pErrors -gt 0) {
+                                        $missingEvidenceList.Add("Gate $($g.id) MCP probe '$($probe.ServerName)' invalid (Status=$pStatus, Errors=$pErrors)")
+                                    }
+                                }
+                            }
+                        } catch {
+                            $missingEvidenceList.Add("Gate $($g.id) invalid JSON in ${fname}: $($_.Exception.Message)")
+                        }
                     }
                 }
             }
@@ -595,7 +612,7 @@ if ($gitAvailable) {
                     $approvalErrors.Add("approvedChanges array is missing or empty")
                 } else {
                     foreach ($ac in $approvedDoc.approvedChanges) {
-                        foreach ($reqProp in @('filePath', 'freezeVersion', 'originalHash', 'remediationHash', 'reason', 'commit', 'verificationEvidence')) {
+                        foreach ($reqProp in @('filePath', 'freezeVersion', 'originalHash', 'remediationHash', 'gitBlobSha', 'reason', 'commit', 'verificationEvidence')) {
                             if (-not $ac.PSObject.Properties[$reqProp] -or [string]::IsNullOrWhiteSpace([string]$ac.$reqProp)) {
                                 $approvalErrors.Add("Approved change entry missing '$reqProp'")
                             }
@@ -606,10 +623,39 @@ if ($gitAvailable) {
                             $localFp = Join-Path $WorkspaceRoot ($normFp.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
                             if (-not (Test-Path -LiteralPath $localFp)) {
                                 $approvalErrors.Add("Approved file missing on disk: $normFp")
-                            } elseif ($ac.PSObject.Properties['remediationHash']) {
-                                $actualRemHash = (Get-FileHash -LiteralPath $localFp -Algorithm SHA256).Hash.ToLowerInvariant()
-                                if ($actualRemHash -ne ([string]$ac.remediationHash).ToLowerInvariant()) {
-                                    $approvalErrors.Add("Remediation hash mismatch for $normFp ($actualRemHash vs $($ac.remediationHash))")
+                            } else {
+                                # 1. Cross-platform Git blob SHA verification (normalizes CRLF/LF checkout differences via Git object hashing)
+                                if ($ac.PSObject.Properties['gitBlobSha']) {
+                                    $expBlob = ([string]$ac.gitBlobSha).Trim().ToLowerInvariant()
+                                    if ($expBlob -notmatch '^[0-9a-f]{40}$') {
+                                        $approvalErrors.Add("Invalid gitBlobSha format for ${normFp}: $expBlob")
+                                    } else {
+                                        $actualBlob = (& git -C $WorkspaceRoot hash-object $localFp 2>$null)
+                                        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($actualBlob)) {
+                                            $approvalErrors.Add("git hash-object failed for $normFp")
+                                        } elseif ($actualBlob.Trim().ToLowerInvariant() -ne $expBlob) {
+                                            $approvalErrors.Add("Git blob SHA mismatch for $normFp ($($actualBlob.Trim()) vs $expBlob)")
+                                        }
+                                    }
+                                }
+                                # 2. Raw-file SHA-256 check (if raw hash differs only due to checkout line endings, gitBlobSha already verified exact content)
+                                if ($ac.PSObject.Properties['remediationHash']) {
+                                    $actualRemHash = (Get-FileHash -LiteralPath $localFp -Algorithm SHA256).Hash.ToLowerInvariant()
+                                    if ($actualRemHash -ne ([string]$ac.remediationHash).ToLowerInvariant()) {
+                                        $lfNormalizedBytes = [System.Text.Encoding]::UTF8.GetBytes(([System.IO.File]::ReadAllText($localFp)).Replace("`r`n", "`n"))
+                                        $crlfBytes = [System.Text.Encoding]::UTF8.GetBytes(([System.IO.File]::ReadAllText($localFp)).Replace("`r`n", "`n").Replace("`n", "`r`n"))
+                                        $sha256 = [System.Security.Cryptography.SHA256]::Create()
+                                        try {
+                                            $lfHash = ($sha256.ComputeHash($lfNormalizedBytes) | ForEach-Object { $_.ToString('x2') }) -join ''
+                                            $crlfHash = ($sha256.ComputeHash($crlfBytes) | ForEach-Object { $_.ToString('x2') }) -join ''
+                                        } finally {
+                                            $sha256.Dispose()
+                                        }
+                                        $expRem = ([string]$ac.remediationHash).ToLowerInvariant()
+                                        if ($lfHash -ne $expRem -and $crlfHash -ne $expRem) {
+                                            $approvalErrors.Add("Remediation hash mismatch for $normFp ($actualRemHash vs $expRem)")
+                                        }
+                                    }
                                 }
                             }
                         }

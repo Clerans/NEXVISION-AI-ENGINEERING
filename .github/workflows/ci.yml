@@ -323,13 +323,45 @@ jobs:
       - name: Warm NPX MCP Cache & Run Live MCP Verification
         shell: powershell
         run: |
+          $env:npm_config_cache = Join-Path $env:LOCALAPPDATA 'npm-cache'
+          if (-not (Test-Path $env:npm_config_cache)) { New-Item -ItemType Directory -Path $env:npm_config_cache -Force | Out-Null }
           npx -y @playwright/mcp@0.0.82 --help | Out-Null
           npx -y @upstash/context7-mcp --help | Out-Null
+
+          $npxBase = Join-Path $env:LOCALAPPDATA 'npm-cache\_npx'
+          $pwFound = Get-ChildItem -LiteralPath $npxBase -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'node_modules\@playwright\mcp\cli.js') }
+          $c7Found = Get-ChildItem -LiteralPath $npxBase -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName 'node_modules\@upstash\context7-mcp\dist\index.js') }
+          if (-not $pwFound) { throw "Playwright MCP script not found in $npxBase after npx provisioning!" }
+          if (-not $c7Found) { throw "Context7 MCP script not found in $npxBase after npx provisioning!" }
+
           $vProc = Start-Process -FilePath "powershell.exe" -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\verify-setup.ps1') -Wait -PassThru -NoNewWindow
           if ($vProc.ExitCode -ne 0) {
             Write-Error "Live verify-setup.ps1 MCP verification failed with exit code $($vProc.ExitCode)!"
             exit $vProc.ExitCode
           }
+
+          $mcpEvidencePath = '.\logs\mcp-verification-evidence.json'
+          if (-not (Test-Path -LiteralPath $mcpEvidencePath) -or (Get-Item -LiteralPath $mcpEvidencePath).Length -eq 0) {
+            throw "mcp-verification-evidence.json missing or empty after live verify-setup.ps1!"
+          }
+          $parsedMcp = @(Get-Content -LiteralPath $mcpEvidencePath -Raw | ConvertFrom-Json)
+          if ($parsedMcp.Count -lt 2) {
+            throw "Expected at least 2 live MCP probe records in mcp-verification-evidence.json, found $($parsedMcp.Count)"
+          }
+          $failedMcp = @($parsedMcp | Where-Object { $_.Status -ne 'PASS' })
+          if ($failedMcp.Count -gt 0) {
+            throw "One or more live MCP probes did not PASS: $($failedMcp | ConvertTo-Json -Compress)"
+          }
+          Write-Host "[+] Live MCP verification evidence validated ($($parsedMcp.Count) servers PASS)."
+
+      - name: Upload MCP Verification Evidence Artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcp-verification-evidence
+          path: logs/mcp-verification-evidence.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Run Release Packaging & Extraction Sandbox Verification
         shell: powershell
