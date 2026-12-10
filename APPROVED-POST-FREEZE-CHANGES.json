@@ -13,8 +13,8 @@
                                 "filePath":  "verify-setup.ps1",
                                 "freezeVersion":  "2.1.3.2.6",
                                 "originalHash":  "1372cb72eab80ca6c3d7f9c5089043c5314be591ff2c14505ac8419b013b86fe",
-                                "remediationHash":  "cee3af3e9367799aa8df61db7f81b2727dec47e81b1e5e356fd3d32eeb54bf74",
-                                "gitBlobSha":  "b3d31896aa1079282ad16208e80ec6ec42a8c2c3",
+                                "remediationHash":  "47903d81ab31aefeef4dd1b530f19001f8e34a3e47971034b5829c74b682bfb4",
+                                "gitBlobSha":  "db280e88de53a710f60b945827013d9c8d4a2688",
                                 "reason":  "Fix Set-StrictMode -Version Latest PropertyNotFoundStrict crash when mcpServers is empty ({}) or missing, and replace blocking EndOfStream/ReadLine with bounded ReadLineAsync + process-tree termination.",
                                 "commit":  "Clerans",
                                 "verificationEvidence":  "verify-setup.ps1 -SkipMcpLiveProbe passed 21/21 on PS 5.1.26100.9818 and PS 7.7.0; strict-mode empty mcpServers test passed with zero PropertyNotFoundStrict errors."

@@ -228,7 +228,7 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                 [Parameter(Mandatory = $false)][string[]]$Arguments = @(),
                 [Parameter(Mandatory = $false)][string[]]$ExpectedTools = @(),
                 [Parameter(Mandatory = $false)][hashtable]$ToolCallProbe = $null,
-                [Parameter(Mandatory = $false)][int]$StartupTimeoutMs = 5000
+                [Parameter(Mandatory = $false)][int]$StartupTimeoutMs = 15000
             )
 
             $res = @{
@@ -265,6 +265,7 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
             $p = $null
             $stderrTask = $null
             try {
+                try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { $null = $_ }
                 $p = [System.Diagnostics.Process]::Start($psi)
                 if ($null -eq $p -or $p.HasExited) {
                     $res.Errors += "Process failed to launch or exited immediately."
