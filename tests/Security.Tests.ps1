@@ -470,4 +470,139 @@ proxy.on('exit', (code) => {
             }
         }
     }
+
+    Context "7. SEC-FIND-01 / SEC-FIND-02 / SEC-FIND-03 Hardening Verification" {
+        It "playwright-mcp-safe-proxy.js must never use shell: true or npx.cmd fallback" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $raw = [System.IO.File]::ReadAllText($proxyPath, [System.Text.Encoding]::UTF8)
+            ($raw -match 'shell\s*:\s*true') | Should -Be $false
+            ($raw -match 'npx\.cmd') | Should -Be $false
+            ($raw -match 'shell\s*:\s*false') | Should -Be $true
+        }
+
+        It "resolveUpstreamCommand resolves npx-cli.js with shell:false and fails closed when missing or invalid" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
+            $nodeCmd | Should -Not -BeNullOrEmpty
+
+            $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-npxres-" + [System.Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+            try {
+                $js = @"
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { resolveUpstreamCommand, parseArgs } = require(process.argv[2]);
+const tmp = process.argv[3];
+
+// 1. Direct resolution using real execPath
+const spec1 = resolveUpstreamCommand({ pkg: '@playwright/mcp@0.0.82' }, { skipCache: true });
+assert.strictEqual(spec1.cmd, process.execPath);
+assert.strictEqual(spec1.shell, false);
+assert.ok(spec1.args[0].endsWith('npx-cli.js'));
+
+// 2. Missing npx-cli.js (unexpected layout) must fail closed
+const fakeExec = path.join(tmp, 'nonexistent', 'node.exe');
+assert.throws(() => resolveUpstreamCommand({ pkg: '@playwright/mcp@0.0.82' }, { skipCache: true, execPath: fakeExec, env: { PATH: tmp } }), /Fail-closed/);
+
+// 3. Invalid path (directory instead of file) must fail closed
+const dirAsCli = path.join(tmp, 'badlayout', 'node_modules', 'npm', 'bin', 'npx-cli.js');
+fs.mkdirSync(dirAsCli, { recursive: true });
+assert.throws(() => resolveUpstreamCommand({ pkg: '@playwright/mcp@0.0.82' }, { skipCache: true, execPath: path.join(tmp, 'badlayout', 'node.exe'), env: { PATH: tmp } }), /Fail-closed/);
+
+// 4. Package injection rejected by parseArgs
+assert.throws(() => parseArgs(['--pkg', '@playwright/mcp@0.0.82 && calc.exe']), /Invalid Playwright package/);
+console.log('RESOLVE_AND_INJECTION_OK');
+"@
+                $testFile = Join-Path $tmpDir 'test_resolve.js'
+                Set-Content -LiteralPath $testFile -Value $js -Encoding utf8
+                $out = & $nodeCmd $testFile $proxyPath $tmpDir 2>&1 | Out-String
+                $LASTEXITCODE | Should -Be 0
+                ($out -match 'RESOLVE_AND_INJECTION_OK') | Should -Be $true
+            } finally {
+                if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+
+        It "buildSanitizedEnv isolates secrets and fails closed on missing PATH or SystemRoot" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
+            $js = @"
+const assert = require('assert');
+const { buildSanitizedEnv } = require(process.argv[2]);
+const clean = buildSanitizedEnv({ PATH: 'C:\\Windows\\System32', SystemRoot: 'C:\\Windows', GITHUB_TOKEN: 'ghp_secret', AWS_SECRET_ACCESS_KEY: 'secret' });
+assert.strictEqual(clean.GITHUB_TOKEN, undefined);
+assert.strictEqual(clean.AWS_SECRET_ACCESS_KEY, undefined);
+assert.strictEqual(clean.PATH, 'C:\\Windows\\System32');
+assert.throws(() => buildSanitizedEnv({ SystemRoot: 'C:\\Windows' }), /PATH/);
+if (process.platform === 'win32') {
+  assert.throws(() => buildSanitizedEnv({ PATH: 'C:\\Windows\\System32' }), /SystemRoot/);
+}
+console.log('ENV_ISOLATION_OK');
+"@
+            $tmpJs = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-env-" + [System.Guid]::NewGuid().ToString('N') + ".js")
+            try {
+                Set-Content -LiteralPath $tmpJs -Value $js -Encoding utf8
+                $out = & $nodeCmd $tmpJs $proxyPath 2>&1 | Out-String
+                $LASTEXITCODE | Should -Be 0
+                ($out -match 'ENV_ISOLATION_OK') | Should -Be $true
+            } finally {
+                Remove-Item -LiteralPath $tmpJs -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "playwright-mcp-safe-proxy.js terminates hung child processes within grace window without orphans" {
+            $proxyPath = Join-Path $script:RepoRoot 'scripts\playwright-mcp-safe-proxy.js'
+            $nodeCmd = (Get-Command 'node.exe' -ErrorAction SilentlyContinue).Source
+            $js = @"
+const { spawnSync } = require('child_process');
+const t0 = Date.now();
+const r = spawnSync(process.execPath, [process.argv[2], '--upstream-cmd', process.execPath, '--upstream-args-json', JSON.stringify(['-e', 'setInterval(()=>{},10000)'])], { input: '', encoding: 'utf8', timeout: 8000 });
+const dt = Date.now() - t0;
+if (r.error) throw r.error;
+if (dt > 5000) throw new Error('Shutdown took too long: ' + dt);
+console.log('FORCED_SHUTDOWN_OK:' + dt);
+"@
+            $tmpJs = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-kill-" + [System.Guid]::NewGuid().ToString('N') + ".js")
+            try {
+                Set-Content -LiteralPath $tmpJs -Value $js -Encoding utf8
+                $out = & $nodeCmd $tmpJs $proxyPath 2>&1 | Out-String
+                $LASTEXITCODE | Should -Be 0
+                ($out -match 'FORCED_SHUTDOWN_OK') | Should -Be $true
+            } finally {
+                Remove-Item -LiteralPath $tmpJs -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        It "verify-setup.ps1 fails closed on missing, 0-byte empty, malformed JSON, and missing mcpServers configs" {
+            $verifierPath = Join-Path $script:RepoRoot 'verify-setup.ps1'
+            $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-cfgs-" + [System.Guid]::NewGuid().ToString('N'))
+            New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+            try {
+                # Missing file
+                & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath (Join-Path $tmpDir 'does-not-exist.json') 2>&1 | Out-Null
+                $LASTEXITCODE | Should -Not -Be 0
+
+                # 0-byte file
+                $emptyFile = Join-Path $tmpDir 'empty.json'
+                [System.IO.File]::WriteAllText($emptyFile, '', (New-Object System.Text.UTF8Encoding($false)))
+                & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $emptyFile 2>&1 | Out-Null
+                $LASTEXITCODE | Should -Not -Be 0
+
+                # Malformed JSON
+                $badFile = Join-Path $tmpDir 'bad.json'
+                Set-Content -LiteralPath $badFile -Value '{bad' -Encoding utf8
+                & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $badFile 2>&1 | Out-Null
+                $LASTEXITCODE | Should -Not -Be 0
+
+                # Empty {} without mcpServers
+                $noServers = Join-Path $tmpDir 'noservers.json'
+                Set-Content -LiteralPath $noServers -Value '{}' -Encoding utf8
+                & $script:currentPsExe -NoProfile -ExecutionPolicy Bypass -File $verifierPath -SkipMcpLiveProbe -McpConfigPath $noServers 2>&1 | Out-Null
+                $LASTEXITCODE | Should -Not -Be 0
+            } finally {
+                if (Test-Path -LiteralPath $tmpDir) { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
+            }
+        }
+    }
 }

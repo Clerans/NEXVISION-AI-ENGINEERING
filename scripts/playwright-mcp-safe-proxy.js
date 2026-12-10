@@ -54,9 +54,58 @@ function buildSanitizedEnv(sourceEnv = process.env) {
   return clean;
 }
 
-function findNpxCliScript() {
-  const candidate = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npx-cli.js');
-  return fs.existsSync(candidate) ? candidate : null;
+function isReadableFile(filePath) {
+  if (!filePath || typeof filePath !== 'string') return false;
+  try {
+    const st = fs.statSync(filePath);
+    if (!st.isFile()) return false;
+    fs.accessSync(filePath, fs.constants.R_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function findNpxCliScript(options = {}) {
+  const execPath = options.execPath || process.execPath;
+  const env = options.env || process.env;
+  const execDir = path.dirname(execPath);
+  const candidates = [
+    path.join(execDir, 'node_modules', 'npm', 'bin', 'npx-cli.js'),
+    path.join(execDir, '..', 'lib', 'node_modules', 'npm', 'bin', 'npx-cli.js')
+  ];
+
+  const pathEnv = env.PATH || env.Path || '';
+  for (const entry of pathEnv.split(path.delimiter).filter(Boolean)) {
+    candidates.push(path.join(entry, 'node_modules', 'npm', 'bin', 'npx-cli.js'));
+  }
+
+  for (const candidate of candidates) {
+    if (isReadableFile(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function resolveUpstreamCommand(opts, options = {}) {
+  const execPath = options.execPath || process.execPath;
+  if (opts.upstreamScript) {
+    return { cmd: execPath, args: [opts.upstreamScript], shell: false };
+  }
+  if (opts.upstreamCmd) {
+    return { cmd: opts.upstreamCmd, args: opts.upstreamArgs || [], shell: false };
+  }
+  const versionPart = opts.pkg.split('@').pop();
+  const cachedCli = options.skipCache ? null : findCachedPlaywrightCli(versionPart);
+  if (cachedCli && isReadableFile(cachedCli)) {
+    return { cmd: execPath, args: [cachedCli], shell: false };
+  }
+  const npxCli = findNpxCliScript({ execPath, env: options.env || process.env });
+  if (!npxCli) {
+    throw new Error('Fail-closed: unable to locate a readable npx-cli.js for direct Node.js execution (shell fallback is disabled)');
+  }
+  return { cmd: execPath, args: [npxCli, '-y', opts.pkg], shell: false };
 }
 
 /**
@@ -179,37 +228,12 @@ function main() {
     process.exit(0);
   }
 
-  let cmd;
-  let args;
-  let useShell = false;
-
-  if (opts.upstreamScript) {
-    cmd = process.execPath;
-    args = [opts.upstreamScript];
-  } else if (opts.upstreamCmd) {
-    cmd = opts.upstreamCmd;
-    args = opts.upstreamArgs || [];
-  } else {
-    const versionPart = opts.pkg.split('@').pop();
-    const cachedCli = findCachedPlaywrightCli(versionPart);
-    if (cachedCli) {
-      cmd = process.execPath;
-      args = [cachedCli];
-    } else if (process.platform === 'win32') {
-      const npxCli = findNpxCliScript();
-      if (npxCli) {
-        cmd = process.execPath;
-        args = [npxCli, '-y', opts.pkg];
-        useShell = false;
-      } else {
-        cmd = 'npx.cmd';
-        args = ['-y', opts.pkg];
-        useShell = true;
-      }
-    } else {
-      cmd = 'npx';
-      args = ['-y', opts.pkg];
-    }
+  let spawnSpec;
+  try {
+    spawnSpec = resolveUpstreamCommand(opts);
+  } catch (err) {
+    process.stderr.write(`[playwright-mcp-safe-proxy] ${err.message}\n`);
+    process.exit(2);
   }
 
   let childEnv;
@@ -220,9 +244,9 @@ function main() {
     process.exit(2);
   }
 
-  const child = spawn(cmd, args, {
+  const child = spawn(spawnSpec.cmd, spawnSpec.args, {
     stdio: ['pipe', 'pipe', 'pipe'],
-    shell: useShell,
+    shell: false,
     windowsHide: true,
     env: childEnv
   });
@@ -385,5 +409,5 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { ALLOWED_TOOLS, ALLOWED_ENV_KEYS, buildSanitizedEnv, parseArgs };
+module.exports = { ALLOWED_TOOLS, ALLOWED_ENV_KEYS, buildSanitizedEnv, findNpxCliScript, resolveUpstreamCommand, parseArgs };
 
