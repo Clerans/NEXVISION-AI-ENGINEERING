@@ -275,13 +275,23 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                 # Uses native .NET ReadToEndAsync task without scriptblock event handler runspace issues
                 $stderrTask = $p.StandardError.ReadToEndAsync()
 
-                # ID-correlated JSON-RPC response reader: filters out server-initiated notifications
+                # ID-correlated bounded async JSON-RPC response reader: prevents synchronous EndOfStream/ReadLine hang
+                $readLineTask = $null
                 $readJsonResponse = {
                     param([int]$expectedId, [int]$timeoutMs)
                     $sw = [System.Diagnostics.Stopwatch]::StartNew()
-                    while ($sw.ElapsedMilliseconds -lt $timeoutMs -and -not $p.HasExited) {
-                        if (-not $p.StandardOutput.EndOfStream) {
-                            $l = $p.StandardOutput.ReadLine()
+                    while ($sw.ElapsedMilliseconds -lt $timeoutMs) {
+                        if ($null -eq $readLineTask) {
+                            $readLineTask = $p.StandardOutput.ReadLineAsync()
+                        }
+                        $remaining = [int][Math]::Max(1, $timeoutMs - $sw.ElapsedMilliseconds)
+                        $waitSlice = [Math]::Min($remaining, 100)
+                        if ($readLineTask.Wait($waitSlice)) {
+                            $l = $readLineTask.Result
+                            $readLineTask = $null
+                            if ($null -eq $l) {
+                                break
+                            }
                             if (-not [string]::IsNullOrWhiteSpace($l)) {
                                 try {
                                     $parsed = $l | ConvertFrom-Json
@@ -293,8 +303,9 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                                     $null = $_
                                 }
                             }
+                        } elseif ($p.HasExited -and $readLineTask.IsCompleted) {
+                            break
                         }
-                        Start-Sleep -Milliseconds 25
                     }
                     return $null
                 }
@@ -418,7 +429,11 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                     try {
                         $p.StandardInput.Close()
                         if (-not $p.WaitForExit(1000)) {
-                            $p.Kill()
+                            $tk = Get-Command 'taskkill.exe' -ErrorAction SilentlyContinue
+                            if ($tk) {
+                                & $tk.Source /PID $p.Id /T /F 2>$null | Out-Null
+                            }
+                            if (-not $p.HasExited) { $p.Kill() }
                         }
                     } catch { $null = $_ }
                     try { $p.Dispose() } catch { $null = $_ }
