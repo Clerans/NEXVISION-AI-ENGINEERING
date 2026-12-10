@@ -1,0 +1,573 @@
+﻿{
+  "Harness": "Test-DocumentConsistency.ps1",
+  "Version": "2.1.3.2.6",
+  "Timestamp": "2026-12-10T07:55:33+05:30",
+  "ExecutablePath": "C:\\Program Files\\WindowsApps\\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\\pwsh.exe",
+  "RuntimeVersion": "7.7.0",
+  "PSEdition": "Core",
+  "SourceHeadSha": "f5b1bce37e4b140d99d1c956298721c9a40cb433",
+  "ExitCode": 0,
+  "Summary": {
+    "TotalChecks": 77,
+    "Passed": 77,
+    "Failed": 0,
+    "ExitCode": 0,
+    "Status": "PASS"
+  },
+  "FailureMessages": [],
+  "DerivedTruth": {
+    "Version": "2.1.3.2.6",
+    "ArchiveName": "antigravity-setup-v2.1.3.2.6-master.zip",
+    "ArchiveSizeBytes": 508041,
+    "ArchiveSha256": "e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4",
+    "ZipPayloadEntries": 241,
+    "ZipDirMarkers": 0,
+    "ManifestInZip": true,
+    "ManifestEntries": 241,
+    "SourceCommit": "f25a6cb8a6c82a4d81bdbab811febef6e2585522",
+    "CiRunId": 45027907902,
+    "TotalTests": 92,
+    "TotalGates": 31
+  },
+  "Checks": [
+    {
+      "CheckId": "CHK-01",
+      "Category": "Physical",
+      "Name": "VERSION file exists and contains valid semver",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-02",
+      "Category": "Physical",
+      "Name": "Physical release archive exists (antigravity-setup-v2.1.3.2.6-master.zip)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-03",
+      "Category": "Physical",
+      "Name": "Release archive has positive size",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-04",
+      "Category": "Physical",
+      "Name": "Release archive has valid SHA-256 hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-05",
+      "Category": "Checksums",
+      "Name": "Detached .sha256 matches computed archive hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-06",
+      "Category": "Checksums",
+      "Name": "FINAL-RELEASE-CHECKSUM.txt matches computed archive hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-07",
+      "Category": "ArchiveCRC",
+      "Name": "Release ZIP entries CRC32 verified without corruption",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-08",
+      "Category": "ArchiveCRC",
+      "Name": "Release ZIP contains embedded manifest SHA256SUMS.txt",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-09",
+      "Category": "Manifest",
+      "Name": "SHA256SUMS.txt is UTF-8 without BOM",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-10",
+      "Category": "Manifest",
+      "Name": "SHA256SUMS.txt contains zero malformed lines",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-11",
+      "Category": "Manifest",
+      "Name": "SHA256SUMS.txt contains zero duplicate entries",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-12",
+      "Category": "Manifest",
+      "Name": "SHA256SUMS.txt has non-zero entries",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-13",
+      "Category": "Manifest",
+      "Name": "Zip payload matches SHA256SUMS.txt entries exactly",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-14",
+      "Category": "Manifest",
+      "Name": "Physical workspace files match REMEDIATION-WORKSPACE-SHA256SUMS.txt bit-for-bit",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-15",
+      "Category": "Tests",
+      "Name": "Windows PowerShell 5.1 test evidence exists and valid",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-16",
+      "Category": "Tests",
+      "Name": "PowerShell 7 test evidence exists and valid",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-17",
+      "Category": "Tests",
+      "Name": "PS 5.1 test exit code is 0",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-18",
+      "Category": "Tests",
+      "Name": "PS 5.1 test suite has zero failures",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-19",
+      "Category": "Tests",
+      "Name": "PS 5.1 test suite has zero skips",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-20",
+      "Category": "Tests",
+      "Name": "PS 5.1 test reconciliation (Discovered == Executed == Passed)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-21",
+      "Category": "Tests",
+      "Name": "PS 5.1 individual tests contain zero duplicate IDs",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-22",
+      "Category": "Tests",
+      "Name": "PS 7 test exit code is 0",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-23",
+      "Category": "Tests",
+      "Name": "PS 7 test suite has zero failures",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-24",
+      "Category": "Tests",
+      "Name": "PS 7 test suite has zero skips",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-25",
+      "Category": "Tests",
+      "Name": "PS 7 test reconciliation (Discovered == Executed == Passed)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-26",
+      "Category": "Tests",
+      "Name": "PS 7 individual tests contain zero duplicate IDs",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-27",
+      "Category": "Tests",
+      "Name": "Dual-runtime passed count matches exactly (PS 5.1 vs PS 7)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-28",
+      "Category": "Tests",
+      "Name": "Dual-runtime test identities match 100% symmetrically",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-29",
+      "Category": "Tests",
+      "Name": "FINAL-TEST-RESULTS.json matches runtime total passed",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-30",
+      "Category": "Tests",
+      "Name": "FINAL-TEST-RESULTS.json reports zero failures",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-31",
+      "Category": "StaticAnalysis",
+      "Name": "PSScriptAnalyzer reports zero mandatory errors",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-32",
+      "Category": "StaticAnalysis",
+      "Name": "PSScriptAnalyzer warnings match approved exceptions",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-33",
+      "Category": "Provenance",
+      "Name": "Provenance declared version matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-34",
+      "Category": "Provenance",
+      "Name": "Provenance sourceCommit is valid 40-char SHA",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-35",
+      "Category": "Provenance",
+      "Name": "Provenance archive size matches physical computed size",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-36",
+      "Category": "Provenance",
+      "Name": "Provenance archive hash matches physical computed hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-37",
+      "Category": "Provenance",
+      "Name": "Provenance manifest entries matches manifest count",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-38",
+      "Category": "Packaging",
+      "Name": "Packaging report version matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-39",
+      "Category": "Packaging",
+      "Name": "Packaging report contains valid release metadata (frozenRelease)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-40",
+      "Category": "Packaging",
+      "Name": "Packaging report archive filename matches physical archive",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-41",
+      "Category": "Packaging",
+      "Name": "Packaging report archive size matches physical computed size",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-42",
+      "Category": "Packaging",
+      "Name": "Packaging report archive hash matches physical computed hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-43",
+      "Category": "Packaging",
+      "Name": "Packaging report manifest count matches manifest count",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-44",
+      "Category": "Matrix",
+      "Name": "Acceptance gates have unique IDs and valid statuses",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-45",
+      "Category": "Matrix",
+      "Name": "Acceptance gates summary matches gate array count",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-46",
+      "Category": "Matrix",
+      "Name": "Zero failed acceptance gates in summary and individual gates",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-47",
+      "Category": "Matrix",
+      "Name": "Acceptance gates summary matches recalculated gate counts",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-48",
+      "Category": "Matrix",
+      "Name": "Acceptance gates summary is reconciled (Passed + Blocked + Accepted == Total)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-49",
+      "Category": "Matrix",
+      "Name": "All passed gates cite valid non-empty evidence",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-50",
+      "Category": "Defects",
+      "Name": "Defect register reports zero open defects",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-51",
+      "Category": "Defects",
+      "Name": "Defect register reports 100% closed defects",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-52",
+      "Category": "GitProvenance",
+      "Name": "Git repository metadata is present",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-53",
+      "Category": "GitProvenance",
+      "Name": "Git CLI executable is available",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-54",
+      "Category": "GitProvenance",
+      "Name": "Release source commit exists in Git repository",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-55",
+      "Category": "GitProvenance",
+      "Name": "Release source commit is an ancestor of HEAD",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-56",
+      "Category": "GitProvenance",
+      "Name": "Approved post-freeze changes manifest is valid and hashes match workspace",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-57",
+      "Category": "GitProvenance",
+      "Name": "Zero unapproved release payload files modified after release code freeze",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-58",
+      "Category": "Markdown",
+      "Name": "Release notes references computed archive hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-59",
+      "Category": "Markdown",
+      "Name": "Integrity report references computed archive hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-60",
+      "Category": "Markdown",
+      "Name": "Signoff references declared version and archive hash",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-61",
+      "Category": "DefectGov",
+      "Name": "Defect register version matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-62",
+      "Category": "DefectGov",
+      "Name": "Defect register array count matches summary totalDefects",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-63",
+      "Category": "MCPParity",
+      "Name": "MCP TOOL-INVENTORY.json exists",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-64",
+      "Category": "MCPParity",
+      "Name": "MCP VERIFICATION-MATRIX.json exists",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-65",
+      "Category": "MCPParity",
+      "Name": "MCP TOOL-COVERAGE.json exists",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-66",
+      "Category": "MCPParity",
+      "Name": "MCP totalTools consistent across INVENTORY (44), MATRIX (44), COVERAGE (44)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-67",
+      "Category": "MCPParity",
+      "Name": "MCP liveProbed count consistent: MATRIX (13) == COVERAGE (13)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-68",
+      "Category": "MCPParity",
+      "Name": "MCP exemptions consistent: MATRIX (31) == COVERAGE (31)",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-69",
+      "Category": "MCPParity",
+      "Name": "MCP liveProbed + exemptions == totalTools",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-70",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-POWERSHELL-STATIC-ANALYSIS.json version (ReportVersion) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-71",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-DEPENDENCY-INVENTORY.json version (version) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-72",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-RELEASE-INVENTORY.json version (version) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-73",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-TEST-REPORT.json version (ReportVersion) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-74",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-FILE-INVENTORY.json version (version) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-75",
+      "Category": "SecondaryVer",
+      "Name": "FINAL-DEFECT-REGISTER.json version (version) matches VERSION",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-76",
+      "Category": "ReleaseInv",
+      "Name": "RELEASE-INVENTORY archive hash matches physical archive",
+      "Status": "PASS",
+      "Message": "Verified"
+    },
+    {
+      "CheckId": "CHK-77",
+      "Category": "ReleaseInv",
+      "Name": "RELEASE-INVENTORY archive size matches physical archive",
+      "Status": "PASS",
+      "Message": "Verified"
+    }
+  ]
+}

@@ -1,0 +1,1781 @@
+{
+  "TimestampUtc": "2026-12-10T02:24:24.9097132Z",
+  "PSScriptAnalyzer": {
+    "Version": "1.25.0",
+    "Path": "C:\\Users\\micha\\OneDrive\\Documents\\WindowsPowerShell\\Modules\\PSScriptAnalyzer\\1.25.0\\PSScriptAnalyzer.psd1"
+  },
+  "Summary": {
+    "ScriptsAnalyzed": 12,
+    "TotalFindings": 196,
+    "Errors": 0,
+    "Warnings": 196,
+    "Information": 0,
+    "Status": "PASS"
+  },
+  "Findings": [
+    {
+      "File": "1-install-global.ps1",
+      "Line": 136,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 138,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 775,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 776,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 777,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 778,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 795,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 797,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 799,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "1-install-global.ps1",
+      "Line": 801,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '1-install-global.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 198,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 237,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 238,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 259,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 273,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 280,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 284,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 294,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 297,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 301,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 308,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 314,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 321,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 327,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 331,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 334,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 344,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 345,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 346,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 347,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 348,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 368,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 379,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 392,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 404,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 407,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 420,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 436,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 445,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 481,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 484,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 485,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 487,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 489,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 490,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "2-apply-to-project.ps1",
+      "Line": 491,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '2-apply-to-project.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 139,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 140,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 141,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 142,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 143,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 146,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 147,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 167,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 181,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 185,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 192,
+      "Column": 21,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 200,
+      "Column": 21,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 204,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 213,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 236,
+      "Column": 21,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 239,
+      "Column": 21,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 245,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 247,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 267,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 268,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 269,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 270,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 271,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 284,
+      "Column": 29,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 287,
+      "Column": 29,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 302,
+      "Column": 21,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 306,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 315,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 318,
+      "Column": 17,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "3-uninstall.ps1",
+      "Line": 323,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File '3-uninstall.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 55,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 58,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 61,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 65,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 66,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 67,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 68,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 71,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 112,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 194,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 527,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 539,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 558,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 574,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 575,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "verify-setup.ps1",
+      "Line": 576,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'verify-setup.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 43,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 44,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 45,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 46,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 47,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 48,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 49,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 56,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 63,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 67,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 75,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 89,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 91,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 114,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 116,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 125,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 208,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 211,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 226,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 247,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 252,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 255,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 258,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 261,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 276,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 279,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 300,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 309,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 310,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 311,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 312,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 313,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 314,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 315,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 316,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 317,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "package-release.ps1",
+      "Line": 318,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'package-release.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 33,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 34,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 35,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 36,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 37,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 87,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 100,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 159,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 163,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 167,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 217,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 332,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 358,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 397,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 398,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 399,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 400,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 401,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 402,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 403,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-Tests.ps1",
+      "Line": 463,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-Tests.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 29,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 30,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 31,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 32,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 33,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 68,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 102,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 104,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 107,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 108,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 109,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 110,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 111,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 112,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 113,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 114,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 139,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 142,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Run-ScriptAnalyzer.ps1",
+      "Line": 146,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Run-ScriptAnalyzer.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 38,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 39,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 40,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 41,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 42,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 43,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 77,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 92,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 102,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 111,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 120,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 121,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 122,
+      "Column": 9,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 150,
+      "Column": 13,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 156,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 157,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 158,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 159,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 160,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 161,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 162,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 163,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 164,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 166,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 168,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 211,
+      "Column": 5,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    },
+    {
+      "File": "tests\\Test-ReleaseIntegrity.ps1",
+      "Line": 215,
+      "Column": 1,
+      "RuleName": "PSAvoidUsingWriteHost",
+      "Severity": "Warning",
+      "Message": "File 'Test-ReleaseIntegrity.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "SuggestedCorrection": null
+    }
+  ]
+}
