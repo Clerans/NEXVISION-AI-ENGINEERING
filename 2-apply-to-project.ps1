@@ -1,5 +1,5 @@
 # 2-apply-to-project.ps1
-# Production-Hardened Project Template Installer for Google Antigravity (V2.1.1 Master Edition)
+# Production-Hardened Project Template Installer for Google Antigravity (V2.1.3.2.4 Master Edition)
 # Copies rules, workflows, agent skills, SEO standards, documentation templates, and reference guides
 # with cryptographic SHA-256 hash tracking, transactional backups, reparse-point boundary security,
 # dry-run simulation, verify mode, restore mode, and integrity validation.
@@ -103,26 +103,42 @@ function Test-ReparsePointSafe {
         return $false
     }
 
+    $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+
     while ($current -and $current.Length -ge $canonicalBoundary.Length) {
+        if (-not $visited.Add($current)) {
+            # Circular path or reparse point loop detected: fail closed
+            return $false
+        }
+
         if (Test-Path -LiteralPath $current) {
             $item = Get-Item -LiteralPath $current -Force -ErrorAction SilentlyContinue
             if ($item -and ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
                 $target = $item.Target
-                if ($target) {
-                    $parentDir = if ($item.PSIsContainer) { $item.Parent.FullName } else { $item.DirectoryName }
-                    if (-not $parentDir) { $parentDir = Split-Path $item.FullName -Parent }
+                if ($target -is [array]) { $target = $target[0] }
+                if ([string]::IsNullOrWhiteSpace($target)) {
+                    # Reparse point target cannot be safely resolved: fail closed
+                    return $false
+                }
 
+                $parentDir = if ($item.PSIsContainer) { $item.Parent.FullName } else { $item.DirectoryName }
+                if (-not $parentDir) { $parentDir = Split-Path $item.FullName -Parent }
+
+                $canonicalTarget = $null
+                try {
                     $canonicalTarget = if ([System.IO.Path]::IsPathRooted($target)) {
                         [System.IO.Path]::GetFullPath($target).TrimEnd('\', '/')
                     } else {
                         [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($parentDir, $target)).TrimEnd('\', '/')
                     }
+                } catch {
+                    return $false
+                }
 
-                    $isTargetContained = $canonicalTarget.Equals($canonicalBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or `
-                                         $canonicalTarget.StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)
-                    if (-not $isTargetContained) {
-                        return $false # Reparse point target escapes the project boundary!
-                    }
+                $isTargetContained = $canonicalTarget.Equals($canonicalBoundary, [System.StringComparison]::OrdinalIgnoreCase) -or `
+                                     $canonicalTarget.StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)
+                if (-not $isTargetContained) {
+                    return $false # Reparse point target escapes the project boundary!
                 }
             }
         }
@@ -328,7 +344,7 @@ if ($Status -or $Verify) {
 Write-Host "================================================================================" -ForegroundColor Cyan
 Write-Host " APPLYING ANTIGRAVITY PROJECT TEMPLATE (V2.1 Master Edition)" -ForegroundColor Cyan
 Write-Host " Target: $CanonicalTarget" -ForegroundColor Cyan
-Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } elseif ($Repair) { 'REPAIR' } elseif ($Force) { 'FORCE (with auto-backup)' } else { 'STANDARD' })" -ForegroundColor Cyan
+Write-Host " Mode:   $(if ($DryRun) { 'DRY-RUN' } elseif ($Repair) { 'REPAIR' } elseif ($Force) { 'FORCE (with auto-backup)' } elseif ($Install) { 'INSTALL' } else { 'STANDARD' })" -ForegroundColor Cyan
 Write-Host "================================================================================" -ForegroundColor Cyan
 
 $TemplateFiles = Get-ChildItem -Path $ResolvedTemplate -Recurse -File
@@ -439,8 +455,12 @@ if (-not $DryRun -and $Stats.Errors -eq 0) {
     if (-not (Test-Path $AgentsDir)) {
         New-Item -ItemType Directory -Path $AgentsDir -Force | Out-Null
     }
+    $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Definition }
+    if (-not $scriptRoot) { $scriptRoot = (Get-Location).Path }
+    $versionFile = Join-Path $scriptRoot 'VERSION'
+    $resolvedVer = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim() } else { '2.1.3.2.4' }
     $manifestData = [PSCustomObject]@{
-        toolkitVersion = '2.1.1'
+        toolkitVersion = $resolvedVer
         appliedAt      = (Get-Date).ToString('o')
         projectPath    = $CanonicalTarget
         totalFiles     = $InstalledManifestEntries.Count
@@ -458,7 +478,7 @@ if (-not $DryRun -and $Stats.Errors -eq 0) {
     } else {
         Move-Item -Path $tempManifest -Destination $ManifestPath -Force
     }
-    Write-Host "`n[+] Generated installation manifest at $ManifestPath (toolkit v2.1.0)" -ForegroundColor Green
+    Write-Host "`n[+] Generated installation manifest at $ManifestPath (toolkit v$resolvedVer)" -ForegroundColor Green
 }
 
 Write-Host "`n================================================================================" -ForegroundColor Cyan

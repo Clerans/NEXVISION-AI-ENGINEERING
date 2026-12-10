@@ -1,0 +1,42 @@
+{
+  "assessmentDate": "2026-12-10",
+  "branch": "Clerans",
+  "findings": [
+    {
+      "findingId": "SEC-FIND-01",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "affectedComponent": "scripts/playwright-mcp-safe-proxy.js",
+      "description": "Child MCP process inherited full parent process.env.",
+      "resolution": "Implemented ALLOWED_ENV_KEYS and buildSanitizedEnv() with fail-closed PATH/SystemRoot validation.",
+      "verificationEvidence": "SEC-F01 reported envInherited=false; MISSING_PATH failed closed."
+    },
+    {
+      "findingId": "SEC-FIND-02",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "affectedComponent": "verify-setup.ps1",
+      "description": "Missing mcp_config.json or empty {} without mcpServers exited with code 0.",
+      "resolution": "Added fail-closed checks for empty config files and missing/null mcpServers.",
+      "verificationEvidence": "SEC-E01, SEC-E01b, SEC-E02, SEC-E02b..SEC-E07 all exited with code 1."
+    },
+    {
+      "findingId": "SEC-FIND-03",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "affectedComponent": "scripts/playwright-mcp-safe-proxy.js",
+      "description": "Uncached Windows npx.cmd fallback used shell: true and lacked bounded child-tree termination.",
+      "resolution": "Added findNpxCliScript() for direct node.exe execution with shell:false and 1.5s graceful/forced taskkill tree shutdown.",
+      "verificationEvidence": "FORCED_SHUTDOWN terminated hung child in 1881ms with no orphans."
+    },
+    {
+      "findingId": "SEC-FIND-04",
+      "severity": "INFORMATIONAL",
+      "status": "OPEN",
+      "affectedComponent": "Governance / External Assurance",
+      "description": "Independent external security assessment / penetration test has not been conducted.",
+      "resolution": "PENDING — INDEPENDENT SECURITY ASSESSMENT REQUIRED",
+      "verificationEvidence": "Internal verification complete; external sign-off pending."
+    }
+  ]
+}

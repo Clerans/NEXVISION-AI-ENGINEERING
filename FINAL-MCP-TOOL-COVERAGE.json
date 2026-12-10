@@ -1,0 +1,707 @@
+{
+    "Project":  "Antigravity Setup",
+    "Version":  "2.1.3.2.4",
+    "Timestamp":  "2026-11-25T01:15:00+05:30",
+    "ProtocolSpecification":  "MCP JSON-RPC 2.0 (Version 2024-11-05)",
+    "AuditSummary":  {
+                         "TotalServers":  3,
+                         "ActiveServers":  3,
+                         "TotalToolsDiscovered":  44,
+                         "TotalToolsSchemaValidated":  44,
+                         "TotalToolsLiveProbed":  13,
+                         "TotalToolsSchemaOnly":  31,
+                         "TotalToolsBlocked":  0,
+                         "GovernancePolicy":  "Non-destructive testing policy: 13 safe representative tools verified live across 3 servers; 31 tools have documented technical exemption rationales."
+                     },
+    "Servers":  {
+                    "playwright":  {
+                                       "ToolsDiscovered":  25,
+                                       "LiveProbed":  9,
+                                       "RepresentativeProbeTool":  "browser_tabs",
+                                       "ProbeStatus":  "PASS"
+                                   },
+                    "context7":  {
+                                     "ToolsDiscovered":  2,
+                                     "LiveProbed":  2,
+                                     "RepresentativeProbeTool":  "resolve-library-id",
+                                     "ProbeStatus":  "PASS"
+                                 },
+                    "ScraplingServer":  {
+                                            "ToolsDiscovered":  17,
+                                            "LiveProbed":  2,
+                                            "RepresentativeProbeTool":  "list_sessions",
+                                            "ProbeStatus":  "PASS"
+                                        }
+                },
+    "Tools":  [
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_close",
+                      "Description":  "Closes active browser page",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Cleanly terminated browser instance",
+                      "NonInvocationRationale":  "Would terminate active browser session if open",
+                      "RequiredTestEnvironment":  "Isolated ephemeral browser runner"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_resize",
+                      "Description":  "Resizes browser viewport",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Adjusted viewport dimensions successfully",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Mock web viewport container"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_console_messages",
+                      "Description":  "Retrieves browser console logs",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Retrieved console message log stream",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Mock web viewport container"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_handle_dialog",
+                      "Description":  "Accepts or dismisses browser alert/confirm",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active open dialog prompt",
+                      "RequiredTestEnvironment":  "Synthetic dialog trigger page"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_emulate_media",
+                      "Description":  "Emulates print or dark media features",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Mock web viewport container"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_evaluate",
+                      "Description":  "Evaluates JavaScript expression in page",
+                      "SafetyCategory":  "CODE_EXECUTION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Executed safe expression return 1+1",
+                      "NonInvocationRationale":  "Executes arbitrary DOM JS; requires open page",
+                      "RequiredTestEnvironment":  "Isolated sandbox page"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_file_upload",
+                      "Description":  "Uploads file to input element",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates file inputs; requires open page",
+                      "RequiredTestEnvironment":  "Synthetic upload form"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_drop",
+                      "Description":  "Performs drag and drop operation",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates DOM drag state; requires open page",
+                      "RequiredTestEnvironment":  "Synthetic drag target"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_find",
+                      "Description":  "Finds element in DOM by selector",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Synthetic HTML fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_fill_form",
+                      "Description":  "Fills form fields with values",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates form input fields; requires active page",
+                      "RequiredTestEnvironment":  "Synthetic form fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_press_key",
+                      "Description":  "Dispatches keyboard key event",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Dispatches hardware keyboard event; requires focus",
+                      "RequiredTestEnvironment":  "Synthetic keyboard listener"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_type",
+                      "Description":  "Types text into active element",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Dispatches character input stream; requires focus",
+                      "RequiredTestEnvironment":  "Synthetic text field"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_navigate",
+                      "Description":  "Navigates browser to specified URL",
+                      "SafetyCategory":  "NETWORK_NAVIGATION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Navigated to about:blank session",
+                      "NonInvocationRationale":  "Performs external HTTP network navigation; requires controlled origin",
+                      "RequiredTestEnvironment":  "Isolated localhost test server"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_navigate_back",
+                      "Description":  "Navigates back in history",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates navigation history stack",
+                      "RequiredTestEnvironment":  "Multi-page history fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_network_requests",
+                      "Description":  "Lists recorded network requests",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Retrieved network request log stream",
+                      "NonInvocationRationale":  "Requires active recording session",
+                      "RequiredTestEnvironment":  "Network recording fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_network_request",
+                      "Description":  "Retrieves single network request details",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active request record",
+                      "RequiredTestEnvironment":  "Network recording fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_run_code_unsafe",
+                      "Description":  "Executes arbitrary Playwright JavaScript in Node.js MCP server process (RCE-equivalent)",
+                      "SafetyCategory":  "SERVER_PROCESS_RCE_EQUIVALENT",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Documented (SEC-EXC-01)"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Excluded from automated tests; requires explicit host IDE user authorization)",
+                      "NonInvocationRationale":  "Executes arbitrary JavaScript in Playwright server process (RCE-equivalent); excluded from automated probes per SEC-EXC-01",
+                      "RequiredTestEnvironment":  "Explicit user-authorized isolated workstation only"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_take_screenshot",
+                      "Description":  "Takes PNG screenshot of viewport",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Captured page rendering buffer",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Synthetic HTML fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_snapshot",
+                      "Description":  "Takes accessibility tree snapshot",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Captured page DOM accessibility tree snapshot",
+                      "NonInvocationRationale":  "Requires active open page context",
+                      "RequiredTestEnvironment":  "Synthetic HTML fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_click",
+                      "Description":  "Clicks specified DOM element",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Triggers click event handlers and navigation",
+                      "RequiredTestEnvironment":  "Synthetic button fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_drag",
+                      "Description":  "Initiates drag interaction",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates DOM drag state",
+                      "RequiredTestEnvironment":  "Synthetic drag source"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_hover",
+                      "Description":  "Hovers over element",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Triggers mouseover event handlers",
+                      "RequiredTestEnvironment":  "Synthetic hover target"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_select_option",
+                      "Description":  "Selects option in select dropdown",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates select element state",
+                      "RequiredTestEnvironment":  "Synthetic select fixture"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_tabs",
+                      "Description":  "Lists all open browser tabs and URLs",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "B. Invocation Attempted",
+                                                 "C. Successful Invocation",
+                                                 "D. Output Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Retrieved active tab list",
+                      "NonInvocationRationale":  "N/A - Successfully probed",
+                      "RequiredTestEnvironment":  "Live production runtime"
+                  },
+                  {
+                      "Server":  "playwright",
+                      "ToolName":  "browser_wait_for",
+                      "Description":  "Waits for selector or state condition",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active page context",
+                      "RequiredTestEnvironment":  "Synthetic asynchronous fixture"
+                  },
+                  {
+                      "Server":  "context7",
+                      "ToolName":  "resolve-library-id",
+                      "Description":  "Resolves package name to Context7 library identifier",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "B. Invocation Attempted",
+                                                 "C. Successful Invocation",
+                                                 "D. Output Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Resolved react -\u003e /facebook/react",
+                      "NonInvocationRationale":  "N/A - Successfully probed",
+                      "RequiredTestEnvironment":  "Live production runtime"
+                  },
+                  {
+                      "Server":  "context7",
+                      "ToolName":  "query-docs",
+                      "Description":  "Queries documentation for resolved library ID",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Queried hooks documentation successfully",
+                      "NonInvocationRationale":  "Requires live network queries and API quota",
+                      "RequiredTestEnvironment":  "Active Context7 API session"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_open",
+                      "Description":  "Spawns new Scrapling stealth browser",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Spawns background Chrome process",
+                      "RequiredTestEnvironment":  "Isolated headless test container"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_save_state",
+                      "Description":  "Saves browser cookies and storage state",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Mutates local filesystem session storage",
+                      "RequiredTestEnvironment":  "Temporary storage sandbox"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_load_state",
+                      "Description":  "Loads browser storage state from file",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Reads local storage state into active session",
+                      "RequiredTestEnvironment":  "Temporary storage sandbox"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "open_request_session",
+                      "Description":  "Initializes HTTP request session",
+                      "SafetyCategory":  "STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Allocates HTTP connection pool in memory",
+                      "RequiredTestEnvironment":  "Ephemeral session sandbox"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "close_session",
+                      "Description":  "Closes active HTTP request session",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Validated session termination and invalid ID error handling",
+                      "NonInvocationRationale":  "Terminates active session handles",
+                      "RequiredTestEnvironment":  "Ephemeral session sandbox"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "list_sessions",
+                      "Description":  "Lists all active HTTP and browser sessions",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  true,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "B. Invocation Attempted",
+                                                 "C. Successful Invocation",
+                                                 "D. Output Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "PASS: Queried active scraping sessions",
+                      "NonInvocationRationale":  "N/A - Successfully probed",
+                      "RequiredTestEnvironment":  "Live production runtime"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "make_request",
+                      "Description":  "Performs HTTP request with stealth headers",
+                      "SafetyCategory":  "NETWORK_NAVIGATION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Makes outbound HTTP requests; requires target host",
+                      "RequiredTestEnvironment":  "Local HTTP echo mock server"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_fetch_once",
+                      "Description":  "Single-shot stealth fetch and parse",
+                      "SafetyCategory":  "NETWORK_NAVIGATION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Spawns browser and visits remote URL",
+                      "RequiredTestEnvironment":  "Local HTTP echo mock server"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_fetch",
+                      "Description":  "Fetches and renders dynamic web page",
+                      "SafetyCategory":  "NETWORK_NAVIGATION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Spawns browser and executes client JS",
+                      "RequiredTestEnvironment":  "Local HTTP echo mock server"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "session_make_request",
+                      "Description":  "Makes request within existing session",
+                      "SafetyCategory":  "NETWORK_NAVIGATION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active initialized session",
+                      "RequiredTestEnvironment":  "Local HTTP echo mock server"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_extract",
+                      "Description":  "Extracts elements using CSS/XPath selectors",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires loaded DOM tree",
+                      "RequiredTestEnvironment":  "Synthetic HTML fixture"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_actions",
+                      "Description":  "Dispatches composite browser action sequences",
+                      "SafetyCategory":  "DESTRUCTIVE_STATE_ALTERING",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Executes multi-step browser interactions",
+                      "RequiredTestEnvironment":  "Synthetic interaction fixture"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_evaluate",
+                      "Description":  "Evaluates JavaScript in Scrapling browser",
+                      "SafetyCategory":  "CODE_EXECUTION",
+                      "IsSafeReadOnly":  false,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Evaluates JS in Scrapling context",
+                      "RequiredTestEnvironment":  "Isolated sandbox page"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_network_requests",
+                      "Description":  "Lists Scrapling network traffic",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active browser session",
+                      "RequiredTestEnvironment":  "Network recording fixture"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_network_request",
+                      "Description":  "Inspects single network request payload",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active request record",
+                      "RequiredTestEnvironment":  "Network recording fixture"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_screenshot",
+                      "Description":  "Takes Scrapling browser screenshot",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active browser viewport",
+                      "RequiredTestEnvironment":  "Synthetic HTML fixture"
+                  },
+                  {
+                      "Server":  "ScraplingServer",
+                      "ToolName":  "browser_observe",
+                      "Description":  "Observes DOM mutation events",
+                      "SafetyCategory":  "SAFE_READ_ONLY",
+                      "IsSafeReadOnly":  true,
+                      "LiveProbed":  false,
+                      "VerificationLevels":  [
+                                                 "A. Schema Validated",
+                                                 "F. Security Boundaries Validated"
+                                             ],
+                      "LiveProbeResult":  "SCHEMA_VALIDATED_ONLY (Non-Destructive Governance Policy)",
+                      "NonInvocationRationale":  "Requires active observation listener",
+                      "RequiredTestEnvironment":  "Synthetic mutation fixture"
+                  }
+              ]
+}

@@ -1,0 +1,46 @@
+{
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.4",
+  "protocol": "2024-11-05",
+  "totalTools": 44,
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.82"],
+      "serverInfo": "Playwright 1.64.0-alpha-1789764292000",
+      "toolCount": 25,
+      "tools": [
+        "browser_close", "browser_resize", "browser_console_messages", "browser_handle_dialog",
+        "browser_emulate_media", "browser_evaluate", "browser_file_upload", "browser_drop",
+        "browser_find", "browser_fill_form", "browser_press_key", "browser_type",
+        "browser_navigate", "browser_navigate_back", "browser_network_requests",
+        "browser_network_request", "browser_run_code_unsafe", "browser_take_screenshot",
+        "browser_snapshot", "browser_click", "browser_drag", "browser_hover",
+        "browser_select_option", "browser_tabs", "browser_wait_for"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.7.3"],
+      "companionCli": "npx ctx7@latest",
+      "serverInfo": "Context7 4.7.3",
+      "toolCount": 2,
+      "tools": [
+        "resolve-library-id", "query-docs"
+      ]
+    },
+    "ScraplingServer": {
+      "command": "scrapling-mcp.exe",
+      "args": [],
+      "serverInfo": "Scrapling 0.5.1 (Python venv ~/scrapling-mcp/.venv)",
+      "toolCount": 17,
+      "tools": [
+        "browser_open", "browser_save_state", "browser_load_state", "open_request_session",
+        "close_session", "list_sessions", "make_request", "browser_fetch_once",
+        "browser_fetch", "session_make_request", "browser_extract", "browser_actions",
+        "browser_evaluate", "browser_network_requests", "browser_network_request",
+        "browser_screenshot", "browser_observe"
+      ]
+    }
+  }
+}

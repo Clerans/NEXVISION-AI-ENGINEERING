@@ -1,0 +1,76 @@
+{
+  "ReportVersion": "2.1.3.2.1",
+  "AuditDate": "2026-11-21T17:30:00Z",
+  "TargetConfigFile": "C:\\Users\\micha\\.gemini\\config\\mcp_config.json",
+  "ProtocolVersion": "2024-11-05",
+  "TotalServersConfigured": 3,
+  "TotalToolsDiscovered": 44,
+  "Servers": [
+    {
+      "Name": "playwright",
+      "Command": "npx",
+      "Args": ["-y", "@playwright/mcp@0.0.82"],
+      "Transport": "stdio",
+      "ProtocolHandshake": "SUCCESS",
+      "ProtocolVersionNegotiated": "2024-11-05",
+      "ToolCount": 25,
+      "SchemaValidation": "PASS",
+      "LiveToolProbe": {
+        "Tool": "browser_tabs",
+        "Arguments": { "action": "list" },
+        "ExecutionStatus": "SUCCESS",
+        "SampleOutput": "### Result\n- 0: (current) [](about:blank)"
+      },
+      "Pagination": {
+        "Supported": false,
+        "NextCursorReturned": false,
+        "Notes": "Returns full 25-tool catalog in a single response; handles requests without pagination cursor cleanly."
+      },
+      "AsyncNotificationHandling": "PASS (safely parses notifications/tools/list_changed)"
+    },
+    {
+      "Name": "context7",
+      "Command": "npx",
+      "Args": ["-y", "@upstash/context7-mcp@4.7.3"],
+      "Transport": "stdio",
+      "ProtocolHandshake": "SUCCESS",
+      "ProtocolVersionNegotiated": "2024-11-05",
+      "ToolCount": 2,
+      "Tools": ["resolve-library-id", "query-docs"],
+      "SchemaValidation": "PASS",
+      "LiveToolProbe": {
+        "Tool": "resolve-library-id",
+        "Arguments": { "libraryName": "react" },
+        "ExecutionStatus": "SUCCESS"
+      },
+      "Pagination": {
+        "Supported": false,
+        "NextCursorReturned": false,
+        "Notes": "Returns complete 2-tool catalog in single response."
+      }
+    },
+    {
+      "Name": "ScraplingServer",
+      "Command": "C:\\Users\\micha\\scrapling-mcp\\.venv\\Scripts\\scrapling-mcp.exe",
+      "Args": [],
+      "Transport": "stdio",
+      "ProtocolHandshake": "SUCCESS",
+      "ProtocolVersionNegotiated": "2024-11-05",
+      "ToolCount": 17,
+      "SchemaValidation": "PASS",
+      "LiveToolProbe": {
+        "Tool": "list_sessions",
+        "Arguments": {},
+        "ExecutionStatus": "SUCCESS",
+        "SampleOutput": "[]"
+      },
+      "Pagination": {
+        "Supported": false,
+        "NextCursorReturned": false,
+        "Notes": "Returns full 17-tool catalog in single response."
+      }
+    }
+  ],
+  "OverallStatus": "PASS_ALL_VERIFIED"
+}
+

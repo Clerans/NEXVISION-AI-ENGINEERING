@@ -1,0 +1,153 @@
+[
+  {
+    "DiscoveredTools": [
+      "browser_close",
+      "browser_resize",
+      "browser_console_messages",
+      "browser_handle_dialog",
+      "browser_emulate_media",
+      "browser_evaluate",
+      "browser_file_upload",
+      "browser_drop",
+      "browser_find",
+      "browser_fill_form",
+      "browser_press_key",
+      "browser_type",
+      "browser_navigate",
+      "browser_navigate_back",
+      "browser_network_requests",
+      "browser_network_request",
+      "browser_take_screenshot",
+      "browser_snapshot",
+      "browser_click",
+      "browser_drag",
+      "browser_hover",
+      "browser_select_option",
+      "browser_tabs",
+      "browser_wait_for"
+    ],
+    "ExpectedTools": [
+      "browser_navigate",
+      "browser_click",
+      "browser_close"
+    ],
+    "SchemasValidated": true,
+    "HasMorePages": false,
+    "ToolsCount": 24,
+    "ToolCallResult": {
+      "HasResult": true,
+      "Tool": "browser_tabs",
+      "Success": true
+    },
+    "Status": "PASS",
+    "PaginationSupported": false,
+    "ServerName": "Playwright",
+    "Errors": [],
+    "StandardErrorLogs": [],
+    "ServerInfo": {
+      "name": "Playwright",
+      "version": "1.64.0-alpha-1789764292000"
+    },
+    "ProtocolVersion": "2024-11-05"
+  },
+  {
+    "DiscoveredTools": [
+      "resolve-library-id",
+      "query-docs"
+    ],
+    "ExpectedTools": [
+      "resolve-library-id",
+      "query-docs"
+    ],
+    "SchemasValidated": true,
+    "HasMorePages": false,
+    "ToolsCount": 2,
+    "ToolCallResult": {
+      "HasResult": true,
+      "Tool": "resolve-library-id",
+      "Success": true
+    },
+    "Status": "PASS",
+    "PaginationSupported": false,
+    "ServerName": "Context7",
+    "Errors": [],
+    "StandardErrorLogs": [
+      "Context7 Documentation MCP Server v4.9.8 running on stdio"
+    ],
+    "ServerInfo": {
+      "name": "Context7",
+      "title": "Context7",
+      "version": "4.9.8",
+      "websiteUrl": "https://context7.com",
+      "description": "Context7 provides up-to-date documentation and code examples for libraries and frameworks.",
+      "icons": [
+        {
+          "src": "https://context7.com/context7-icon-green.svg",
+          "mimeType": "image/svg+xml",
+          "sizes": [
+            "any"
+          ]
+        },
+        {
+          "src": "https://context7.com/context7-icon-green.png",
+          "mimeType": "image/png",
+          "sizes": [
+            "512x512"
+          ]
+        }
+      ]
+    },
+    "ProtocolVersion": "2024-11-05"
+  },
+  {
+    "DiscoveredTools": [
+      "browser_open",
+      "browser_save_state",
+      "browser_load_state",
+      "open_request_session",
+      "close_session",
+      "list_sessions",
+      "make_request",
+      "browser_fetch_once",
+      "browser_fetch",
+      "session_make_request",
+      "browser_extract",
+      "browser_actions",
+      "browser_evaluate",
+      "browser_network_requests",
+      "browser_network_request",
+      "browser_screenshot",
+      "browser_observe"
+    ],
+    "ExpectedTools": [
+      "browser_open",
+      "browser_fetch"
+    ],
+    "SchemasValidated": true,
+    "HasMorePages": false,
+    "ToolsCount": 17,
+    "ToolCallResult": {
+      "HasResult": true,
+      "Tool": "list_sessions",
+      "Success": true
+    },
+    "Status": "PASS",
+    "PaginationSupported": false,
+    "ServerName": "Scrapling",
+    "Errors": [],
+    "StandardErrorLogs": [],
+    "ServerInfo": {
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "src": "https://raw.githubusercontent.com/D4Vinci/Scrapling/main/docs/assets/logo.png"
+        }
+      ],
+      "name": "Scrapling",
+      "title": "Scrapling",
+      "version": "0.5.1",
+      "websiteUrl": "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html"
+    },
+    "ProtocolVersion": "2024-11-05"
+  }
+]

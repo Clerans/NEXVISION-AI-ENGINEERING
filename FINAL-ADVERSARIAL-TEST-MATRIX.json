@@ -1,0 +1,126 @@
+{
+  "version": "2.1.3.2.4",
+  "testHarness": "tests/ConsistencyValidator.Tests.ps1",
+  "runner": "tests/Run-AdversarialTests.ps1",
+  "validatorUnderInspection": "tests/Test-DocumentConsistency.ps1",
+  "timestamp": "2026-11-29T15:58:30+05:30",
+  "totalAdversarialTests": 36,
+  "uniqueTestIdsCount": 36,
+  "duplicateTestIds": [],
+  "passed": 36,
+  "failed": 0,
+  "skipped": 0,
+  "detectionRate": "100.0%",
+  "dualRuntimeEvidence": {
+    "windowsPowerShell51": {
+      "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "version": "5.1.26100.9818",
+      "pesterVersion": "6.2.0",
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 115.61,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-ps51-adversarial-evidence.json"
+    },
+    "powerShell746Core": {
+      "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+      "version": "7.4.6",
+      "pesterVersion": "6.2.0",
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 107.46,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-pwsh746-adversarial-evidence.json"
+    }
+  },
+  "categories": [
+    {
+      "category": "Baseline Positive Execution",
+      "testCount": 2,
+      "tests": [
+        { "id": "ADV-01", "name": "Validator parses cleanly without AST errors", "target": "tests/Test-DocumentConsistency.ps1", "detectionVector": "PowerShell Language Parser zero syntax errors", "result": "PASS" },
+        { "id": "ADV-02", "name": "Executes successfully with exit code 0 against a valid mock repository", "target": "Mock valid repo (74 checks)", "detectionVector": "Baseline exit code 0 & Status PASS (zero false positives)", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D1: Archive, Checksum & Manifest Mutations",
+      "testCount": 10,
+      "tests": [
+        { "id": "ADV-03", "name": "Detects corrupted archive bytes / hash mismatch", "target": "ZIP file binary byte 0 bit-flip", "detectionVector": "Pillar 1/2 SHA-256 hash & ZipFile CRC32 validation", "result": "PASS" },
+        { "id": "ADV-04", "name": "Detects tampered detached .sha256 checksum file", "target": "antigravity-setup-v2.1.3.2.4-master.zip.sha256", "detectionVector": "Pillar 2 detached hash vs computed archive SHA-256", "result": "PASS" },
+        { "id": "ADV-05", "name": "Detects tampered FINAL-RELEASE-CHECKSUM.txt", "target": "FINAL-RELEASE-CHECKSUM.txt", "detectionVector": "Pillar 2 FINAL-RELEASE-CHECKSUM vs computed archive SHA-256", "result": "PASS" },
+        { "id": "ADV-06", "name": "Detects manifest containing forbidden UTF-8 Byte Order Mark (BOM)", "target": "SHA256SUMS.txt preamble (0xEF,0xBB,0xBF)", "detectionVector": "Pillar 4 byte-level UTF-8 BOM check", "result": "PASS" },
+        { "id": "ADV-07", "name": "Detects duplicate manifest entries in SHA256SUMS.txt", "target": "SHA256SUMS.txt duplicate path line", "detectionVector": "Pillar 4 Dictionary duplicate detection", "result": "PASS" },
+        { "id": "ADV-08", "name": "Detects extra unexpected payload file in ZIP not in manifest", "target": "project-template/unmanifested_extra.txt injected into ZIP", "detectionVector": "Pillar 4 1-to-1 ZIP payload vs SHA256SUMS.txt reconciliation", "result": "PASS" },
+        { "id": "ADV-09", "name": "Detects physical workspace file hash mismatch against SHA256SUMS.txt", "target": "project-template/test.txt content modified on disk", "detectionVector": "Pillar 4 bit-for-bit physical file SHA-256 check (Defect C-02)", "result": "PASS" },
+        { "id": "ADV-10", "name": "Detects missing physical workspace file that is listed in manifest", "target": "project-template/test.txt deleted from disk", "detectionVector": "Pillar 4 physical workspace existence check", "result": "PASS" },
+        { "id": "ADV-11", "name": "Detects missing release archive file", "target": "antigravity-setup-v2.1.3.2.4-master.zip deleted", "detectionVector": "Pillar 1 physical release archive existence check", "result": "PASS" },
+        { "id": "ADV-12", "name": "Detects path traversal sequence in manifest entries", "target": "SHA256SUMS.txt '../../etc/passwd' entry", "detectionVector": "Pillar 4 workspace/ZIP payload mismatch fail-closed exit 1", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D3: Test Telemetry Reconciliation & Identity Parity (Defect C-04)",
+      "testCount": 8,
+      "tests": [
+        { "id": "ADV-13", "name": "Detects non-zero failed test count in PS 5.1 evidence", "target": "logs/test-run-evidence.json Summary.Failed=1", "detectionVector": "Pillar 5 PS 5.1 Summary.Failed == 0 assertion", "result": "PASS" },
+        { "id": "ADV-14", "name": "Detects non-zero skipped test count in PS 5.1 evidence", "target": "logs/test-run-evidence.json Summary.Skipped=1", "detectionVector": "Pillar 5 PS 5.1 Summary.Skipped == 0 assertion", "result": "PASS" },
+        { "id": "ADV-15", "name": "Detects non-zero exit code in test execution log", "target": "logs/test-run-evidence.json ExitCode=1", "detectionVector": "Pillar 5 PS 5.1 ExitCode == 0 assertion", "result": "PASS" },
+        { "id": "ADV-16", "name": "Detects missing PowerShell 7 test evidence log", "target": "logs/pwsh7-test-evidence.json deleted", "detectionVector": "Pillar 5 dual-runtime telemetry existence check", "result": "PASS" },
+        { "id": "ADV-17", "name": "Detects dual-runtime pass count disagreement (PS 5.1 passed 2, PS 7 passed 1)", "target": "logs/pwsh7-test-evidence.json Summary.TotalPassed=1", "detectionVector": "Pillar 5 PS 5.1 == PS 7 passed count parity assertion", "result": "PASS" },
+        { "id": "ADV-18", "name": "Detects duplicate test identities in test telemetry array", "target": "logs/test-run-evidence.json duplicate DUP01", "detectionVector": "Pillar 5 HashSet unique test ID collision check", "result": "PASS" },
+        { "id": "ADV-19", "name": "Detects dual-runtime test identity set divergence between PS 5.1 and PS 7", "target": "logs/pwsh7-test-evidence.json Tests[1].Id='T99'", "detectionVector": "Pillar 5 symmetric 100% test identity parity assertion", "result": "PASS" },
+        { "id": "ADV-20", "name": "Detects unreconciled test counts (Discovered != Passed)", "target": "logs/test-run-evidence.json Summary.Discovered=99", "detectionVector": "Pillar 5 Discovered == Executed == Passed assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D2, D4: Acceptance Matrix, Gate Evidence & Defect Register (Defects C-01, C-03)",
+      "testCount": 8,
+      "tests": [
+        { "id": "ADV-21", "name": "Detects failed gate in acceptance matrix summary", "target": "FINAL-ACCEPTANCE-MATRIX.json summary.failed=1", "detectionVector": "Pillar 8 zero failed gates assertion", "result": "PASS" },
+        { "id": "ADV-22", "name": "Detects unreconciled gate counts in matrix summary", "target": "FINAL-ACCEPTANCE-MATRIX.json summary.totalGates=10", "detectionVector": "Pillar 8 summary total == gates array count assertion", "result": "PASS" },
+        { "id": "ADV-23", "name": "Detects acceptance matrix summary mismatch against recalculated gate status counts", "target": "FINAL-ACCEPTANCE-MATRIX.json passed=0, blocked=1 vs PASS gate", "detectionVector": "Pillar 8 recalculated gate status loop assertion", "result": "PASS" },
+        { "id": "ADV-24", "name": "Detects duplicate gate ID in acceptance matrix", "target": "FINAL-ACCEPTANCE-MATRIX.json duplicate G01", "detectionVector": "Pillar 8 gate ID HashSet uniqueness check", "result": "PASS" },
+        { "id": "ADV-25", "name": "Detects PASS acceptance gate citing non-existent evidence file", "target": "gates[0].evidence='nonexistent-evidence-file.json'", "detectionVector": "Pillar 8 recursive evidence file existence resolver", "result": "PASS" },
+        { "id": "ADV-26", "name": "Detects PASS acceptance gate citing zero-byte empty evidence file", "target": "gates[0].evidence='empty-evidence.json' (0 bytes)", "detectionVector": "Pillar 8 non-empty (>0 bytes) evidence file assertion", "result": "PASS" },
+        { "id": "ADV-27", "name": "Detects PASS acceptance gate with empty evidence string", "target": "gates[0].evidence='', notes=''", "detectionVector": "Pillar 8 non-whitespace evidence string assertion", "result": "PASS" },
+        { "id": "ADV-28", "name": "Detects open defect in defect register", "target": "FINAL-DEFECT-REGISTER.json summary.openDefects=1", "detectionVector": "Pillar 8 zero open defects assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D5: Provenance & Version Synchronization Mutations",
+      "testCount": 2,
+      "tests": [
+        { "id": "ADV-29", "name": "Detects invalid sourceCommit format (non-40 character hex)", "target": "FINAL-RELEASE-PROVENANCE.json git.sourceCommit", "detectionVector": "Pillar 8 40-char hex commit SHA regex assertion", "result": "PASS" },
+        { "id": "ADV-30", "name": "Detects version divergence between VERSION file and provenance", "target": "VERSION='3.0.0.0' vs FINAL-RELEASE-PROVENANCE.json", "detectionVector": "Pillar 8 version == VERSION equality assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D6, D7: Packaging & Static Analysis Mutations",
+      "testCount": 2,
+      "tests": [
+        { "id": "ADV-31", "name": "Detects stale packaging verification report (size/hash mismatch)", "target": "FINAL-PACKAGING-VERIFICATION.json archive size & hash", "detectionVector": "Pillar 8 Packaging report size & hash concordance", "result": "PASS" },
+        { "id": "ADV-32", "name": "Detects static analysis error count greater than zero", "target": "logs/psscriptanalyzer-results.json Summary.Errors=1", "detectionVector": "Pillar 7 PSScriptAnalyzer zero mandatory errors assertion", "result": "PASS" }
+      ]
+    },
+    {
+      "category": "D8: MCP Parity, Defect Governance & Release Inventory Mutations",
+      "testCount": 4,
+      "tests": [
+        { "id": "ADV-33", "name": "Detects MCP liveProbed count tampering in TOOL-COVERAGE", "target": "FINAL-MCP-TOOL-COVERAGE.json TotalToolsLiveProbed=5", "detectionVector": "Pillar 12 MCP liveProbed parity (MATRIX == COVERAGE)", "result": "PASS" },
+        { "id": "ADV-34", "name": "Detects defect register version divergence from VERSION", "target": "FINAL-DEFECT-REGISTER.json version='3.0.0'", "detectionVector": "Pillar 11/13 defect register version == VERSION", "result": "PASS" },
+        { "id": "ADV-35", "name": "Detects defect register array count vs summary mismatch", "target": "FINAL-DEFECT-REGISTER.json totalDefects=99 vs 1 item", "detectionVector": "Pillar 11 defect array count == summary.totalDefects", "result": "PASS" },
+        { "id": "ADV-36", "name": "Detects stale release archive hash in RELEASE-INVENTORY", "target": "FINAL-RELEASE-INVENTORY.json archive size & hash", "detectionVector": "Pillar 14 RELEASE-INVENTORY archive hash/size concordance", "result": "PASS" }
+      ]
+    }
+  ],
+  "coverageBoundariesAndCrossReferences": {
+    "symlinkAndReparsePointAttacks": "Tested separately inside regression suite tests/Security.Tests.ps1 Context 2 (7 Pester tests: escaping junction block on apply & uninstall, sibling directory prefix collision, device paths, internal benign junction, cyclic path loop, dangling target) and tests/Run-Tests.ps1 Native Section 4. Executed 87/87 PASS in both PS 5.1 and PS 7.4.6.",
+    "notSeparatelyMutatedInADV01To36": [
+      "Zero-byte release archive (validator check Archive size > 0 exists in Test-DocumentConsistency.ps1, bit-flip CRC corruption tested in ADV-03)",
+      "Invalid gate status string in matrix (validator switch check exists in Test-DocumentConsistency.ps1, failed gate tested in ADV-21)",
+      "Post-freeze git payload diff mutation & missing .git folder (validator checks exist in Test-DocumentConsistency.ps1 and pass on clean/frozen repo; no dedicated negative mock-repo tests inside ADV-01..ADV-36)"
+    ]
+  }
+}

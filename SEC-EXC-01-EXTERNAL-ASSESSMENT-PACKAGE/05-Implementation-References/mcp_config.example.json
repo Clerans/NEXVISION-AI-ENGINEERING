@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\<USER>\\.gemini\\config\\playwright-mcp-safe-proxy.js",
+        "--pkg",
+        "@playwright/mcp@0.0.82"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "ScraplingServer": {
+      "command": "C:\\Users\\<USER>\\scrapling-mcp\\.venv\\Scripts\\scrapling-mcp.exe"
+    }
+  }
+}

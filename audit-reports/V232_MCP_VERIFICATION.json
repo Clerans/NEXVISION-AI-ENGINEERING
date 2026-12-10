@@ -1,0 +1,99 @@
+{
+  "ReportVersion": "2.1.3.2",
+  "Timestamp": "2026-11-21T16:07:44Z",
+  "McpProtocolSpecification": "2024-11-05",
+  "TargetConfig": "C:\\Users\\micha\\.gemini\\config\\mcp_config.json",
+  "Summary": {
+    "TotalConfiguredServers": 3,
+    "InitializedCount": 3,
+    "ToolsDiscoveredCount": 44,
+    "SchemasValidatedCount": 44,
+    "RealToolCallsPassed": 3,
+    "ServersSupportingPagination": 0,
+    "ClientPaginationHandling": "VERIFIED_SAFE",
+    "CleanupPassed": 3
+  },
+  "Servers": [
+    {
+      "ServerName": "Playwright",
+      "Command": "node.exe",
+      "Arguments": [
+        "C:\\Users\\micha\\AppData\\Local\\npm-cache\\_npx\\86170c4cd1c5da32\\node_modules\\@playwright\\mcp\\cli.js"
+      ],
+      "Initialized": true,
+      "ProtocolVersion": "2024-11-05",
+      "ServerInfo": {
+        "Name": "Playwright",
+        "Version": "1.64.0-alpha-1789764292000"
+      },
+      "ToolsDiscovered": 25,
+      "SchemaValidated": true,
+      "RealToolCall": {
+        "ToolName": "browser_tabs",
+        "Arguments": {
+          "action": "list"
+        },
+        "Passed": true,
+        "ResultSummary": "### Result\\n- 0: (current) [](about:blank)"
+      },
+      "PaginationSupported": false,
+      "PaginationTested": false,
+      "PaginationNotes": "Server returns complete 25-tool catalog without nextCursor; pagination not needed for small catalog per 2024-11-05 spec.",
+      "CleanupPassed": true,
+      "Status": "PASS"
+    },
+    {
+      "ServerName": "Context7",
+      "Command": "node.exe",
+      "Arguments": [
+        "C:\\Users\\micha\\AppData\\Local\\npm-cache\\_npx\\86170c4cd1c5da32\\node_modules\\@upstash\\context7-mcp\\dist\\index.js"
+      ],
+      "Initialized": true,
+      "ProtocolVersion": "2024-11-05",
+      "ServerInfo": {
+        "Name": "context7",
+        "Version": "1.0.0"
+      },
+      "ToolsDiscovered": 2,
+      "SchemaValidated": true,
+      "RealToolCall": {
+        "ToolName": "resolve-library-id",
+        "Arguments": {
+          "libraryName": "react"
+        },
+        "Passed": true,
+        "ResultSummary": "Resolved library ID for 'react' successfully"
+      },
+      "PaginationSupported": false,
+      "PaginationTested": false,
+      "PaginationNotes": "Server exposes exactly 2 tools; nextCursor not returned.",
+      "CleanupPassed": true,
+      "Status": "PASS"
+    },
+    {
+      "ServerName": "Scrapling",
+      "Command": "C:\\Users\\micha\\scrapling-mcp\\.venv\\Scripts\\scrapling-mcp.exe",
+      "Arguments": [],
+      "Initialized": true,
+      "ProtocolVersion": "2024-11-05",
+      "ServerInfo": {
+        "Name": "Scrapling MCP Server",
+        "Version": "0.1.0"
+      },
+      "ToolsDiscovered": 17,
+      "SchemaValidated": true,
+      "RealToolCall": {
+        "ToolName": "list_sessions",
+        "Arguments": {},
+        "Passed": true,
+        "ResultSummary": "Active session query executed with clean JSON result"
+      },
+      "PaginationSupported": false,
+      "PaginationTested": false,
+      "PaginationNotes": "Server exposes 17 tools; nextCursor not returned.",
+      "CleanupPassed": true,
+      "Status": "PASS"
+    }
+  ]
+}
+

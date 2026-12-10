@@ -1,23 +1,24 @@
-# Google Antigravity Setup — V2.1.1 Master Engineering Edition
+# Google Antigravity Setup — V2.1.3.2.6 Master Engineering Edition
 
 **Enterprise-Grade, Secure, Hardened Antigravity Agent Infrastructure for Windows & Cross-Stack Projects**
 
-- **Version:** `2.1.1` (Master Engineering Edition)
+- **Version:** `2.1.3.2.6` (Master Engineering Edition; audit corrections over preserved `V2.1.3.2.5` / `V2.1.3.2.4` / `V2.1.3.2.3` baselines)
 - **Target Platform:** Windows 10 / Windows 11, Windows PowerShell 5.1 & PowerShell 7+
-- **Status:** Production-Hardened, Reparse-Point Protected & Empirically Verified (100% Pass Rate)
+- **Status:** Provisionally Certified (Local Verification & Packaging Gated; External CI Gate G22 Pending Owner Authentication)
 
 ---
 
 ## 1. Overview & Architectural Capabilities
 
-The **Antigravity Setup Toolkit V2.1 Master Engineering Edition** equips professional software engineering teams and autonomous AI agents with a deterministic, verified, and secure development environment for Google Antigravity. It transitions agent tooling from ad-hoc scripts into an enterprise-grade automation framework:
+The **Antigravity Setup Toolkit V2.1.3.2.4 Master Engineering Edition** equips professional software engineering teams and autonomous AI agents with a deterministic, verified, and secure development environment for Google Antigravity. It transitions agent tooling from ad-hoc scripts into an enterprise-grade automation framework:
 
 * **Reparse Point & Junction Boundary Security:** Prevents NTFS directory junction and symbolic link traversal attacks using recursive path validation (`Test-ReparsePointSafe`), eliminating directory escape vulnerabilities during file operations and uninstallation.
 * **Safe Native PowerShell Execution:** Zero dynamic `Invoke-Expression` execution across the entire codebase. Built on structured Win32 process execution with strict argument escaping and timeout guards.
+* **Genuine JSON-RPC Protocol Verification:** Probes MCP servers with live `initialize` and `tools/list` protocol exchanges (`2024-11-05`), validating structured JSON schemas and tool capabilities.
 * **Modern Agent Skills Architecture:** Provides 12 validated, self-contained Agent Skills with standard `SKILL.md` frontmatter, coexisting alongside legacy slash-command workflows.
 * **Complete Documentation System:** Ships 15 standardized Markdown documentation templates featuring strict zero-hallucination placeholders (`[TODO: ...]`, `[UNKNOWN]`), backed by multi-stack Architecture and Development Standards.
 * **42-Page Production Completeness Checklist:** Comprehensive verification covering 15 legal pages, 16 customer lifecycle journeys, and 11 UX state pages.
-* **Pinned Dependency Catalog:** Cryptographically pinned external dependencies (`PINNED_DEPENDENCIES.json`) for Playwright MCP, Context7 MCP, and Scrapling MCP, preventing uncontrolled `@latest` supply-chain drift.
+* **Pinned Dependency Catalog:** Cryptographically pinned external dependencies (`PINNED_DEPENDENCIES.json`) for Playwright MCP, Context7 MCP, and Scrapling MCP, preventing uncontrolled supply-chain drift.
 * **Transactional State Operations:** Employs atomic file replacement with transient backup fallbacks compatible across both Windows PowerShell 5.1 (.NET Framework 4.8) and PowerShell 7+ (.NET Core).
 * **Multi-Root Skill Synchronization:** Automatically maintains agent skills across all Antigravity roots (`~/.gemini/config/skills/`, `~/.gemini/antigravity/skills/`, and `~/.agents/skills/`).
 * **Cryptographic Project Manifest:** Every project deployment creates and validates a SHA-256 `.agents/manifest.json`, protecting user modifications and enabling clean rollback.
@@ -28,13 +29,17 @@ The **Antigravity Setup Toolkit V2.1 Master Engineering Edition** equips profess
 
 ```text
 antigravity-setup/
+├── START-HERE.md                  # Quickstart execution guide
 ├── 1-install-global.ps1          # Global environment provisioner (MCPs, global skills, pinned tools)
 ├── 2-apply-to-project.ps1         # Cryptographic project applier & lifecycle manager (63 files)
 ├── 3-uninstall.ps1                # Safe manifest-driven project & global uninstaller
-├── verify-setup.ps1               # 22-point live health check & boundary verification harness
-├── VERSION                        # Project release version (2.1.1)
+├── verify-setup.ps1               # 24-point live health check & JSON-RPC protocol verifier
+├── package-release.ps1            # 10-stage deterministic release packaging pipeline
+├── RELEASE-INVENTORY-POLICY.md    # Formal release inventory & exclusion governance policy
+├── VERSION                        # Project release version (2.1.3.2.6)
 ├── CHANGELOG.md                   # Semantic version changelog
 ├── README.md                      # Master engineering documentation
+├── SHA256SUMS.txt                 # Cryptographic manifest of all release files (UTF-8 no BOM)
 │
 ├── .github/
 │   └── workflows/

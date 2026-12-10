@@ -1,0 +1,43 @@
+{
+  "ReportVersion": "2.1.3.2.1",
+  "ExecutionDate": "2026-11-21T17:19:00Z",
+  "TestRunner": "tests/Run-Tests.ps1",
+  "TestEnvironment": {
+    "OperatingSystem": "Microsoft Windows NT 10.0.26200.0",
+    "PowerShellVersion": "5.1.26100.9711",
+    "CLRVersion": "4.0.30319.42000",
+    "PesterVersion": "3.4.0",
+    "PSScriptAnalyzerVersion": "1.25.0",
+    "GitVersion": "2.45.2.windows.1"
+  },
+  "Metrics": {
+    "TotalDiscovered": 87,
+    "TotalExecuted": 87,
+    "TotalPassed": 87,
+    "TotalFailed": 0,
+    "TotalSkipped": 0,
+    "PassRate": "100.0%",
+    "PesterPassed": 67,
+    "NativePassed": 20
+  },
+  "ReconciliationEquation": {
+    "Discovered": 87,
+    "Passed": 87,
+    "Failed": 0,
+    "Skipped": 0,
+    "EquationSatisfied": true
+  },
+  "Suites": [
+    { "Name": "Unit Tests", "File": "tests/Unit.Tests.ps1", "Passed": 25, "Failed": 0 },
+    { "Name": "Security & Hardening Tests", "File": "tests/Security.Tests.ps1", "Passed": 16, "Failed": 0 },
+    { "Name": "Compatibility Tests", "File": "tests/Unit.Tests.ps1", "Passed": 7, "Failed": 0 },
+    { "Name": "Integration Lifecycle Tests", "File": "tests/Integration.Tests.ps1", "Passed": 19, "Failed": 0 },
+    { "Name": "Native AST & Security Tests", "Passed": 8, "Failed": 0 },
+    { "Name": "Native Lifecycle & Tamper Tests", "Passed": 8, "Failed": 0 },
+    { "Name": "Native Reparse Point Tests", "Passed": 2, "Failed": 0 },
+    { "Name": "Native Space & Unicode Tests", "Passed": 2, "Failed": 0 }
+  ],
+  "ExitCode": 0,
+  "Status": "PASS"
+}
+

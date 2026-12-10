@@ -1,0 +1,36 @@
+{
+  "ReportVersion": "2.1.3.2.3",
+  "Timestamp": "2026-11-21T19:05:00Z",
+  "GitBranch": "fix/v2.1.3.2.3-ultimate-certification",
+  "BaselineCommit": "8deee40dbd3e5eec86d0757c249102f7e59beaf7",
+  "PhysicalFileCounts": {
+    "TotalPhysicalFiles": 1104,
+    "HistoricalBackups": 811,
+    "ActiveNonBackupFiles": 293,
+    "GitTrackedFiles": 220,
+    "UntrackedInstallerLogs": 68,
+    "ReleaseArtifactsTracked": 2
+  },
+  "ComponentCounts": {
+    "CoreRootScripts": 5,
+    "ProjectTemplateFiles": 63,
+    "TestSuitesAndRunners": 7,
+    "CIWorkflows": 1,
+    "RootDocumentationFiles": 9,
+    "AuditReports": 128,
+    "ReleaseLogsTracked": 5
+  },
+  "IntegrityBaseline": {
+    "ManifestPath": "SHA256SUMS.txt",
+    "ManifestEntries": 217,
+    "MatchingFiles": 215,
+    "MismatchedFiles": 2,
+    "MissingFiles": 0,
+    "UnexpectedFiles": 0,
+    "KnownMismatches": [
+      "tests/Integration.Tests.ps1",
+      "tests/Run-Tests.ps1"
+    ]
+  }
+}
+

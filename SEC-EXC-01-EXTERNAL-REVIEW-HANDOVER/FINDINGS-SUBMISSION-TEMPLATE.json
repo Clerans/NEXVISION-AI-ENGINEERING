@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "assessmentId": "SEC-EXC-01",
+  "findingReference": "SEC-FIND-04",
+  "packageSha256": "d60c09a05c4062696d82caba3e29da78cc52d599b39cf4e8f054e8980e6777f2",
+  "certifiedCommit": "6c9835a429b9a0f917ef972678b8950398b6cf57",
+  "reviewer": {
+    "name": "",
+    "organization": "",
+    "assessmentDate": ""
+  },
+  "findings": [
+    {
+      "findingId": "EXT-001",
+      "title": "",
+      "severity": "CRITICAL | HIGH | MEDIUM | LOW | INFORMATIONAL",
+      "affectedComponent": "",
+      "controlId": "CTRL-01..CTRL-09",
+      "description": "",
+      "reproductionSteps": [],
+      "evidence": "",
+      "recommendedRemediation": "",
+      "status": "OPEN | REMEDIATED | ACCEPTED",
+      "retestEvidence": ""
+    }
+  ]
+}

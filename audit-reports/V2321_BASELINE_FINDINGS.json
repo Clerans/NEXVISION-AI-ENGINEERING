@@ -1,0 +1,59 @@
+{
+  "ReportVersion": "2.1.3.2.1",
+  "Timestamp": "2026-11-21T17:28:00Z",
+  "TargetRelease": "antigravity-setup-v2.1.3.2.1-master.zip",
+  "Findings": [
+    {
+      "Id": "F-01",
+      "Severity": "HIGH",
+      "Category": "Integrity",
+      "Title": "25 Workspace Manifest Hash Mismatches",
+      "AffectedCount": 25,
+      "RootCause": "Post-packaging documentation edits, UTF-8 emoji double-encoding, and self-modifying log file.",
+      "Status": "RESOLVED"
+    },
+    {
+      "Id": "F-02",
+      "Severity": "HIGH",
+      "Category": "ReleasePipeline",
+      "Title": "Self-Modifying Verification Log Circular Dependency",
+      "AffectedFiles": ["logs/release-integrity-evidence.json"],
+      "RootCause": "Test-ReleaseIntegrity.ps1 mutated log file during execution.",
+      "Status": "RESOLVED"
+    },
+    {
+      "Id": "F-03",
+      "Severity": "MEDIUM",
+      "Category": "DocumentationParity",
+      "Title": "Report Entry Count Contradiction (159 vs 177)",
+      "RootCause": "Hardcoded counts in historical reports instead of dynamic manifest derivation.",
+      "Status": "RESOLVED"
+    },
+    {
+      "Id": "F-04",
+      "Severity": "MEDIUM",
+      "Category": "Environment",
+      "Title": "Local Host Lacks pwsh.exe",
+      "Mitigation": "Honest declaration of local runtime and multi-runtime dual-agent matrix in GitHub Actions.",
+      "Status": "RESOLVED"
+    },
+    {
+      "Id": "F-05",
+      "Severity": "LOW",
+      "Category": "MCPProtocol",
+      "Title": "MCP Server Pagination Verification",
+      "Status": "RESOLVED"
+    },
+    {
+      "Id": "F-06",
+      "Severity": "LOW",
+      "Category": "VersionControl",
+      "Title": "Toolkit Version Bump to 2.1.3.2.1",
+      "Status": "RESOLVED"
+    }
+  ],
+  "TotalFindings": 6,
+  "ResolvedFindings": 6,
+  "UnresolvedFindings": 0
+}
+

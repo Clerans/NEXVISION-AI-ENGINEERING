@@ -1,0 +1,24 @@
+{
+  "AuditReportVersion": "2.1.3.2",
+  "AuditDate": "2026-11-21T16:15:00Z",
+  "ReleaseArchive": "antigravity-setup-v2.1.3.2-master.zip",
+  "DetachedChecksumFile": "antigravity-setup-v2.1.3.2-master.zip.sha256",
+  "ManifestFile": "SHA256SUMS.txt",
+  "SandboxVerification": {
+    "ExtractionSuccessful": true,
+    "StrictInventoryVerified": true,
+    "MismatchedFiles": 0,
+    "MissingFiles": 0,
+    "UnexpectedFiles": 0,
+    "SandboxDiagnosticsPassed": true,
+    "SandboxVerifierChecks": "24 Passed, 0 Warnings, 0 Failures"
+  },
+  "AuditFindings": {
+    "TotalFindings": 7,
+    "ResolvedFindings": 7,
+    "UnresolvedFindings": 0,
+    "ResolutionRate": "100%"
+  },
+  "ReleaseDecision": "APPROVED_FOR_PRODUCTION_RELEASE"
+}
+

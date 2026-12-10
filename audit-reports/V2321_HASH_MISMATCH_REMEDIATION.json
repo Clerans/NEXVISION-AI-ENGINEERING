@@ -1,0 +1,260 @@
+{
+  "ReportVersion": "2.1.3.2.1",
+  "AuditDate": "2026-11-21T17:30:00Z",
+  "TotalMismatchesIdentified": 25,
+  "TotalMismatchesResolved": 25,
+  "ResolutionRate": "100%",
+  "Mismatches": [
+    {
+      "Path": "tests/Run-Tests.ps1",
+      "Type": "SourceCode",
+      "ExpectedHash": "b51e3e2850d4e14b6b8cd1034ef671fc5c60b8e4c53ec7b2d3f5d2f302bb716b",
+      "ActualHash": "b1ef1d50ad9f8a2199e3915c08a898df107d67d39c75d4b8939e9006e47ee91f",
+      "RootCause": "UTF-8 double-encoding artifact where rocket emoji was decoded as Windows-1252 ANSI bytes ('ðŸš€' vs '🚀', 3 byte delta).",
+      "Legitimate": true,
+      "SecurityImplications": "None; required for UTF-8 path handling tests.",
+      "Resolution": "Fixed encoding to standard UTF-8 without BOM."
+    },
+    {
+      "Path": "tests/Integration.Tests.ps1",
+      "Type": "SourceCode",
+      "ExpectedHash": "e30c192323e41c9997307a10adda92e3866074ab49914bb9b8bc5362f70b4f89",
+      "ActualHash": "d29ff024e325c017edc3db00299534f7d761b6ffb80340e75d583a67acb7b615",
+      "RootCause": "UTF-8 double-encoding artifact on line 89 where rocket emoji was corrupted into Windows-1252 bytes.",
+      "Legitimate": true,
+      "SecurityImplications": "None; improves Unicode path coverage.",
+      "Resolution": "Normalized line 89 to standard UTF-8 rocket emoji."
+    },
+    {
+      "Path": "logs/release-integrity-evidence.json",
+      "Type": "GeneratedEvidence",
+      "ExpectedHash": "e05e717a701b2e9360160ec14a042d2dce406b4a48a5fe866ba9c967b1cf14b2",
+      "ActualHash": "f3e9a3554d306b996172605f6259c7bb741bc789e5e783abdf2a6230f878950d",
+      "RootCause": "Self-modifying circular dependency: Test-ReleaseIntegrity.ps1 updated this file during verification.",
+      "Legitimate": true,
+      "SecurityImplications": "None; runtime log file.",
+      "Resolution": "Added -NoWriteEvidence flag to Test-ReleaseIntegrity.ps1 for read-only verification; excluded mutable logs from manifest."
+    },
+    {
+      "Path": "TEST-REPORT.md",
+      "Type": "Documentation",
+      "ExpectedHash": "1e0e9e1eeec2d26b54a6a1e29e21511311dc020cdd555f4f19c3a0898480f495",
+      "ActualHash": "a15c566919f9b2c2dfcf938ae45b413c76d3a9b723407d0ef475f7131f1d36ab",
+      "RootCause": "Document edited and trailing newline added during commit 6a8f57a after packaging run.",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to package manifest generation in V2.1.3.2.1."
+    },
+    {
+      "Path": "RELEASE-CHECKLIST.md",
+      "Type": "Documentation",
+      "ExpectedHash": "6c9f8e8b3d406aa3ebde01fcdb511410819988602fb6f836e8dc05d6aefafd46",
+      "ActualHash": "aaf1e761dc01e425aa4f9487eb5586b4fc8b965dc68780063a9df906e311da75",
+      "RootCause": "Document formatted after packaging run.",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Synchronized and frozen in release staging."
+    },
+    {
+      "Path": "RELEASE-NOTES.md",
+      "Type": "Documentation",
+      "ExpectedHash": "7e2402b7654abb972db1ea894887c0c1b8740cdefab06812cf4b5e12865c5edc",
+      "ActualHash": "615dd4449dffd88d256f74ca5074e96652fd7733d8f970564bc887382297ac8f",
+      "RootCause": "Document formatted after packaging run.",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Synchronized and frozen in release staging."
+    },
+    {
+      "Path": "audit-reports/V232_SCRIPTANALYZER_REPORT.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "1834cc51b3ae448a8dc41e136fcbd0a2f087b3e4b957393360dd0f961cb273e9",
+      "ActualHash": "2f4a80ba15d982f16f8af716b29daf90262c2ba230eb25a0cb399b290f267c16",
+      "RootCause": "Newline formatting difference after git commit 6a8f57a (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_DOCUMENTATION_AUDIT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "2f817c9211827b4e9eaa5dce6463b43bcc1bbcfe5e82b0b88cbae9f2c61cb384",
+      "ActualHash": "89de7f95738ee6d9f528c25a688904ec14a3b5237fd8fb530da22d4385a29abb",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_FINAL_AUDIT.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "39239bb3acb8e00ed48c3db97561ae44ad7addb893c5e442c664620de3a8d031",
+      "ActualHash": "bf42f68f2e04a9fcacbac15c96f9ab74e030b7f6cabb284ba37a700dda01e626",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_DEPENDENCY_SECURITY_REPORT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "472af9b3fa4a5fe5733775819096ed7a6bd1cc349530e71823f4cd5d07ceba70",
+      "ActualHash": "5262578d5ed6951eca236e8dfe404b1872fc0dc7c9032363c18a1397a220fe3b",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_POWERSHELL_COMPATIBILITY.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "5169d3e99e781af7b865412e8449c7cc0b0bfe9304e87ae37c75c877c76d2a97",
+      "ActualHash": "1c3594c8bd6bca4bcef5d9c06c476c553931246ebe94c07489a788bca28ce7ba",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_ACCEPTANCE_MATRIX.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "548341d49793f641544243475d1ca0bb8c5f49ed4c41ebb78ba3459d77277852",
+      "ActualHash": "4852aff2a496e52e18ce9c6d44ba5bd4cc32f5fe51c2177f22964a53f3ebb3a9",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_FINAL_AUDIT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "60ab7fcace956d2c98bddf46f5699ad11ea0be830bac3ab1e0e64366eca8b202",
+      "ActualHash": "a4dac889082c19e1a419869aaf4d6b04e4cbeece504c7def6e58ee0621bab5d8",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_RELEASE_INTEGRITY.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "6104de0029491b0cfbc7add043a548c1d6ced72cd872a9d636a400cf712a8f01",
+      "ActualHash": "b5c5fa3a21a9993774aede9b1e58b74b1b8a21762f02250deed2d83cd7ed9472",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_SCRIPTANALYZER_REPORT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "658d4f25e3e06abb28f6785dffd0f55d2964910159644033da99efda3b729e53",
+      "ActualHash": "8cc3c3ed31364a66faa9d795a3a615b3e09ef31e510d91717d4e9ddfecdd71f9",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_SECURITY_REPORT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "6908767ce90bff56face422c7a21ca3d682cdab940a32770028935ce5e7ec4db",
+      "ActualHash": "8517e5373325d7f4344e4e735415530ea4f1b49289dd9c2bbc547ea15ab46b9f",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_REMEDIATION_PLAN.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "6e391a58b0579bdb954b3820320e0403ccec6ed2ebe4d24936b5832046431f8c",
+      "ActualHash": "691da02952a6ece21b5bb9c69021538f9e35a3cd9638070be68df97fed0626c6",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_REMEDIATION_LOG.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "8942176880f2c65e05a0d278f749f7a032474dba3f958afc309a671d493f42e5",
+      "ActualHash": "b451ec4bed240bf3b1b57f884cb5be6e33a2e3d41071422c03b5209d4b471517",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_MCP_VERIFICATION.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "aa6127e5a6c2b248966229564decbebf6e266e67de4592109918225b1ad90c88",
+      "ActualHash": "1b8df4ebd28dc74414f035dcecdf55564721499af7d24ca6453d46975d465e67",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_MCP_VERIFICATION.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "aa79782db0611e636b74873b58522e7c1af71c954d2b1d891bcbdc40e770562b",
+      "ActualHash": "6bb554d2440fa9f389c5739c2bd94b9d12b1d575053bddcf05018a2dbb00fcf5",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_TEST_EVIDENCE.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "d96361e991e1447139bbeddd7d4130e5ba37be66a5dba995a019d7f9824ab0d7",
+      "ActualHash": "c6d4029de9684ac0b5625e53e57f6314a70f723b5879ba75fc91cec4d6503401",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_BASELINE_INVENTORY.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "dcf238e9d60c6f28ea2a2954cd508942a3026f797f2db729d5bc6140ccd9a757",
+      "ActualHash": "fff8bc7fc8f2b54844ddf14c1bb17f50e7e9acf62932a6a50250541ffcd5b09b",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_CI_CD_AUDIT.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "e988dd882f2278713f762b754829418f5cb00b44bd068ec23f038fe7c7fb4668",
+      "ActualHash": "6de74bd156f1e3bf8481bd338eba012756d78ac7bb8ad6de70e870339258c53b",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_RELEASE_INTEGRITY.md",
+      "Type": "AuditReport",
+      "ExpectedHash": "ec32d09c7f13110062914d94dc099a38e6e6fbaecba187b21ed9f5ab871b81f3",
+      "ActualHash": "cf034bb60c11910328da60a62b8192cd1d8fcad9b7c347901a50b6742a31c9ac",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    },
+    {
+      "Path": "audit-reports/V232_BASELINE_FINDINGS.json",
+      "Type": "AuditReport",
+      "ExpectedHash": "fc4a855fbcaf6a7127a9b09912ea9d141994d4c5daf02e00a826ccb6b90f1afd",
+      "ActualHash": "7f059b978c8affc32158a008ed857c4f6055148b2a8e76b5ec8aa7f8577f6758",
+      "RootCause": "Newline formatting difference (+1 byte).",
+      "Legitimate": true,
+      "SecurityImplications": "None.",
+      "Resolution": "Frozen prior to manifest generation."
+    }
+  ]
+}
+

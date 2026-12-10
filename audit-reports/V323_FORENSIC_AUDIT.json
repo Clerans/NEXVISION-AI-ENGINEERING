@@ -1,0 +1,30 @@
+{
+  "ReportVersion": "2.1.3.2.3",
+  "AuditDate": "2026-11-21T19:08:00Z",
+  "BaselineFindings": [
+    {
+      "Id": "BF-01",
+      "Title": "Workspace Manifest Mismatch on 2 Test Runners",
+      "Severity": "High",
+      "AffectedFiles": ["tests/Integration.Tests.ps1", "tests/Run-Tests.ps1"],
+      "RootCause": "Post-packaging commit 8deee40 stripped UTF-8 BOM from both files without updating root SHA256SUMS.txt.",
+      "Status": "INVESTIGATED_PENDING_REMEDIATION"
+    },
+    {
+      "Id": "BF-02",
+      "Title": "Acceptance Gate Claim Inconsistency in RELEASE-CHECKLIST.md",
+      "Severity": "Medium",
+      "RootCause": "RELEASE-CHECKLIST.md claimed 'All 31 Acceptance Gates Passed' whereas audit matrices recorded G08 as ACCEPTED WITH JUSTIFICATION and G22 as BLOCKED.",
+      "Status": "INVESTIGATED_PENDING_REMEDIATION"
+    },
+    {
+      "Id": "BF-03",
+      "Title": "Stale Version References in Project Documentation",
+      "Severity": "Low",
+      "RootCause": "README directory tree and secondary markdown documents contain older version numbers (2.1.3.2.1 / 2.1.3.2.2).",
+      "Status": "INVESTIGATED_PENDING_REMEDIATION"
+    }
+  ],
+  "AuditVerdict": "BASELINE FORENSICS COMPLETE - 3 REMEDIATION TARGETS ESTABLISHED"
+}
+

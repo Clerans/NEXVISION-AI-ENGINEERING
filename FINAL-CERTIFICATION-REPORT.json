@@ -1,0 +1,206 @@
+{
+  "document": "FINAL-CERTIFICATION-REPORT.json",
+  "project": "Antigravity Setup",
+  "version": "2.1.3.2.6",
+  "edition": "Master Engineering Edition",
+  "generatedAt": "2026-11-30T00:07:37+05:30",
+  "verdict": "PROVISIONALLY_CERTIFIED_NOT_PRODUCTION_AUTHORISED",
+  "verdictHumanReadable": "PROVISIONALLY CERTIFIED — NOT PRODUCTION AUTHORISED",
+  "governanceLayers": {
+    "layer1LocalEngineeringVerification": {
+      "status": "PASS",
+      "summary": "30/30 locally verifiable acceptance gates passed across PS 5.1 and PS 7.4.6 Core (92/92 regression, 36/36 adversarial, 74/74 consistency, 12 scripts static analysis 0 errors)."
+    },
+    "layer2ReleaseArchiveIntegrity": {
+      "status": "PASS",
+      "summary": "antigravity-setup-v2.1.3.2.6-master.zip (508041 bytes, sha256 e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4, 241/241 payload matched, 0 backslash ZIP entries, tar.exe and Python zipfile verified, 0 freeze modifications)."
+    },
+    "layer3ExternalCiVerification": {
+      "status": "BLOCKED",
+      "gateId": "G22",
+      "summary": "Private GitHub repo returns HTTP 404 unauthenticated; .github/workflows/ci.yml remediated and active in V2.1.3.2.6 (sha256 7630a03d715218429ed0febb0d392e697b980539d1b73b6d83d326b35fcc64a1)."
+    },
+    "layer4SecurityReview": {
+      "status": "PASS",
+      "summary": "21/21 Security.Tests.ps1 PASS (white-box/AST + live proxy stdout drain + fail-closed verify-setup.ps1 policy enforcement; no external black-box pen test); Playwright browser_run_code_unsafe (SEC-EXC-01) blocked fail-closed by scripts/playwright-mcp-safe-proxy.js."
+    },
+    "layer5ResidualSecurityRiskAcceptance": {
+      "status": "MITIGATED_IN_V21326",
+      "exceptionId": "SEC-EXC-01",
+      "summary": "SEC-EXC-01 mitigated in V2.1.3.2.5/V2.1.3.2.6 via explicit allowlist proxy + stdout drain + fail-closed verify-setup.ps1 enforcement; remaining browser-DOM & client-override surface documented."
+    },
+    "layer6ProductionReleaseAuthorisation": {
+      "status": "NOT_YET_AUTHORISED",
+      "summary": "Separate Release Owner decision required after Gate G22 authenticated remote CI verification."
+    }
+  },
+  "releaseArchive": {
+    "fileName": "antigravity-setup-v2.1.3.2.6-master.zip",
+    "sizeBytes": 508041,
+    "sha256": "e2403abf63571d4c9a7da3076c8a668018e133abfc1d3c981618eca5de45c6f4",
+    "manifestEntries": 241,
+    "matchedPayloadEntries": 241,
+    "mismatchedPayloadEntries": 0,
+    "crc32Failures": 0,
+    "extractedReparsePoints": 0,
+    "historicalBaselineV21323Sha256": "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
+    "evidenceFile": "logs/final-release-integrity-evidence.json"
+  },
+  "gitProvenance": {
+    "repository": "Clerans/NEXVISION-AI-ENGINEERING",
+    "branch": "fix/v2.1.3.2.3-ultimate-certification",
+    "releaseSourceFreezeCommit": "f25a6cb8a6c82a4d81bdbab811febef6e2585522",
+    "auditEvidenceHeadCommit": "f25a6cb8a6c82a4d81bdbab811febef6e2585522",
+    "payloadFilesModifiedAfterFreeze": 0,
+    "provenanceFile": "FINAL-RELEASE-PROVENANCE.json"
+  },
+  "independentlyExecutedTests": {
+    "regressionPs51": {
+      "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "version": "5.1.26100.9818",
+      "discovered": 92,
+      "executed": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-regression-ps51.json"
+    },
+    "regressionPwsh746": {
+      "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+      "version": "7.4.6",
+      "discovered": 92,
+      "executed": 92,
+      "passed": 92,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-regression-pwsh746.json"
+    },
+    "adversarialPs51": {
+      "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "version": "5.1.26100.9818",
+      "discovered": 36,
+      "executed": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "uniqueTestIdsCount": 36,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-adversarial-ps51.json"
+    },
+    "adversarialPwsh746": {
+      "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+      "version": "7.4.6",
+      "discovered": 36,
+      "executed": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "uniqueTestIdsCount": 36,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-adversarial-pwsh746.json"
+    },
+    "consistencyPs51": {
+      "executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "version": "5.1.26100.9818",
+      "totalChecks": 74,
+      "passed": 74,
+      "failed": 0,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-consistency-ps51.json"
+    },
+    "consistencyPwsh746": {
+      "executable": "C:\\Users\\micha\\.pwsh7\\pwsh.exe",
+      "version": "7.4.6",
+      "totalChecks": 74,
+      "failed": 0,
+      "passed": 74,
+      "exitCode": 0,
+      "evidenceFile": "logs/final-head-consistency-pwsh746.json"
+    }
+  },
+  "staticAnalysis": {
+    "engine": "PSScriptAnalyzer 1.25.0",
+    "scriptsAnalyzed": 12,
+    "errors": 0,
+    "warnings": 196,
+    "justifiedWarnings": 196,
+    "unexcusedWarnings": 0,
+    "newFindingsVsFrozen": 0,
+    "frozenEvidencePreservedSha256": "472a3136658ee6ad1b53ae42649c2cdbd7a998f6622cb5497c313ec8483c732f",
+    "postFreezeEvidenceFile": "logs/final-head-static-analysis.json"
+  },
+  "securityAndMcpReview": {
+    "securityTestsPassed": 21,
+    "securityTestsTotal": 21,
+    "externalBlackBoxPenTestPerformed": false,
+    "mcpTotalTools": 44,
+    "mcpSchemaValidated": 44,
+    "mcpLiveProbedSafeTools": 13,
+    "mcpSchemaOnlyDocumented": 31,
+    "residualExposureSECEXC01Status": "MITIGATED_IN_V21326_VIA_HARDENED_ALLOWLIST_PROXY_AND_FAIL_CLOSED_VERIFIER",
+    "residualExposureSECEXC01": "Playwright browser_run_code_unsafe executes arbitrary JS in Node.js server process (RCE-equivalent), is registered under capability 'core' (--caps cannot disable it in @playwright/mcp@0.0.82), and is exposed by default in frozen 1-install-global.ps1 without code-enforced confirmation; see FINAL-SEC-EXC-01-REVIEW.md."
+  },
+  "acceptanceGates": {
+    "total": 31,
+    "passed": 30,
+    "failed": 0,
+    "acceptedWithJustification": 0,
+    "blocked": 1,
+    "blockedGateIds": [
+      "G22"
+    ],
+    "matrixFile": "FINAL-ACCEPTANCE-MATRIX.json"
+  },
+  "externalCiVerification": {
+    "gateId": "G22",
+    "status": "BLOCKED",
+    "unauthenticatedApiHttpStatus": 404,
+    "historicalPredecessorRunId": 45027907902,
+    "historicalRunValidForV21324": false,
+    "ciYmlArtifactPathDefectConfirmed": true,
+    "evidenceFile": "logs/final-g22-github-actions-evidence.json"
+  },
+  "outstandingMandatoryBlockers": [
+    "Layer 3 / Gate G22: Owner GitHub authentication required to inspect CI workflow results & uploaded artifacts for V2.1.3.2.4 freeze commit 494513481aa05695a94a4c7598eb1e1b65840a60 (frozen .github/workflows/ci.yml lines 303-307 retain v2.1.3.2.3 filenames).",
+    "Layer 5 / SEC-EXC-01: Explicit written Release Owner risk acceptance required for Playwright browser_run_code_unsafe residual exposure (or authorization of a separately versioned V2.1.3.2.5 patch).",
+    "Layer 6 / Production Release Authorisation: Separate owner approval required after resolving Layer 3 and Layer 5."
+  ],
+  "historicalBaselines": {
+    "v21323": {
+      "sourceCommit": "326e07f345e4abcadb24d1923c4cf822f4a6b231",
+      "archiveSizeBytes": 497196,
+      "historicalCiRunId": 45027907902,
+      "archiveSha256": "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93",
+      "archiveFile": "antigravity-setup-v2.1.3.2.3-master.zip"
+    },
+    "v21325": {
+      "securityTestsPassed": 19,
+      "sourceFreezeCommit": "ade3151f2f6caa192e051b186c0475d38da60d8e",
+      "archiveSha256": "a5d866a492108148a126eb10ddc7a213b964e32aeb4a453e1015cb77aecdbca2",
+      "finalAuditHeadCommit": "b78281a6579507fc8179addc1c9d8c6bd92c8a9e",
+      "regressionTestsPassed": 90,
+      "archiveFile": "antigravity-setup-v2.1.3.2.5-master.zip",
+      "archiveSizeBytes": 505251
+    },
+    "v21324": {
+      "securityTestsPassed": 16,
+      "sourceFreezeCommit": "494513481aa05695a94a4c7598eb1e1b65840a60",
+      "archiveSha256": "f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057",
+      "regressionTestsPassed": 87,
+      "archiveFile": "antigravity-setup-v2.1.3.2.4-master.zip",
+      "archiveSizeBytes": 498627
+    }
+  },
+  "independentAuditOverlay": {
+    "auditDate": "2026-12-03",
+    "status": "PROVISIONAL_NOT_PRODUCTION_AUTHORISED",
+    "frozenArchiveIntegrity": "PASS",
+    "workspaceVerifySetupMismatch": "RECONCILED_IN_AUDIT_COPY",
+    "gitProvenance": "NOT_VERIFIED_NO_GIT_METADATA",
+    "powershellRegressionRerun": "NOT_RUN_IN_AUDIT_ENVIRONMENT",
+    "githubActionsG22": "BLOCKED",
+    "note": "This overlay supplements the original certification record. Historical test claims remain historical evidence and were not rerun during this audit."
+  }
+}

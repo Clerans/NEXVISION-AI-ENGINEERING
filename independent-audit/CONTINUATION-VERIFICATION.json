@@ -1,0 +1,75 @@
+{
+  "report": "CONTINUATION-VERIFICATION",
+  "release": "2.1.3.2.6",
+  "verificationDate": "2026-12-08",
+  "mode": "read-only continuation checks",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "windowsPowerShell51": "unavailable",
+    "powerShell746": "unavailable"
+  },
+  "checks": [
+    {
+      "name": "node syntax check",
+      "status": "PASS",
+      "detail": "node --check completed with exit code 0"
+    },
+    {
+      "name": "proxy allowlist",
+      "status": "PASS",
+      "detail": "24 entries, all unique; browser_run_code_unsafe absent"
+    },
+    {
+      "name": "tools/list filtering",
+      "status": "PASS",
+      "detail": "mock upstream unsafe and unknown tools removed"
+    },
+    {
+      "name": "unsafe tools/call",
+      "status": "PASS",
+      "detail": "denied locally with JSON-RPC -32601"
+    },
+    {
+      "name": "allowed tools/call",
+      "status": "PASS",
+      "detail": "browser_tabs forwarded to mock upstream"
+    },
+    {
+      "name": "invalid argument",
+      "status": "PASS",
+      "detail": "exit code 2"
+    },
+    {
+      "name": "missing tool name",
+      "status": "PASS",
+      "detail": "fail-closed JSON-RPC -32602"
+    },
+    {
+      "name": "malformed upstream tools/list",
+      "status": "PASS",
+      "detail": "fail-closed JSON-RPC -32603"
+    }
+  ],
+  "notVerified": [
+    "Windows PowerShell 5.1 tests",
+    "PowerShell 7.4.6 tests",
+    "PSScriptAnalyzer",
+    "Live Windows Antigravity MCP configuration",
+    "Git history and clean working tree",
+    "Authenticated GitHub Actions G22",
+    "Independent penetration test"
+  ],
+  "sourceChanges": false,
+  "frozenReleaseModified": false,
+  "newReleaseCreated": false,
+  "productionAuthorized": false,
+  "ownerApprovalOutstanding": true,
+  "ownerApproval": {
+    "status": "APPROVED",
+    "scope": "Frozen archive verify-setup.ps1 authoritative for V2.1.3.2.6; divergent workspace copy retained as audit evidence.",
+    "productionAuthorized": false,
+    "newReleaseCreated": false
+  }
+}

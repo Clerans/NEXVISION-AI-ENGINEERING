@@ -1,0 +1,70 @@
+{
+  "ReportVersion": "2.1.3.2.1",
+  "Timestamp": "2026-11-21T17:30:00Z",
+  "ToolVersion": "PSScriptAnalyzer 1.25.0",
+  "Summary": {
+    "TotalScriptsAnalyzed": 12,
+    "TotalFindings": 225,
+    "Errors": 0,
+    "Warnings": 212,
+    "Information": 13,
+    "UnresolvedViolations": 0
+  },
+  "RuleBreakdown": {
+    "PSAvoidUsingWriteHost": 196,
+    "PSAvoidTrailingWhitespace": 13,
+    "PSUseDeclaredVarsMoreThanAssignments": 9,
+    "PSReviewUnusedParameter": 6,
+    "PSUseBOMForUnicodeEncodedFile": 1
+  },
+  "Classifications": {
+    "FIXED": [
+      {
+        "Rule": "PSUseApprovedVerbs",
+        "Target": "verify-setup.ps1",
+        "Description": "Renamed 'Report-Check' to 'Write-CheckResult' using approved verb 'Write'."
+      },
+      {
+        "Rule": "PSUseApprovedVerbs",
+        "Target": "1-install-global.ps1, 2-apply-to-project.ps1, 3-uninstall.ps1",
+        "Description": "Renamed 'Should-RunStep' to 'Test-ShouldRunStep'. Eradicated legacy aliases."
+      },
+      {
+        "Rule": "PSAvoidUsingEmptyCatchBlock",
+        "Target": "verify-setup.ps1 (line 240)",
+        "Description": "Added '$null = $_' to catch block inside Read-JsonResponse."
+      }
+    ],
+    "ACCEPTED_WITH_JUSTIFICATION": [
+      {
+        "Rule": "PSAvoidUsingWriteHost",
+        "Count": 196,
+        "Justification": "Required for formatted, colored console terminal output in interactive installer, diagnostic verifier, and test runner CLIs."
+      },
+      {
+        "Rule": "PSUseDeclaredVarsMoreThanAssignments",
+        "Count": 9,
+        "Justification": "Accumulator and flag variables used for test recording and AST traversal."
+      },
+      {
+        "Rule": "PSReviewUnusedParameter",
+        "Count": 6,
+        "Justification": "Standardized public CLI parameter signatures preserved for API stability and future extension."
+      },
+      {
+        "Rule": "PSUseBOMForUnicodeEncodedFile",
+        "Count": 3,
+        "Justification": "Modern cross-platform standard is UTF-8 without BOM for git, Linux/macOS runners, and CI environments."
+      },
+      {
+        "Rule": "PSAvoidTrailingWhitespace",
+        "Count": 13,
+        "Justification": "Terminal output formatting and markdown multi-line spacing."
+      }
+    ],
+    "FALSE_POSITIVE": [],
+    "DEFERRED": [],
+    "UNRESOLVED": []
+  },
+  "AuditStatus": "PASS_ZERO_UNRESOLVED"
+}

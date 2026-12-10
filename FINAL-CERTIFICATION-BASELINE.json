@@ -1,0 +1,645 @@
+{
+    "document":  "FINAL-CERTIFICATION-BASELINE.json",
+    "project":  "Antigravity Setup",
+    "version":  "2.1.3.2.4",
+    "edition":  "Master Engineering Edition",
+    "capturedAt":  "2026-11-29T15:44:37+05:30",
+    "repositoryRoot":  "c:\\Users\\micha\\Music\\setup\\antigravity-setup 2",
+    "git":  {
+                "repository":  "Clerans/NEXVISION-AI-ENGINEERING",
+                "branch":  "fix/v2.1.3.2.3-ultimate-certification",
+                "initialHeadCommit":  "91257eee75ce3da5286ed0912657916504ba9fdf",
+                "releaseFreezeCommit":  "494513481aa05695a94a4c7598eb1e1b65840a60",
+                "workingTreeStatus":  "Clean",
+                "gitStatusShort":  [
+
+                                   ],
+                "commitsSinceFreezeCount":  4,
+                "commitsSinceFreeze":  [
+                                           {
+                                               "sha":  "91257eee75ce3da5286ed0912657916504ba9fdf",
+                                               "date":  "2026-11-25 01:41:00 +0530",
+                                               "subject":  "fix(v2.1.3.2.4): reconcile secondary audit deliverables, expand consistency validator to 74 checks, expand adversarial suite to 36 tests"
+                                           },
+                                           {
+                                               "sha":  "808d7ec2ab97433c04fcb2007cbf607a4f07f2df",
+                                               "date":  "2026-11-24 22:54:58 +0530",
+                                               "subject":  "fix(v2.1.3.2.4): reconcile release inventory policy, pwsh 7.4.6 evidence, git provenance and CI gate G22 status"
+                                           },
+                                           {
+                                               "sha":  "676e2e4629cec25350175e5a4326b6f3a88e035c",
+                                               "date":  "2026-11-23 08:00:47 +0530",
+                                               "subject":  "NEXVISION-AI-ENGINEERING"
+                                           },
+                                           {
+                                               "sha":  "b8c364e07900528e58cef11119c895e53c2e3d4c",
+                                               "date":  "2026-11-23 00:59:52 +0530",
+                                               "subject":  "NEXVISION-AI-ENGINEERING"
+                                           }
+                                       ],
+                "filesModifiedAfterFreezeCount":  31,
+                "filesModifiedAfterFreeze":  [
+                                                 ".playwright-mcp/page-2026-11-22T19-50-37-702Z.png",
+                                                 ".playwright-mcp/page-2026-11-22T19-50-51-374Z.yml",
+                                                 "FINAL-ACCEPTANCE-MATRIX.json",
+                                                 "FINAL-ACCEPTANCE-MATRIX.md",
+                                                 "FINAL-ADVERSARIAL-TEST-MATRIX.json",
+                                                 "FINAL-ADVERSARIAL-TEST-REPORT.md",
+                                                 "FINAL-CERTIFICATION-SIGNOFF.md",
+                                                 "FINAL-CERTIFICATION-SUMMARY.md",
+                                                 "FINAL-CHANGELOG.md",
+                                                 "FINAL-CI-VERIFICATION.json",
+                                                 "FINAL-DEFECT-REGISTER.json",
+                                                 "FINAL-DEPENDENCY-AUDIT.md",
+                                                 "FINAL-DEPENDENCY-INVENTORY.json",
+                                                 "FINAL-ENGINEERING-AUDIT.md",
+                                                 "FINAL-FILE-INVENTORY.json",
+                                                 "FINAL-FILE-INVENTORY.md",
+                                                 "FINAL-GIT-PROVENANCE.md",
+                                                 "FINAL-LIFECYCLE-VERIFICATION.md",
+                                                 "FINAL-MCP-AUDIT.md",
+                                                 "FINAL-MCP-ENGINEERING-REPORT.md",
+                                                 "FINAL-MCP-TOOL-COVERAGE.json",
+                                                 "FINAL-MCP-VERIFICATION-MATRIX.json",
+                                                 "FINAL-PACKAGING-VERIFICATION.json",
+                                                 "FINAL-POWERSHELL-STATIC-ANALYSIS.json",
+                                                 "FINAL-RELEASE-INVENTORY.json",
+                                                 "FINAL-RELEASE-PROVENANCE.json",
+                                                 "FINAL-TEST-REPORT.json",
+                                                 "FINAL-TEST-REPORT.md",
+                                                 "tests/ConsistencyValidator.Tests.ps1",
+                                                 "tests/Run-AdversarialTests.ps1",
+                                                 "tests/Test-DocumentConsistency.ps1"
+                                             ],
+                "payloadFilesModifiedAfterFreezeCount":  0,
+                "payloadFilesModifiedAfterFreeze":  [
+
+                                                    ]
+            },
+    "releaseArchive":  {
+                           "fileName":  "antigravity-setup-v2.1.3.2.4-master.zip",
+                           "sizeBytes":  498627,
+                           "sha256":  "f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057",
+                           "expectedSha256":  "f402ba3474cf4fec81ec432c4b46e1ed0f79d951c763b1f0a5b8ab391d35a057",
+                           "hashVerified":  true
+                       },
+    "historicalBaselines":  {
+                                "v21323Archive":  {
+                                                      "fileName":  "antigravity-setup-v2.1.3.2.3-master.zip",
+                                                      "sizeBytes":  497196,
+                                                      "sha256":  "e0b64a7b924f87d7c333bc7960ee3c4a47ed2ea08943fac53f6567188eb96a93"
+                                                  }
+                            },
+    "manifest":  {
+                     "fileName":  "SHA256SUMS.txt",
+                     "entryCount":  240,
+                     "matchedPayloadCount":  240,
+                     "mismatchingPayloadCount":  0,
+                     "missingPayloadCount":  0,
+                     "mismatchedFiles":  [
+
+                                         ],
+                     "missingFiles":  [
+
+                                      ],
+                     "payloadFiles":  [
+                                          "project-template/docs/reference/guide-6-project-documents.txt",
+                                          "audit-reports/V211_REMEDIATION_PLAN.md",
+                                          "tests/Test-ReleaseIntegrity.ps1",
+                                          "project-template/.agents/skills/security-audit/SKILL.md",
+                                          "audit-reports/V323_SECURITY_AUDIT.md",
+                                          "audit-reports/V2321_BASELINE_INVENTORY.md",
+                                          "RELEASE-CHECKLIST.md",
+                                          "audit-reports/FINAL_BASELINE_FINDINGS.json",
+                                          "project-template/docs/reference/guide-vibe-coding.txt",
+                                          "project-template/docs/templates/TEST_PLAN.md",
+                                          "audit-reports/08_INSTALL_UNINSTALL_REPORT.md",
+                                          "audit-reports/V211_MCP_VERIFICATION_REPORT.md",
+                                          "audit-reports/V212_RELEASE_READINESS_REPORT.md",
+                                          "project-template/.agents/rules/seo-website-rules.md",
+                                          "audit-reports/V213_RELEASE_READINESS_REPORT.md",
+                                          "audit-reports/V213_COMPATIBILITY_REPORT.md",
+                                          "audit-reports/V2321_FINAL_AUDIT.md",
+                                          "audit-reports/V211_COMPATIBILITY_REPORT.md",
+                                          "audit-reports/10_REMAINING_ISSUES.md",
+                                          "audit-reports/03_STATIC_ANALYSIS.md",
+                                          "RELEASE-NOTES.md",
+                                          "project-template/seo-rules/RENDERING.md",
+                                          "audit-reports/V2321_SCRIPTANALYZER_REPORT.json",
+                                          "tests/Security.Tests.ps1",
+                                          "audit-reports/06_SECURITY_AUDIT.md",
+                                          "project-template/docs/templates/SECURITY.md",
+                                          "project-template/docs/standards/ARCHITECTURE_STANDARDS.md",
+                                          "audit-reports/V2321_ACCEPTANCE_MATRIX.json",
+                                          "project-template/.agents/skills/project-init/SKILL.md",
+                                          "audit-reports/V323_ACCEPTANCE_MATRIX.json",
+                                          "audit-reports/V213_FILESYSTEM_SECURITY_REPORT.md",
+                                          "audit-reports/04_LIVE_TEST_RESULTS.md",
+                                          "audit-reports/V212_COMPATIBILITY_REPORT.md",
+                                          "audit-reports/V211_BASELINE_FINDINGS.md",
+                                          "audit-reports/V211_FINAL_INDEPENDENT_AUDIT.md",
+                                          "audit-reports/V232_MCP_VERIFICATION.json",
+                                          "audit-reports/V232_POWERSHELL_COMPATIBILITY.md",
+                                          "audit-reports/V211_DEPENDENCY_CONSISTENCY_REPORT.md",
+                                          "audit-reports/V212_RELEASE_INTEGRITY_REPORT.md",
+                                          "audit-reports/FINAL_ACCEPTANCE_MATRIX.md",
+                                          "project-template/docs/reference/guide-playwright-mcp.txt",
+                                          "audit-reports/V211_SKILLS_VALIDATION.md",
+                                          "audit-reports/V2321_ACCEPTANCE_MATRIX.md",
+                                          "tests/Integration.Tests.ps1",
+                                          "project-template/docs/reference/playbook-post-launch-seo.txt",
+                                          "audit-reports/02_REMEDIATION_CHANGELOG.md",
+                                          "audit-reports/V2311_FINAL_ACCEPTANCE_MATRIX.json",
+                                          "project-template/docs/templates/PRD.md",
+                                          "2-apply-to-project.ps1",
+                                          "project-template/docs/reference/guide-cloudflare-security-audit.txt",
+                                          "audit-reports/V232_SCRIPTANALYZER_REPORT.json",
+                                          "project-template/seo-rules/START-HERE.md",
+                                          "audit-reports/FINAL_MCP_VERIFICATION.md",
+                                          "audit-reports/FINAL_AUDIT.json",
+                                          "audit-reports/V2311_MCP_VERIFICATION_REPORT.md",
+                                          "audit-reports/V212_CHANGELOG.md",
+                                          "audit-reports/V2311_CI_CD_AUDIT.md",
+                                          "audit-reports/07_WINDOWS_COMPATIBILITY.md",
+                                          "audit-reports/mcp/CONTEXT7_VERIFICATION.md",
+                                          "audit-reports/V211_SECURITY_AUDIT.md",
+                                          "audit-reports/V21_SOURCE_INVENTORY.md",
+                                          "project-template/docs/reference/guide-mcp.txt",
+                                          "audit-reports/FINAL_ACCEPTANCE_MATRIX.json",
+                                          "audit-reports/V323_MCP_VERIFICATION.md",
+                                          "START-HERE.md",
+                                          "audit-reports/V323_SCRIPTANALYZER.json",
+                                          "audit-reports/V323_FINAL_AUDIT.json",
+                                          "project-template/docs/standards/PRODUCTION_CHECKLIST.md",
+                                          "project-template/docs/templates/TRD.md",
+                                          "audit-reports/V2311_TEST_EXECUTION_REPORT.json",
+                                          "audit-reports/V212_TEST_EXECUTION_REPORT.md",
+                                          "project-template/docs/templates/MEMORY.md",
+                                          "logs/mcp-verification-evidence.json",
+                                          "logs/psscriptanalyzer-results.json",
+                                          "CHANGELOG.md",
+                                          "audit-reports/V232_ACCEPTANCE_MATRIX.md",
+                                          "audit-reports/V212_INITIAL_BASELINE.md",
+                                          "project-template/seo-rules/SEO-TECHNICAL.md",
+                                          "project-template/.agents/skills/powershell-setup-verify/SKILL.md",
+                                          "audit-reports/V213_MCP_VERIFICATION_REPORT.md",
+                                          "project-template/.agents/rules/project-workflow.md",
+                                          "audit-reports/V2311_DOCUMENTATION_AUDIT.md",
+                                          "audit-reports/V323_ACCEPTANCE_MATRIX.md",
+                                          "audit-reports/V213_FINAL_INDEPENDENT_AUDIT.md",
+                                          "audit-reports/V2311_BASELINE_FINDINGS.json",
+                                          "audit-reports/V232_DEPENDENCY_SECURITY_REPORT.md",
+                                          "audit-reports/mcp/PLAYWRIGHT_VERIFICATION.md",
+                                          "project-template/.agents/workflows/test-with-playwright.md",
+                                          "audit-reports/V2321_TEST_EVIDENCE.json",
+                                          "audit-reports/V2311_PSSCRIPTANALYZER_REPORT.md",
+                                          "audit-reports/V2321_SECURITY_REPORT.json",
+                                          "audit-reports/V212_SECURITY_AUDIT.md",
+                                          "audit-reports/FINAL_SECURITY_REPORT.md",
+                                          "audit-reports/V21_FINAL_INDEPENDENT_AUDIT.md",
+                                          "audit-reports/V2311_FILESYSTEM_SECURITY_REPORT.md",
+                                          "audit-reports/V2311_FINAL_INDEPENDENT_AUDIT.md",
+                                          ".github/workflows/ci.yml",
+                                          "audit-reports/FINAL_MCP_VERIFICATION.json",
+                                          "audit-reports/09_PRODUCTION_READINESS.md",
+                                          "project-template/.agents/workflows/pre-launch-audit.md",
+                                          "audit-reports/V2311_TEST_EXECUTION_REPORT.md",
+                                          "tests/Compatibility.Tests.ps1",
+                                          "audit-reports/V232_REMEDIATION_PLAN.md",
+                                          "audit-reports/V323_RELEASE_EVIDENCE.json",
+                                          "audit-reports/V2321_BASELINE_INVENTORY.json",
+                                          "project-template/.agents/workflows/start-project-docs.md",
+                                          "audit-reports/FINAL_SCRIPTANALYZER_REPORT.json",
+                                          "audit-reports/V232_MCP_VERIFICATION.md",
+                                          "audit-reports/V2321_RELEASE_INTEGRITY.json",
+                                          "audit-reports/V323_MCP_VERIFICATION.json",
+                                          "audit-reports/V323_FORENSIC_AUDIT.json",
+                                          "audit-reports/V232_CI_CD_AUDIT.md",
+                                          "project-template/seo-rules/SCHEMA.md",
+                                          "audit-reports/V323_REMEDIATION_LOG.md",
+                                          "TEST-REPORT.md",
+                                          "audit-reports/V2321_SCRIPTANALYZER_REPORT.md",
+                                          "audit-reports/V2321_BASELINE_FINDINGS.md",
+                                          "audit-reports/05_MCP_INTEGRATION_REPORT.md",
+                                          "audit-reports/V2321_REMEDIATION_LOG.md",
+                                          "audit-reports/V213_SECURITY_AUDIT.md",
+                                          "logs/test-run-evidence.json",
+                                          "audit-reports/V323_WORKSPACE_RECONCILIATION.json",
+                                          "project-template/docs/templates/APP_FLOW.md",
+                                          "project-template/docs/templates/ARCHITECTURE.md",
+                                          "audit-reports/V232_BASELINE_FINDINGS.json",
+                                          "audit-reports/V323_AGENT_ASSET_AUDIT.json",
+                                          "audit-reports/FINAL_SCRIPTANALYZER_REPORT.md",
+                                          "audit-reports/V232_SECURITY_REPORT.md",
+                                          "3-uninstall.ps1",
+                                          "audit-reports/V323_FORENSIC_AUDIT.md",
+                                          "1-install-global.ps1",
+                                          "audit-reports/V232_DOCUMENTATION_AUDIT.md",
+                                          "project-template/docs/templates/API_SPECIFICATION.md",
+                                          "project-template/docs/templates/IMPLEMENTATION_PLAN.md",
+                                          "audit-reports/V21_SECURITY_MASTER_AUDIT.md",
+                                          "audit-reports/V2321_RELEASE_INTEGRITY.md",
+                                          "audit-reports/V232_SCRIPTANALYZER_REPORT.md",
+                                          "audit-reports/V213_CHANGELOG.md",
+                                          "project-template/docs/templates/DECISIONS.md",
+                                          "project-template/docs/reference/guide-superseo-plugin.txt",
+                                          "audit-reports/V323_HASH_REMEDIATION.json",
+                                          "audit-reports/V2321_SECURITY_REPORT.md",
+                                          "audit-reports/V211_RELEASE_READINESS_REPORT.md",
+                                          "project-template/docs/reference/checklist-missing-pages.txt",
+                                          "README.md",
+                                          "audit-reports/FINAL_BASELINE_INVENTORY.json",
+                                          "audit-reports/V213_INITIAL_BASELINE.md",
+                                          "project-template/docs/standards/PINNED_DEPENDENCIES.json",
+                                          "audit-reports/V2321_MCP_VERIFICATION.json",
+                                          "audit-reports/V323_SECURITY_AUDIT.json",
+                                          "audit-reports/V21_REFERENCE_IMPLEMENTATION_MATRIX.md",
+                                          "audit-reports/V213_DOCUMENTATION_AUDIT.md",
+                                          "audit-reports/11_FINAL_SUMMARY.md",
+                                          "audit-reports/V212_FINAL_INDEPENDENT_AUDIT.md",
+                                          "audit-reports/INITIAL_AUDIT.md",
+                                          "audit-reports/V211_RELEASE_INTEGRITY_REPORT.md",
+                                          "audit-reports/V212_FILESYSTEM_SECURITY_REPORT.md",
+                                          "audit-reports/V2321_BASELINE_FINDINGS.json",
+                                          "audit-reports/V232_FINAL_AUDIT.md",
+                                          "audit-reports/BASELINE-ENGINEERING-AUDIT.md",
+                                          "project-template/docs/templates/DEPLOYMENT.md",
+                                          "project-template/.agents/skills/playwright-testing/SKILL.md",
+                                          "audit-reports/FINAL_HASH_MISMATCH_REMEDIATION.md",
+                                          "audit-reports/FINAL_BASELINE_INVENTORY.md",
+                                          "project-template/seo-rules/ACCESSIBILITY.md",
+                                          "project-template/.agents/skills/architecture-review/SKILL.md",
+                                          "project-template/docs/reference/list-github-tools.txt",
+                                          "audit-reports/V211_BASELINE_INVENTORY.md",
+                                          "audit-reports/FINAL_HASH_MISMATCH_REMEDIATION.json",
+                                          "audit-reports/V323_BASELINE_INVENTORY.json",
+                                          "audit-reports/V232_REMEDIATION_LOG.md",
+                                          "audit-reports/V232_RELEASE_INTEGRITY.json",
+                                          "audit-reports/V211_WORKFLOWS_VALIDATION.md",
+                                          "project-template/seo-rules/PERFORMANCE.md",
+                                          "project-template/docs/templates/CHANGELOG.md",
+                                          "project-template/.agents/rules/mcp-and-tool-safety.md",
+                                          "audit-reports/FINAL_BASELINE_FINDINGS.md",
+                                          "audit-reports/V232_FINAL_AUDIT.json",
+                                          "project-template/.agents/skills/ui-review/SKILL.md",
+                                          "audit-reports/V211_REMEDIATION_CHANGELOG.md",
+                                          "audit-reports/V323_WORKSPACE_RECONCILIATION.md",
+                                          "audit-reports/V232_TEST_EVIDENCE.json",
+                                          "project-template/.agents/workflows/security-audit.md",
+                                          "audit-reports/V213_RELEASE_INTEGRITY_REPORT.md",
+                                          "VERSION",
+                                          "tests/Run-Tests.ps1",
+                                          "audit-reports/V232_RELEASE_INTEGRITY.md",
+                                          "audit-reports/FINAL_AUDIT.md",
+                                          "audit-reports/V211_RULES_VALIDATION.md",
+                                          "audit-reports/V2311_BASELINE_INVENTORY.md",
+                                          "audit-reports/V2311_POWERSHELL_COMPATIBILITY.md",
+                                          "project-template/.agents/workflows/post-launch-seo.md",
+                                          "audit-reports/V211_REFERENCE_TRACEABILITY_REPORT.md",
+                                          "project-template/docs/reference/SLASH_PROMPT_INDEX.md",
+                                          "audit-reports/V323_HASH_REMEDIATION.md",
+                                          "audit-reports/V2311_FINAL_INDEPENDENT_AUDIT.json",
+                                          "project-template/.agents/skills/seo-audit/SKILL.md",
+                                          "project-template/docs/reference/guide-agent-skills.txt",
+                                          "audit-reports/V323_SCRIPTANALYZER.md",
+                                          ".gitignore",
+                                          "project-template/docs/reference/guide-context7.txt",
+                                          "project-template/.agents/skills/performance-audit/SKILL.md",
+                                          "project-template/docs/templates/UI_UX_DESIGN.md",
+                                          "audit-reports/FINAL_SECURITY_REPORT.json",
+                                          "audit-reports/V2321_REMEDIATION_PLAN.md",
+                                          "project-template/.agents/skills/mcp-diagnostics/SKILL.md",
+                                          "audit-reports/V2321_FINAL_AUDIT.json",
+                                          "audit-reports/V2311_DEPENDENCY_SECURITY_REPORT.md",
+                                          "RELEASE-INVENTORY-POLICY.md",
+                                          "audit-reports/V213_TEST_EXECUTION_REPORT.md",
+                                          "tests/Run-ScriptAnalyzer.ps1",
+                                          "tests/Unit.Tests.ps1",
+                                          "audit-reports/V323_BASELINE_INVENTORY.md",
+                                          "project-template/.agents/skills/accessibility-audit/SKILL.md",
+                                          "audit-reports/V2321_HASH_MISMATCH_REMEDIATION.md",
+                                          "project-template/docs/reference/guide-scrapling.txt",
+                                          "project-template/docs/reference/ui-ux-100-slash-prompts.txt",
+                                          "audit-reports/V323_FINAL_AUDIT.md",
+                                          "audit-reports/V2321_HASH_MISMATCH_REMEDIATION.json",
+                                          "project-template/.agents/skills/release-readiness/SKILL.md",
+                                          "project-template/.agents/workflows/ui-review.md",
+                                          "logs/release-integrity-evidence.json",
+                                          "logs/V2321_RELEASE_INTEGRITY_EVIDENCE.json",
+                                          "project-template/.agents/workflows/architecture-diagram.md",
+                                          "package-release.ps1",
+                                          "audit-reports/V211_TEST_EXECUTION_REPORT.md",
+                                          "audit-reports/V323_AGENT_ASSET_AUDIT.md",
+                                          "project-template/.agents/skills/project-docs/SKILL.md",
+                                          "audit-reports/mcp/SCRAPLING_VERIFICATION.md",
+                                          "audit-reports/V2321_MCP_VERIFICATION.md",
+                                          "project-template/docs/templates/TASKS.md",
+                                          "audit-reports/V212_MCP_VERIFICATION_REPORT.md",
+                                          "project-template/docs/standards/DEVELOPMENT_STANDARDS.md",
+                                          "verify-setup.ps1",
+                                          "project-template/docs/reference/guide-archify.txt",
+                                          "project-template/docs/templates/BACKEND_SCHEMA.md",
+                                          "project-template/docs/reference/checklist-ai-website-launch.txt",
+                                          "audit-reports/FINAL_REMEDIATION_LOG.md",
+                                          "audit-reports/01_INITIAL_AUDIT.md",
+                                          "audit-reports/V232_BASELINE_INVENTORY.md"
+                                      ]
+                 },
+    "existingTestEvidence":  {
+                                 "regressionPs51":  {
+                                                        "file":  "logs/test-run-evidence.json",
+                                                        "timestamp":  "2026-11-23T00:30:03.9625507+05:30",
+                                                        "powerShellVer":  "5.1.26100.9818",
+                                                        "passed":  87,
+                                                        "failed":  0,
+                                                        "skipped":  0,
+                                                        "exitCode":  0
+                                                    },
+                                 "regressionPwsh7":  {
+                                                         "file":  "logs/pwsh7-test-evidence.json",
+                                                         "timestamp":  "2026-11-24T22:41:44.2833440+05:30",
+                                                         "powerShellVer":  "7.4.6",
+                                                         "passed":  87,
+                                                         "failed":  0,
+                                                         "skipped":  0,
+                                                         "exitCode":  0
+                                                     },
+                                 "adversarialPs51":  {
+                                                         "file":  "logs/ps51-adversarial-test-evidence.json",
+                                                         "timestamp":  "2026-11-24T20:08:29.7765262Z",
+                                                         "runtime":  "5.1.26100.9818",
+                                                         "passed":  36,
+                                                         "failed":  0,
+                                                         "exitCode":  0
+                                                     },
+                                 "adversarialPwsh7":  {
+                                                          "file":  "logs/pwsh7-adversarial-test-evidence.json",
+                                                          "timestamp":  "2026-11-24T20:08:28.8486614Z",
+                                                          "runtime":  "7.4.6",
+                                                          "passed":  36,
+                                                          "failed":  0,
+                                                          "exitCode":  0
+                                                      },
+                                 "documentConsistency":  {
+                                                             "file":  "logs/document-consistency-results.json",
+                                                             "timestamp":  "2026-11-25T01:41:27+05:30",
+                                                             "totalChecks":  74,
+                                                             "passed":  74,
+                                                             "failed":  0,
+                                                             "status":  "PASS"
+                                                         },
+                                 "psScriptAnalyzer":  {
+                                                          "file":  "logs/psscriptanalyzer-results.json",
+                                                          "scriptsAnalyzed":  12,
+                                                          "totalFindings":  196,
+                                                          "errors":  0,
+                                                          "warnings":  196
+                                                      }
+                             },
+    "existingAcceptanceGates":  {
+                                    "totalGates":  31,
+                                    "passed":  30,
+                                    "acceptedWithJustification":  0,
+                                    "blocked":  1,
+                                    "failed":  0,
+                                    "effectivePassRate":  "96.8% Passed (30/31 gates verified locally; 1 gate BLOCKED pending owner GitHub token for private repo API authentication)"
+                                },
+    "existingCertificationDocumentsCount":  47,
+    "existingCertificationDocuments":  [
+                                           {
+                                               "name":  "FINAL-ACCEPTANCE-MATRIX.json",
+                                               "sizeBytes":  13963,
+                                               "sha256":  "78c6fd009df11744ea7df43c5ad5f5a5af51b3fe0e1e109d66a4d2594fb86cb4"
+                                           },
+                                           {
+                                               "name":  "FINAL-ACCEPTANCE-MATRIX.md",
+                                               "sizeBytes":  12252,
+                                               "sha256":  "a84ee48eb91bb1af4716004887279b49b10a3e65c288cadc513cb4f94413e786"
+                                           },
+                                           {
+                                               "name":  "FINAL-ADVERSARIAL-TEST-MATRIX.json",
+                                               "sizeBytes":  8406,
+                                               "sha256":  "394e003e5b359d2e976fa0cd2afe33a19a2aa1ee0639f55c5241108209ba097b"
+                                           },
+                                           {
+                                               "name":  "FINAL-ADVERSARIAL-TEST-REPORT.md",
+                                               "sizeBytes":  7395,
+                                               "sha256":  "ccd6bfc5072a00c44335a9aedcda149026a7cafd01eef735313d3327965613b7"
+                                           },
+                                           {
+                                               "name":  "FINAL-ANALYZER-EXCEPTIONS.json",
+                                               "sizeBytes":  2534,
+                                               "sha256":  "328309cb8cd5c9d16370ff564c4c176012bb024f4b6a1057a65941ee265a76a6"
+                                           },
+                                           {
+                                               "name":  "FINAL-CERTIFICATION-SIGNOFF.md",
+                                               "sizeBytes":  5635,
+                                               "sha256":  "af44f6f73d5de0829117d7a3038bf2520761f29beb3925e19b689d8e1bfcad05"
+                                           },
+                                           {
+                                               "name":  "FINAL-CERTIFICATION-SUMMARY.md",
+                                               "sizeBytes":  13480,
+                                               "sha256":  "f8460580b4799ec91fbc665e1ac7c9f4a84f0d4f7d65b42d30fd321f1a6cfc95"
+                                           },
+                                           {
+                                               "name":  "FINAL-CHANGELOG.md",
+                                               "sizeBytes":  7021,
+                                               "sha256":  "b5b8eba24653127adc2fecc465b4bcbb90882fb6eaa657ab288ef7cc1f58f7e4"
+                                           },
+                                           {
+                                               "name":  "FINAL-CI-VERIFICATION.json",
+                                               "sizeBytes":  6045,
+                                               "sha256":  "0ac0abf7ac63604503012e1e3e00bbf81e0ade1e1ec3d92001b87c20676af30d"
+                                           },
+                                           {
+                                               "name":  "FINAL-DEFECT-REGISTER.json",
+                                               "sizeBytes":  22559,
+                                               "sha256":  "f37bfeff7c74104e7f13fe4e97ab27b78b244bfe1eaa41c8e256818c4ad4a9fe"
+                                           },
+                                           {
+                                               "name":  "FINAL-DEPENDENCY-AUDIT.md",
+                                               "sizeBytes":  2586,
+                                               "sha256":  "2f1f7a685f178dc1ba21d78add59d028c93ecee627e514057663cd5f5cc92d04"
+                                           },
+                                           {
+                                               "name":  "FINAL-DEPENDENCY-INVENTORY.json",
+                                               "sizeBytes":  3964,
+                                               "sha256":  "096aa1873be37b5f7f34c160f088aaaedef6130be2ab171e15c0504f7e1df6bf"
+                                           },
+                                           {
+                                               "name":  "FINAL-ENGINEERING-AUDIT.md",
+                                               "sizeBytes":  6457,
+                                               "sha256":  "ea350bb077ca2a9a29f914de584e2c1709714c812d43e5811201f6c71d1b40fe"
+                                           },
+                                           {
+                                               "name":  "FINAL-FILE-INVENTORY.json",
+                                               "sizeBytes":  1182950,
+                                               "sha256":  "5df403d8e67f41abc58330c3f458897c0045919a1970e2a14a45f517f23d3b01"
+                                           },
+                                           {
+                                               "name":  "FINAL-FILE-INVENTORY.md",
+                                               "sizeBytes":  11112,
+                                               "sha256":  "80d53ab3da2b19c53118dae16b8fbfc8d083cdc68079c62e9717b57864c642d8"
+                                           },
+                                           {
+                                               "name":  "FINAL-FORENSIC-AUDIT.md",
+                                               "sizeBytes":  4904,
+                                               "sha256":  "29c0f8fe5899435c7f8031c29fff727e6e1f867a6c59963f35abef4e2c28e7f1"
+                                           },
+                                           {
+                                               "name":  "FINAL-FORENSIC-INVENTORY.json",
+                                               "sizeBytes":  263182,
+                                               "sha256":  "b83cff7a4ca11a096a6d91fec23d7842186c34bb6f822b9ac0f3a20b29b0c611"
+                                           },
+                                           {
+                                               "name":  "FINAL-GIT-PROVENANCE.md",
+                                               "sizeBytes":  6321,
+                                               "sha256":  "8dababdb75510bcd5d5f3a6e8d4bed98aa00c838587367af005c3b3f539cb776"
+                                           },
+                                           {
+                                               "name":  "FINAL-LIFECYCLE-VERIFICATION.md",
+                                               "sizeBytes":  11107,
+                                               "sha256":  "09e3112a5a5d8ce18e21f13799e1fa6a8513d9d174631a87cd1d470d08d7072c"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-AUDIT.md",
+                                               "sizeBytes":  9376,
+                                               "sha256":  "066769a88af1aff87d6cd113669619debd8b12727f127bf1f9508cb358bf2892"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-ENGINEERING-REPORT.md",
+                                               "sizeBytes":  6470,
+                                               "sha256":  "a892ca0ad26bfbcef8e1e7e596d243da9f4be5f23c8e6ffd1e631d5970140c0d"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-SECURITY-REVIEW.md",
+                                               "sizeBytes":  6568,
+                                               "sha256":  "688c6ad47794d49ffc6a8f2885af6fd01b3c53de1e921223e39de6ae52ab1714"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-TOOL-COVERAGE.json",
+                                               "sizeBytes":  42627,
+                                               "sha256":  "a009dc4c2f6231420a9a3eecf06db71615dd325031ea56cb00a3475b61f38912"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-TOOL-INVENTORY.json",
+                                               "sizeBytes":  1584,
+                                               "sha256":  "335312c08481cf5ea255be9cae7ee13e1b35318d6c8b7cd98ae785e57ba8e6ce"
+                                           },
+                                           {
+                                               "name":  "FINAL-MCP-VERIFICATION-MATRIX.json",
+                                               "sizeBytes":  8044,
+                                               "sha256":  "290bbb067e7d7a980f9561a16b1fc3485f6d16d4ea394f3b6c1e06f7f14bc05f"
+                                           },
+                                           {
+                                               "name":  "FINAL-PACKAGING-VERIFICATION.json",
+                                               "sizeBytes":  4084,
+                                               "sha256":  "d2f47ccc38b4a1e05ea7ac5879ccc97f067cd15f3c56653ea74f33eec3b82325"
+                                           },
+                                           {
+                                               "name":  "FINAL-POWERSHELL-COMPATIBILITY.md",
+                                               "sizeBytes":  3615,
+                                               "sha256":  "bebb51c6fa502439032429eb188cdddd0f9d3b0767f79588e375b975ec940b57"
+                                           },
+                                           {
+                                               "name":  "FINAL-POWERSHELL-ENGINEERING-AUDIT.md",
+                                               "sizeBytes":  3800,
+                                               "sha256":  "95f13c64f1f3829efa3884d4e3397a9f807d0d73e9e3cfce599e456b44ea72b5"
+                                           },
+                                           {
+                                               "name":  "FINAL-POWERSHELL-STATIC-ANALYSIS.json",
+                                               "sizeBytes":  161202,
+                                               "sha256":  "048a5cfb534752c7f2fff1082873799ca3151466422fe3acdc57b49be3256ac0"
+                                           },
+                                           {
+                                               "name":  "FINAL-POWERSHELL-STATIC-ANALYSIS.md",
+                                               "sizeBytes":  7763,
+                                               "sha256":  "e592b5b3d83dd1f91435d376b6579599390e7d95dd888d9e54cc99d9d0683da2"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-CHECKSUM.txt",
+                                               "sizeBytes":  106,
+                                               "sha256":  "602702258ea07bbba903724534244af313a372ebaa88f16b62cd66842968249a"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-DECISION.md",
+                                               "sizeBytes":  3986,
+                                               "sha256":  "8da47d1114b341d0b92f46b37af4e2beba565d351a2af9aa634867c8f2475ee7"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-INTEGRITY-REPORT.md",
+                                               "sizeBytes":  5716,
+                                               "sha256":  "481c1d59a17c860297e7c485386047c73851a564c5650b16f6c381a5d11f7cee"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-INVENTORY.json",
+                                               "sizeBytes":  1813,
+                                               "sha256":  "dd162c28fcba188a1f29ddab827e7573b34b388e82f98229b3b6fab81a1e981d"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-NOTES.md",
+                                               "sizeBytes":  4162,
+                                               "sha256":  "adb83b2e793b69fb5014b9a0d775ed8ab44286b8be317fd7f03fb4288298043a"
+                                           },
+                                           {
+                                               "name":  "FINAL-RELEASE-PROVENANCE.json",
+                                               "sizeBytes":  5512,
+                                               "sha256":  "ba58424ccb36c2cf8ad3cfecf97bc8b4ef23f89430eee436f71733a26569ef31"
+                                           },
+                                           {
+                                               "name":  "FINAL-REMEDIATION-LOG.md",
+                                               "sizeBytes":  21729,
+                                               "sha256":  "06ced11830f8e26ba4d94213ecaf61cecac4993925e077b9d445ab5013711665"
+                                           },
+                                           {
+                                               "name":  "FINAL-SECURITY-AUDIT.md",
+                                               "sizeBytes":  6056,
+                                               "sha256":  "8498028c850695a2447c2a5e0b0f60637b6f4dd08228fcae607e51f02c88f109"
+                                           },
+                                           {
+                                               "name":  "FINAL-SECURITY-EXCEPTIONS.md",
+                                               "sizeBytes":  3973,
+                                               "sha256":  "ae29d7fd8d99adc5c77aeb31554dd98756731391d48dd3b23ec1fcdc9382f023"
+                                           },
+                                           {
+                                               "name":  "FINAL-SECURITY-FINDINGS.json",
+                                               "sizeBytes":  4025,
+                                               "sha256":  "309219a7c981fca70f067f0008f85c66bf2723acddfd5995aa7f5bb4090e4f16"
+                                           },
+                                           {
+                                               "name":  "FINAL-SHA256SUMS.txt",
+                                               "sizeBytes":  26296,
+                                               "sha256":  "2a0e90098313c36ed8bf709423ba1a1b244987b3698f9479b1b5c9f087a70421"
+                                           },
+                                           {
+                                               "name":  "FINAL-SOURCE-ARCHITECTURE.md",
+                                               "sizeBytes":  8837,
+                                               "sha256":  "c5f724a85d6f6ebea071517c5d15328ac73502bd866cca5d7240b3352d75ea36"
+                                           },
+                                           {
+                                               "name":  "FINAL-SOURCE-TO-RELEASE-DIFF.md",
+                                               "sizeBytes":  4749,
+                                               "sha256":  "b5eeb4003789ca7221f8d0ed76c574c062d394159496366983072845ab08b199"
+                                           },
+                                           {
+                                               "name":  "FINAL-TEST-REPORT.json",
+                                               "sizeBytes":  95225,
+                                               "sha256":  "222095fe66c06aacb5a5ef6590c7db6ba8f837dda0679c4e265aad2aefd533fe"
+                                           },
+                                           {
+                                               "name":  "FINAL-TEST-REPORT.md",
+                                               "sizeBytes":  6131,
+                                               "sha256":  "ffc3aabdc7ee284f6dc5d10f4b2f9c4f0a500c98b3a4f5872dce6cbc83cf2e8d"
+                                           },
+                                           {
+                                               "name":  "FINAL-TEST-RESULTS.json",
+                                               "sizeBytes":  95225,
+                                               "sha256":  "222095fe66c06aacb5a5ef6590c7db6ba8f837dda0679c4e265aad2aefd533fe"
+                                           },
+                                           {
+                                               "name":  "FINAL-THREAT-MODEL.md",
+                                               "sizeBytes":  5175,
+                                               "sha256":  "f0cb17280fe6d2d222e94ba0a93d897c166e70eed168e86723f68fc1bfaa193c"
+                                           }
+                                       ]
+}

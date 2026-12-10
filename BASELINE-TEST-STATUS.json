@@ -1,0 +1,30 @@
+{
+  "ReportVersion": "2.1.3.2.3",
+  "ExecutionDate": "2026-11-22T18:50:44+05:30",
+  "Runner": "tests/Run-Tests.ps1",
+  "Mode": "RELEASE_GATING_MODE",
+  "Metrics": {
+    "TotalDiscovered": 87,
+    "TotalExecuted": 87,
+    "TotalPassed": 87,
+    "TotalFailed": 0,
+    "TotalSkipped": 0,
+    "PassRate": "100.0%",
+    "ExitCode": 0
+  },
+  "SuiteBreakdown": {
+    "PesterTests": {
+      "Discovered": 67,
+      "Passed": 67,
+      "Failed": 0,
+      "Skipped": 0
+    },
+    "NativeTests": {
+      "Discovered": 20,
+      "Passed": 20,
+      "Failed": 0
+    }
+  },
+  "ReconciliationCheck": "Discovered (87) = Passed (87) + Failed (0) + Skipped (0)"
+}
+

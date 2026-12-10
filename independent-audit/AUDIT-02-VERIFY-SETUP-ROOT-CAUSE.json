@@ -1,0 +1,10 @@
+{
+  "file": "verify-setup.ps1",
+  "frozenArchiveSha256": "1372cb72eab80ca6c3d7f9c5089043c5314be591ff2c14505ac8419b013b86fe",
+  "uploadedWorkspaceSha256": "1c62aaf78130c3523fa3e0a8a8efa4d619a3d18492e524c9dacc332dbaa7095b",
+  "authoritativeForFrozenV21326": "frozen archive version",
+  "workspaceVariantPreserved": "independent-audit/evidence/verify-setup.workspace-variant.ps1",
+  "technicalDifference": "Six optional MCP server checks changed from explicit PSObject.Properties existence checks to direct property access; control-flow formatting also differs.",
+  "historicalRootCause": "NOT_DETERMINED: .git metadata absent",
+  "releaseArchiveModified": false
+}

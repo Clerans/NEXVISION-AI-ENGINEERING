@@ -1,0 +1,44 @@
+{
+  "Version": "2.1.3.2.3",
+  "Timestamp": "2026-11-21T19:55:00Z",
+  "Catalog": "project-template/docs/standards/PINNED_DEPENDENCIES.json",
+  "Dependencies": {
+    "playwrightMcp": {
+      "packageName": "@playwright/mcp",
+      "pinnedVersion": "0.0.82",
+      "ecosystem": "npm",
+      "status": "VERIFIED_LIVE"
+    },
+    "context7Mcp": {
+      "packageName": "@upstash/context7-mcp",
+      "pinnedVersion": "4.7.3",
+      "ecosystem": "npm",
+      "status": "VERIFIED_LIVE"
+    },
+    "scraplingAi": {
+      "packageName": "scrapling[ai]",
+      "pinnedVersion": "0.5.1",
+      "ecosystem": "pip",
+      "status": "VERIFIED_LIVE"
+    },
+    "agentSkills": {
+      "packageName": "addyosmani/agent-skills",
+      "pinnedVersion": "1.0.0",
+      "ecosystem": "skills-cli",
+      "status": "VERIFIED_LOCAL"
+    },
+    "archify": {
+      "packageName": "tt-a1i/archify",
+      "pinnedVersion": "3.0.1",
+      "ecosystem": "skills-cli",
+      "status": "VERIFIED_LOCAL"
+    },
+    "securityAuditSkill": {
+      "packageName": "cloudflare/security-audit-skill",
+      "pinnedVersion": "1.0.0",
+      "ecosystem": "skills-cli",
+      "status": "VERIFIED_LOCAL"
+    }
+  }
+}
+

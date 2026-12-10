@@ -1,0 +1,29 @@
+{
+  "assessmentDate": "2026-12-10",
+  "branch": "Clerans",
+  "proxySha256": "fe3cadfb4199a396888ba632257955526f515572674c6e5e19eb84531afa6b56",
+  "proxyGitBlobSha": "29cb2b2ade5043b538b5a68794065b70bc585ce3",
+  "summary": {
+    "nodeSecurityMatrix": { "total": 20, "passed": 20, "failed": 0, "envInherited": false },
+    "missingPathTest": { "result": "PASS", "exitCode": 1 },
+    "forcedShutdownTest": { "result": "PASS", "status": 1, "elapsedMs": 1881 },
+    "configSecurityMatrix": { "total": 9, "passed": 9, "failed": 0 },
+    "liveMcpVerificationPs51": { "status": "PASS", "passed": 25, "warnings": 0, "failures": 0, "exitCode": 0 },
+    "liveMcpVerificationPs770": { "status": "PASS", "passed": 25, "warnings": 0, "failures": 0, "exitCode": 0 },
+    "regressionPs51": { "passed": 92, "failed": 0, "skipped": 0, "exitCode": 0 },
+    "regressionPs770": { "passed": 92, "failed": 0, "skipped": 0, "exitCode": 0 },
+    "adversarialTests": { "passed": 36, "failed": 0, "skipped": 0, "exitCode": 0 },
+    "psScriptAnalyzer": { "scripts": 12, "errors": 0, "warnings": 196, "exitCode": 0 }
+  },
+  "configTests": [
+    { "testId": "SEC-E01", "objective": "Missing MCP configuration file fails closed", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E01b", "objective": "0-byte empty MCP configuration file fails closed", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E02", "objective": "Empty JSON {} without mcpServers fails closed", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E02b", "objective": "Malformed JSON configuration fails closed", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E03", "objective": "Empty mcpServers {} fails Playwright policy", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E04", "objective": "Direct unproxied npx playwright bypass rejected", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E05", "objective": "Invalid/tampered proxy script path rejected", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E06", "objective": "Untrusted --upstream-cmd CLI argument rejected", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" },
+    { "testId": "SEC-E07", "objective": "Disallowed package spec injection rejected", "expectedExitCode": 1, "actualExitCode": 1, "result": "PASS" }
+  ]
+}
