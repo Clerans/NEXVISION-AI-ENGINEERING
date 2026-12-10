@@ -1,8 +1,8 @@
 # SEC-EXC-01 ASSESSMENT APPOINTMENT PLAN
 
-- **Current Phase:** `PHASE 3 — OUTREACH TRACKING & ASSESSOR EVALUATION (PRE-DISPATCH)`
-- **Lifecycle:** `PREPARED → OWNER APPROVED → SENT → ACKNOWLEDGED → RESPONDED → EVALUATED`
-- **Authorization Lock:** Trail of Bits (`PREPARED — NOT SENT`) and 7ASecurity (`PREPARED — NOT SENT`). No emails sent, no forms submitted, no funds committed, no NDA signed, no evidence released, no provider appointed.
+- **Current Phase:** `PHASE 7 — OWNER APPROVED, DISPATCH EVIDENCE & EVALUATION PENDING`
+- **Lifecycle:** `PREPARED → OWNER APPROVED → SENT (VERIFIED) → ACKNOWLEDGED → RESPONDED → EVALUATED`
+- **Authorization Lock:** Trail of Bits (`OWNER APPROVED — DISPATCH EVIDENCE PENDING`) and 7ASecurity (`OWNER APPROVED — DISPATCH EVIDENCE PENDING`). Wave 2 (`Doyensec`, `Radically Open Security`, `Zealynx Security`) on hold. Zero emails sent automatically, zero evidence released, zero funds committed, no provider appointed.
 
 ---
 

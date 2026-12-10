@@ -8,16 +8,17 @@
 
 | Independence Criterion | Trail of Bits | 7ASecurity | Evidence Required Before Approval |
 |---|---|---|---|
-| **1. Reviewer Identity** | `NOT VERIFIED` | `NOT VERIFIED` | Full legal name & role of assigned lead/support auditors |
-| **2. Professional Background** | `NOT VERIFIED` | `NOT VERIFIED` | CV / verifiable public AppSec/Node/PowerShell/MCP record |
-| **3. Relevant Assessment Experience** | `NOT VERIFIED` | `NOT VERIFIED` | Written screening responses Q1–Q8 |
-| **4. Independence from Development Team** | `NOT VERIFIED` | `NOT VERIFIED` | Signed independence attestation (`ASSESSMENT-ACCEPTANCE-FORM.md`) |
-| **5. Financial / Organizational Conflicts** | `NOT VERIFIED` | `NOT VERIFIED` | Written COI disclosure covering NEXVISION & `Clerans` |
-| **6. Subcontractor Involvement** | `NOT VERIFIED` | `NOT VERIFIED` | Written confirmation of zero undisclosed subcontractors |
-| **7. Confidentiality Commitments** | `NOT VERIFIED` | `NOT VERIFIED` | Executed mutual NDA |
-| **8. Evidence-Handling Procedures** | `NOT VERIFIED` | `NOT VERIFIED` | Encrypted storage & retention/destruction terms |
-| **9. Secure Report Delivery** | `NOT VERIFIED` | `NOT VERIFIED` | Agreed PGP / encrypted portal delivery channel |
-| **10. Signed Independent Opinion Capability** | `NOT VERIFIED` | `NOT VERIFIED` | Confirmation of signed `SEC-EXC-01` report deliverable |
+| **1. Named Assessor (Identity)** | `NOT VERIFIED` | `NOT VERIFIED` | Full legal name & role of assigned lead/support auditors |
+| **2. Professional Qualifications** | `NOT VERIFIED` | `NOT VERIFIED` | Verifiable certifications & CV |
+| **3. Relevant Security Experience** | `NOT VERIFIED` | `NOT VERIFIED` | Written screening responses Q1–Q8 |
+| **4. Previous MCP Assessment Work** | `NOT CONFIRMED` | `NOT CONFIRMED` | Verifiable prior MCP / AI-tool boundary audit evidence |
+| **5. Windows & PowerShell Expertise** | `NOT CONFIRMED` | `NOT CONFIRMED` | Verifiable Windows PowerShell 5.1/7.x & Windows process-isolation evidence |
+| **6. Independence from NEXVISION TECHNOLOGIES** | `NOT VERIFIED` | `NOT VERIFIED` | Signed independence attestation (`ASSESSMENT-ACCEPTANCE-FORM.md`) |
+| **7. Financial / Organizational Conflicts** | `NOT VERIFIED` | `NOT VERIFIED` | Written COI disclosure covering NEXVISION & `Clerans` |
+| **8. Subcontractor Involvement** | `NOT VERIFIED` | `NOT VERIFIED` | Written confirmation of zero undisclosed subcontractors |
+| **9. Confidentiality Arrangements** | `NOT VERIFIED` | `NOT VERIFIED` | Executed mutual NDA |
+| **10. Evidence-Handling Procedures** | `NOT VERIFIED` | `NOT VERIFIED` | Encrypted storage & retention/destruction terms |
+| **11. Signed Independent Opinion Capability** | `NOT VERIFIED` | `NOT VERIFIED` | Confirmation of signed `SEC-EXC-01` report deliverable |
 
 ---
 

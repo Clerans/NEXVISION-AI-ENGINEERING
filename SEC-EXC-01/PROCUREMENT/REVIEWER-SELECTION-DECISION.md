@@ -1,35 +1,38 @@
 # SEC-EXC-01 REVIEWER SELECTION DECISION
 
-- **Current Decision Status:** **`PREMATURE — AWAITING ACTUAL OUTREACH & WRITTEN RESPONSES`**
+- **Current Decision Status:** **`PREMATURE — DISPATCH EVIDENCE & WRITTEN RESPONSES PENDING`**
 - **Selected Provider:** `NONE APPOINTED (NOT AUTHORIZED)`
-- **Evidence Rule:** Never invent proposal scores or select based on lowest price alone. Original research scores are preserved strictly as pre-outreach research benchmarks, separate from actual evaluation scores. Missing written criteria remain `NOT CONFIRMED`.
+- **Evidence Rule:** Never invent proposal scores or select based on price alone. Missing criteria remain **`NOT CONFIRMED`**. Original research scores are preserved strictly as pre-outreach research baselines.
 
 ---
 
-## 1. Phase G — Side-by-Side Priority Wave 1 Comparison (Trail of Bits vs. 7ASecurity)
+## 1. Phase H — Side-by-Side Wave 1 Comparison (Trail of Bits vs. 7ASecurity)
 
-| Evaluation Dimension | Trail of Bits | 7ASecurity | Evidence Basis |
+| Evaluation Dimension | Trail of Bits | 7ASecurity | Classification |
 |---|---|---|---|
-| **Current Dispatch / Response State** | `PREPARED — NOT SENT` | `PREPARED — NOT SENT` | `FINAL-OUTREACH/PHASE-2-DISPATCH-RECORD.md` |
-| **Orig. Research Score (/100)** *(Historical)* | `89` | `78` | Pre-outreach research only (`PROVIDER-TECHNICAL-COMPARISON.md`) |
-| **Proposal Technical Suitability (/90)** | `NOT CONFIRMED` | `NOT CONFIRMED` | Pending written Q1–Q12 & methodology reply |
-| **Windows / PowerShell Capability** | `NOT CONFIRMED` | `NOT CONFIRMED` | Pending Q2/Q3/Q8 written confirmation |
-| **MCP Security Expertise** | `NOT CONFIRMED` *(public `mcp-context-protector` noted in prior research; client proposal unreceived)* | `NOT CONFIRMED` | Pending Q4/Q5 written confirmation |
-| **Independence Verification** | `NOT VERIFIED` | `NOT VERIFIED` | Pending Q12, named auditors, COI disclosure |
-| **Deliverable Quality (Signed Report)** | `NOT CONFIRMED` | `NOT CONFIRMED` | Pending Q10 & classification confirmation |
-| **Retest Terms** | `NOT CONFIRMED` | `NOT CONFIRMED` | Pending Q11 confirmation |
-| **Commercial Terms (3 / 5 / 8d & Taxes)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` | Pending written quotation |
-| **Availability & Schedule** | `NOT CONFIRMED` | `NOT CONFIRMED` | Pending written kickoff window |
-| **Confidentiality & Evidence Handling** | `NOT VERIFIED` *(SendSafely/PGP noted publicly; mutual NDA not executed)* | `NOT VERIFIED` *(PGP noted publicly; mutual NDA not executed)* | Pending Gate 4 NDA review & execution |
-| **Procurement Recommendation** | **Insufficient verified proposal evidence — authorize manual dispatch first; do not appoint prematurely** | **Insufficient verified proposal evidence — authorize manual dispatch first; do not appoint prematurely** | Phase G rule: recommend screening before selection |
+| **Owner Authorization** | `OWNER APPROVED` *(2026-12-11)* | `OWNER APPROVED` *(2026-12-11)* | `OWNER PROVIDED` |
+| **Dispatch Verification** | `DISPATCH EVIDENCE PENDING` (`NOT SENT` / unconfirmed) | `DISPATCH EVIDENCE PENDING` (`NOT SENT` / unconfirmed) | `NOT CONFIRMED` |
+| **1. Technical Suitability (/90)** | `NOT CONFIRMED` *(historical research baseline: 89/100)* | `NOT CONFIRMED` *(historical research baseline: 78/100)* | `NOT CONFIRMED` |
+| **2. MCP Security Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **3. Node.js Expertise** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **4. Windows & PowerShell Capabilities** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **5. Independence** | `NOT VERIFIED` | `NOT VERIFIED` | `NOT CONFIRMED` |
+| **6. Assessment Methodology** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **7. Report Quality** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **8. Retest Terms** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **9. Commercial Quotation (3/5/8d)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` | `NOT CONFIRMED` |
+| **10. Availability** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **11. Confidentiality & Evidence Handling** | `NOT VERIFIED` | `NOT VERIFIED` | `NOT CONFIRMED` |
 
 ---
 
-## 2. Standby Candidates (Wave 2 / Regional Benchmarks)
-- **Wave 2 (`REVIEWED — NOT SENT`):** `Doyensec` (research `79`), `Radically Open Security` (research `70`), `Zealynx Security` (research `64`).
-- **Regional Benchmarks (`PRE-OUTREACH BENCHMARK`):** `TechCERT` (research `49`), `CryptoGen` (research `45`).
+## 2. Phase I — Wave 2 Providers Assessment (`ON HOLD`)
+
+- **Wave 2 Candidates:** `Doyensec` (research `79`), `Radically Open Security` (research `70`), `Zealynx Security` (research `64`).
+- **Status:** **`ON HOLD — DO NOT CONTACT AUTOMATICALLY`**.
+- **Assessment of Necessity:** Determining whether Wave 2 outreach is needed is **premature** until Wave 1 inquiries (Trail of Bits & 7ASecurity) are manually transmitted with evidence and actual responses/quotes are evaluated. Wave 2 will only be activated if Wave 1 providers decline, fail Windows/PowerShell/MCP screening, or quote outside acceptable bounds, and only after explicit owner authorization.
 
 ---
 
-## 3. Recommended Action
-Because **0 inquiries have been dispatched** and **0 written provider proposals exist**, recommending an appointment is **premature**. Complete manual dispatch of Trail of Bits (`https://www.trailofbits.com/contact` primary) and 7ASecurity (`sales@7asecurity.com`), record Q1–Q12 screening, independence verification, and formal quotes, and reconvene Phase G comparison before recommending appointment.
+## 3. Procurement Recommendation
+Recommending an assessor today is **premature**. Complete manual dispatch of Trail of Bits (`https://www.trailofbits.com/contact`) and 7ASecurity (`sales@7asecurity.com`), supply dispatch evidence, collect Q1–Q12 & deep-screening replies, and reconvene evaluation.

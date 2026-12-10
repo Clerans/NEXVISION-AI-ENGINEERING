@@ -1,6 +1,7 @@
 # SEC-EXC-01 DISPATCH EVIDENCE & PROVIDER RESPONSE REGISTER
 
-- **Workflow State:** `PHASE 6 OWNER APPROVED — AWAITING MANUAL DISPATCH (NOT SENT)`
+- **Workflow State:** `PHASE 7 EVALUATION ACTIVE — OWNER APPROVED, DISPATCH EVIDENCE PENDING`
+- **Dispatch Evidence State:** Neither provider has supplied portal confirmation or sent-message evidence (`OWNER APPROVED — AWAITING MANUAL DISPATCH`). Do not mark `SENT — VERIFIED` without evidence.
 - **Authorization & Dispatch Record Reference:** `SEC-EXC-01/PROCUREMENT/PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md`
 - **Owner Identity:** `MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `cleranspc@gmail.com`
 - **Evidence Integrity Rule:** Only transition a provider to `SENT` after actual owner-provided dispatch evidence is recorded. Never fabricate timestamps, confirmation IDs, sent-message records, simulated responses, or estimated vendor quotations. Preserve original provider claims separately from verified capabilities.

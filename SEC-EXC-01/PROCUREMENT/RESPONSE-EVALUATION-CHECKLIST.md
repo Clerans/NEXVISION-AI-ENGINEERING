@@ -2,7 +2,17 @@
 
 - **Aligned Questionnaire:** `SEC-EXC-01/PROCUREMENT/TECHNICAL-SCREENING-QUESTIONNAIRE.md` (Q1–Q12)
 - **Evidence Rule:** Unknown capabilities must remain `NOT CONFIRMED`. Keep historical pre-outreach research strictly separate from actual provider responses. Never award technical points without verifiable written evidence.
-- **Current State:** `AWAITING RESPONSE` (`0` inquiries dispatched)
+- **Current State:** `AWAITING RESPONSE` (`0` dispatches confirmed, `0` responses received)
+
+---
+
+## 0. Phase D — Windows, PowerShell, Node.js & MCP Deep-Screening Gates
+
+| Domain | Required Verification Areas | Trail of Bits | 7ASecurity |
+|---|---|---|---|
+| **Windows Security** | Windows process execution; Child-process env isolation; PowerShell 5.1 & 7 compatibility; Windows path & executable resolution; Process termination & cleanup; Windows privilege boundaries | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **Node.js Security** | `child_process` security; Environment-variable sanitization; Executable resolution; Process lifecycle handling; Shell execution risks; IPC boundaries; Error handling & fail-closed behavior | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **MCP Security** | MCP server trust boundaries; Tool execution authorization; Unsafe tool invocation; Configuration validation; Input validation; Credential exposure; Process isolation | `NOT CONFIRMED` | `NOT CONFIRMED` |
 
 ---
 
