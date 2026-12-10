@@ -346,7 +346,7 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                 $p.StandardInput.WriteLine('{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
                 $p.StandardInput.Flush()
 
-                $toolsRaw = & $readJsonResponse 2 5000
+                $toolsRaw = & $readJsonResponse 2 $StartupTimeoutMs
                 if ($toolsRaw) {
                     try {
                         $toolsJson = $toolsRaw | ConvertFrom-Json
@@ -387,7 +387,7 @@ if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig
                     $p.StandardInput.WriteLine($callPayload)
                     $p.StandardInput.Flush()
 
-                    $callRaw = & $readJsonResponse $callId 5000
+                    $callRaw = & $readJsonResponse $callId $StartupTimeoutMs
                     if ($callRaw) {
                         try {
                             $callJson = $callRaw | ConvertFrom-Json
