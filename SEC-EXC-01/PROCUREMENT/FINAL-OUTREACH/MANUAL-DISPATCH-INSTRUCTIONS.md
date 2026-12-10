@@ -20,26 +20,25 @@ Confirm that the completed sender signature block (`MICHAEL CLERANS` / `FOUNDER`
 ## Provider-by-Provider 9-Step Manual Dispatch Procedure
 
 ### 1. Trail of Bits (Official Contact Portal Recommended)
-1. **Open Official Contact Channel:** Open the verified official contact portal `https://www.trailofbits.com/contact` in your browser (preferred because `info@trailofbits.com` requires additional corroboration and is not treated as confirmed on the official domain). Use `info@trailofbits.com` only if independently corroborated directly by Trail of Bits.
-2. **Copy Draft:** Copy the inquiry draft from `01-TRAIL-OF-BITS-EMAIL.md`.
-3. **Verify Sender Details:** Confirm the populated signature (`MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `Email: cleranspc@gmail.com`) and reply-to address.
-4. **Confirm Recipient:** Confirm the Software Assurance intake target on `https://www.trailofbits.com/contact` (or corroborated email address).
-5. **Confirm Subject:** `Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`.
-6. **Review Final Message:** Confirm zero confidential attachments, internal verification vs. external certification wording intact, and no contractual/financial commitment implied.
-7. **Send Manually:** Submit the contact form (or send manually after corroboration).
-8. **Record Actual Send Date and Time:** Record the UTC/local submission timestamp and portal confirmation reference in `../PROVIDER-OUTREACH-ACTIVITY-LOG.md`.
-9. **Update Registers:** Transition status in `FINAL-OUTREACH-APPROVAL-REGISTER.md` to `SENT` (only after actual send confirmation) and update `../PROVIDER-RESPONSE-REGISTER.md`.
+1. **Open Official Contact Portal:** Open `https://www.trailofbits.com/contact` *(do not rely on `info@trailofbits.com` unless direct official-domain corroboration is obtained)*.
+2. **Copy Reviewed Inquiry:** Copy the inquiry draft from `01-TRAIL-OF-BITS-EMAIL.md`.
+3. **Complete Contact Form:** Paste the draft into the Trail of Bits Software Assurance contact form and fill in your verified sender fields (`MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `cleranspc@gmail.com`).
+4. **Verify Message & Sender Details:** Confirm subject (`Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`), repository (`Clerans/NEXVISION-AI-ENGINEERING`), certified source baseline (`08c96df04c0b4aa6353d1ee1ee7bce495678b2a1`), `SEC-FIND-01`–`SEC-FIND-03` internal-only caveat, 3/5/8 auditor-days, signed report, retest, NDA, taxes/payment terms, and non-commitment statement.
+5. **Confirm Zero Attachments:** Ensure zero ZIPs, source files, reports, credentials, or tokens are attached (`Attachments: NONE`).
+6. **Submit Manually After Explicit Owner Authorization:** Submit manually only after explicit provider-specific owner authorization (never automate submission).
+7. **Save Submission Confirmation:** Capture screenshot or confirmation text/reference from the portal.
+8. **Record Actual Timestamp & Reference:** Log the actual submission timestamp and confirmation reference in `../PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md` and `../PROVIDER-RESPONSE-REGISTER.md`.
 
 ### 2. 7ASecurity
-1. **Open Official Contact Channel:** Open your email client addressed to `sales@7asecurity.com` (or `https://7asecurity.com/#contact`; PGP key available on `7asecurity.com`).
-2. **Copy Draft:** Copy the inquiry draft from `02-7ASECURITY-EMAIL.md`.
-3. **Verify Sender Details:** Confirm the populated signature (`MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `Email: cleranspc@gmail.com`) and reply-to address.
-4. **Confirm Recipient:** `sales@7asecurity.com`.
-5. **Confirm Subject:** `Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`.
-6. **Review Final Message:** Verify zero attachments, accurate commit (`08c96df04c0b4aa6353d1ee1ee7bce495678b2a1`), and explicit NDA/screening gate.
-7. **Send Manually:** Send the email.
-8. **Record Actual Send Date and Time:** Record exact send timestamp in `../PROVIDER-OUTREACH-ACTIVITY-LOG.md`.
-9. **Update Registers:** Update `FINAL-OUTREACH-APPROVAL-REGISTER.md` (`SENT` upon owner confirmation) and `../PROVIDER-RESPONSE-REGISTER.md`.
+1. **Open Official Email Client:** Open your official mail client (`cleranspc@gmail.com`).
+2. **Address Message:** Set recipient to `sales@7asecurity.com` *(official reference: `https://7asecurity.com/#contact`; PGP key available on site)*.
+3. **Copy Reviewed Inquiry:** Copy the inquiry draft from `02-7ASECURITY-EMAIL.md`.
+4. **Verify Owner Signature & Subject:** Confirm `MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `Email: cleranspc@gmail.com` and exact Subject `Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`.
+5. **Review Complete Message:** Confirm commit baseline (`08c96df04c0b4aa6353d1ee1ee7bce495678b2a1`), internal-verification wording, 3/5/8 auditor-days, signed report, retest, NDA, taxes/payment terms, and non-commitment statement.
+6. **Confirm Zero Attachments:** Ensure zero files or credentials are attached (`Attachments: NONE`).
+7. **Send Manually After Explicit Owner Authorization:** Send manually only after explicit provider-specific owner authorization (never automate sending).
+8. **Save Sent-Message Evidence:** Save sent email header/ID record.
+9. **Record Actual Timestamp:** Log the actual send timestamp and sent-message evidence in `../PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md` and `../PROVIDER-RESPONSE-REGISTER.md`.
 
 ### 3. Doyensec
 1. **Open Official Contact Channel:** Open your email client addressed to `info@doyensec.com` (`https://doyensec.com/`).

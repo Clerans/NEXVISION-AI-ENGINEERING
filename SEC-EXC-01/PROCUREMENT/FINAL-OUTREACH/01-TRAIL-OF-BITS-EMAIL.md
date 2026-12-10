@@ -1,9 +1,9 @@
 # 01 — Trail of Bits Inquiry Draft (`NOT SENT`)
 
-- **Primary Contact Channel:** `https://www.trailofbits.com/contact` *(Official Trail of Bits contact portal — verified directly on `trailofbits.com`)*
-- **Secondary / Unverified Email Caution:** `info@trailofbits.com` *(requires additional corroboration; prioritize the official `/contact` portal unless corroborated directly by Trail of Bits)*
+- **Primary Contact Channel:** `https://www.trailofbits.com/contact` *(Official Contact Portal — `OFFICIAL PORTAL`)*
+- **Secondary / Unverified Email Caution:** `info@trailofbits.com` *(remains unverified unless direct official-domain corroboration is obtained)*
 - **Subject:** `Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`
-- **Communication Stage / Dispatch Status:** `REVIEWED` / `NOT SENT`
+- **Draft:** `REVIEWED` | **Owner Authorization:** `OWNER APPROVED (Manual Dispatch Only — 2026-12-11)` | **Dispatch:** `NOT SENT` | **Attachments:** `NONE`
 
 ---
 

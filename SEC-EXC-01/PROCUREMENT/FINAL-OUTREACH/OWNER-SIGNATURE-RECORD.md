@@ -20,7 +20,7 @@
 - **Role and Organization:** `PROVIDED`
 - **Sender Email:** `PROVIDED`
 - **Signature Record:** `COMPLETED`
-- **Owner Dispatch Authorization:** `PENDING`
+- **Owner Dispatch Authorization:** `OWNER APPROVED` *(Trail of Bits & 7ASecurity — Manual Dispatch Only, `2026-12-11`)*
 - **External Communication:** `NOT SENT`
 
 ## Audit Note

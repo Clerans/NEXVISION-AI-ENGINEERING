@@ -1,39 +1,42 @@
-# SEC-EXC-01 PROVIDER RESPONSE REGISTER
+# SEC-EXC-01 DISPATCH EVIDENCE & PROVIDER RESPONSE REGISTER
 
-- **Workflow State:** `PHASE 3 TRACKING ACTIVE — PRE-DISPATCH (NOT SENT UNTIL OWNER CONFIRMS)`
-- **Lifecycle:** `PREPARED → OWNER APPROVED → SENT → ACKNOWLEDGED → RESPONDED → EVALUATED`
+- **Workflow State:** `PHASE 6 OWNER APPROVED — AWAITING MANUAL DISPATCH (NOT SENT)`
+- **Authorization & Dispatch Record Reference:** `SEC-EXC-01/PROCUREMENT/PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md`
 - **Owner Identity:** `MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `cleranspc@gmail.com`
-- **Evidence Integrity Rule:** Original research scores (`SEC-EXC-01/PROVIDER-TECHNICAL-COMPARISON.md`) remain strictly separate. Zero provider acknowledgements, responses, or quotations have been received. Never create simulated responses or scores; retain `AWAITING RESPONSE`, `NOT CONFIRMED`, `NOT VERIFIED`, and `QUOTE REQUIRED`.
+- **Evidence Integrity Rule:** Only transition a provider to `SENT` after actual owner-provided dispatch evidence is recorded. Never fabricate timestamps, confirmation IDs, sent-message records, simulated responses, or estimated vendor quotations. Preserve original provider claims separately from verified capabilities.
 
-## 1. Phase B — Acknowledgement & Engagement Tracking
+---
+
+## 1. Phase D — Dispatch Evidence Register (`NOT SENT`)
+
+| Provider | Recipient or Portal | Owner Authorization Reference | Final Draft Filename | Actual Dispatch Date and Time | Submission Confirmation | Sent-Message Evidence | Acknowledgement | Response Status |
+|---|---|---|---|---|---|---|---|---|
+| **Trail of Bits** | `https://www.trailofbits.com/contact` *(`info@trailofbits.com`: `UNVERIFIED`)* | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/01-TRAIL-OF-BITS-EMAIL.md` | `NOT SENT` | `NONE` | `NONE` | `AWAITING RESPONSE` | `OWNER APPROVED — AWAITING MANUAL DISPATCH` (`NOT SENT`) |
+| **7ASecurity** | `sales@7asecurity.com` (`https://7asecurity.com/#contact`) | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/02-7ASECURITY-EMAIL.md` | `NOT SENT` | `NONE` | `NONE` | `AWAITING RESPONSE` | `OWNER APPROVED — AWAITING MANUAL DISPATCH` (`NOT SENT`) |
+
+---
+
+## 2. Phase E — Provider Response Management (Intake Structure)
 
 | Tracking Field | Trail of Bits | 7ASecurity |
 |---|---|---|
-| **Orig. Research Score (/100)** | 89 | 78 |
-| **Current Lifecycle Status** | `PREPARED — NOT SENT` | `PREPARED — NOT SENT` |
-| **Initial Inquiry Date** | `AWAITING RESPONSE` *(Not sent)* | `AWAITING RESPONSE` *(Not sent)* |
-| **Acknowledgement Received** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Acknowledgement Date** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Named Contact** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Proposed Technical Reviewer** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Reviewer Qualifications** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Expected Response Date** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Clarification Requests** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Technical Screening Status** | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **Windows / PowerShell Capability** | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **MCP Security Capability** | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **Orig. Research Score (/100)** *(Separate Historical Baseline)* | 89 | 78 |
+| **Original Response (Verbatim Record)** | `AWAITING ACTUAL COMMUNICATION` | `AWAITING ACTUAL COMMUNICATION` |
+| **Provider Representative** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
+| **Actual Response Date** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
+| **Technical Capabilities Claimed** *(Separate from Verified)* | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
+| **Verified Capabilities** | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **Windows & PowerShell Assessment Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **Node.js & MCP Security Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` |
 | **Proposed Auditor-Days** | `AWAITING RESPONSE` *(3 / 5 / 8 requested)* | `AWAITING RESPONSE` *(3 / 5 / 8 requested)* |
-| **Quotation Currency & Amount** | `QUOTE REQUIRED` | `QUOTE REQUIRED` |
-| **Tax Details** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Availability** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **NDA Status** | `AWAITING RESPONSE` *(Not executed)* | `AWAITING RESPONSE` *(Not executed)* |
-| **Independence Verification** | `NOT VERIFIED` | `NOT VERIFIED` |
-| **Technical Score (/90)** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Commercial Score (/10)** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Overall Evaluation (/100)** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Recommendation** | `PREMATURE — AWAITING ACTUAL DISPATCH & RESPONSE` | `PREMATURE — AWAITING ACTUAL DISPATCH & RESPONSE` |
+| **Written Quotations (Amount / Currency / Taxes / Payment)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` |
+| **NDA Status & Independence Verification** | `NOT EXECUTED` / `NOT VERIFIED` | `NOT EXECUTED` / `NOT VERIFIED` |
+| **Outstanding Questions** | Q1–Q12 + Windows PowerShell confirmation | Q1–Q12 + Windows PowerShell & MCP confirmation |
+| **Technical / Commercial / Overall Score** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
 
-## 2. Standby & Regional Benchmark Pipeline (Not Included in Priority Wave 1)
+---
+
+## 3. Standby & Regional Benchmark Pipeline (Not Included in Priority Wave 1)
 
 | Provider | Orig. Research Score (/100) | Pipeline Status | Quotation Status | Technical Screening | Independence |
 |---|---:|---|---|---|---|
