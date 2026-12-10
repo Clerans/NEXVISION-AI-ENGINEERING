@@ -348,7 +348,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $mcpEvidencePath) -or (Get-Item -LiteralPath $mcpEvidencePath).Length -eq 0) {
             throw "mcp-verification-evidence.json missing or empty after live verify-setup.ps1!"
           }
-          $parsedMcp = @(Get-Content -LiteralPath $mcpEvidencePath -Raw | ConvertFrom-Json)
+          $parsedMcp = [object[]](Get-Content -LiteralPath $mcpEvidencePath -Raw | ConvertFrom-Json)
           if ($parsedMcp.Count -lt 2) {
             throw "Expected at least 2 live MCP probe records in mcp-verification-evidence.json, found $($parsedMcp.Count)"
           }
