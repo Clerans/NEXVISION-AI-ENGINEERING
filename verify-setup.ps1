@@ -118,14 +118,21 @@ $mcpConfig = $null
 if ($mcpExists) {
     try {
         $raw = [System.IO.File]::ReadAllText($TargetMcpConfig, [System.Text.Encoding]::UTF8)
-        $mcpConfig = $raw | ConvertFrom-Json
-        Write-CheckResult -Name "MCP Config Valid JSON" -Passed $true
+        if ([string]::IsNullOrWhiteSpace($raw)) {
+            Write-CheckResult -Name "MCP Config Valid JSON" -Passed $false -Details "Configuration file is empty (fail-closed)"
+        } else {
+            $mcpConfig = $raw | ConvertFrom-Json
+            Write-CheckResult -Name "MCP Config Valid JSON" -Passed $true
+        }
     } catch {
         Write-CheckResult -Name "MCP Config Valid JSON" -Passed $false -Details $_.Exception.Message
     }
 }
 
-if ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig.mcpServers) {
+if (-not ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcpConfig.mcpServers)) {
+    Write-CheckResult -Name "MCP Servers Section Present" -Passed $false -Details "Missing or invalid mcpServers object in $TargetMcpConfig (fail-closed)"
+    Write-CheckResult -Name "Playwright MCP Proxy Policy Enforcement" -Passed $false -Details "Missing mcpServers configuration (fail-closed)"
+} else {
     $servers = @($mcpConfig.mcpServers.PSObject.Properties | ForEach-Object { $_.Name })
     foreach ($server in @('playwright', 'context7', 'ScraplingServer')) {
         $registered = ($servers -contains $server)

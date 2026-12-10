@@ -3,8 +3,61 @@
 
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const readline = require('readline');
+
+/**
+ * Minimal allowlist of environment variables forwarded to the upstream child process
+ * (SEC-FIND-01 remediation). Prevents leaking parent tokens, API keys, or credentials.
+ */
+const ALLOWED_ENV_KEYS = [
+  'PATH',
+  'Path',
+  'PATHEXT',
+  'SystemRoot',
+  'WINDIR',
+  'COMSPEC',
+  'ComSpec',
+  'LOCALAPPDATA',
+  'APPDATA',
+  'USERPROFILE',
+  'HOME',
+  'TEMP',
+  'TMP',
+  'TMPDIR',
+  'PLAYWRIGHT_BROWSERS_PATH',
+  'npm_config_cache',
+  'HTTP_PROXY',
+  'HTTPS_PROXY',
+  'NO_PROXY',
+  'http_proxy',
+  'https_proxy',
+  'no_proxy',
+  'NO_COLOR',
+  'FORCE_COLOR'
+];
+
+function buildSanitizedEnv(sourceEnv = process.env) {
+  const clean = {};
+  for (const key of ALLOWED_ENV_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(sourceEnv, key) && typeof sourceEnv[key] === 'string' && sourceEnv[key].length > 0) {
+      clean[key] = sourceEnv[key];
+    }
+  }
+  const hasPath = Boolean(clean.PATH || clean.Path);
+  if (!hasPath) {
+    throw new Error('Required PATH environment variable is missing from process environment (fail-closed)');
+  }
+  if (process.platform === 'win32' && !clean.SystemRoot && !clean.WINDIR) {
+    throw new Error('Required SystemRoot/WINDIR environment variable is missing on Windows (fail-closed)');
+  }
+  return clean;
+}
+
+function findNpxCliScript() {
+  const candidate = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npx-cli.js');
+  return fs.existsSync(candidate) ? candidate : null;
+}
 
 /**
  * Explicit allowlist of safe Playwright MCP browser automation tools.
@@ -143,19 +196,35 @@ function main() {
       cmd = process.execPath;
       args = [cachedCli];
     } else if (process.platform === 'win32') {
-      cmd = 'npx.cmd';
-      args = ['-y', opts.pkg];
-      useShell = true;
+      const npxCli = findNpxCliScript();
+      if (npxCli) {
+        cmd = process.execPath;
+        args = [npxCli, '-y', opts.pkg];
+        useShell = false;
+      } else {
+        cmd = 'npx.cmd';
+        args = ['-y', opts.pkg];
+        useShell = true;
+      }
     } else {
       cmd = 'npx';
       args = ['-y', opts.pkg];
     }
   }
 
+  let childEnv;
+  try {
+    childEnv = buildSanitizedEnv(process.env);
+  } catch (err) {
+    process.stderr.write(`[playwright-mcp-safe-proxy] Environment error: ${err.message}\n`);
+    process.exit(2);
+  }
+
   const child = spawn(cmd, args, {
     stdio: ['pipe', 'pipe', 'pipe'],
     shell: useShell,
-    windowsHide: true
+    windowsHide: true,
+    env: childEnv
   });
 
   const pendingMethods = new Map();
@@ -163,9 +232,51 @@ function main() {
   let childExitCode = 0;
   let childExitSignal = null;
   let stdoutClosed = false;
+  let cleanupStarted = false;
+  let forceKillTimer = null;
+
+  function forceKillChildTree() {
+    if (childExited || !child.pid) return;
+    if (process.platform === 'win32') {
+      try {
+        spawnSync('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      if (!childExited) child.kill('SIGKILL');
+    } catch {
+      // Ignore already-exited child
+    }
+  }
+
+  function initiateGracefulShutdown(signalName) {
+    if (cleanupStarted || childExited) return;
+    cleanupStarted = true;
+    try {
+      child.stdin.end();
+    } catch {
+      // Ignore closed stdin
+    }
+    if (signalName && process.platform !== 'win32') {
+      try { child.kill(signalName); } catch { /* ignore */ }
+    }
+    forceKillTimer = setTimeout(() => {
+      forceKillChildTree();
+    }, 1500);
+    if (forceKillTimer.unref) forceKillTimer.unref();
+  }
+
+  process.on('SIGINT', () => initiateGracefulShutdown('SIGINT'));
+  process.on('SIGTERM', () => initiateGracefulShutdown('SIGTERM'));
 
   function maybeExit() {
     if (!childExited || !stdoutClosed) return;
+    if (forceKillTimer) {
+      clearTimeout(forceKillTimer);
+      forceKillTimer = null;
+    }
     if (childExitSignal) {
       process.stderr.write(`[playwright-mcp-safe-proxy] Upstream terminated by signal ${childExitSignal}\n`);
       process.exit(1);
@@ -266,11 +377,7 @@ function main() {
   });
 
   rlIn.on('close', () => {
-    try {
-      child.stdin.end();
-    } catch {
-      // Ignore already-closed stdin
-    }
+    initiateGracefulShutdown(null);
   });
 }
 
@@ -278,5 +385,5 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { ALLOWED_TOOLS, parseArgs };
+module.exports = { ALLOWED_TOOLS, ALLOWED_ENV_KEYS, buildSanitizedEnv, parseArgs };
 

@@ -13,11 +13,11 @@
                                 "filePath":  "verify-setup.ps1",
                                 "freezeVersion":  "2.1.3.2.6",
                                 "originalHash":  "1372cb72eab80ca6c3d7f9c5089043c5314be591ff2c14505ac8419b013b86fe",
-                                "remediationHash":  "c3d14255155ffd3b5c24756588cb97a5a0882de8c1146774e065ee30b8e9381f",
-                                "gitBlobSha":  "c9a4d6fc4a52eef9616ad738cb9655a469773d83",
-                                "reason":  "Fix Set-StrictMode -Version Latest PropertyNotFoundStrict crash when mcpServers is empty ({}) or missing, and replace blocking EndOfStream/ReadLine with bounded ReadLineAsync + process-tree termination.",
+                                "remediationHash":  "b233f91683accb8704b2ec0ce419eda7094d7575355f3e9225729bb6f5ed8f39",
+                                "gitBlobSha":  "3886bdb0a1c322d045d40cfe00775af9e07eee47",
+                                "reason":  "Fix Set-StrictMode empty mcpServers, replace blocking stdout reads with bounded ReadLineAsync + BOM-free Console InputEncoding + 15s timeout, and fail-closed on empty/missing mcp_config.json or missing mcpServers (SEC-FIND-02).",
                                 "commit":  "Clerans",
-                                "verificationEvidence":  "verify-setup.ps1 -SkipMcpLiveProbe passed 21/21 on PS 5.1.26100.9818 and PS 7.7.0; strict-mode empty mcpServers test passed with zero PropertyNotFoundStrict errors."
+                                "verificationEvidence":  "Live verify-setup.ps1 passed 25/25 on PS 5.1 \u0026 PS 7.7.0; SEC-E01 through SEC-E07 all fail closed with ExitCode=1."
                             },
                             {
                                 "filePath":  ".github/workflows/ci.yml",
@@ -26,8 +26,18 @@
                                 "remediationHash":  "359991794295da2a5bee92a823b01fd26ffbfc3109371a434a2f9f5b782acbfd",
                                 "gitBlobSha":  "6f3acb27e9e529fcf90cf4c3a10c512d06ec5f8f",
                                 "reason":  "Provision playwright via node + scripts/playwright-mcp-safe-proxy.js, set fetch-depth: 0 in release-packaging-verification, download PS 5.1/7 test artifacts, set explicit npm_config_cache, and run live verify-setup.ps1 MCP verification.",
-                                "commit":  "Clerans (via fast-forward from remediation/g22-ci-evidence-fix)",
-                                "verificationEvidence":  "YAML syntax and live MCP verification validated locally and via GitHub Actions on remediation/g22-ci-evidence-fix."
+                                "commit":  "Clerans",
+                                "verificationEvidence":  "GitHub Actions run 48452194326 passed 5/5 jobs on Clerans."
+                            },
+                            {
+                                "filePath":  "scripts/playwright-mcp-safe-proxy.js",
+                                "freezeVersion":  "2.1.3.2.6",
+                                "originalHash":  "446c47a784c6e3513d57aa9b4ef8aa7da4c628435e561def9c174b96d97b2776",
+                                "remediationHash":  "fe3cadfb4199a396888ba632257955526f515572674c6e5e19eb84531afa6b56",
+                                "gitBlobSha":  "29cb2b2ade5043b538b5a68794065b70bc585ce3",
+                                "reason":  "Implement SEC-FIND-01 (ALLOWED_ENV_KEYS minimal environment allowlist) and SEC-FIND-03 (direct npx-cli.js execution without shell:true on Windows + 1.5s graceful/forced taskkill process-tree shutdown).",
+                                "commit":  "Clerans",
+                                "verificationEvidence":  "Node security harness 20/20 PASS (envInherited=false), missing PATH fail-closed PASS, forced shutdown 1881ms PASS, live verify-setup 25/25 PASS."
                             }
                         ]
 }
