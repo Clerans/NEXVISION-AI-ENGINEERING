@@ -506,7 +506,7 @@ if (Test-Path -LiteralPath $matrixPath) {
                         $missingEvidenceList.Add("Gate $($g.id) evidence file is empty: $fname")
                     } elseif ($fname -eq 'mcp-verification-evidence.json') {
                         try {
-                            $mcpJsonData = @(Get-Content -LiteralPath $resolved -Raw | ConvertFrom-Json)
+                            $mcpJsonData = [object[]](Get-Content -LiteralPath $resolved -Raw | ConvertFrom-Json)
                             if ($mcpJsonData.Count -eq 0) {
                                 $missingEvidenceList.Add("Gate $($g.id) MCP evidence contains zero probe entries: $fname")
                             } else {
