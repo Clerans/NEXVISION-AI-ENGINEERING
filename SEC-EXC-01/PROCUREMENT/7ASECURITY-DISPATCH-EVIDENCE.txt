@@ -1,0 +1,14 @@
+SEC-EXC-01 — 7ASECURITY DISPATCH EVIDENCE
+Provider: 7ASecurity
+Dispatch status: SENT — VERIFIED
+Method: Gmail
+Sender: cleranspc@gmail.com
+Recipient: sales@7asecurity.com
+Subject: Request for Independent Application Security Assessment — ANTIGRAVITY SETUP
+Displayed sent time: 10:17 PM
+Submission date: 12 December 2026
+Attachments: NONE
+Evidence: 7ASecurity-Sent-Email.png
+Provider acknowledgement: PENDING
+Substantive response: PENDING
+Quotation: PENDING

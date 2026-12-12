@@ -1,7 +1,7 @@
 # SEC-EXC-01 DISPATCH EVIDENCE & PROVIDER RESPONSE REGISTER
 
-- **Workflow State:** `PHASE 7 EVALUATION ACTIVE — OWNER APPROVED, DISPATCH EVIDENCE PENDING`
-- **Dispatch Evidence State:** Neither provider has supplied portal confirmation or sent-message evidence (`OWNER APPROVED — AWAITING MANUAL DISPATCH`). Do not mark `SENT — VERIFIED` without evidence.
+- **Workflow State:** `PHASE 10 RECONCILED — SENT — VERIFIED (AWAITING PROVIDER RESPONSES)`
+- **Dispatch Evidence State:** Both priority inquiries are **`SENT — VERIFIED`** (`PHASE-10-DISPATCH-EVIDENCE-REGISTER.md`). Provider acknowledgements, written responses, technical screening, and quotations remain **`PENDING` / `AWAITING RESPONSE` / `QUOTE REQUIRED`**.
 - **Authorization & Dispatch Record Reference:** `SEC-EXC-01/PROCUREMENT/PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md`
 - **Owner Identity:** `MICHAEL CLERANS` / `FOUNDER` / `NEXVISION TECHNOLOGIES (PVT) LTD` / `cleranspc@gmail.com`
 - **Evidence Integrity Rule:** Only transition a provider to `SENT` after actual owner-provided dispatch evidence is recorded. Never fabricate timestamps, confirmation IDs, sent-message records, simulated responses, or estimated vendor quotations. Preserve original provider claims separately from verified capabilities.
@@ -12,8 +12,8 @@
 
 | Provider | Recipient or Portal | Owner Authorization Reference | Final Draft Filename | Actual Dispatch Date and Time | Submission Confirmation | Sent-Message Evidence | Acknowledgement | Response Status |
 |---|---|---|---|---|---|---|---|---|
-| **Trail of Bits** | `https://www.trailofbits.com/contact` *(`info@trailofbits.com`: `UNVERIFIED`)* | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/01-TRAIL-OF-BITS-EMAIL.md` | `NOT SENT` | `NONE` | `NONE` | `AWAITING RESPONSE` | `OWNER APPROVED — AWAITING MANUAL DISPATCH` (`NOT SENT`) |
-| **7ASecurity** | `sales@7asecurity.com` (`https://7asecurity.com/#contact`) | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/02-7ASECURITY-EMAIL.md` | `NOT SENT` | `NONE` | `NONE` | `AWAITING RESPONSE` | `OWNER APPROVED — AWAITING MANUAL DISPATCH` (`NOT SENT`) |
+| **Trail of Bits** | `https://www.trailofbits.com/contact` *(`info@trailofbits.com`: `UNVERIFIED`)* | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/01-TRAIL-OF-BITS-EMAIL.md` | `2026-12-12` *(time not independently recorded)* | `submissionGuid: 9790f0b2-32be-41e1-bd9b-5b0d8bd05136` (`Trail-of-Bits-Submission-Confirmation.png`) | `Official website contact form` | `PENDING` | **`SENT — VERIFIED`** *(Acknowledgement/Response: `PENDING`)* |
+| **7ASecurity** | `sales@7asecurity.com` (`https://7asecurity.com/#contact`) | `PHASE-6-OWNER-APPROVAL (2026-12-11)` | `FINAL-OUTREACH/02-7ASECURITY-EMAIL.md` | `2026-12-12 10:17 PM` | `Gmail Sent` (`7ASecurity-Sent-Email.png`, `7ASecurity-Sent-Email-Expanded.png`) | `Gmail` (`cleranspc@gmail.com` -> `sales@7asecurity.com`, `Attachments: NONE`) | `PENDING` | **`SENT — VERIFIED`** *(Acknowledgement/Response: `PENDING`)* |
 
 ---
 

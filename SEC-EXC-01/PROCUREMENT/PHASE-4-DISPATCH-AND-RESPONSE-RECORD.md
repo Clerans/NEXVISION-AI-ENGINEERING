@@ -74,3 +74,14 @@
 
 - **Current State:** `NOT SCHEDULED — ZERO DISPATCH RECORDS EXIST`
 - **Rule:** Do not draft or transmit follow-ups until actual dispatch evidence is recorded in Section 2, a reasonable response interval elapses without acknowledgement, and explicit owner approval is granted.
+
+---
+
+## 5. Phase 8 Evidence Intake Synchronization (`2026-12-12`)
+- Controlled dispatch evidence intake and 4-stage validation (`OWNER AUTHORIZATION → OWNER REPORTED SENT → DISPATCH EVIDENCE RECEIVED → SENT — VERIFIED`) are tracked in `PHASE-8-DISPATCH-EVIDENCE-REGISTER.md` and `PHASE-8-DISPATCH-EVIDENCE-INTAKE-REPORT.md`. Historically initialized as `DISPATCH: NOT CONFIRMED` prior to owner submission.
+
+---
+
+## 6. Phase 10 Reconciled Dispatch Evidence Update (`2026-12-12`)
+- **Trail of Bits:** **`SENT — VERIFIED`** — Official contact form confirmation ("Message received"), `submissionGuid: 9790f0b2-32be-41e1-bd9b-5b0d8bd05136`, `12 December 2026` (time not independently recorded), `Attachments: NONE`, evidence `Trail-of-Bits-Submission-Confirmation.png`. Acknowledgement, response, and quotation: `PENDING`.
+- **7ASecurity:** **`SENT — VERIFIED`** — Expanded Gmail Sent evidence (`cleranspc@gmail.com` → `sales@7asecurity.com`, `12 December 2026, 10:17 PM`, Subject `Request for Independent Application Security Assessment — ANTIGRAVITY SETUP`, `mailed-by: gmail.com`, `Attachments: NONE`), evidence `7ASecurity-Sent-Email.png` & `7ASecurity-Sent-Email-Expanded.png`. Acknowledgement, response, and quotation: `PENDING`.

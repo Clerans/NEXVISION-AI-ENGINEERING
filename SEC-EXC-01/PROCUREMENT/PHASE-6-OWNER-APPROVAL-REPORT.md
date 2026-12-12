@@ -53,3 +53,13 @@ Both reviewed drafts (`01-TRAIL-OF-BITS-EMAIL.md` and `02-7ASECURITY-EMAIL.md`) 
 2. Manually send `02-7ASECURITY-EMAIL.md` to `sales@7asecurity.com`.
 3. Provide the actual send date/time and portal confirmation / sent-message reference for each provider actually transmitted so `PHASE-4-DISPATCH-AND-RESPONSE-RECORD.md` and `PROVIDER-RESPONSE-REGISTER.md` can update that specific provider to `SENT`.
 4. Do not release source code or evidence ZIPs until screening, independence verification, mutual NDA, and separate evidence-release authorization are complete.
+
+---
+
+## 6. Phase 8 Synchronization Update (`2026-12-12`)
+- Dispatch evidence intake workflow established in `PHASE-8-DISPATCH-EVIDENCE-REGISTER.md` and `PHASE-8-DISPATCH-EVIDENCE-INTAKE-REPORT.md` (initial pre-submission baseline: `DISPATCH: NOT CONFIRMED`).
+
+---
+
+## 7. Phase 10 Reconciled Dispatch Status (`2026-12-12`)
+- Both **Trail of Bits** (`submissionGuid: 9790f0b2-32be-41e1-bd9b-5b0d8bd05136`, `Trail-of-Bits-Submission-Confirmation.png`) and **7ASecurity** (`cleranspc@gmail.com` → `sales@7asecurity.com`, `12 December 2026, 10:17 PM`, `7ASecurity-Sent-Email-Expanded.png`) are now reconciled as **`SENT — VERIFIED`**. Acknowledgements, responses, and quotations remain **`PENDING`**. See `PHASE-10-VERIFIED-DISPATCH-RECONCILIATION-REPORT.md`.

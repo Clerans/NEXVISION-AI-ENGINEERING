@@ -48,3 +48,13 @@
 2. Supply actual submission confirmation / sent-message evidence and timestamps so dispatch status can transition from `DISPATCH EVIDENCE PENDING` to `SENT — VERIFIED`.
 3. Provide any incoming acknowledgements, Q1–Q12 technical responses, and written quotes for evaluation.
 4. Keep Wave 2 on hold unless Wave 1 responses are insufficient and Wave 2 outreach is separately authorized.
+
+---
+
+## 5. Phase 8 Synchronization Update (`2026-12-12`)
+- Phase 8 dispatch evidence intake controls established in `PHASE-8-DISPATCH-EVIDENCE-REGISTER.md` and `PHASE-8-DISPATCH-EVIDENCE-INTAKE-REPORT.md` (pre-submission baseline).
+
+---
+
+## 6. Phase 10 Reconciled Dispatch Update (`2026-12-12`)
+- **Trail of Bits** and **7ASecurity** dispatch statuses are now **`SENT — VERIFIED`** (`PHASE-10-VERIFIED-DISPATCH-RECONCILIATION-REPORT.md`). Provider acknowledgements (`0`), substantive responses (`0`), written quotations (`QUOTE REQUIRED`), NDA (`NOT EXECUTED`), and reviewer independence (`NOT VERIFIED`) remain unchanged.
