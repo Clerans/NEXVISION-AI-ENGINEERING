@@ -43,7 +43,7 @@
 
 ## 5. Independence Review & NDA Status (`NDA-AND-CONFIDENTIALITY-CHECKLIST.md`)
 
-- **Reviewer Independence & COI Review:** **`NOT VERIFIED`** for both Trail of Bits and 7ASecurity (`0/10` independence criteria confirmed).
+- **Reviewer Independence & COI Review:** **`NOT VERIFIED`** for both Trail of Bits and 7ASecurity (`0/11` independence criteria confirmed).
 - **NDA Status:** **`NOT EXECUTED`** (`AWAITING RESPONSE` & owner review).
 - **Evidence Release Gate (Gates 1–6):** **`NOT AUTHORIZED / NOT RELEASED`** (`0` packages shared).
 

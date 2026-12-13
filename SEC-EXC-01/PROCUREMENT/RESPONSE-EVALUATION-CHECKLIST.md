@@ -2,7 +2,7 @@
 
 - **Aligned Questionnaire:** `SEC-EXC-01/PROCUREMENT/TECHNICAL-SCREENING-QUESTIONNAIRE.md` (Q1–Q12)
 - **Evidence Rule:** Unknown capabilities must remain `NOT CONFIRMED`. Keep historical pre-outreach research strictly separate from actual provider responses. Never award technical points without verifiable written evidence.
-- **Current State:** `AWAITING RESPONSE` (`0` dispatches confirmed, `0` responses received)
+- **Current State:** `AWAITING PROVIDER RESPONSE` (`2` dispatches `SENT — VERIFIED`; `0` acknowledgements; `0` substantive responses; `0/13` criteria confirmed)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 1. Trail of Bits — 13-Criterion Evaluation Matrix (`PREPARED — NOT SENT`)
+## 1. Trail of Bits — 13-Criterion Evaluation Matrix (`SENT — VERIFIED — AWAITING RESPONSE`)
 
 | # | Screening Area | Actual Provider Response | Supporting Evidence | Evidence Source | Verification Status | Score, if Justified | Confidence | Outstanding Questions |
 |---:|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. 7ASecurity — 13-Criterion Evaluation Matrix (`PREPARED — NOT SENT`)
+## 2. 7ASecurity — 13-Criterion Evaluation Matrix (`SENT — VERIFIED — AWAITING RESPONSE`)
 
 | # | Screening Area | Actual Provider Response | Supporting Evidence | Evidence Source | Verification Status | Score, if Justified | Confidence | Outstanding Questions |
 |---:|---|---|---|---|---|---|---|---|

@@ -1,14 +1,14 @@
 # SEC-EXC-01 ASSESSMENT APPOINTMENT PLAN
 
-- **Current Phase:** `PHASE 7 — OWNER APPROVED, DISPATCH EVIDENCE & EVALUATION PENDING`
+- **Current Phase:** `PHASE 10 RECONCILED — DISPATCH SENT — VERIFIED, AWAITING ACKNOWLEDGEMENT & PROVIDER RESPONSE`
 - **Lifecycle:** `PREPARED → OWNER APPROVED → SENT (VERIFIED) → ACKNOWLEDGED → RESPONDED → EVALUATED`
-- **Authorization Lock:** Trail of Bits (`OWNER APPROVED — DISPATCH EVIDENCE PENDING`) and 7ASecurity (`OWNER APPROVED — DISPATCH EVIDENCE PENDING`). Wave 2 (`Doyensec`, `Radically Open Security`, `Zealynx Security`) on hold. Zero emails sent automatically, zero evidence released, zero funds committed, no provider appointed.
+- **Authorization Lock:** Trail of Bits (`SENT — VERIFIED`; `submissionGuid: 9790f0b2-32be-41e1-bd9b-5b0d8bd05136`) and 7ASecurity (`SENT — VERIFIED`; Gmail, `2026-12-12 10:17 PM`). Wave 2 (`Doyensec`, `Radically Open Security`, `Zealynx Security`) on hold. Zero evidence released, zero funds committed, no provider appointed.
 
 ---
 
 ## Sequenced Appointment Workflow
 
-### Stage 1 — Owner Dispatch Authorization & Manual Transmission
+### Stage 1 — Owner Dispatch Authorization & Manual Transmission (`COMPLETED — 2026-12-12`)
 1. Owner reviews `FINAL-OUTREACH/01-TRAIL-OF-BITS-EMAIL.md` (`https://www.trailofbits.com/contact` prioritized) and `FINAL-OUTREACH/02-7ASECURITY-EMAIL.md` (`sales@7asecurity.com`).
 2. Owner transitions authorization to `OWNER APPROVED`, manually submits both inquiries per `FINAL-OUTREACH/MANUAL-DISPATCH-INSTRUCTIONS.md`, and confirms dispatch timestamps (`SENT`).
 
@@ -18,7 +18,7 @@
 3. Enter actual currency quotes, taxes, payment milestones, and retest pricing into `QUOTATION-COMPARISON.xlsx` (without inventing FX conversions).
 
 ### Stage 3 — Independence Review & Procurement Decision
-1. Verify all 10 independence & COI checks in `NDA-AND-CONFIDENTIALITY-CHECKLIST.md` (`NOT VERIFIED` until attested).
+1. Verify all 11 independence & COI checks in `NDA-AND-CONFIDENTIALITY-CHECKLIST.md` (`NOT VERIFIED` until attested).
 2. Compare Trail of Bits vs. 7ASecurity in `REVIEWER-SELECTION-DECISION.md` (and expand to Wave 2 if screening fails or quotes are uncompetitive).
 3. Obtain explicit owner award approval before contracting.
 

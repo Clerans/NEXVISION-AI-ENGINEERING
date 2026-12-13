@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Phase D — Dispatch Evidence Register (`NOT SENT`)
+## 1. Phase D — Dispatch Evidence Register (`SENT — VERIFIED`)
 
 | Provider | Recipient or Portal | Owner Authorization Reference | Final Draft Filename | Actual Dispatch Date and Time | Submission Confirmation | Sent-Message Evidence | Acknowledgement | Response Status |
 |---|---|---|---|---|---|---|---|---|

@@ -26,7 +26,7 @@
 
 - [ ] **Gate 1 — Technical Screening Completed:** Written Q1–Q12 & evaluation checklist passed.
 - [ ] **Gate 2 — Reviewer Identity Verified:** Named assessors confirmed in `ASSESSMENT-ACCEPTANCE-FORM.md`.
-- [ ] **Gate 3 — Reviewer Independence Verified:** All 10 criteria above verified (zero unresolved conflicts).
+- [ ] **Gate 3 — Reviewer Independence Verified:** All 11 criteria above verified (zero unresolved conflicts).
 - [ ] **Gate 4 — Mutual NDA Reviewed and Executed:** Owner-approved NDA signed by both parties.
 - [ ] **Gate 5 — Scope and Deliverables Agreed:** Written agreement on 3/5/8 auditor-days, methodology, classification, and retest.
 - [ ] **Gate 6 — Explicit Owner Evidence Release Authorization:** Separate signed owner release instruction.

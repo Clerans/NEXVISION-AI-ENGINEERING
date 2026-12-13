@@ -19,7 +19,7 @@
 | **5. Actual written provider responses** | **`AWAITING RESPONSE` (`0` received)** | Zero vendor technical responses or clarifications received (`PROVIDER-RESPONSE-REGISTER.md`). |
 | **6. Technical screening progress** | **`NOT CONFIRMED` (`0/13` verified from provider)** | All 13 criteria in `RESPONSE-EVALUATION-CHECKLIST.md` remain `NOT CONFIRMED` for both Trail of Bits and 7ASecurity. |
 | **7. Quotation status** | **`QUOTE REQUIRED`** | No 3-, 5-, or 8-auditor-day prices received; `QUOTATION-COMPARISON.xlsx` holds `QUOTE REQUIRED` / `AWAITING RESPONSE`. |
-| **8. NDA and independence status** | **`NOT EXECUTED` / `NOT VERIFIED`** | 0/10 independence criteria verified; zero NDAs executed (`NDA-AND-CONFIDENTIALITY-CHECKLIST.md`). |
+| **8. NDA and independence status** | **`NOT EXECUTED` / `NOT VERIFIED`** | 0/11 independence criteria verified; zero NDAs executed (`NDA-AND-CONFIDENTIALITY-CHECKLIST.md`). |
 | **9. Evidence release authorization** | **`NOT AUTHORIZED` (`0` packages shared)** | All 6 gates incomplete; protected archives (`e2403abf...`, `d60c09a0...`, `2eb2bc78...`) remain unshared and unchanged. |
 
 ---
