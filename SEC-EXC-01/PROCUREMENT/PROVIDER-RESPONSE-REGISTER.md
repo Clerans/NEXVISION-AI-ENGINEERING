@@ -26,12 +26,12 @@
 | **Provider Representative** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
 | **Actual Response Date** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
 | **Technical Capabilities Claimed** *(Separate from Verified)* | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
-| **Verified Capabilities** | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **Windows & PowerShell Assessment Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **Node.js & MCP Security Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` |
+| **Verified Capabilities** | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **Windows & PowerShell Assessment Experience** | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **Node.js & MCP Security Experience** | `NOT EVIDENCED` | `NOT EVIDENCED` |
 | **Proposed Auditor-Days** | `AWAITING RESPONSE` *(3 / 5 / 8 requested)* | `AWAITING RESPONSE` *(3 / 5 / 8 requested)* |
 | **Written Quotations (Amount / Currency / Taxes / Payment)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` |
-| **NDA Status & Independence Verification** | `NOT EXECUTED` / `NOT VERIFIED` | `NOT EXECUTED` / `NOT VERIFIED` |
+| **NDA Status & Independence Verification** | `NOT EXECUTED` / `NOT EVIDENCED` | `NOT EXECUTED` / `NOT EVIDENCED` |
 | **Outstanding Questions** | Q1–Q12 + Windows PowerShell confirmation | Q1–Q12 + Windows PowerShell & MCP confirmation |
 | **Technical / Commercial / Overall Score** | `AWAITING RESPONSE` | `AWAITING RESPONSE` |
 
@@ -41,8 +41,8 @@
 
 | Provider | Orig. Research Score (/100) | Pipeline Status | Quotation Status | Technical Screening | Independence |
 |---|---:|---|---|---|---|
-| **Doyensec** | 79 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT CONFIRMED` | `NOT VERIFIED` |
-| **Radically Open Security** | 70 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT CONFIRMED` | `NOT VERIFIED` |
-| **Zealynx Security** | 64 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT CONFIRMED` | `NOT VERIFIED` |
-| **TechCERT** | 49 | `PRE-OUTREACH BENCHMARK` | `QUOTE REQUIRED` | `NOT CONFIRMED` | `NOT VERIFIED` |
-| **CryptoGen** | 45 | `PRE-OUTREACH BENCHMARK` | `QUOTE REQUIRED` | `NOT CONFIRMED` | `NOT VERIFIED` |
+| **Doyensec** | 79 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **Radically Open Security** | 70 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **Zealynx Security** | 64 | `REVIEWED — NOT SENT` *(Standby Wave 2)* | `QUOTE REQUIRED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **TechCERT** | 49 | `PRE-OUTREACH BENCHMARK` | `QUOTE REQUIRED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **CryptoGen** | 45 | `PRE-OUTREACH BENCHMARK` | `QUOTE REQUIRED` | `NOT EVIDENCED` | `NOT EVIDENCED` |

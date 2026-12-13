@@ -1,6 +1,6 @@
 # SEC-EXC-01 TECHNICAL SCREENING QUESTIONNAIRE
 
-All candidate providers must answer every question in writing prior to package handover or appointment. Any unanswered or vague response must be recorded in `PROVIDER-RESPONSE-REGISTER.md` as `NOT CONFIRMED`.
+All candidate providers must answer every question in writing prior to package handover or appointment. Any unanswered or vague response must be recorded in `PROVIDER-RESPONSE-REGISTER.md` as `NOT EVIDENCED`.
 
 ---
 
@@ -23,5 +23,5 @@ All candidate providers must answer every question in writing prior to package h
 
 ## Screening Disposition Rule
 
-- Questions 1–12 default to `NOT CONFIRMED` until written provider answers are received and verified.
+- Questions 1–12 default to `NOT EVIDENCED` until written provider answers are received and verified.
 - If a provider answers `No` or `NOT CONFIRMED` on Question 3 (PowerShell) or Question 4 (MCP), note the gap explicitly in `PROVIDER-RESPONSE-REGISTER.md` and `REVIEWER-SELECTION-DECISION.md` (requiring either pairing with a complementary reviewer or pre-award technical verification).

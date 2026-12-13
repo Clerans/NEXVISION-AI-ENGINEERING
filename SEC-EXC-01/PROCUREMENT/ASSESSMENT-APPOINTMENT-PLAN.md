@@ -14,11 +14,11 @@
 
 ### Stage 2 — Acknowledgement, Technical Screening & Quotation Collection
 1. Track provider acknowledgements (`ACKNOWLEDGED`), named contacts, and proposed reviewers in `PROVIDER-RESPONSE-REGISTER.md`.
-2. Evaluate Q1–Q12 & 13 screening criteria in `RESPONSE-EVALUATION-CHECKLIST.md` (retaining `NOT CONFIRMED` for missing answers).
+2. Evaluate Q1–Q12 & 13 screening criteria in `RESPONSE-EVALUATION-CHECKLIST.md` (retaining `NOT EVIDENCED` for missing answers).
 3. Enter actual currency quotes, taxes, payment milestones, and retest pricing into `QUOTATION-COMPARISON.xlsx` (without inventing FX conversions).
 
 ### Stage 3 — Independence Review & Procurement Decision
-1. Verify all 11 independence & COI checks in `NDA-AND-CONFIDENTIALITY-CHECKLIST.md` (`NOT VERIFIED` until attested).
+1. Verify all 11 independence & COI checks in `NDA-AND-CONFIDENTIALITY-CHECKLIST.md` (`NOT EVIDENCED` until attested).
 2. Compare Trail of Bits vs. 7ASecurity in `REVIEWER-SELECTION-DECISION.md` (and expand to Wave 2 if screening fails or quotes are uncompetitive).
 3. Obtain explicit owner award approval before contracting.
 

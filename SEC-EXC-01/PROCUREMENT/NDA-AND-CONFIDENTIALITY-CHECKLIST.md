@@ -1,6 +1,6 @@
 # SEC-EXC-01 INDEPENDENCE REVIEW, NDA & EVIDENCE RELEASE GATE (PHASES E & F)
 
-> **Mandatory Gate Rule:** Zero source code or evidence packages may be released until **all six** preconditions below are verified, executed, and explicitly authorized by the project owner. Unsupported claims must remain **`NOT VERIFIED`**.
+> **Mandatory Gate Rule:** Zero source code or evidence packages may be released until **all six** preconditions below are verified, executed, and explicitly authorized by the project owner. Unsupported claims must remain **`NOT EVIDENCED`**.
 
 ---
 
@@ -8,17 +8,17 @@
 
 | Independence Criterion | Trail of Bits | 7ASecurity | Evidence Required Before Approval |
 |---|---|---|---|
-| **1. Named Assessor (Identity)** | `NOT VERIFIED` | `NOT VERIFIED` | Full legal name & role of assigned lead/support auditors |
-| **2. Professional Qualifications** | `NOT VERIFIED` | `NOT VERIFIED` | Verifiable certifications & CV |
-| **3. Relevant Security Experience** | `NOT VERIFIED` | `NOT VERIFIED` | Written screening responses Q1–Q8 |
-| **4. Previous MCP Assessment Work** | `NOT CONFIRMED` | `NOT CONFIRMED` | Verifiable prior MCP / AI-tool boundary audit evidence |
-| **5. Windows & PowerShell Expertise** | `NOT CONFIRMED` | `NOT CONFIRMED` | Verifiable Windows PowerShell 5.1/7.x & Windows process-isolation evidence |
-| **6. Independence from NEXVISION TECHNOLOGIES** | `NOT VERIFIED` | `NOT VERIFIED` | Signed independence attestation (`ASSESSMENT-ACCEPTANCE-FORM.md`) |
-| **7. Financial / Organizational Conflicts** | `NOT VERIFIED` | `NOT VERIFIED` | Written COI disclosure covering NEXVISION & `Clerans` |
-| **8. Subcontractor Involvement** | `NOT VERIFIED` | `NOT VERIFIED` | Written confirmation of zero undisclosed subcontractors |
-| **9. Confidentiality Arrangements** | `NOT VERIFIED` | `NOT VERIFIED` | Executed mutual NDA |
-| **10. Evidence-Handling Procedures** | `NOT VERIFIED` | `NOT VERIFIED` | Encrypted storage & retention/destruction terms |
-| **11. Signed Independent Opinion Capability** | `NOT VERIFIED` | `NOT VERIFIED` | Confirmation of signed `SEC-EXC-01` report deliverable |
+| **1. Named Assessor (Identity)** | `NOT EVIDENCED` | `NOT EVIDENCED` | Full legal name & role of assigned lead/support auditors |
+| **2. Professional Qualifications** | `NOT EVIDENCED` | `NOT EVIDENCED` | Verifiable certifications & CV |
+| **3. Relevant Security Experience** | `NOT EVIDENCED` | `NOT EVIDENCED` | Written screening responses Q1–Q8 |
+| **4. Previous MCP Assessment Work** | `NOT EVIDENCED` | `NOT EVIDENCED` | Verifiable prior MCP / AI-tool boundary audit evidence |
+| **5. Windows & PowerShell Expertise** | `NOT EVIDENCED` | `NOT EVIDENCED` | Verifiable Windows PowerShell 5.1/7.x & Windows process-isolation evidence |
+| **6. Independence from NEXVISION TECHNOLOGIES** | `NOT EVIDENCED` | `NOT EVIDENCED` | Signed independence attestation (`ASSESSMENT-ACCEPTANCE-FORM.md`) |
+| **7. Financial / Organizational Conflicts** | `NOT EVIDENCED` | `NOT EVIDENCED` | Written COI disclosure covering NEXVISION & `Clerans` |
+| **8. Subcontractor Involvement** | `NOT EVIDENCED` | `NOT EVIDENCED` | Written confirmation of zero undisclosed subcontractors |
+| **9. Confidentiality Arrangements** | `NOT EVIDENCED` | `NOT EVIDENCED` | Executed mutual NDA |
+| **10. Evidence-Handling Procedures** | `NOT EVIDENCED` | `NOT EVIDENCED` | Encrypted storage & retention/destruction terms |
+| **11. Signed Independent Opinion Capability** | `NOT EVIDENCED` | `NOT EVIDENCED` | Confirmation of signed `SEC-EXC-01` report deliverable |
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **Current Decision Status:** **`PREMATURE — WRITTEN RESPONSES & QUOTATIONS PENDING (DISPATCH VERIFIED)`**
 - **Selected Provider:** `NONE APPOINTED (NOT AUTHORIZED)`
-- **Evidence Rule:** Never invent proposal scores or select based on price alone. Missing criteria remain **`NOT CONFIRMED`**. Original research scores are preserved strictly as pre-outreach research baselines.
+- **Evidence Rule:** Never invent proposal scores or select based on price alone. Missing criteria remain **`NOT EVIDENCED`**. Original research scores are preserved strictly as pre-outreach research baselines.
 
 ---
 
@@ -12,17 +12,17 @@
 |---|---|---|---|
 | **Owner Authorization** | `OWNER APPROVED` *(2026-12-11)* | `OWNER APPROVED` *(2026-12-11)* | `OWNER PROVIDED` |
 | **Dispatch Verification** | `SENT — VERIFIED` *(2026-12-12)* | `SENT — VERIFIED` *(2026-12-12)* | `VERIFIED` |
-| **1. Technical Suitability (/90)** | `NOT CONFIRMED` *(historical research baseline: 89/100)* | `NOT CONFIRMED` *(historical research baseline: 78/100)* | `NOT CONFIRMED` |
-| **2. MCP Security Experience** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **3. Node.js Expertise** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **4. Windows & PowerShell Capabilities** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **5. Independence** | `NOT VERIFIED` | `NOT VERIFIED` | `NOT CONFIRMED` |
-| **6. Assessment Methodology** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **7. Report Quality** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **8. Retest Terms** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **9. Commercial Quotation (3/5/8d)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` | `NOT CONFIRMED` |
-| **10. Availability** | `NOT CONFIRMED` | `NOT CONFIRMED` | `NOT CONFIRMED` |
-| **11. Confidentiality & Evidence Handling** | `NOT VERIFIED` | `NOT VERIFIED` | `NOT CONFIRMED` |
+| **1. Technical Suitability (/90)** | `NOT EVIDENCED` *(historical research baseline: 89/100)* | `NOT EVIDENCED` *(historical research baseline: 78/100)* | `NOT EVIDENCED` |
+| **2. MCP Security Experience** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **3. Node.js Expertise** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **4. Windows & PowerShell Capabilities** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **5. Independence** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **6. Assessment Methodology** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **7. Report Quality** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **8. Retest Terms** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **9. Commercial Quotation (3/5/8d)** | `QUOTE REQUIRED` | `QUOTE REQUIRED` | `NOT EVIDENCED` |
+| **10. Availability** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
+| **11. Confidentiality & Evidence Handling** | `NOT EVIDENCED` | `NOT EVIDENCED` | `NOT EVIDENCED` |
 
 ---
 

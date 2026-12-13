@@ -15,7 +15,7 @@
   - `NOT EVIDENCED` — Required capability, qualification, or term not supported by supplied evidence.
   - `PENDING VERIFICATION` — Evidence received and queued for technical/legal verification.
   - `NOT APPLICABLE` — Criterion does not apply (requires brief justification).
-- **Legacy Status Transcription:** Source registers record unresolved items as `NOT CONFIRMED` / `NOT VERIFIED`; transcribe them into this record as `NOT EVIDENCED` unless positive written evidence supports a higher label. Never transcribe either legacy label as `VERIFIED`.
+- **Legacy Status Transcription (owner-approved):** Owner-approved policy: legacy labels `NOT CONFIRMED` / `NOT VERIFIED` are normalized to `NOT EVIDENCED` in active operational records and transcribed into this record as `NOT EVIDENCED`; historical reports and registers remain verbatim and are never rewritten. Normalization changes the label only and never the underlying evaluation result: a `PROVIDER CLAIM` is not verified evidence, missing evidence is never a pass (`NOT EVIDENCED` is not `PASS` or `VERIFIED`), and `VERIFIED` requires positive written evidence.
 
 ---
 
