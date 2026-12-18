@@ -1,5 +1,5 @@
 # 2-apply-to-project.ps1
-# Production-Hardened Project Template Installer for Google Antigravity (V2.1.3.2.4 Master Edition)
+# Production-Hardened Project Template Installer for Google Antigravity (V2.1.3.2.6 Master Edition)
 # Copies rules, workflows, agent skills, SEO standards, documentation templates, and reference guides
 # with cryptographic SHA-256 hash tracking, transactional backups, reparse-point boundary security,
 # dry-run simulation, verify mode, restore mode, and integrity validation.
@@ -458,7 +458,7 @@ if (-not $DryRun -and $Stats.Errors -eq 0) {
     $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Definition }
     if (-not $scriptRoot) { $scriptRoot = (Get-Location).Path }
     $versionFile = Join-Path $scriptRoot 'VERSION'
-    $resolvedVer = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim() } else { '2.1.3.2.4' }
+    $resolvedVer = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim() } else { '2.1.3.2.6' }
     $manifestData = [PSCustomObject]@{
         toolkitVersion = $resolvedVer
         appliedAt      = (Get-Date).ToString('o')

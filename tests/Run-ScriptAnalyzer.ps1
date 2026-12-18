@@ -1,5 +1,5 @@
 # tests/Run-ScriptAnalyzer.ps1
-# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2.4 Master Edition)
+# PSScriptAnalyzer Automated Execution & Audit Harness (V2.1.3.2.6 Master Edition)
 <#
 .SYNOPSIS
     Executes real PSScriptAnalyzer rules against all repository PowerShell scripts,
@@ -41,7 +41,7 @@ if (-not $psaModule) {
 
 Import-Module -Name PSScriptAnalyzer -ErrorAction Stop
 
-# 2. Discover Approved Release PowerShell Scripts (12 scripts per RELEASE-INVENTORY-POLICY.md)
+# 2. Discover Approved Release PowerShell Scripts (15 scripts per RELEASE-INVENTORY-POLICY.md)
 $approvedScripts = @(
     '1-install-global.ps1',
     '2-apply-to-project.ps1',
@@ -54,6 +54,9 @@ $approvedScripts = @(
     'tests\Unit.Tests.ps1',
     'tests\Integration.Tests.ps1',
     'tests\Security.Tests.ps1',
+    'tests\Run-AdversarialTests.ps1',
+    'tests\ConsistencyValidator.Tests.ps1',
+    'tests\Test-DocumentConsistency.ps1',
     'tests\Compatibility.Tests.ps1'
 )
 

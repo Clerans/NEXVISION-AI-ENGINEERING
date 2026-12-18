@@ -1,0 +1,2 @@
+# Preserve reviewed bytes, including PowerShell BOMs, on all platforms.
+* -text

@@ -1,5 +1,5 @@
 # tests/Unit.Tests.ps1
-# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3.2.4 Master Edition)
+# Automated Unit Test Suite for Antigravity Setup Toolkit (V2.1.3.2.6 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
 $GlobalInstaller = Join-Path $RepoRoot '1-install-global.ps1'
