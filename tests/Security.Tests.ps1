@@ -1,5 +1,5 @@
 # tests/Security.Tests.ps1
-# Master Automated Security Test Suite for Antigravity Setup Toolkit (V2.1.3.2.3 Master Edition)
+# Master Automated Security Test Suite for Antigravity Setup Toolkit (V2.1.3.2.6 Master Edition)
 
 $RepoRoot = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { (Get-Location).Path }
 $ProjectApplier  = Join-Path $RepoRoot '2-apply-to-project.ps1'

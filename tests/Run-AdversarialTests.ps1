@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Cross-runtime runner for the 30 Adversarial Mutation & Dynamic Consistency Tests.
+    Cross-runtime runner for the Adversarial Mutation & Dynamic Consistency Tests.
 .DESCRIPTION
     Executes tests/ConsistencyValidator.Tests.ps1 using Pester across Windows PowerShell 5.1
     and PowerShell 7.x, capturing detailed test identities, telemetry, and writing a structured

@@ -1,5 +1,5 @@
 # verify-setup.ps1
-# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.2.4 Master Edition)
+# Production Verification and Diagnostics Harness for Google Antigravity Setup (V2.1.3.2.6 Master Edition)
 <#
 .SYNOPSIS
     Performs comprehensive live diagnostics of the Antigravity global environment,
@@ -319,7 +319,7 @@ if (-not ($mcpConfig -and $mcpConfig.PSObject.Properties['mcpServers'] -and $mcp
                 }
 
                 # 1. initialize request (id: 1)
-                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.2.4"}}}'
+                $initReq = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"antigravity-verify","version":"2.1.3.2.6"}}}'
                 $p.StandardInput.WriteLine($initReq)
                 $p.StandardInput.Flush()
 

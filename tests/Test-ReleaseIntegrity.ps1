@@ -1,5 +1,5 @@
 # tests/Test-ReleaseIntegrity.ps1
-# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2.4 Master Edition)
+# Master SHA-256 Release Manifest Verification Harness (V2.1.3.2.6 Master Edition)
 <#
 .SYNOPSIS
     Independently verifies SHA256SUMS.txt integrity across release staging or extracted archives.

@@ -1,23 +1,6 @@
 # package-release.ps1
-# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.3.2.4 Master Edition)
-<#
-.SYNOPSIS
-    Builds, tests, validates, packages, and cryptographically certifies the Antigravity Setup release.
-
-.DESCRIPTION
-    Executes the 10-stage mandatory release pipeline:
-    1. Validates repository root and version (2.1.3.2.4).
-    2. Runs test gating in ReleaseMode and PSScriptAnalyzer (asserts exit code 0).
-    3. Runs verify-setup.ps1 diagnostic harness (asserts exit code 0).
-    4. Stages only approved release files, strictly excluding caches and backups.
-    5. Computes deterministic SHA-256 manifest (SHA256SUMS.txt) in UTF-8 without BOM.
-    6. Generates antigravity-setup-v2.1.3.2.4-master.zip (or diagnostic archive if explicitly allowed).
-    7. Extracts archive to clean isolated test sandbox.
-    8. Performs strict SHA-256 integrity verification on extracted files.
-    9. Executes verify-setup.ps1 inside extracted sandbox (asserts exit code 0).
-    10. Generates detached .sha256 checksum and emits production release certification.
-#>
-
+# Master Deterministic Release Packaging & Integrity Pipeline (V2.1.3.2.6 Master Edition)
+# Build a candidate only. External approval remains a separate decision.
 [CmdletBinding()]
 param(
     [Parameter()][string]$OutputDir,
@@ -33,7 +16,12 @@ if ($SkipPreTests -and -not $DiagnosticOnly) {
 }
 
 $rootDir = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Definition)).FullName
-if (-not $OutputDir) { $OutputDir = $rootDir }
+if (-not $OutputDir) { $OutputDir = Join-Path $rootDir 'dist' }
+if ([IO.Path]::GetFullPath($OutputDir).TrimEnd('\','/') -eq $rootDir) { throw 'Use a separate output directory.' }
+New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
+$checker = Join-Path $rootDir 'scripts\check-candidate.js'
+& node $checker
+if ($LASTEXITCODE -ne 0) { throw 'Candidate inventory failed.' }
 
 $currentPsExe = (Get-Process -Id $PID).Path
 if (-not $currentPsExe -or -not (Test-Path -LiteralPath $currentPsExe)) {
@@ -66,28 +54,30 @@ Write-Host "[+] Stage 2: Pinned dependencies catalog validated" -ForegroundColor
 if (-not $SkipPreTests) {
     Write-Host "[*] Stage 3: Running master regression test runner in ReleaseMode..." -ForegroundColor Cyan
     $testRunner = Join-Path $rootDir 'tests\Run-Tests.ps1'
-    $testEvidence = Join-Path $rootDir 'logs\test-run-evidence.json'
-    $proc = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$testRunner`"", '-ReleaseMode', '-OutputFile', "`"$testEvidence`"") -Wait -PassThru -NoNewWindow
-    if ($proc.ExitCode -ne 0) {
-        throw "Master regression test runner failed with exit code $($proc.ExitCode)!"
+    $logDir = Join-Path $rootDir 'logs'
+    New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+    foreach ($engine in @('powershell.exe','pwsh.exe')) {
+        $report = if ($engine -eq 'pwsh.exe') { 'pwsh7-test-evidence.json' } else { 'test-run-evidence.json' }
+        $target = Join-Path $logDir $report
+        if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
+        & $engine -NoProfile -File $testRunner -ReleaseMode -OutputFile $target
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $target)) { throw "Regression failed on $engine" }
+        & $engine -NoProfile -File (Join-Path $rootDir 'tests\Run-AdversarialTests.ps1')
+        if ($LASTEXITCODE -ne 0) { throw "Consistency fixture suite failed on $engine" }
     }
-
     Write-Host "[*] Stage 3b: Running PSScriptAnalyzer static analysis audit..." -ForegroundColor Cyan
     $analyzerRunner = Join-Path $rootDir 'tests\Run-ScriptAnalyzer.ps1'
     $analyzerEvidence = Join-Path $rootDir 'logs\psscriptanalyzer-results.json'
+    if (Test-Path -LiteralPath $analyzerEvidence) { Remove-Item -LiteralPath $analyzerEvidence -Force }
     $procAnalyzer = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$analyzerRunner`"", '-TargetRoot', "`"$rootDir`"", '-OutputJson', "`"$analyzerEvidence`"") -Wait -PassThru -NoNewWindow
     if ($procAnalyzer.ExitCode -ne 0) {
         throw "PSScriptAnalyzer static analysis failed with exit code $($procAnalyzer.ExitCode)!"
     }
 
-    $consistencyRunner = Join-Path $rootDir 'tests\Test-DocumentConsistency.ps1'
-    $consistencyEvidence = Join-Path $rootDir 'logs\document-consistency-results.json'
-    $procConsistency = Start-Process -FilePath $currentPsExe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$consistencyRunner`"", '-WorkspaceRoot', "`"$rootDir`"", '-OutputJson', "`"$consistencyEvidence`"", '-PreStage') -Wait -PassThru -NoNewWindow
-    if ($procConsistency.ExitCode -ne 0) {
-        throw "Dynamic cross-document consistency verification failed with exit code $($procConsistency.ExitCode)!"
-    }
-    Write-Host "[+] Stage 3: Pre-release regression tests, static analysis & consistency verifier PASSED (100% Gating Verified)" -ForegroundColor Green
-
+    & node $checker --evidence
+    if ($LASTEXITCODE -ne 0) { throw 'Source or dual-runtime evidence check failed.' }
+    $liveLog = Join-Path $logDir 'mcp-verification-evidence.json'
+    if (Test-Path -LiteralPath $liveLog) { Remove-Item -LiteralPath $liveLog -Force }
     Write-Host "[*] Stage 4: Running general diagnostic verifier..." -ForegroundColor Cyan
     # Provision isolated sandbox MCP config routed through the allowlist proxy (never mutates user's personal mcp_config.json)
     $stage4Tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-stage4-mcp-" + [System.Guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -99,7 +89,7 @@ if (-not $SkipPreTests) {
         @{
             mcpServers = @{
                 playwright      = @{ command = "node"; args = @($stage4Proxy, "--pkg", "@playwright/mcp@0.0.82") }
-                context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+                context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp@4.7.3") }
                 ScraplingServer = @{ command = "scrapling-mcp" }
             }
         } | ConvertTo-Json -Depth 5 | Set-Content -Path $stage4McpJson -Encoding utf8
@@ -111,6 +101,8 @@ if (-not $SkipPreTests) {
     } finally {
         if (Test-Path -LiteralPath $stage4Tmp) { Remove-Item -LiteralPath $stage4Tmp -Recurse -Force -ErrorAction SilentlyContinue }
     }
+    & node $checker --live
+    if ($LASTEXITCODE -ne 0) { throw 'Incomplete MCP checks.' }
     Write-Host "[+] Stage 4: Diagnostic verifier PASSED" -ForegroundColor Green
 } else {
     Write-Host "[!] Stage 3-4: Pre-tests SKIPPED (DiagnosticOnly Mode Active - Release will NOT be approved for production)" -ForegroundColor Yellow
@@ -121,95 +113,24 @@ $guid = [System.Guid]::NewGuid().ToString('N').Substring(0, 8)
 $stagingDir = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "antigravity-v21323-staging-$guid")
 New-Item -ItemType Directory -Path $stagingDir -Force | Out-Null
 
+$workOutput = Join-Path ([IO.Path]::GetTempPath()) "agy-output-$guid"
+$extractDir = $null
+New-Item -ItemType Directory -Path $workOutput -Force | Out-Null
 try {
     Write-Host "[*] Stage 5: Assembling clean release staging directory..." -ForegroundColor Cyan
-    $approvedRootFiles = @(
-        '.gitignore',
-        'START-HERE.md',
-        '1-install-global.ps1',
-        '2-apply-to-project.ps1',
-        '3-uninstall.ps1',
-        'verify-setup.ps1',
-        'package-release.ps1',
-        'README.md',
-        'CHANGELOG.md',
-        'RELEASE-NOTES.md',
-        'RELEASE-CHECKLIST.md',
-        'TEST-REPORT.md',
-        'RELEASE-INVENTORY-POLICY.md',
-        'VERSION'
-    )
-    foreach ($rf in $approvedRootFiles) {
-        $src = Join-Path $rootDir $rf
-        if (Test-Path -LiteralPath $src) {
-            Copy-Item -LiteralPath $src -Destination (Join-Path $stagingDir $rf) -Force
-        } else {
-            throw "Approved release file missing: $rf"
-        }
+    & node $checker
+    if ($LASTEXITCODE -ne 0) { throw 'Source changed during testing.' }
+    $sourceManifest = Join-Path $rootDir 'SHA256SUMS.txt'
+    foreach ($row in (Get-Content -LiteralPath $sourceManifest -Encoding utf8)) {
+        $relative = $row.Substring(66)
+        $destination = Join-Path $stagingDir $relative
+        New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $rootDir $relative) -Destination $destination -Force
     }
-
-    $approvedDirectories = @('project-template', '.github', 'audit-reports')
-    foreach ($d in $approvedDirectories) {
-        $src = Join-Path $rootDir $d
-        if (Test-Path -LiteralPath $src) {
-            Copy-Item -LiteralPath $src -Destination (Join-Path $stagingDir $d) -Recurse -Force
-        } else {
-            throw "Approved directory missing: $d"
-        }
-    }
-
-    # Stage approved runtime scripts (Playwright MCP explicit allowlist proxy)
-    $scriptsStagingDir = Join-Path $stagingDir 'scripts'
-    New-Item -ItemType Directory -Path $scriptsStagingDir -Force | Out-Null
-    $proxySrc = Join-Path $rootDir 'scripts\playwright-mcp-safe-proxy.js'
-    if (Test-Path -LiteralPath $proxySrc) {
-        Copy-Item -LiteralPath $proxySrc -Destination (Join-Path $scriptsStagingDir 'playwright-mcp-safe-proxy.js') -Force
-    } else {
-        throw "Approved runtime script missing: scripts/playwright-mcp-safe-proxy.js"
-    }
-
-    # Stage approved release test suites per RELEASE-INVENTORY-POLICY.md Section 3.2
-    $testsStagingDir = Join-Path $stagingDir 'tests'
-    New-Item -ItemType Directory -Path $testsStagingDir -Force | Out-Null
-    $approvedTestFiles = @(
-        'Unit.Tests.ps1',
-        'Integration.Tests.ps1',
-        'Security.Tests.ps1',
-        'Compatibility.Tests.ps1',
-        'Run-Tests.ps1',
-        'Run-ScriptAnalyzer.ps1',
-        'Test-ReleaseIntegrity.ps1'
-    )
-    foreach ($tf in $approvedTestFiles) {
-        $tfSrc = Join-Path $rootDir "tests\$tf"
-        if (Test-Path -LiteralPath $tfSrc) {
-            Copy-Item -LiteralPath $tfSrc -Destination (Join-Path $testsStagingDir $tf) -Force
-        } else {
-            throw "Approved test file missing: $tf"
-        }
-    }
-
-    # Include protected release evidence logs
-    $logsDir = Join-Path $stagingDir 'logs'
-    New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
-    $evidenceLogs = @('test-run-evidence.json', 'mcp-verification-evidence.json', 'psscriptanalyzer-results.json', 'release-integrity-evidence.json', 'V2321_RELEASE_INTEGRITY_EVIDENCE.json', 'V2322_RELEASE_INTEGRITY_EVIDENCE.json', 'V323_RELEASE_EVIDENCE.json')
-    foreach ($elog in $evidenceLogs) {
-        $elogSrc = Join-Path $rootDir "logs\$elog"
-        if (Test-Path -LiteralPath $elogSrc) {
-            Copy-Item -LiteralPath $elogSrc -Destination (Join-Path $logsDir $elog) -Force
-        }
-    }
-
-    # Strict exclusion: purge Python caches, test temps, or backups if present
-    Get-ChildItem -Path $stagingDir -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-    Get-ChildItem -Path $stagingDir -Recurse -Directory -Filter ".pytest_cache" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-    Get-ChildItem -Path $stagingDir -Recurse -File -Filter "*.pyc" | Remove-Item -Force -ErrorAction SilentlyContinue
-
-    Write-Host "[+] Stage 5: Clean staging completed ($((Get-ChildItem -Path $stagingDir -Recurse -File).Count) files)" -ForegroundColor Green
 
     # Stage 6: Deterministic SHA-256 Manifest Generation (UTF-8 without BOM)
     Write-Host "[*] Stage 6: Generating deterministic SHA256SUMS.txt manifest (UTF-8 without BOM)..." -ForegroundColor Cyan
-    $allStagedFiles = Get-ChildItem -Path $stagingDir -Recurse -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' }
+    $allStagedFiles = Get-ChildItem -Path $stagingDir -Recurse -File -Force | Where-Object { $_.Name -ne 'SHA256SUMS.txt' }
     $manifestLines = [System.Collections.Generic.List[string]]::new()
     foreach ($f in $allStagedFiles) {
         $relPath = $f.FullName.Substring($stagingDir.Length).TrimStart('\', '/').Replace('\', '/')
@@ -218,20 +139,16 @@ try {
     }
 
     $stagingManifest = Join-Path $stagingDir 'SHA256SUMS.txt'
-    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllLines($stagingManifest, [string[]]($manifestLines | Sort-Object), $utf8NoBom)
-
-    # Mirror manifest to release output directory
-    Copy-Item -LiteralPath $stagingManifest -Destination (Join-Path $OutputDir 'SHA256SUMS.txt') -Force
-    Write-Host "[+] Stage 6: SHA-256 manifest generated ($($manifestLines.Count) entries, zero mismatches, UTF-8 no BOM)" -ForegroundColor Green
-
+    $expected = @(Get-Content -LiteralPath $sourceManifest -Encoding utf8)
+    if (Compare-Object -ReferenceObject $expected -DifferenceObject ($manifestLines.ToArray())) { throw 'Staging differs from source.' }
+    Copy-Item -LiteralPath $sourceManifest -Destination $stagingManifest
     # Stage 7: Compress Archive with POSIX-portable forward-slash entry paths
-    $zipName = if ($DiagnosticOnly) { "antigravity-setup-v$version-diagnostic-unapproved.zip" } else { "antigravity-setup-v$version-master.zip" }
-    $zipPath = Join-Path $OutputDir $zipName
+    $zipName = if ($DiagnosticOnly) { "antigravity-setup-v$version-diagnostic-unapproved.zip" } else { "antigravity-setup-v$version-rc1.zip" }
+    $zipPath = Join-Path $workOutput $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $allZipFiles = Get-ChildItem -Path $stagingDir -Recurse -File | Sort-Object FullName
+    $allZipFiles = Get-ChildItem -Path $stagingDir -Recurse -File -Force | Sort-Object FullName
     $zipStream = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
     try {
         foreach ($zf in $allZipFiles) {
@@ -284,7 +201,7 @@ try {
     @{
         mcpServers = @{
             playwright      = @{ command = "node"; args = @((Join-Path $extractDir 'scripts\playwright-mcp-safe-proxy.js'), "--pkg", "@playwright/mcp@0.0.82") }
-            context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp") }
+            context7        = @{ command = "npx"; args = @("-y", "@upstash/context7-mcp@4.7.3") }
             ScraplingServer = @{ command = "scrapling-mcp" }
         }
     } | ConvertTo-Json -Depth 5 | Set-Content -Path $sbMcpJson -Encoding utf8
@@ -299,11 +216,18 @@ try {
     }
     Write-Host "[+] Stage 10: Extracted sandbox diagnostic verification PASSED" -ForegroundColor Green
 
+    & node (Join-Path $extractDir 'scripts\check-candidate.js') --live
+    if ($LASTEXITCODE -ne 0) { throw 'Extracted MCP checks incomplete.' }
+    Copy-Item -LiteralPath $stagingManifest -Destination (Join-Path $OutputDir 'SHA256SUMS.txt') -Force
+    Copy-Item -LiteralPath $sha256File -Destination $OutputDir -Force
+    Copy-Item -LiteralPath $zipPath -Destination $OutputDir -Force
+    $zipPath = Join-Path $OutputDir $zipName
+    $sha256File = "$zipPath.sha256"
     # Clean up extraction sandbox
     Remove-Item -Path $extractDir -Recurse -Force -ErrorAction SilentlyContinue
 
-    $releaseStatus = if ($DiagnosticOnly) { "UNAPPROVED - DIAGNOSTIC ONLY (Pre-tests bypassed)" } else { "APPROVED FOR PRODUCTION RELEASE (100% Gated)" }
-    $bannerTitle = if ($DiagnosticOnly) { ">>> ANTIGRAVITY SETUP V$version UNAPPROVED / DIAGNOSTIC ARCHIVE ONLY <<<" } else { ">>> ANTIGRAVITY SETUP V$version RELEASE PACKAGING & AUDIT CERTIFIED <<<" }
+    $releaseStatus = if ($DiagnosticOnly) { "UNAPPROVED - DIAGNOSTIC ONLY (Pre-tests bypassed)" } else { "CANDIDATE ONLY - external assessment and owner decision pending" }
+    $bannerTitle = if ($DiagnosticOnly) { ">>> ANTIGRAVITY SETUP V$version UNAPPROVED / DIAGNOSTIC ARCHIVE ONLY <<<" } else { ">>> ANTIGRAVITY SETUP V$version CANDIDATE PACKAGING CHECKS PASSED <<<" }
     $bannerColor = if ($DiagnosticOnly) { "Yellow" } else { "Green" }
 
     Write-Host "`n================================================================================" -ForegroundColor $bannerColor
@@ -318,6 +242,9 @@ try {
     Write-Host "================================================================================" -ForegroundColor $bannerColor
 }
 finally {
+    foreach ($tmp in @($extractDir,$workOutput)) {
+        if ($tmp -and (Test-Path -LiteralPath $tmp)) { Remove-Item -LiteralPath $tmp -Recurse -Force }
+    }
     if (Test-Path -LiteralPath $stagingDir) {
         Remove-Item -Path $stagingDir -Recurse -Force -ErrorAction SilentlyContinue
     }
